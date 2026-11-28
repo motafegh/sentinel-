@@ -1,0 +1,14 @@
+{
+  "accepted_artifacts_unchanged": true,
+  "accepted_contracts": 22540,
+  "accepted_reserved_groups": 237,
+  "accepted_targets_sha256": "908888ca40c921debdeeb9c09891df7435ed770b6040209555c4dd95b2ecfccf",
+  "optimizer_contracts": 932,
+  "projected_reserved_groups": 237,
+  "proposed_groups": 22394,
+  "queue_sha256": "6f899b97ba350f1b0295eb4a40b967183e05b6f4b9c9fef28f48dea07bff806a",
+  "reserved_contracts": 239,
+  "simulated_training_merge_rejected": true,
+  "successor_built": false,
+  "training_authorized": false
+}

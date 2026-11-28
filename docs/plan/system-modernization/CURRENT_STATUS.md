@@ -101,9 +101,13 @@ Inspected ca12b0adff26fee6f096a39099badfccf6b883f2. [Evidence](evidence/2026-11-
 
 Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-28_s4_03_l3b0c/WORKING_RECORD.md). All 21 frozen sources parsed; 847 function/modifier entries; targeted non-blind primary review supports eight class candidates (six UnusedReturn, one Timestamp, one scoped DoS), 13 insufficient. Both UnusedReturn no-positive comparison cases support class candidates. No admitted labels, no runtime impact proof, no negatives; independent review packet preparation pending. Accepted claims/targets unchanged. L-G1 open.
 
+## Completed slice: S4-03-L3B0C packet preparation and reservation preflight
+
+[Evidence](evidence/2026-11-28_s4_03_l3b0c_packets/WORKING_RECORD.md). 21/21 local neutral packets verified, four tamper checks rejected; independent review still pending. Prospective reservation preflight projects exact accepted members across changed group IDs; read-only V3 check covers 237 groups/239 members and 932 optimizer contracts, simulated merge rejected. 26 focused tests pass; CI coverage added. No successor builder exists yet, integration required before its publication; accepted V3 unchanged.
+
 ## Next bounded slices
 
-L3B0C local neutral packet preparation and independent reviews next; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.
+L3B0C and L1C isolated local independent reviews pending; S4-02 dependency/CI baseline is independently actionable; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.
 
 ## Known initial blockers and independent work
 
@@ -113,4 +117,4 @@ L3B0C local neutral packet preparation and independent reviews next; L3B1/B2/B3 
 - R4-GAP-007 isolated independent review remains pending; confirmed negatives zero, M5/full training and G8 not authorized. That separate evidence path can proceed without S4 context.
 - ZKML proof scope, read-only audit MCP, production signing/deployment and accepted DATA/ML roots unchanged.
 
-Next actions: L3B0C neutral packet preparation and independent review, targeted external follow-ups and L3C; L1C, S4-01-003B and S4-02 independently eligible. No training without admissible evidence.
+Next actions: L3B0C independent review, targeted external follow-ups and L3C; L1C, S4-01-003B and S4-02 independently eligible. No training without admissible evidence.

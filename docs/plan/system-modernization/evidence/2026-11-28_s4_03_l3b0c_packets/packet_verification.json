@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "changed_class_description_rejected": true,
+    "extra_prior_review_rejected": true,
+    "mismatched_identity_rejected": true,
+    "modified_source_rejected": true
+  },
+  "distinct_groups": 21,
+  "independent_reviews_completed": 0,
+  "labels_admitted": 0,
+  "local_only": true,
+  "packet_count": 21,
+  "private_index_sha256": "3c344f58d84fcf58a04eac49ed60204976614caa5ccde1e55428c9d06d1628c6",
+  "queue_sha256": "6f899b97ba350f1b0295eb4a40b967183e05b6f4b9c9fef28f48dea07bff806a",
+  "training_authorized": false,
+  "validated": 21
+}

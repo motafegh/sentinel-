@@ -105,6 +105,8 @@ jobs:
             data_module/sentinel_data/vnext/r4_v10_binding.py \
             data_module/sentinel_data/vnext/r4_v3_versions.py \
             data_module/sentinel_data/vnext/r4_logical_v3.py \
+            data_module/sentinel_data/vnext/dive_observations.py \
+            data_module/sentinel_data/vnext/review_reservations.py \
             data_module/sentinel_data/vnext/confirmed_negative_evaluation.py \
             data_module/sentinel_data/verification/semantic_checker.py \
             ml/src/data_extraction/windowed_tokenizer.py \
@@ -181,6 +183,8 @@ jobs:
             data_module/tests/test_vnext/test_r4_logical_v3.py \
             data_module/tests/test_vnext/test_logical_v3_ml_adapter.py \
             data_module/tests/test_vnext/test_logical_v3_v10_ml_adapter.py \
+            data_module/tests/test_vnext/test_dive_observations.py \
+            data_module/tests/test_vnext/test_review_reservations.py \
             data_module/tests/test_vnext/test_confirmed_negative_evaluation.py \
             data_module/tests/test_vnext/test_v3_evidence_snapshot.py \
             data_module/tests/test_verification/test_call_to_unknown_scope.py \

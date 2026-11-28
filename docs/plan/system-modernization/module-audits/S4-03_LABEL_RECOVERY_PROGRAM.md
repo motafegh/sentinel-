@@ -140,3 +140,7 @@ L-G0 PASS_WITH_LIMITATIONS: accepted logical label and source provenance invento
 ## L3B0C primary source review (2026-11-28)
 
 [Evidence](../evidence/2026-11-28_s4_03_l3b0c/WORKING_RECORD.md). 21/21 parsed, 847 function/modifier entries; eight primary candidates, 13 insufficient, no labels admitted. Both UnusedReturn comparison cases support a discarded return despite no positive tool observation. Targeted review only, no runtime impact proof; independent packet preparation and review pending. L-G1 open.
+
+### L3B0C review packets and reservation preflight
+
+[Evidence](../evidence/2026-11-28_s4_03_l3b0c_packets/WORKING_RECORD.md): 21 neutral local-only packets verified, independent review pending; prospective member-based reservation guard passes accepted V3 and rejects simulated training merge. 237 groups/239 reserved contracts; future successor publication must integrate guard. No new labels, roles, or training authority.
