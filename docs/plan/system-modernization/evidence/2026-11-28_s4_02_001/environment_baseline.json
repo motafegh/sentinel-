@@ -1,0 +1,1950 @@
+{
+  "baseline": "e06ddb1169df33880c1d95023ca9190858378104",
+  "limitations": "Metadata comparison not marker/group-aware; no clean installation or runtime parity.",
+  "modules": {
+    ".": {
+      "common_names": 191,
+      "common_version_mismatches": {
+        "anyio": {
+          "installed": [
+            "4.13.0"
+          ],
+          "locked": [
+            "4.12.1"
+          ]
+        },
+        "attrs": {
+          "installed": [
+            "26.1.0"
+          ],
+          "locked": [
+            "25.4.0"
+          ]
+        },
+        "bitarray": {
+          "installed": [
+            "3.8.1"
+          ],
+          "locked": [
+            "3.8.0"
+          ]
+        },
+        "certifi": {
+          "installed": [
+            "2026.4.22"
+          ],
+          "locked": [
+            "2026.2.25"
+          ]
+        },
+        "charset-normalizer": {
+          "installed": [
+            "3.4.7"
+          ],
+          "locked": [
+            "3.4.4"
+          ]
+        },
+        "ckzg": {
+          "installed": [
+            "1.0.2"
+          ],
+          "locked": [
+            "2.1.5"
+          ]
+        },
+        "click": {
+          "installed": [
+            "8.4.0"
+          ],
+          "locked": [
+            "8.3.1"
+          ]
+        },
+        "coverage": {
+          "installed": [
+            "6.5.0"
+          ],
+          "locked": [
+            "7.13.4"
+          ]
+        },
+        "cryptography": {
+          "installed": [
+            "46.0.7"
+          ],
+          "locked": [
+            "46.0.5"
+          ]
+        },
+        "cuda-pathfinder": {
+          "installed": [
+            "1.5.4"
+          ],
+          "locked": [
+            "1.3.5"
+          ]
+        },
+        "eth-abi": {
+          "installed": [
+            "4.2.1"
+          ],
+          "locked": [
+            "5.2.0"
+          ]
+        },
+        "eth-account": {
+          "installed": [
+            "0.11.3"
+          ],
+          "locked": [
+            "0.13.7"
+          ]
+        },
+        "eth-hash": {
+          "installed": [
+            "0.3.3"
+          ],
+          "locked": [
+            "0.7.1"
+          ]
+        },
+        "eth-keys": {
+          "installed": [
+            "0.4.0"
+          ],
+          "locked": [
+            "0.7.0"
+          ]
+        },
+        "eth-rlp": {
+          "installed": [
+            "0.3.0"
+          ],
+          "locked": [
+            "2.2.0"
+          ]
+        },
+        "eth-typing": {
+          "installed": [
+            "3.5.2"
+          ],
+          "locked": [
+            "5.2.1"
+          ]
+        },
+        "eth-utils": {
+          "installed": [
+            "2.3.2"
+          ],
+          "locked": [
+            "5.3.1"
+          ]
+        },
+        "filelock": {
+          "installed": [
+            "3.29.0"
+          ],
+          "locked": [
+            "3.24.3"
+          ]
+        },
+        "google-auth": {
+          "installed": [
+            "2.53.0"
+          ],
+          "locked": [
+            "2.48.0"
+          ]
+        },
+        "graphql-core": {
+          "installed": [
+            "3.2.8"
+          ],
+          "locked": [
+            "3.2.7"
+          ]
+        },
+        "greenlet": {
+          "installed": [
+            "3.5.0"
+          ],
+          "locked": [
+            "3.3.2"
+          ]
+        },
+        "hexbytes": {
+          "installed": [
+            "0.2.3"
+          ],
+          "locked": [
+            "1.3.1"
+          ]
+        },
+        "hf-xet": {
+          "installed": [
+            "1.5.0"
+          ],
+          "locked": [
+            "1.3.1"
+          ]
+        },
+        "idna": {
+          "installed": [
+            "3.15"
+          ],
+          "locked": [
+            "3.11"
+          ]
+        },
+        "markdown-it-py": {
+          "installed": [
+            "4.2.0"
+          ],
+          "locked": [
+            "4.0.0"
+          ]
+        },
+        "markupsafe": {
+          "installed": [
+            "2.0.1"
+          ],
+          "locked": [
+            "3.0.3"
+          ]
+        },
+        "matplotlib": {
+          "installed": [
+            "3.10.6"
+          ],
+          "locked": [
+            "3.10.8"
+          ]
+        },
+        "mypy-extensions": {
+          "installed": [
+            "0.4.4"
+          ],
+          "locked": [
+            "1.1.0"
+          ]
+        },
+        "numpy": {
+          "installed": [
+            "2.4.6"
+          ],
+          "locked": [
+            "1.26.4"
+          ]
+        },
+        "opentelemetry-api": {
+          "installed": [
+            "1.42.0"
+          ],
+          "locked": [
+            "1.39.1"
+          ]
+        },
+        "opentelemetry-semantic-conventions": {
+          "installed": [
+            "0.63b0"
+          ],
+          "locked": [
+            "0.60b1"
+          ]
+        },
+        "packaging": {
+          "installed": [
+            "26.2"
+          ],
+          "locked": [
+            "26.0"
+          ]
+        },
+        "parsimonious": {
+          "installed": [
+            "0.9.0"
+          ],
+          "locked": [
+            "0.10.0"
+          ]
+        },
+        "platformdirs": {
+          "installed": [
+            "4.9.6"
+          ],
+          "locked": [
+            "4.9.2"
+          ]
+        },
+        "pre-commit": {
+          "installed": [
+            "2.20.0"
+          ],
+          "locked": [
+            "3.8.0"
+          ]
+        },
+        "propcache": {
+          "installed": [
+            "0.5.2"
+          ],
+          "locked": [
+            "0.4.1"
+          ]
+        },
+        "protobuf": {
+          "installed": [
+            "7.34.1"
+          ],
+          "locked": [
+            "6.33.5"
+          ]
+        },
+        "pyasn1": {
+          "installed": [
+            "0.6.3"
+          ],
+          "locked": [
+            "0.6.2"
+          ]
+        },
+        "pydantic": {
+          "installed": [
+            "2.13.4"
+          ],
+          "locked": [
+            "2.12.5"
+          ]
+        },
+        "pydantic-core": {
+          "installed": [
+            "2.46.4"
+          ],
+          "locked": [
+            "2.41.5"
+          ]
+        },
+        "pygments": {
+          "installed": [
+            "2.20.0"
+          ],
+          "locked": [
+            "2.19.2"
+          ]
+        },
+        "pyparsing": {
+          "installed": [
+            "2.4.7"
+          ],
+          "locked": [
+            "3.3.2"
+          ]
+        },
+        "regex": {
+          "installed": [
+            "2026.5.9"
+          ],
+          "locked": [
+            "2026.2.19"
+          ]
+        },
+        "requests": {
+          "installed": [
+            "2.34.2"
+          ],
+          "locked": [
+            "2.32.5"
+          ]
+        },
+        "rich": {
+          "installed": [
+            "15.0.0"
+          ],
+          "locked": [
+            "14.3.3"
+          ]
+        },
+        "rlp": {
+          "installed": [
+            "3.0.0"
+          ],
+          "locked": [
+            "4.1.0"
+          ]
+        },
+        "smmap": {
+          "installed": [
+            "5.0.3"
+          ],
+          "locked": [
+            "5.0.2"
+          ]
+        },
+        "starlette": {
+          "installed": [
+            "1.3.1"
+          ],
+          "locked": [
+            "0.52.1"
+          ]
+        },
+        "typer": {
+          "installed": [
+            "0.25.1"
+          ],
+          "locked": [
+            "0.24.1"
+          ]
+        },
+        "urllib3": {
+          "installed": [
+            "2.7.0"
+          ],
+          "locked": [
+            "2.6.3"
+          ]
+        },
+        "wcwidth": {
+          "installed": [
+            "0.7.0"
+          ],
+          "locked": [
+            "0.6.0"
+          ]
+        },
+        "werkzeug": {
+          "installed": [
+            "3.1.8"
+          ],
+          "locked": [
+            "3.1.6"
+          ]
+        },
+        "zipp": {
+          "installed": [
+            "4.1.0"
+          ],
+          "locked": [
+            "3.23.0"
+          ]
+        }
+      },
+      "direct_dependencies": {
+        "datasets": {
+          "constraint": "^4.5.0",
+          "installed": [
+            "4.6.0"
+          ],
+          "locked": [
+            "4.6.0"
+          ]
+        },
+        "ezkl": {
+          "constraint": "^23.0.5",
+          "installed": [
+            "23.0.5"
+          ],
+          "locked": [
+            "23.0.5"
+          ]
+        },
+        "huggingface-hub": {
+          "constraint": {
+            "extras": [
+              "hf-transfer"
+            ],
+            "version": "^1.4.1"
+          },
+          "installed": [
+            "1.4.1"
+          ],
+          "locked": [
+            "1.4.1"
+          ]
+        },
+        "loguru": {
+          "constraint": "^0.7.3",
+          "installed": [
+            "0.7.3"
+          ],
+          "locked": [
+            "0.7.3"
+          ]
+        },
+        "matplotlib": {
+          "constraint": "^3.10.8",
+          "installed": [
+            "3.10.6"
+          ],
+          "locked": [
+            "3.10.8"
+          ]
+        },
+        "mlflow": {
+          "constraint": "^3.10.0",
+          "installed": [
+            "3.10.0"
+          ],
+          "locked": [
+            "3.10.0"
+          ]
+        },
+        "networkx": {
+          "constraint": "^3.6.1",
+          "installed": [
+            "3.6.1"
+          ],
+          "locked": [
+            "3.6.1"
+          ]
+        },
+        "numpy": {
+          "constraint": "^1.26.0",
+          "installed": [
+            "2.4.6"
+          ],
+          "locked": [
+            "1.26.4"
+          ]
+        },
+        "onnxruntime": {
+          "constraint": "^1.24.4",
+          "installed": [
+            "1.24.4"
+          ],
+          "locked": [
+            "1.24.4"
+          ]
+        },
+        "onnxscript": {
+          "constraint": "^0.6.2",
+          "installed": [
+            "0.6.2"
+          ],
+          "locked": [
+            "0.6.2"
+          ]
+        },
+        "pandas": {
+          "constraint": "^2.2.0",
+          "installed": [
+            "2.3.3"
+          ],
+          "locked": [
+            "2.3.3"
+          ]
+        },
+        "scikit-learn": {
+          "constraint": "^1.8.0",
+          "installed": [
+            "1.8.0"
+          ],
+          "locked": [
+            "1.8.0"
+          ]
+        },
+        "seaborn": {
+          "constraint": "^0.13.2",
+          "installed": [
+            "0.13.2"
+          ],
+          "locked": [
+            "0.13.2"
+          ]
+        },
+        "slither-analyzer": {
+          "constraint": "^0.11.5",
+          "installed": [
+            "0.11.5"
+          ],
+          "locked": [
+            "0.11.5"
+          ]
+        },
+        "solc-select": {
+          "constraint": "^1.2.0",
+          "installed": [
+            "1.2.0"
+          ],
+          "locked": [
+            "1.2.0"
+          ]
+        },
+        "tokenizers": {
+          "constraint": "^0.22.2",
+          "installed": [
+            "0.22.2"
+          ],
+          "locked": [
+            "0.22.2"
+          ]
+        },
+        "torch": {
+          "constraint": "^2.10.0",
+          "installed": [
+            "2.10.0"
+          ],
+          "locked": [
+            "2.10.0"
+          ]
+        },
+        "torch-geometric": {
+          "constraint": "^2.7.0",
+          "installed": [
+            "2.7.0"
+          ],
+          "locked": [
+            "2.7.0"
+          ]
+        },
+        "torchvision": {
+          "constraint": "^0.25.0",
+          "installed": [
+            "0.25.0"
+          ],
+          "locked": [
+            "0.25.0"
+          ]
+        },
+        "tqdm": {
+          "constraint": "^4.67.2",
+          "installed": [
+            "4.67.3"
+          ],
+          "locked": [
+            "4.67.3"
+          ]
+        },
+        "transformers": {
+          "constraint": "^5.1.0",
+          "installed": [
+            "5.2.0"
+          ],
+          "locked": [
+            "5.2.0"
+          ]
+        }
+      },
+      "installed_names": 244,
+      "lock_sha256": "8c2d5dab098036bd8e7f72ce0d179eb53f9c9642a5d31ca470f6f0042605dabf",
+      "lock_version": "2.0",
+      "locked_names": 197,
+      "manifest_sha256": "fc0797cc6501fcf0b59d4856b9ad753fc67c0738b163b5c6a7aa3e4654aab561",
+      "pip_check": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": "huggingface-hub 1.4.1 requires typer-slim, which is not installed.\ntransformers 5.2.0 requires typer-slim, which is not installed.\nopentelemetry-proto 1.39.1 has requirement protobuf<7.0,>=5.0, but you have protobuf 7.34.1.\nmlflow-tracing 3.10.0 has requirement protobuf<7,>=3.12.0, but you have protobuf 7.34.1.\nmypy 1.19.1 has requirement mypy_extensions>=1.0.0, but you have mypy-extensions 0.4.4.\nsentinel-workspace 0.1.0 has requirement matplotlib<4.0.0,>=3.10.8, but you have matplotlib 3.10.6.\nsentinel-workspace 0.1.0 has requirement pandas<4.0.0,>=3.0.0, but you have pandas 2.3.3.\nopentelemetry-sdk 1.39.1 has requirement opentelemetry-api==1.39.1, but you have opentelemetry-api 1.42.0.\nopentelemetry-sdk 1.39.1 has requirement opentelemetry-semantic-conventions==0.60b1, but you have opentelemetry-semantic-conventions 0.63b0.\nmlflow-skinny 3.10.0 has requirement protobuf<7,>=3.12.0, but you have protobuf 7.34.1.\npydot 4.0.1 has requirement pyparsing>=3.1.0, but you have pyparsing 2.4.7.\nflask 3.1.3 has requirement markupsafe>=2.1.1, but you have markupsafe 2.0.1.\nwerkzeug 3.1.8 has requirement markupsafe>=2.1.1, but you have markupsafe 2.0.1.\nweb3 7.14.1 has requirement eth-abi>=5.0.1, but you have eth-abi 4.2.1.\nweb3 7.14.1 has requirement eth-account>=0.13.6, but you have eth-account 0.11.3.\nweb3 7.14.1 has requirement eth-hash[pycryptodome]>=0.5.1, but you have eth-hash 0.3.3.\nweb3 7.14.1 has requirement eth-typing>=5.0.0, but you have eth-typing 3.5.2.\nweb3 7.14.1 has requirement eth-utils>=5.0.0, but you have eth-utils 2.3.2.\nweb3 7.14.1 has requirement hexbytes>=1.2.0, but you have hexbytes 0.2.3.\ndatabricks-sdk 0.93.0 has requirement protobuf!=5.26.*,!=5.27.*,!=5.28.*,!=5.29.0,!=5.29.1,!=5.29.2,!=5.29.3,!=5.29.4,!=6.30.0,!=6.30.1,!=6.31.0,<7.0,>=4.25.8, but you have protobuf 7.34.1.\nslither-analyzer 0.11.5 has requirement eth-abi>=5.0.1, but you have eth-abi 4.2.1.\nslither-analyzer 0.11.5 has requirement eth-typing>=5.0.0, but you have eth-typing 3.5.2.\nslither-analyzer 0.11.5 has requirement eth-utils>=5.0.0, but you have eth-utils 2.3.2."
+      },
+      "poetry_check": {
+        "exit": 1,
+        "stderr": "The Poetry configuration is invalid:\n  - tool.poetry.source[0].priority must be one of ['primary', 'supplemental', 'explicit']",
+        "stdout": ""
+      },
+      "python": "3.12.3",
+      "python_constraint": ">=3.11,<3.12.0 || >3.12.0,<3.13"
+    },
+    "agents": {
+      "common_names": 168,
+      "common_version_mismatches": {
+        "langchain": {
+          "installed": [
+            "1.3.1"
+          ],
+          "locked": [
+            "0.3.28"
+          ]
+        },
+        "langchain-core": {
+          "installed": [
+            "1.4.0"
+          ],
+          "locked": [
+            "0.3.83"
+          ]
+        },
+        "langchain-openai": {
+          "installed": [
+            "0.3.34"
+          ],
+          "locked": [
+            "0.2.14"
+          ]
+        },
+        "langgraph": {
+          "installed": [
+            "1.2.0"
+          ],
+          "locked": [
+            "0.2.76"
+          ]
+        },
+        "langgraph-checkpoint": {
+          "installed": [
+            "4.1.0"
+          ],
+          "locked": [
+            "2.1.2"
+          ]
+        },
+        "langgraph-sdk": {
+          "installed": [
+            "0.3.14"
+          ],
+          "locked": [
+            "0.1.74"
+          ]
+        },
+        "rich": {
+          "installed": [
+            "14.0.0"
+          ],
+          "locked": [
+            "14.3.3"
+          ]
+        },
+        "sse-starlette": {
+          "installed": [
+            "2.1.3"
+          ],
+          "locked": [
+            "3.3.4"
+          ]
+        },
+        "starlette": {
+          "installed": [
+            "0.46.2"
+          ],
+          "locked": [
+            "1.0.0"
+          ]
+        },
+        "uvicorn": {
+          "installed": [
+            "0.32.1"
+          ],
+          "locked": [
+            "0.44.0"
+          ]
+        }
+      },
+      "direct_dependencies": {
+        "dagster": {
+          "constraint": "^1.12.22",
+          "installed": [
+            "1.12.22"
+          ],
+          "locked": [
+            "1.12.22"
+          ]
+        },
+        "dagster-webserver": {
+          "constraint": "^1.12.22",
+          "installed": [
+            "1.12.22"
+          ],
+          "locked": [
+            "1.12.22"
+          ]
+        },
+        "faiss-cpu": {
+          "constraint": "^1.8",
+          "installed": [
+            "1.11.0.post1"
+          ],
+          "locked": [
+            "1.11.0.post1"
+          ]
+        },
+        "fastapi": {
+          "constraint": "^0.116",
+          "installed": [
+            "0.116.2"
+          ],
+          "locked": []
+        },
+        "filelock": {
+          "constraint": "^3.13",
+          "installed": [
+            "3.25.2"
+          ],
+          "locked": [
+            "3.25.2"
+          ]
+        },
+        "httpx": {
+          "constraint": "^0.27",
+          "installed": [
+            "0.27.2"
+          ],
+          "locked": [
+            "0.27.2"
+          ]
+        },
+        "langchain": {
+          "constraint": "^1.3",
+          "installed": [
+            "1.3.1"
+          ],
+          "locked": [
+            "0.3.28"
+          ]
+        },
+        "langchain-community": {
+          "constraint": "^0.3",
+          "installed": [
+            "0.3.31"
+          ],
+          "locked": [
+            "0.3.31"
+          ]
+        },
+        "langchain-core": {
+          "constraint": "^1.4",
+          "installed": [
+            "1.4.0"
+          ],
+          "locked": [
+            "0.3.83"
+          ]
+        },
+        "langchain-openai": {
+          "constraint": "^0.3",
+          "installed": [
+            "0.3.34"
+          ],
+          "locked": [
+            "0.2.14"
+          ]
+        },
+        "langchain-text-splitters": {
+          "constraint": "^0.3",
+          "installed": [
+            "0.3.11"
+          ],
+          "locked": [
+            "0.3.11"
+          ]
+        },
+        "langgraph": {
+          "constraint": "^1.2",
+          "installed": [
+            "1.2.0"
+          ],
+          "locked": [
+            "0.2.76"
+          ]
+        },
+        "langgraph-checkpoint-sqlite": {
+          "constraint": ">=1.0",
+          "installed": [
+            "3.1.0"
+          ],
+          "locked": []
+        },
+        "loguru": {
+          "constraint": "^0.7",
+          "installed": [
+            "0.7.3"
+          ],
+          "locked": [
+            "0.7.3"
+          ]
+        },
+        "mcp": {
+          "constraint": "^1.0",
+          "installed": [
+            "1.27.0"
+          ],
+          "locked": [
+            "1.27.0"
+          ]
+        },
+        "numpy": {
+          "constraint": "^2.4.4",
+          "installed": [
+            "2.4.4"
+          ],
+          "locked": [
+            "2.4.4"
+          ]
+        },
+        "pydantic": {
+          "constraint": "^2.0",
+          "installed": [
+            "2.12.5"
+          ],
+          "locked": [
+            "2.12.5"
+          ]
+        },
+        "python-dotenv": {
+          "constraint": "^1.0",
+          "installed": [
+            "1.2.2"
+          ],
+          "locked": [
+            "1.2.2"
+          ]
+        },
+        "rank-bm25": {
+          "constraint": "^0.2",
+          "installed": [
+            "0.2.2"
+          ],
+          "locked": [
+            "0.2.2"
+          ]
+        },
+        "sentence-transformers": {
+          "constraint": "^5.5",
+          "installed": [
+            "5.5.0"
+          ],
+          "locked": []
+        },
+        "slither-analyzer": {
+          "constraint": "^0.11.5",
+          "installed": [
+            "0.11.5"
+          ],
+          "locked": []
+        },
+        "sse-starlette": {
+          "constraint": "2.1.3",
+          "installed": [
+            "2.1.3"
+          ],
+          "locked": [
+            "3.3.4"
+          ]
+        },
+        "torch": {
+          "constraint": "^2.11.0",
+          "installed": [
+            "2.11.0"
+          ],
+          "locked": [
+            "2.11.0"
+          ]
+        },
+        "uvicorn": {
+          "constraint": {
+            "extras": [
+              "standard"
+            ],
+            "version": "^0.32"
+          },
+          "installed": [
+            "0.32.1"
+          ],
+          "locked": [
+            "0.44.0"
+          ]
+        },
+        "web3": {
+          "constraint": "^7.15.0",
+          "installed": [
+            "7.15.0"
+          ],
+          "locked": [
+            "7.15.0"
+          ]
+        }
+      },
+      "installed_names": 204,
+      "lock_sha256": "75a363634ef1951ac12c4823f6871adad50c6de66f6b390afef7e1372fbb3068",
+      "lock_version": "2.0",
+      "locked_names": 172,
+      "manifest_sha256": "a425e0655e85d64fb899b12c5ab822771cd2a6ad1b2dc14e37be959a1864155b",
+      "pip_check": {
+        "exit": 0,
+        "stderr": "",
+        "stdout": "No broken requirements found."
+      },
+      "poetry_check": {
+        "exit": 1,
+        "stderr": "Error: pyproject.toml changed significantly since poetry.lock was last generated. Run `poetry lock` to fix the lock file.\nWarning: [tool.poetry.name] is deprecated. Use [project.name] instead.\nWarning: [tool.poetry.version] is set but 'version' is not in [project.dynamic]. If it is static use [project.version]. If it is dynamic, add 'version' to [project.dynamic].\nIf you want to set the version dynamically via `poetry build --local-version` or you are using a plugin, which sets the version dynamically, you should define the version in [tool.poetry] and add 'version' to [project.dynamic].\nWarning: [tool.poetry.description] is deprecated. Use [project.description] instead.\nWarning: [tool.poetry.authors] is deprecated. Use [project.authors] instead.",
+        "stdout": ""
+      },
+      "python": "3.12.3",
+      "python_constraint": ">=3.11,<3.15"
+    },
+    "data_module": {
+      "common_names": 149,
+      "common_version_mismatches": {
+        "aiohappyeyeballs": {
+          "installed": [
+            "2.6.2"
+          ],
+          "locked": [
+            "2.7.1"
+          ]
+        },
+        "aiohttp": {
+          "installed": [
+            "3.14.1"
+          ],
+          "locked": [
+            "3.14.3"
+          ]
+        },
+        "annotated-doc": {
+          "installed": [
+            "0.0.4"
+          ],
+          "locked": [
+            "0.0.5"
+          ]
+        },
+        "annotated-types": {
+          "installed": [
+            "0.7.0"
+          ],
+          "locked": [
+            "0.8.0"
+          ]
+        },
+        "anyio": {
+          "installed": [
+            "4.13.0"
+          ],
+          "locked": [
+            "4.15.1"
+          ]
+        },
+        "asyncssh": {
+          "installed": [
+            "2.23.1"
+          ],
+          "locked": [
+            "2.24.0"
+          ]
+        },
+        "bitarray": {
+          "installed": [
+            "3.8.1"
+          ],
+          "locked": [
+            "3.11.0"
+          ]
+        },
+        "cbor2": {
+          "installed": [
+            "6.1.2"
+          ],
+          "locked": [
+            "6.1.4"
+          ]
+        },
+        "certifi": {
+          "installed": [
+            "2026.5.20"
+          ],
+          "locked": [
+            "2026.7.22"
+          ]
+        },
+        "cffi": {
+          "installed": [
+            "2.0.0"
+          ],
+          "locked": [
+            "2.1.1"
+          ]
+        },
+        "charset-normalizer": {
+          "installed": [
+            "3.4.7"
+          ],
+          "locked": [
+            "3.5.1"
+          ]
+        },
+        "ckzg": {
+          "installed": [
+            "2.1.7"
+          ],
+          "locked": [
+            "2.1.8"
+          ]
+        },
+        "click": {
+          "installed": [
+            "8.4.1"
+          ],
+          "locked": [
+            "8.5.0"
+          ]
+        },
+        "coverage": {
+          "installed": [
+            "7.14.1"
+          ],
+          "locked": [
+            "7.16.0"
+          ]
+        },
+        "cryptography": {
+          "installed": [
+            "48.0.0"
+          ],
+          "locked": [
+            "50.0.1"
+          ]
+        },
+        "crytic-compile": {
+          "installed": [
+            "0.3.11"
+          ],
+          "locked": [
+            "0.3.5"
+          ]
+        },
+        "cuda-pathfinder": {
+          "installed": [
+            "1.5.5"
+          ],
+          "locked": [
+            "1.8.1"
+          ]
+        },
+        "cuda-toolkit": {
+          "installed": [
+            "13.0.2"
+          ],
+          "locked": [
+            "13.0.3"
+          ]
+        },
+        "dictdiffer": {
+          "installed": [
+            "0.9.0"
+          ],
+          "locked": [
+            "0.10.0"
+          ]
+        },
+        "dulwich": {
+          "installed": [
+            "1.2.6"
+          ],
+          "locked": [
+            "1.2.14"
+          ]
+        },
+        "eth-abi": {
+          "installed": [
+            "5.2.0"
+          ],
+          "locked": [
+            "6.0.0"
+          ]
+        },
+        "eth-account": {
+          "installed": [
+            "0.13.7"
+          ],
+          "locked": [
+            "0.14.0"
+          ]
+        },
+        "eth-keyfile": {
+          "installed": [
+            "0.8.1"
+          ],
+          "locked": [
+            "0.10.0"
+          ]
+        },
+        "eth-keys": {
+          "installed": [
+            "0.7.0"
+          ],
+          "locked": [
+            "0.8.0"
+          ]
+        },
+        "eth-rlp": {
+          "installed": [
+            "2.2.0"
+          ],
+          "locked": [
+            "3.0.0"
+          ]
+        },
+        "filelock": {
+          "installed": [
+            "3.29.1"
+          ],
+          "locked": [
+            "3.32.5"
+          ]
+        },
+        "fsspec": {
+          "installed": [
+            "2026.4.0"
+          ],
+          "locked": [
+            "2026.7.0"
+          ]
+        },
+        "gitpython": {
+          "installed": [
+            "3.1.50"
+          ],
+          "locked": [
+            "3.1.61"
+          ]
+        },
+        "hexbytes": {
+          "installed": [
+            "1.3.1"
+          ],
+          "locked": [
+            "2.0.0"
+          ]
+        },
+        "hf-xet": {
+          "installed": [
+            "1.5.1"
+          ],
+          "locked": [
+            "1.6.0"
+          ]
+        },
+        "huggingface-hub": {
+          "installed": [
+            "1.18.0"
+          ],
+          "locked": [
+            "1.30.0"
+          ]
+        },
+        "idna": {
+          "installed": [
+            "3.18"
+          ],
+          "locked": [
+            "3.19"
+          ]
+        },
+        "numpy": {
+          "installed": [
+            "2.4.6"
+          ],
+          "locked": [
+            "2.5.2"
+          ]
+        },
+        "nvidia-cudnn-cu13": {
+          "installed": [
+            "9.20.0.48"
+          ],
+          "locked": [
+            "9.24.0.43"
+          ]
+        },
+        "nvidia-nccl-cu13": {
+          "installed": [
+            "2.29.7"
+          ],
+          "locked": [
+            "2.30.7"
+          ]
+        },
+        "nvidia-nvjitlink": {
+          "installed": [
+            "13.0.88"
+          ],
+          "locked": [
+            "13.3.33"
+          ]
+        },
+        "omegaconf": {
+          "installed": [
+            "2.3.0"
+          ],
+          "locked": [
+            "2.3.1"
+          ]
+        },
+        "orjson": {
+          "installed": [
+            "3.11.9"
+          ],
+          "locked": [
+            "3.12.0"
+          ]
+        },
+        "packaging": {
+          "installed": [
+            "26.2"
+          ],
+          "locked": [
+            "26.3"
+          ]
+        },
+        "pandas": {
+          "installed": [
+            "3.0.3"
+          ],
+          "locked": [
+            "3.0.5"
+          ]
+        },
+        "prettytable": {
+          "installed": [
+            "3.17.0"
+          ],
+          "locked": [
+            "3.18.0"
+          ]
+        },
+        "prompt-toolkit": {
+          "installed": [
+            "3.0.52"
+          ],
+          "locked": [
+            "3.0.53"
+          ]
+        },
+        "pydantic": {
+          "installed": [
+            "2.13.4"
+          ],
+          "locked": [
+            "2.13.5"
+          ]
+        },
+        "pydantic-core": {
+          "installed": [
+            "2.46.4"
+          ],
+          "locked": [
+            "2.46.5"
+          ]
+        },
+        "pydantic-settings": {
+          "installed": [
+            "2.14.1"
+          ],
+          "locked": [
+            "2.15.0"
+          ]
+        },
+        "pygit2": {
+          "installed": [
+            "1.19.2"
+          ],
+          "locked": [
+            "1.20.0"
+          ]
+        },
+        "pygments": {
+          "installed": [
+            "2.20.0"
+          ],
+          "locked": [
+            "2.21.0"
+          ]
+        },
+        "pygtrie": {
+          "installed": [
+            "2.5.0"
+          ],
+          "locked": [
+            "2.6.1"
+          ]
+        },
+        "pytest": {
+          "installed": [
+            "9.0.3"
+          ],
+          "locked": [
+            "9.1.1"
+          ]
+        },
+        "python-dotenv": {
+          "installed": [
+            "1.2.2"
+          ],
+          "locked": [
+            "1.2.3"
+          ]
+        },
+        "regex": {
+          "installed": [
+            "2026.5.9"
+          ],
+          "locked": [
+            "2026.9.3"
+          ]
+        },
+        "rlp": {
+          "installed": [
+            "4.1.0"
+          ],
+          "locked": [
+            "5.0.0"
+          ]
+        },
+        "setuptools": {
+          "installed": [
+            "81.0.0"
+          ],
+          "locked": [
+            "84.0.0"
+          ]
+        },
+        "slither-analyzer": {
+          "installed": [
+            "0.11.5"
+          ],
+          "locked": [
+            "0.10.0"
+          ]
+        },
+        "sqltrie": {
+          "installed": [
+            "0.11.2"
+          ],
+          "locked": [
+            "0.11.3"
+          ]
+        },
+        "tokenizers": {
+          "installed": [
+            "0.22.2"
+          ],
+          "locked": [
+            "0.23.2"
+          ]
+        },
+        "torch": {
+          "installed": [
+            "2.12.0"
+          ],
+          "locked": [
+            "2.14.0"
+          ]
+        },
+        "torch-geometric": {
+          "installed": [
+            "2.8.0"
+          ],
+          "locked": [
+            "2.8.0.post1"
+          ]
+        },
+        "tqdm": {
+          "installed": [
+            "4.68.1"
+          ],
+          "locked": [
+            "4.70.0"
+          ]
+        },
+        "transformers": {
+          "installed": [
+            "5.11.0"
+          ],
+          "locked": [
+            "5.16.1"
+          ]
+        },
+        "triton": {
+          "installed": [
+            "3.7.0"
+          ],
+          "locked": [
+            "3.8.0"
+          ]
+        },
+        "typer": {
+          "installed": [
+            "0.25.1"
+          ],
+          "locked": [
+            "0.27.2"
+          ]
+        },
+        "typing-extensions": {
+          "installed": [
+            "4.15.0"
+          ],
+          "locked": [
+            "4.16.0"
+          ]
+        },
+        "typing-inspection": {
+          "installed": [
+            "0.4.2"
+          ],
+          "locked": [
+            "0.4.4"
+          ]
+        },
+        "tzdata": {
+          "installed": [
+            "2026.2"
+          ],
+          "locked": [
+            "2026.3"
+          ]
+        },
+        "tzlocal": {
+          "installed": [
+            "5.3.1"
+          ],
+          "locked": [
+            "5.4.4"
+          ]
+        },
+        "wcwidth": {
+          "installed": [
+            "0.8.1"
+          ],
+          "locked": [
+            "0.8.3"
+          ]
+        },
+        "web3": {
+          "installed": [
+            "7.16.0"
+          ],
+          "locked": [
+            "8.0.0"
+          ]
+        },
+        "websockets": {
+          "installed": [
+            "15.0.1"
+          ],
+          "locked": [
+            "17.1"
+          ]
+        },
+        "xxhash": {
+          "installed": [
+            "3.7.0"
+          ],
+          "locked": [
+            "4.0.1"
+          ]
+        },
+        "yarl": {
+          "installed": [
+            "1.24.2"
+          ],
+          "locked": [
+            "1.24.5"
+          ]
+        }
+      },
+      "direct_dependencies": {
+        "pyyaml": {
+          "constraint": ">=6.0",
+          "installed": [
+            "6.0.3"
+          ],
+          "locked": [
+            "6.0.3"
+          ]
+        }
+      },
+      "installed_names": 153,
+      "lock_sha256": "77029f495e88d7f43132a1db4a4282342fcfc739e8c7380083859e7b7d8ecd1f",
+      "lock_version": "2.1",
+      "locked_names": 177,
+      "manifest_sha256": "2a4f66fa60fcd1c261cd159472568c21d3a353413a68dcb867977a94e5edbb04",
+      "pip_check": {
+        "exit": 0,
+        "stderr": "",
+        "stdout": "No broken requirements found."
+      },
+      "poetry_check": {
+        "exit": 0,
+        "stderr": "Warning: [tool.poetry.name] is deprecated. Use [project.name] instead.\nWarning: [tool.poetry.version] is set but 'version' is not in [project.dynamic]. If it is static use [project.version]. If it is dynamic, add 'version' to [project.dynamic].\nIf you want to set the version dynamically via `poetry build --local-version` or you are using a plugin, which sets the version dynamically, you should define the version in [tool.poetry] and add 'version' to [project.dynamic].\nWarning: [tool.poetry.description] is deprecated. Use [project.description] instead.\nWarning: [tool.poetry.readme] is set but 'readme' is not in [project.dynamic]. If it is static use [project.readme]. If it is dynamic, add 'readme' to [project.dynamic].\nIf you want to define multiple readmes, you should define them in [tool.poetry] and add 'readme' to [project.dynamic].\nWarning: [tool.poetry.authors] is deprecated. Use [project.authors] instead.\nWarning: Defining console scripts in [tool.poetry.scripts] is deprecated. Use [project.scripts] instead. ([tool.poetry.scripts] should only be used for scripts of type 'file').",
+        "stdout": ""
+      },
+      "python": "3.12.3",
+      "python_constraint": ">=3.12,<3.13"
+    },
+    "ml": {
+      "common_names": 296,
+      "common_version_mismatches": {},
+      "direct_dependencies": {
+        "datasets": {
+          "constraint": "^3.0.0",
+          "installed": [
+            "3.6.0"
+          ],
+          "locked": [
+            "3.6.0"
+          ]
+        },
+        "dvc": {
+          "constraint": "^3.66.1",
+          "installed": [
+            "3.66.1"
+          ],
+          "locked": [
+            "3.66.1"
+          ]
+        },
+        "ezkl": {
+          "constraint": "^23.0.5",
+          "installed": [
+            "23.0.5"
+          ],
+          "locked": [
+            "23.0.5"
+          ]
+        },
+        "fastapi": {
+          "constraint": "^0.115.0",
+          "installed": [
+            "0.115.14"
+          ],
+          "locked": [
+            "0.115.14"
+          ]
+        },
+        "httpx": {
+          "constraint": "^0.27.0",
+          "installed": [
+            "0.27.2"
+          ],
+          "locked": [
+            "0.27.2"
+          ]
+        },
+        "ipykernel": {
+          "constraint": "^6.29.0",
+          "installed": [
+            "6.31.0"
+          ],
+          "locked": [
+            "6.31.0"
+          ]
+        },
+        "ipywidgets": {
+          "constraint": "^8.1.0",
+          "installed": [
+            "8.1.8"
+          ],
+          "locked": [
+            "8.1.8"
+          ]
+        },
+        "joblib": {
+          "constraint": "^1.5.3",
+          "installed": [
+            "1.5.3"
+          ],
+          "locked": [
+            "1.5.3"
+          ]
+        },
+        "jupyter": {
+          "constraint": "^1.1.0",
+          "installed": [
+            "1.1.1"
+          ],
+          "locked": [
+            "1.1.1"
+          ]
+        },
+        "loguru": {
+          "constraint": "^0.7.0",
+          "installed": [
+            "0.7.3"
+          ],
+          "locked": [
+            "0.7.3"
+          ]
+        },
+        "matplotlib": {
+          "constraint": "^3.8.0",
+          "installed": [
+            "3.10.8"
+          ],
+          "locked": [
+            "3.10.8"
+          ]
+        },
+        "mlflow": {
+          "constraint": "^2.17.0",
+          "installed": [
+            "2.22.4"
+          ],
+          "locked": [
+            "2.22.4"
+          ]
+        },
+        "numpy": {
+          "constraint": "^1.26.0",
+          "installed": [
+            "1.26.4"
+          ],
+          "locked": [
+            "1.26.4"
+          ]
+        },
+        "onnx": {
+          "constraint": "^1.16",
+          "installed": [
+            "1.21.0"
+          ],
+          "locked": [
+            "1.21.0"
+          ]
+        },
+        "onnxruntime": {
+          "constraint": "^1.18",
+          "installed": [
+            "1.26.0"
+          ],
+          "locked": [
+            "1.26.0"
+          ]
+        },
+        "onnxscript": {
+          "constraint": "^0.1",
+          "installed": [
+            "0.1.0"
+          ],
+          "locked": [
+            "0.1.0"
+          ]
+        },
+        "pandas": {
+          "constraint": "^2.2.0",
+          "installed": [
+            "2.3.3"
+          ],
+          "locked": [
+            "2.3.3"
+          ]
+        },
+        "peft": {
+          "constraint": ">=0.13.0,<0.16.0",
+          "installed": [
+            "0.15.2"
+          ],
+          "locked": [
+            "0.15.2"
+          ]
+        },
+        "polars": {
+          "constraint": "^1.38.1",
+          "installed": [
+            "1.38.1"
+          ],
+          "locked": [
+            "1.38.1"
+          ]
+        },
+        "prometheus-fastapi-instrumentator": {
+          "constraint": ">=6.0,<9.0",
+          "installed": [
+            "7.1.0"
+          ],
+          "locked": [
+            "7.1.0"
+          ]
+        },
+        "pyarrow": {
+          "constraint": ">=4.0.0,<23",
+          "installed": [
+            "19.0.1"
+          ],
+          "locked": [
+            "19.0.1"
+          ]
+        },
+        "python-dotenv": {
+          "constraint": "^1.0.0",
+          "installed": [
+            "1.2.1"
+          ],
+          "locked": [
+            "1.2.1"
+          ]
+        },
+        "pyyaml": {
+          "constraint": "^6.0",
+          "installed": [
+            "6.0.3"
+          ],
+          "locked": [
+            "6.0.3"
+          ]
+        },
+        "scikit-learn": {
+          "constraint": "^1.4.0",
+          "installed": [
+            "1.8.0"
+          ],
+          "locked": [
+            "1.8.0"
+          ]
+        },
+        "scipy": {
+          "constraint": "^1.13.0",
+          "installed": [
+            "1.17.0"
+          ],
+          "locked": [
+            "1.17.0"
+          ]
+        },
+        "seaborn": {
+          "constraint": "^0.13.0",
+          "installed": [
+            "0.13.2"
+          ],
+          "locked": [
+            "0.13.2"
+          ]
+        },
+        "sentinel-data": {
+          "constraint": {
+            "develop": true,
+            "path": "../data_module"
+          },
+          "installed": [
+            "0.1.0"
+          ],
+          "locked": [
+            "0.1.0"
+          ]
+        },
+        "tensorboard": {
+          "constraint": "^2.18.0",
+          "installed": [
+            "2.20.0"
+          ],
+          "locked": [
+            "2.20.0"
+          ]
+        },
+        "tokenizers": {
+          "constraint": "^0.20.0",
+          "installed": [
+            "0.20.3"
+          ],
+          "locked": [
+            "0.20.3"
+          ]
+        },
+        "torch": {
+          "constraint": "^2.5.0",
+          "installed": [
+            "2.5.1"
+          ],
+          "locked": [
+            "2.5.1"
+          ]
+        },
+        "torch-geometric": {
+          "constraint": "^2.6.0",
+          "installed": [
+            "2.7.0"
+          ],
+          "locked": [
+            "2.7.0"
+          ]
+        },
+        "torchaudio": {
+          "constraint": "^2.5.0",
+          "installed": [
+            "2.5.1"
+          ],
+          "locked": [
+            "2.5.1"
+          ]
+        },
+        "torchvision": {
+          "constraint": "^0.20.0",
+          "installed": [
+            "0.20.1"
+          ],
+          "locked": [
+            "0.20.1"
+          ]
+        },
+        "tqdm": {
+          "constraint": "^4.66.0",
+          "installed": [
+            "4.67.3"
+          ],
+          "locked": [
+            "4.67.3"
+          ]
+        },
+        "transformers": {
+          "constraint": "^4.45.0",
+          "installed": [
+            "4.46.3"
+          ],
+          "locked": [
+            "4.46.3"
+          ]
+        },
+        "unzip": {
+          "constraint": "^1.0.0",
+          "installed": [
+            "1.0.0"
+          ],
+          "locked": [
+            "1.0.0"
+          ]
+        },
+        "uvicorn": {
+          "constraint": {
+            "extras": [
+              "standard"
+            ],
+            "version": "^0.30.0"
+          },
+          "installed": [
+            "0.30.6"
+          ],
+          "locked": [
+            "0.30.6"
+          ]
+        },
+        "wandb": {
+          "constraint": "^0.18.0",
+          "installed": [
+            "0.18.7"
+          ],
+          "locked": [
+            "0.18.7"
+          ]
+        }
+      },
+      "installed_names": 372,
+      "lock_sha256": "43069e3b9cf0973855ca111cc57138318347b5b1d1fd5a0495467dda49989c18",
+      "lock_version": "2.1",
+      "locked_names": 301,
+      "manifest_sha256": "94bf80daa7c5208ea1afc42498a25f008c61ae5254fc733352b2add3de0c07ed",
+      "pip_check": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": "web3 7.14.1 has requirement websockets<16.0.0,>=10.0.0, but you have websockets 16.0."
+      },
+      "poetry_check": {
+        "exit": 0,
+        "stderr": "Warning: [tool.poetry.name] is deprecated. Use [project.name] instead.\nWarning: [tool.poetry.version] is set but 'version' is not in [project.dynamic]. If it is static use [project.version]. If it is dynamic, add 'version' to [project.dynamic].\nIf you want to set the version dynamically via `poetry build --local-version` or you are using a plugin, which sets the version dynamically, you should define the version in [tool.poetry] and add 'version' to [project.dynamic].\nWarning: [tool.poetry.description] is deprecated. Use [project.description] instead.\nWarning: [tool.poetry.readme] is set but 'readme' is not in [project.dynamic]. If it is static use [project.readme]. If it is dynamic, add 'readme' to [project.dynamic].\nIf you want to define multiple readmes, you should define them in [tool.poetry] and add 'readme' to [project.dynamic].\nWarning: [tool.poetry.authors] is deprecated. Use [project.authors] instead.",
+        "stdout": ""
+      },
+      "python": "3.12.3",
+      "python_constraint": ">=3.12.1,<3.13"
+    }
+  },
+  "poetry": "Poetry (version 2.2.1)",
+  "schema": "s4-environment-baseline-v1"
+}

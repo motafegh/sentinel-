@@ -46,11 +46,11 @@ Current declared Python ranges:
 | `ml/` | `>=3.12.1,<3.13` | `ml/pyproject.toml` + `ml/poetry.lock` |
 | `data_module/` | `>=3.12,<3.13` | `data_module/pyproject.toml` + `data_module/poetry.lock` |
 | `agents/` | `>=3.11,<3.15` | `agents/pyproject.toml` + `agents/poetry.lock` |
-| repository root | compatibility/shared workspace metadata; not the universal runtime | root `pyproject.toml` + `poetry.lock` |
+| repository root | historical compatibility metadata; unsupported for new installs | root `pyproject.toml` + `poetry.lock` |
 | `contracts/` | Foundry/Solidity, not Poetry | `contracts/foundry.toml` + `foundry.lock` |
 | `zkml/` | currently exercised through the ML Python environment plus Foundry where required | ML + `contracts/` tooling |
 
-The DATA lockfile is generated under the pinned Poetry 2.1.3 reproducibility toolchain and committed. CI regenerates it from `data_module/pyproject.toml` and requires zero lock drift. That establishes dependency resolution only; it does not make protected/local DATA artifacts available.
+The DATA lockfile is generated under the pinned Poetry 2.1.3 reproducibility toolchain and committed. CI checks the committed lock before resolution, then regenerates it from `data_module/pyproject.toml` and requires zero lock drift. That establishes dependency resolution only; it does not make protected/local DATA artifacts available.
 
 ## 3. Clone and verify repository/documentation state
 
@@ -132,8 +132,11 @@ See [`data_module/README.md`](data_module/README.md).
 
 Use `agents/` for the 14-node LangGraph audit pipeline, gateway, RAG/evidence logic, MCP services, security controls, registry observation, and feedback boundaries.
 
+**Current fresh-install blocker:** the committed AGENTS lock is stale relative to its manifest (S4-F-0002). The existing local environment passed dependency metadata checks, not clean-install reproduction. Do not install or regenerate the lock in a historical working environment to bypass this blocker. The following is the intended setup sequence once the lock check passes; until then use an already provisioned, validated module environment for bounded tests.
+
 ```bash
 cd "$REPO_ROOT/agents"
+poetry check --lock || exit 1
 poetry env use python3.12
 poetry install
 
@@ -185,7 +188,7 @@ See [`zkml/README.md`](zkml/README.md).
 
 ## 9. Root Poetry metadata is not the universal environment
 
-The repository has a root `pyproject.toml`/`poetry.lock` because historical/shared ML-oriented workspace tooling exists at the root. Do not infer from that file that `poetry install` at repository root provisions every module.
+The root `pyproject.toml`/`poetry.lock` and existing root virtual environment are retained as historical compatibility assets, not supported new-install or runtime entry points (S4-F-0001). Poetry 2.2.1 rejects the legacy source priority and the root environment has dependency conflicts. Do not run root `poetry install`, `poetry lock` or `poetry sync` to repair module environments. Root-level repository-safe commands may use the system interpreter or explicit module interpreter as documented. No root manifest/lock has been rewritten.
 
 In particular:
 

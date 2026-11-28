@@ -1,0 +1,8 @@
+{
+  "exit": 124,
+  "output_sha256": "fab32222aed593b946780a850f7bf625025c6c0ef8f9022f3b13c3d6436cfe48",
+  "candidate_lock_changed": false,
+  "installed": false,
+  "published_candidate_lock": false,
+  "timeout_seconds": 35
+}

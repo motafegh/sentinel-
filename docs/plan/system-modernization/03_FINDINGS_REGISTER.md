@@ -66,3 +66,7 @@ Historical D2 candidate mappings for these new findings must be reconciled again
 ## S4-01-002 disposition
 
 F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evidence-adequacy-v1. Projected verdicts distinguish no findings in completed screen scope, insufficient evidence and direct positive signals. Historical raw fusion preserved. 135 selected tests pass; legacy evaluation of new reports intentionally blocked pending coverage-aware S4-01-003. Dedicated remote AGENTS CI not yet established; VALIDATING. F-0014: corrected narrow misleading ZK wording; broader claim sweep remains open. No changes to R4 label truth or protocol. S4-03-L0 label inventory independent priority; see [label program](module-audits/S4-03_LABEL_RECOVERY_PROGRAM.md).
+
+## S4-02-001 dependency ownership follow-up
+
+[Evidence](evidence/2026-11-28_s4_02_001/WORKING_RECORD.md). F-0001: root environment explicitly classified unsupported for new installs/runtime, historical metadata retained; root failure remains reproducible, disposition through scope containment (not a dependency fix). F-0002: AGENTS stale lock reproduced, installed pip check passes; fresh install blocked and documented, isolated solve inconclusive. F-0003: DATA 71 common-name version mismatches in fresh capture; no installed compatibility conflicts; historical-versus-active identity pending. ML pip check conflict (web3/websockets) newly observed, owner S4-02, remediation pending. No full environment parity established.

@@ -102,8 +102,11 @@ agents/configs/             externalized decision/reliability policy
 
 ## Running the off-chain runtime
 
+**Fresh-install limitation:** the AGENTS lock is currently stale (S4-F-0002). Do not bypass the lock check; see [development environment guidance](../DEVELOPMENT.md). An existing local environment is not evidence of reproducible setup.
+
 ```bash
 cd agents
+poetry check --lock || exit 1
 poetry install
 
 poetry run python -m src.mcp.servers.inference_server

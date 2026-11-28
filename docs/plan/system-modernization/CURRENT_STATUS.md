@@ -19,7 +19,7 @@ Reconnaissance source baseline: 61854a32a2badbcd84b98cef3f3976f070b1341e. The pr
 |---|---|
 | S4-00 Baseline | COMPLETE / G00 PASS_WITH_LIMITATIONS |
 | S4-01 Architecture/usefulness | IN_PROGRESS (001/002/003A complete; 003B ready) |
-| S4-02 Dependencies/CI | READY (parallel eligible) |
+| S4-02 Dependencies/CI | IN_PROGRESS (001 complete with limitations) |
 | S4-03 DATA | L0A/L0B/L1A/L1B COMPLETE; L-G0 PASS_WITH_LIMITATIONS; L1C INDEPENDENT REVIEW PENDING |
 | S4-04 ML/inference | NOT_STARTED |
 | S4-05 AGENTS/LLM/RAG | NOT_STARTED |
@@ -104,6 +104,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 ## Completed slice: S4-03-L3B0C packet preparation and reservation preflight
 
 [Evidence](evidence/2026-11-28_s4_03_l3b0c_packets/WORKING_RECORD.md). 21/21 local neutral packets verified, four tamper checks rejected; independent review still pending. Prospective reservation preflight projects exact accepted members across changed group IDs; read-only V3 check covers 237 groups/239 members and 932 optimizer contracts, simulated merge rejected. 26 focused tests pass; CI coverage added. No successor builder exists yet, integration required before its publication; accepted V3 unchanged.
+
+## Completed slice: S4-02-001 dependency baseline and ownership
+
+[Evidence](evidence/2026-11-28_s4_02_001/WORKING_RECORD.md). Root/AGENTS lock checks fail; DATA/ML pass; pip check root 23 diagnostics, ML one, AGENTS/DATA pass. Common-name version mismatches root 53, AGENTS 10, DATA 71, ML zero. Root retained as unsupported historical workspace; active setup docs expose stale AGENTS lock; DATA CI adds committed-lock check before resolution. Isolated AGENTS resolver timed out without candidate lock; no installs/lock changes. G02 open; next bounded AGENTS candidate resolution/clean test, DATA/ML environment lineage and CI coverage.
 
 ## Next bounded slices
 

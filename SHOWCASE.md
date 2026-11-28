@@ -75,10 +75,13 @@ Those boundaries are intentionally visible rather than hidden.
 
 ## Optional deeper orchestration smoke
 
+**Fresh-install limitation:** the AGENTS lock is currently stale (S4-F-0002). Do not bypass the lock check; see [development environment guidance](DEVELOPMENT.md). An existing local environment is not evidence of reproducible setup.
+
 After installing the AGENTS environment, the existing orchestration smoke runs the real LangGraph code while mocking external MCP responses:
 
 ```bash
 cd agents
+poetry check --lock || exit 1
 poetry install
 AGENTS_DISABLE_LLM=1 poetry run python scripts/smoke_langgraph.py
 ```
