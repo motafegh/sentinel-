@@ -136,3 +136,7 @@ L-G0 PASS_WITH_LIMITATIONS: accepted logical label and source provenance invento
 ## 15. L3B3 FORGE acquisition preflight
 
 [Evidence](../evidence/2026-11-28_s4_03_l3b3/WORKING_RECORD.md). Modern audit dataset verified at pinned subtree level (208 associated/115 unmatched). Nine of ten report JSONs verified, 72 findings, six verified source blobs, three matching a claimed audited revision; project-family, rights, version, source mapping and dependency closure unresolved. No admission. Next L3B0C 21 previously frozen DIVE source reviews, then targeted external follow-ups; L-G1 open.
+
+## L3B0C primary source review (2026-11-28)
+
+[Evidence](../evidence/2026-11-28_s4_03_l3b0c/WORKING_RECORD.md). 21/21 parsed, 847 function/modifier entries; eight primary candidates, 13 insufficient, no labels admitted. Both UnusedReturn comparison cases support a discarded return despite no positive tool observation. Targeted review only, no runtime impact proof; independent packet preparation and review pending. L-G1 open.

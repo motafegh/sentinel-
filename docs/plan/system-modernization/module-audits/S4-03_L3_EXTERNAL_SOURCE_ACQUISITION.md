@@ -54,3 +54,7 @@ Gas Gauge pinned tree: 2,000 benchmark paths/1,683 distinct blobs, no cross-fold
 ## 8. L3B3 FORGE Curated bounded preflight
 
 [Evidence](../evidence/2026-11-28_s4_03_l3b3/WORKING_RECORD.md). Pinned subtree inventories 208 associated/115 unmatched finding JSONs and 323 report files; 10 frozen, 9 verified, 72 findings/67 mapped, 8 repositories. Eight resolved selected source paths, six verified bytes, three verified files match at least one claimed audited commit, two numeric location bounds pass, no exact raw/normalized digest matches. Seven raw gitlinks and two raw-curated metadata blob matches; version ambiguity, import closure, BUSL/UNLICENSED and source-specific rights unresolved. Same repository revisions grouped prospectively; no new admission or evaluation. PASS_WITH_LIMITATIONS. Prioritize L3B0C primary review next, then targeted source follow-ups; L3C still independently eligible.
+
+## L3B0C primary source review (2026-11-28)
+
+[Evidence](../evidence/2026-11-28_s4_03_l3b0c/WORKING_RECORD.md). 21/21 parsed, 847 function/modifier entries; eight primary candidates, 13 insufficient, no labels admitted. Both UnusedReturn comparison cases support a discarded return despite no positive tool observation. Targeted review only, no runtime impact proof; independent packet preparation and review pending. L-G1 open.

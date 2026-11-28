@@ -97,9 +97,13 @@ Inspected f5c0dcd415ed376c71b28b3c68e9afffd2a7e29f. [Evidence](evidence/2026-11-
 
 Inspected ca12b0adff26fee6f096a39099badfccf6b883f2. [Evidence](evidence/2026-11-28_s4_03_l3b3/WORKING_RECORD.md). FORGE pinned complete subtrees 208 associated/115 unmatched finding reports; 10 frozen, 9 verified, 72 findings, 8 upstream repos. Eight mapped files resolved, six verified, three verified files match claimed audit commit, two numeric ranges in bounds, no exact raw/normalized digest match. Project grouping, rights, version and dependency closure unresolved; no source persistence, execution, labels or RAG admission. PASS_WITH_LIMITATIONS; prior CI 2/2 green.
 
+## Completed slice: S4-03-L3B0C primary review
+
+Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-28_s4_03_l3b0c/WORKING_RECORD.md). All 21 frozen sources parsed; 847 function/modifier entries; targeted non-blind primary review supports eight class candidates (six UnusedReturn, one Timestamp, one scoped DoS), 13 insufficient. Both UnusedReturn no-positive comparison cases support class candidates. No admitted labels, no runtime impact proof, no negatives; independent review packet preparation pending. Accepted claims/targets unchanged. L-G1 open.
+
 ## Next bounded slices
 
-L3B0C primary source reviews of 21 frozen DIVE cases next to convert triage into review evidence; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.
+L3B0C local neutral packet preparation and independent reviews next; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.
 
 ## Known initial blockers and independent work
 
@@ -109,4 +113,4 @@ L3B0C primary source reviews of 21 frozen DIVE cases next to convert triage into
 - R4-GAP-007 isolated independent review remains pending; confirmed negatives zero, M5/full training and G8 not authorized. That separate evidence path can proceed without S4 context.
 - ZKML proof scope, read-only audit MCP, production signing/deployment and accepted DATA/ML roots unchanged.
 
-Next actions: L3B0C candidate primary review, targeted external follow-ups and L3C; L1C, S4-01-003B and S4-02 independently eligible. No training without admissible evidence.
+Next actions: L3B0C neutral packet preparation and independent review, targeted external follow-ups and L3C; L1C, S4-01-003B and S4-02 independently eligible. No training without admissible evidence.

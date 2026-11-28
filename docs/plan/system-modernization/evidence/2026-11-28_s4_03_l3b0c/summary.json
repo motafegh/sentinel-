@@ -1,0 +1,37 @@
+{
+  "accepted_v3_hashes_unchanged": true,
+  "baseline": "908814328cf65105f6b708143ac0a0304189d97c",
+  "by_stratum": {
+    "dos_zero_no_positive": {
+      "INSUFFICIENT": 2
+    },
+    "dos_zero_positive": {
+      "INSUFFICIENT": 3,
+      "SUPPORTS_CLASS_CANDIDATE": 1
+    },
+    "time_unsupported_positive": {
+      "INSUFFICIENT": 8,
+      "SUPPORTS_CLASS_CANDIDATE": 1
+    },
+    "ur_zero_no_positive": {
+      "SUPPORTS_CLASS_CANDIDATE": 2
+    },
+    "ur_zero_positive": {
+      "SUPPORTS_CLASS_CANDIDATE": 4
+    }
+  },
+  "cases": 21,
+  "dispositions": {
+    "INSUFFICIENT": 13,
+    "SUPPORTS_CLASS_CANDIDATE": 8
+  },
+  "functions_and_modifiers": 847,
+  "independent_review": "PENDING",
+  "inventory_sha256": "3bdac47d961d55458ce33fc1a331ce2f7e602542f14fa9625d55973fa09bb2d6",
+  "labels_admitted": 0,
+  "limitations": "Non-blind targeted primary source review, not exhaustive; no runtime impact proof; case-level mapping local only.",
+  "parsed": 21,
+  "private_review_sha256": "10193b668c47d96ba0041fc6697d23b24856518d1662aa00024d6a10056812c2",
+  "queue_sha256": "6f899b97ba350f1b0295eb4a40b967183e05b6f4b9c9fef28f48dea07bff806a",
+  "training_authorized": false
+}
