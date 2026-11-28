@@ -1,0 +1,201 @@
+{
+  "manifest_sha256": "a425e0655e85d64fb899b12c5ab822771cd2a6ad1b2dc14e37be959a1864155b",
+  "candidate_sha256": "2b07f5b02179cc6331a0e6f37137fba3a16794d198079718d90b40b84aebc530",
+  "constraints_verified": 27,
+  "requirements": [
+    {
+      "name": "langchain",
+      "declared": "^1.3",
+      "observed": "1.3.1",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "langchain-openai",
+      "declared": "^0.3",
+      "observed": "0.3.34",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "langchain-community",
+      "declared": "^0.3",
+      "observed": "0.3.31",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "langchain-core",
+      "declared": "^1.4",
+      "observed": "1.4.0",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "langchain-text-splitters",
+      "declared": "^0.3",
+      "observed": "0.3.11",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "langgraph",
+      "declared": "^1.2",
+      "observed": "1.2.0",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "faiss-cpu",
+      "declared": "^1.8",
+      "observed": "1.11.0.post1",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "rank-bm25",
+      "declared": "^0.2",
+      "observed": "0.2.2",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "sentence-transformers",
+      "declared": "^5.5",
+      "observed": "5.5.0",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "slither-analyzer",
+      "declared": "^0.11.5",
+      "observed": "0.11.5",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "pydantic",
+      "declared": "^2.0",
+      "observed": "2.12.5",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "mcp",
+      "declared": "^1.0",
+      "observed": "1.27.0",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "httpx",
+      "declared": "^0.27",
+      "observed": "0.27.2",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "loguru",
+      "declared": "^0.7",
+      "observed": "0.7.3",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "python-dotenv",
+      "declared": "^1.0",
+      "observed": "1.2.2",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "filelock",
+      "declared": "^3.13",
+      "observed": "3.25.2",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "dagster",
+      "declared": "^1.12.22",
+      "observed": "1.12.22",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "dagster-webserver",
+      "declared": "^1.12.22",
+      "observed": "1.12.22",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "langgraph-checkpoint-sqlite",
+      "declared": ">=1.0",
+      "observed": "3.1.0",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "web3",
+      "declared": "^7.15.0",
+      "observed": "7.15.0",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "torch",
+      "declared": "^2.11.0",
+      "observed": "2.11.0",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "numpy",
+      "declared": "^2.4.4",
+      "observed": "2.4.4",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "fastapi",
+      "declared": "^0.116",
+      "observed": "0.116.2",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "uvicorn",
+      "declared": "^0.32",
+      "observed": "0.32.1",
+      "extras": [
+        "standard"
+      ],
+      "group": "runtime"
+    },
+    {
+      "name": "sse-starlette",
+      "declared": "2.1.3",
+      "observed": "2.1.3",
+      "extras": [],
+      "group": "runtime"
+    },
+    {
+      "name": "pytest",
+      "declared": "^8.0",
+      "observed": "8.4.2",
+      "extras": [],
+      "group": "dev"
+    },
+    {
+      "name": "pytest-asyncio",
+      "declared": "^0.23",
+      "observed": "0.23.8",
+      "extras": [],
+      "group": "dev"
+    }
+  ],
+  "python_scope": ">=3.12,<3.13",
+  "lock": false,
+  "training_authorized": false
+}

@@ -1,0 +1,22 @@
+{
+  "poetry": {
+    "version": "2.2.1",
+    "timeout_seconds": 65,
+    "exit": 124,
+    "lock_created": false,
+    "log_sha256": "29f10abf7e0055783b09e43f90b6068dd61c5b96815c424f973ee7cad1f65cd6"
+  },
+  "uv": {
+    "version": "0.9.26",
+    "tool_bootstrap_first_exit": 124,
+    "tool_bootstrap_retry_exit": 0,
+    "timeout_seconds": 65,
+    "exit": 0,
+    "resolved_packages": 204,
+    "reported_resolution_seconds": 32.73,
+    "lock_sha256": "74c2427c65ffab1247bf0291c056de624fedce2291643b8a5de7fd11e9ab84eb",
+    "log_sha256": "35ba69bc0a170258e903c1205d51dde944f59cbecbadb62b96461c4788748d3d"
+  },
+  "equivalent_input_sha256": "2b07f5b02179cc6331a0e6f37137fba3a16794d198079718d90b40b84aebc530",
+  "comparison_limitations": "Same direct pins and Python range, separate cold caches; different resolver behavior and network timing, no speed ratio inferred. No clean installation."
+}

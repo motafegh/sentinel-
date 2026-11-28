@@ -109,6 +109,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-28_s4_02_001/WORKING_RECORD.md). Root/AGENTS lock checks fail; DATA/ML pass; pip check root 23 diagnostics, ML one, AGENTS/DATA pass. Common-name version mismatches root 53, AGENTS 10, DATA 71, ML zero. Root retained as unsupported historical workspace; active setup docs expose stale AGENTS lock; DATA CI adds committed-lock check before resolution. Isolated AGENTS resolver timed out without candidate lock; no installs/lock changes. G02 open; next bounded AGENTS candidate resolution/clean test, DATA/ML environment lineage and CI coverage.
 
+## Completed slice: S4-02-002 isolated AGENTS resolution candidate
+
+[Evidence](evidence/2026-11-28_s4_02_002/WORKING_RECORD.md). 27 verified direct pins, 192-package marker/extra-aware installed closure (377 edges, no metadata conflicts). Same input: Poetry 65s timeout; uv 0.9.26 resolved 204 entries, fresh-cache offline lock check/dry-run pass. Host plan 197 packages, 98 common version changes, six added/one absent; research candidate only, no clean install or migration. Current-runtime regression 212 pass/3 stale assertions; test-only reconciliation preserves raw fusion and checks adequacy projection, 215 pass. Candidate lock-only CI added. Active environments/locks unchanged. Next: parity-constrained candidate, package provenance/advisories, isolated CPU install and runtime acceptance.
+
 ## Next bounded slices
 
 L3B0C and L1C isolated local independent reviews pending; S4-02 dependency/CI baseline is independently actionable; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.

@@ -1,0 +1,32 @@
+name: AGENTS research candidate lock integrity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/plan/system-modernization/evidence/2026-11-28_s4_02_002/**'
+      - '.github/workflows/agents-candidate-lock.yml'
+  pull_request:
+    paths:
+      - 'docs/plan/system-modernization/evidence/2026-11-28_s4_02_002/**'
+      - '.github/workflows/agents-candidate-lock.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-lock-only:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned research resolver
+        run: python -m pip install --disable-pip-version-check uv==0.9.26
+      - name: Verify frozen candidate without installing application dependencies
+        run: |
+          python docs/plan/system-modernization/evidence/2026-11-28_s4_02_002/compare_lock.py \
+            --uv "$(command -v uv)" --python "$(command -v python)" --output /tmp/agents-lock-comparison.json
+          git diff --exit-code

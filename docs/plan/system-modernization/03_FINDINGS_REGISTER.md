@@ -70,3 +70,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## S4-02-001 dependency ownership follow-up
 
 [Evidence](evidence/2026-11-28_s4_02_001/WORKING_RECORD.md). F-0001: root environment explicitly classified unsupported for new installs/runtime, historical metadata retained; root failure remains reproducible, disposition through scope containment (not a dependency fix). F-0002: AGENTS stale lock reproduced, installed pip check passes; fresh install blocked and documented, isolated solve inconclusive. F-0003: DATA 71 common-name version mismatches in fresh capture; no installed compatibility conflicts; historical-versus-active identity pending. ML pip check conflict (web3/websockets) newly observed, owner S4-02, remediation pending. No full environment parity established.
+
+## S4-02-002 AGENTS candidate and regression follow-up
+
+[Evidence](evidence/2026-11-28_s4_02_002/WORKING_RECORD.md). F-0002 remains open: uv candidate resolves but 98 transitive common-version changes prevent equivalence claim; no clean install. Three stale legacy graph assertions exposed by expanded regression, reconciled against existing report policy with raw fusion assertions preserved (215/215 after). No runtime logic changes. Candidate integrity CI is not runtime CI.

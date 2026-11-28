@@ -1,0 +1,802 @@
+{
+  "active_requirement_edges": 377,
+  "clean_install": false,
+  "errors": [],
+  "hash_locked": false,
+  "machine": "x86_64",
+  "packages": {
+    "aiohappyeyeballs": {
+      "extras": [],
+      "version": "2.6.1"
+    },
+    "aiohttp": {
+      "extras": [],
+      "version": "3.13.5"
+    },
+    "aiosignal": {
+      "extras": [],
+      "version": "1.4.0"
+    },
+    "aiosqlite": {
+      "extras": [],
+      "version": "0.22.1"
+    },
+    "alembic": {
+      "extras": [],
+      "version": "1.18.4"
+    },
+    "annotated-doc": {
+      "extras": [],
+      "version": "0.0.4"
+    },
+    "annotated-types": {
+      "extras": [],
+      "version": "0.7.0"
+    },
+    "antlr4-python3-runtime": {
+      "extras": [],
+      "version": "4.13.2"
+    },
+    "anyio": {
+      "extras": [],
+      "version": "4.13.0"
+    },
+    "attrs": {
+      "extras": [],
+      "version": "26.1.0"
+    },
+    "backoff": {
+      "extras": [],
+      "version": "2.2.1"
+    },
+    "bitarray": {
+      "extras": [],
+      "version": "3.8.1"
+    },
+    "cbor2": {
+      "extras": [],
+      "version": "6.1.1"
+    },
+    "certifi": {
+      "extras": [],
+      "version": "2026.2.25"
+    },
+    "cffi": {
+      "extras": [],
+      "version": "2.0.0"
+    },
+    "charset-normalizer": {
+      "extras": [],
+      "version": "3.4.7"
+    },
+    "ckzg": {
+      "extras": [],
+      "version": "2.1.7"
+    },
+    "click": {
+      "extras": [],
+      "version": "8.3.2"
+    },
+    "coloredlogs": {
+      "extras": [],
+      "version": "14.0"
+    },
+    "cryptography": {
+      "extras": [],
+      "version": "46.0.6"
+    },
+    "crytic-compile": {
+      "extras": [],
+      "version": "0.3.11"
+    },
+    "cuda-bindings": {
+      "extras": [],
+      "version": "13.2.0"
+    },
+    "cuda-pathfinder": {
+      "extras": [],
+      "version": "1.5.3"
+    },
+    "cuda-toolkit": {
+      "extras": [
+        "cublas",
+        "cudart",
+        "cufft",
+        "cufile",
+        "cupti",
+        "curand",
+        "cusolver",
+        "cusparse",
+        "nvjitlink",
+        "nvrtc",
+        "nvtx"
+      ],
+      "version": "13.0.2"
+    },
+    "cytoolz": {
+      "extras": [],
+      "version": "1.1.0"
+    },
+    "dagster": {
+      "extras": [],
+      "version": "1.12.22"
+    },
+    "dagster-graphql": {
+      "extras": [],
+      "version": "1.12.22"
+    },
+    "dagster-pipes": {
+      "extras": [],
+      "version": "1.12.22"
+    },
+    "dagster-shared": {
+      "extras": [],
+      "version": "1.12.22"
+    },
+    "dagster-webserver": {
+      "extras": [],
+      "version": "1.12.22"
+    },
+    "dataclasses-json": {
+      "extras": [],
+      "version": "0.6.7"
+    },
+    "distro": {
+      "extras": [],
+      "version": "1.9.0"
+    },
+    "docstring-parser": {
+      "extras": [],
+      "version": "0.17.0"
+    },
+    "eth-abi": {
+      "extras": [],
+      "version": "5.2.0"
+    },
+    "eth-account": {
+      "extras": [],
+      "version": "0.13.7"
+    },
+    "eth-hash": {
+      "extras": [
+        "pycryptodome"
+      ],
+      "version": "0.8.0"
+    },
+    "eth-keyfile": {
+      "extras": [],
+      "version": "0.8.1"
+    },
+    "eth-keys": {
+      "extras": [],
+      "version": "0.7.0"
+    },
+    "eth-rlp": {
+      "extras": [],
+      "version": "2.2.0"
+    },
+    "eth-typing": {
+      "extras": [],
+      "version": "6.0.0"
+    },
+    "eth-utils": {
+      "extras": [],
+      "version": "6.0.0"
+    },
+    "faiss-cpu": {
+      "extras": [],
+      "version": "1.11.0.post1"
+    },
+    "fastapi": {
+      "extras": [],
+      "version": "0.116.2"
+    },
+    "filelock": {
+      "extras": [],
+      "version": "3.25.2"
+    },
+    "frozenlist": {
+      "extras": [],
+      "version": "1.8.0"
+    },
+    "fsspec": {
+      "extras": [],
+      "version": "2026.3.0"
+    },
+    "gql": {
+      "extras": [
+        "requests"
+      ],
+      "version": "4.0.0"
+    },
+    "graphene": {
+      "extras": [],
+      "version": "3.4.3"
+    },
+    "graphql-core": {
+      "extras": [],
+      "version": "3.2.8"
+    },
+    "graphql-relay": {
+      "extras": [],
+      "version": "3.2.0"
+    },
+    "greenlet": {
+      "extras": [],
+      "version": "3.3.2"
+    },
+    "grpcio": {
+      "extras": [],
+      "version": "1.80.0"
+    },
+    "grpcio-health-checking": {
+      "extras": [],
+      "version": "1.80.0"
+    },
+    "h11": {
+      "extras": [],
+      "version": "0.16.0"
+    },
+    "hexbytes": {
+      "extras": [],
+      "version": "1.3.1"
+    },
+    "hf-xet": {
+      "extras": [],
+      "version": "1.5.0"
+    },
+    "httpcore": {
+      "extras": [],
+      "version": "1.0.9"
+    },
+    "httptools": {
+      "extras": [],
+      "version": "0.7.1"
+    },
+    "httpx": {
+      "extras": [],
+      "version": "0.27.2"
+    },
+    "httpx-sse": {
+      "extras": [],
+      "version": "0.4.3"
+    },
+    "huggingface-hub": {
+      "extras": [],
+      "version": "1.15.0"
+    },
+    "humanfriendly": {
+      "extras": [],
+      "version": "10.0"
+    },
+    "idna": {
+      "extras": [],
+      "version": "3.11"
+    },
+    "iniconfig": {
+      "extras": [],
+      "version": "2.3.0"
+    },
+    "jinja2": {
+      "extras": [],
+      "version": "3.1.6"
+    },
+    "jiter": {
+      "extras": [],
+      "version": "0.13.0"
+    },
+    "joblib": {
+      "extras": [],
+      "version": "1.5.3"
+    },
+    "jsonpatch": {
+      "extras": [],
+      "version": "1.33"
+    },
+    "jsonpointer": {
+      "extras": [],
+      "version": "3.1.1"
+    },
+    "jsonschema": {
+      "extras": [],
+      "version": "4.26.0"
+    },
+    "jsonschema-specifications": {
+      "extras": [],
+      "version": "2025.9.1"
+    },
+    "langchain": {
+      "extras": [],
+      "version": "1.3.1"
+    },
+    "langchain-community": {
+      "extras": [],
+      "version": "0.3.31"
+    },
+    "langchain-core": {
+      "extras": [],
+      "version": "1.4.0"
+    },
+    "langchain-openai": {
+      "extras": [],
+      "version": "0.3.34"
+    },
+    "langchain-protocol": {
+      "extras": [],
+      "version": "0.0.15"
+    },
+    "langchain-text-splitters": {
+      "extras": [],
+      "version": "0.3.11"
+    },
+    "langgraph": {
+      "extras": [],
+      "version": "1.2.0"
+    },
+    "langgraph-checkpoint": {
+      "extras": [],
+      "version": "4.1.0"
+    },
+    "langgraph-checkpoint-sqlite": {
+      "extras": [],
+      "version": "3.1.0"
+    },
+    "langgraph-prebuilt": {
+      "extras": [],
+      "version": "1.1.0"
+    },
+    "langgraph-sdk": {
+      "extras": [],
+      "version": "0.3.14"
+    },
+    "langsmith": {
+      "extras": [],
+      "version": "0.7.26"
+    },
+    "loguru": {
+      "extras": [],
+      "version": "0.7.3"
+    },
+    "mako": {
+      "extras": [],
+      "version": "1.3.10"
+    },
+    "markdown-it-py": {
+      "extras": [],
+      "version": "4.0.0"
+    },
+    "markupsafe": {
+      "extras": [],
+      "version": "3.0.3"
+    },
+    "marshmallow": {
+      "extras": [],
+      "version": "3.26.2"
+    },
+    "mcp": {
+      "extras": [],
+      "version": "1.27.0"
+    },
+    "mdurl": {
+      "extras": [],
+      "version": "0.1.2"
+    },
+    "mpmath": {
+      "extras": [],
+      "version": "1.3.0"
+    },
+    "multidict": {
+      "extras": [],
+      "version": "6.7.1"
+    },
+    "mypy-extensions": {
+      "extras": [],
+      "version": "1.1.0"
+    },
+    "networkx": {
+      "extras": [],
+      "version": "3.6"
+    },
+    "numpy": {
+      "extras": [],
+      "version": "2.4.4"
+    },
+    "nvidia-cublas": {
+      "extras": [],
+      "version": "13.1.0.3"
+    },
+    "nvidia-cuda-cupti": {
+      "extras": [],
+      "version": "13.0.85"
+    },
+    "nvidia-cuda-nvrtc": {
+      "extras": [],
+      "version": "13.0.88"
+    },
+    "nvidia-cuda-runtime": {
+      "extras": [],
+      "version": "13.0.96"
+    },
+    "nvidia-cudnn-cu13": {
+      "extras": [],
+      "version": "9.19.0.56"
+    },
+    "nvidia-cufft": {
+      "extras": [],
+      "version": "12.0.0.61"
+    },
+    "nvidia-cufile": {
+      "extras": [],
+      "version": "1.15.1.6"
+    },
+    "nvidia-curand": {
+      "extras": [],
+      "version": "10.4.0.35"
+    },
+    "nvidia-cusolver": {
+      "extras": [],
+      "version": "12.0.4.66"
+    },
+    "nvidia-cusparse": {
+      "extras": [],
+      "version": "12.6.3.3"
+    },
+    "nvidia-cusparselt-cu13": {
+      "extras": [],
+      "version": "0.8.0"
+    },
+    "nvidia-nccl-cu13": {
+      "extras": [],
+      "version": "2.28.9"
+    },
+    "nvidia-nvjitlink": {
+      "extras": [],
+      "version": "13.0.88"
+    },
+    "nvidia-nvshmem-cu13": {
+      "extras": [],
+      "version": "3.4.5"
+    },
+    "nvidia-nvtx": {
+      "extras": [],
+      "version": "13.0.85"
+    },
+    "openai": {
+      "extras": [],
+      "version": "1.109.1"
+    },
+    "orjson": {
+      "extras": [],
+      "version": "3.11.8"
+    },
+    "ormsgpack": {
+      "extras": [],
+      "version": "1.12.2"
+    },
+    "packaging": {
+      "extras": [],
+      "version": "25.0"
+    },
+    "parsimonious": {
+      "extras": [],
+      "version": "0.10.0"
+    },
+    "pathlib-abc": {
+      "extras": [],
+      "version": "0.5.2"
+    },
+    "platformdirs": {
+      "extras": [],
+      "version": "4.9.6"
+    },
+    "pluggy": {
+      "extras": [],
+      "version": "1.6.0"
+    },
+    "prettytable": {
+      "extras": [],
+      "version": "3.17.0"
+    },
+    "propcache": {
+      "extras": [],
+      "version": "0.4.1"
+    },
+    "protobuf": {
+      "extras": [],
+      "version": "6.33.6"
+    },
+    "pycparser": {
+      "extras": [],
+      "version": "3.0"
+    },
+    "pycryptodome": {
+      "extras": [],
+      "version": "3.23.0"
+    },
+    "pydantic": {
+      "extras": [],
+      "version": "2.12.5"
+    },
+    "pydantic-core": {
+      "extras": [],
+      "version": "2.41.5"
+    },
+    "pydantic-settings": {
+      "extras": [],
+      "version": "2.13.1"
+    },
+    "pygments": {
+      "extras": [],
+      "version": "2.20.0"
+    },
+    "pyjwt": {
+      "extras": [
+        "crypto"
+      ],
+      "version": "2.12.1"
+    },
+    "pytest": {
+      "extras": [],
+      "version": "8.4.2"
+    },
+    "pytest-asyncio": {
+      "extras": [],
+      "version": "0.23.8"
+    },
+    "python-dateutil": {
+      "extras": [],
+      "version": "2.9.0.post0"
+    },
+    "python-dotenv": {
+      "extras": [],
+      "version": "1.2.2"
+    },
+    "python-multipart": {
+      "extras": [],
+      "version": "0.0.24"
+    },
+    "pytz": {
+      "extras": [],
+      "version": "2026.1.post1"
+    },
+    "pyunormalize": {
+      "extras": [],
+      "version": "17.0.0"
+    },
+    "pyyaml": {
+      "extras": [],
+      "version": "6.0.3"
+    },
+    "rank-bm25": {
+      "extras": [],
+      "version": "0.2.2"
+    },
+    "referencing": {
+      "extras": [],
+      "version": "0.37.0"
+    },
+    "regex": {
+      "extras": [],
+      "version": "2026.4.4"
+    },
+    "requests": {
+      "extras": [],
+      "version": "2.33.1"
+    },
+    "requests-toolbelt": {
+      "extras": [],
+      "version": "1.0.0"
+    },
+    "rich": {
+      "extras": [],
+      "version": "14.0.0"
+    },
+    "rlp": {
+      "extras": [],
+      "version": "4.1.0"
+    },
+    "rpds-py": {
+      "extras": [],
+      "version": "0.30.0"
+    },
+    "safetensors": {
+      "extras": [],
+      "version": "0.7.0"
+    },
+    "scikit-learn": {
+      "extras": [],
+      "version": "1.8.0"
+    },
+    "scipy": {
+      "extras": [],
+      "version": "1.17.1"
+    },
+    "sentence-transformers": {
+      "extras": [],
+      "version": "5.5.0"
+    },
+    "setuptools": {
+      "extras": [],
+      "version": "81.0.0"
+    },
+    "shellingham": {
+      "extras": [],
+      "version": "1.5.4"
+    },
+    "six": {
+      "extras": [],
+      "version": "1.17.0"
+    },
+    "slither-analyzer": {
+      "extras": [],
+      "version": "0.11.5"
+    },
+    "sniffio": {
+      "extras": [],
+      "version": "1.3.1"
+    },
+    "solc-select": {
+      "extras": [],
+      "version": "1.2.0"
+    },
+    "sqlalchemy": {
+      "extras": [],
+      "version": "2.0.49"
+    },
+    "sqlite-vec": {
+      "extras": [],
+      "version": "0.1.9"
+    },
+    "sse-starlette": {
+      "extras": [],
+      "version": "2.1.3"
+    },
+    "starlette": {
+      "extras": [],
+      "version": "0.46.2"
+    },
+    "structlog": {
+      "extras": [],
+      "version": "25.5.0"
+    },
+    "sympy": {
+      "extras": [],
+      "version": "1.14.0"
+    },
+    "tabulate": {
+      "extras": [],
+      "version": "0.10.0"
+    },
+    "tenacity": {
+      "extras": [],
+      "version": "9.1.4"
+    },
+    "threadpoolctl": {
+      "extras": [],
+      "version": "3.6.0"
+    },
+    "tiktoken": {
+      "extras": [],
+      "version": "0.12.0"
+    },
+    "tokenizers": {
+      "extras": [],
+      "version": "0.22.2"
+    },
+    "tomli": {
+      "extras": [],
+      "version": "2.4.1"
+    },
+    "tomlkit": {
+      "extras": [],
+      "version": "0.14.0"
+    },
+    "toolz": {
+      "extras": [],
+      "version": "1.1.0"
+    },
+    "toposort": {
+      "extras": [],
+      "version": "1.10"
+    },
+    "torch": {
+      "extras": [],
+      "version": "2.11.0"
+    },
+    "tqdm": {
+      "extras": [],
+      "version": "4.67.3"
+    },
+    "transformers": {
+      "extras": [],
+      "version": "5.8.1"
+    },
+    "triton": {
+      "extras": [],
+      "version": "3.6.0"
+    },
+    "typer": {
+      "extras": [],
+      "version": "0.25.1"
+    },
+    "types-requests": {
+      "extras": [],
+      "version": "2.33.0.20260408"
+    },
+    "typing-extensions": {
+      "extras": [],
+      "version": "4.15.0"
+    },
+    "typing-inspect": {
+      "extras": [],
+      "version": "0.9.0"
+    },
+    "typing-inspection": {
+      "extras": [],
+      "version": "0.4.2"
+    },
+    "tzdata": {
+      "extras": [],
+      "version": "2026.1"
+    },
+    "universal-pathlib": {
+      "extras": [],
+      "version": "0.3.10"
+    },
+    "urllib3": {
+      "extras": [],
+      "version": "2.6.3"
+    },
+    "uuid-utils": {
+      "extras": [],
+      "version": "0.14.1"
+    },
+    "uvicorn": {
+      "extras": [
+        "standard"
+      ],
+      "version": "0.32.1"
+    },
+    "uvloop": {
+      "extras": [],
+      "version": "0.22.1"
+    },
+    "watchdog": {
+      "extras": [],
+      "version": "6.0.0"
+    },
+    "watchfiles": {
+      "extras": [],
+      "version": "1.1.1"
+    },
+    "wcwidth": {
+      "extras": [],
+      "version": "0.7.0"
+    },
+    "web3": {
+      "extras": [],
+      "version": "7.15.0"
+    },
+    "websockets": {
+      "extras": [],
+      "version": "15.0.1"
+    },
+    "xxhash": {
+      "extras": [],
+      "version": "3.6.0"
+    },
+    "yarl": {
+      "extras": [],
+      "version": "1.23.0"
+    },
+    "zstandard": {
+      "extras": [],
+      "version": "0.25.0"
+    }
+  },
+  "platform": "linux",
+  "python": "3.12.3",
+  "roots": 27,
+  "scope": "Observed closure only; extras and markers evaluated on current host.",
+  "status": "PASS"
+}

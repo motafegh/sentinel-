@@ -1158,8 +1158,13 @@ class TestSynthesizerUsesPreComputedVerdicts:
 
         report = result["final_report"]
         vv = {v["vulnerability_class"]: v["verdict"] for v in report["vulnerability_verdicts"]}
-        assert vv["Reentrancy"] == "CONFIRMED"
-        assert vv["IntegerUO"] == "LIKELY"
+        # Derived debate votes remain visible in raw fusion, but cannot
+        # independently promote the evidence-adequacy-v1 report.
+        assert report["assessment"]["policy"] == "evidence-adequacy-v1"
+        assert report["assessment"]["raw_fusion_verdicts"]["Reentrancy"] == "CONFIRMED"
+        assert report["assessment"]["raw_fusion_verdicts"]["IntegerUO"] == "LIKELY"
+        assert vv == {"Reentrancy": "DISPUTED", "IntegerUO": "WATCH"}
+        assert all(v["direct_evidence_sources"] == ["ml"] for v in report["vulnerability_verdicts"])
 
     @pytest.mark.asyncio
     async def test_consensus_evidece_respected_when_debate_fails(
@@ -1218,8 +1223,12 @@ class TestSynthesizerUsesPreComputedVerdicts:
             v["vulnerability_class"]: v["verdict"]
             for v in result["final_report"]["vulnerability_verdicts"]
         }
-        assert vv["IntegerUO"] == "LIKELY"
-        assert vv["Reentrancy"] in ("DISPUTED", "SAFE")
+        report = result["final_report"]
+        raw = report["assessment"]["raw_fusion_verdicts"]
+        assert raw["IntegerUO"] == "LIKELY"
+        assert raw["Reentrancy"] in ("DISPUTED", "SAFE")
+        assert vv == {"IntegerUO": "WATCH", "Reentrancy": "DISPUTED"}
+        assert all(v["direct_evidence_sources"] == ["ml"] for v in report["vulnerability_verdicts"])
 
     @pytest.mark.asyncio
     async def test_compute_verdict_is_last_resort_when_consensus_engine_didnt_score_class(
@@ -1401,18 +1410,15 @@ class TestQuickScreenNode:
             result = await synthesizer(state)
 
         report = result["final_report"]
-        assert len(report["vulnerability_verdicts"]) > 0
-        for vv in report["vulnerability_verdicts"]:
-            assert vv["verdict"] in (
-                "CONFIRMED",
-                "LIKELY",
-                "DISPUTED",
-                "WATCH",
-                "SAFE",
-                "CORROBORATED",
-                "UNCONFIRMED",
-                "ML_ONLY",
-            )
+        # Flagged ML metadata without emitted direct evidence is not a
+        # supported finding and cannot clear the assessed scope.
+        assert report["overall_verdict"] == "INCONCLUSIVE"
+        assert report["assessment"]["raw_fusion_verdicts"] == {}
+        assert report["assessment"]["abstained"] is True
+        assert {v["vulnerability_class"]: v["verdict"] for v in report["vulnerability_verdicts"]} == {
+            "Reentrancy": "INCONCLUSIVE", "IntegerUO": "INCONCLUSIVE"
+        }
+        assert all(v["direct_evidence_sources"] == [] for v in report["vulnerability_verdicts"])
 
 
 class TestS4RoutingContract:
