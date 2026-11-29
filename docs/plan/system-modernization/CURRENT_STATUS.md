@@ -1,6 +1,6 @@
 # S4 current execution status
 
-Date: 2026-11-26
+Date: 2026-11-29
 
 Program: ACTIVE; governing documents established; S4-00 complete with limitations; S4-G00 PASS_WITH_LIMITATIONS.
 
@@ -10,6 +10,7 @@ Reconnaissance source baseline: 61854a32a2badbcd84b98cef3f3976f070b1341e. The pr
 
 - [Master program](00_MASTER_PROGRAM.md)
 - [Audit protocol](01_AUDIT_PROTOCOL.md)
+- [Execution roadmap and priorities](05_EXECUTION_ROADMAP.md)
 - [Technical completion](../system-finalization/technical-completion/00_MASTER_TECHNICAL_COMPLETION_ROADMAP.md)
 - [R4 status](../ml-R4/PLAN_STATUS_MATRIX.md)
 
@@ -19,8 +20,8 @@ Reconnaissance source baseline: 61854a32a2badbcd84b98cef3f3976f070b1341e. The pr
 |---|---|
 | S4-00 Baseline | COMPLETE / G00 PASS_WITH_LIMITATIONS |
 | S4-01 Architecture/usefulness | IN_PROGRESS (001/002/003A complete; 003B ready) |
-| S4-02 Dependencies/CI | IN_PROGRESS (001 complete with limitations) |
-| S4-03 DATA | L0A/L0B/L1A/L1B COMPLETE; L-G0 PASS_WITH_LIMITATIONS; L1C INDEPENDENT REVIEW PENDING |
+| S4-02 Dependencies/CI | IN_PROGRESS (001–005 complete with limitations; G02 open) |
+| S4-03 DATA | IN_PROGRESS; L0A/L0B/L1A/L1B and L3B0C packet preparation complete; L-G0 PASS_WITH_LIMITATIONS; independent reviews and L-G1 open |
 | S4-04 ML/inference | NOT_STARTED |
 | S4-05 AGENTS/LLM/RAG | NOT_STARTED |
 | S4-06 ZKML/contracts | NOT_STARTED |
@@ -30,7 +31,7 @@ Reconnaissance source baseline: 61854a32a2badbcd84b98cef3f3976f070b1341e. The pr
 | S4-10 Implementation | NOT_STARTED |
 | S4-11 Integrated acceptance | NOT_STARTED |
 
-G00 passed with limitations. F-0004 CLOSED on exact remote CI; F-0011/F-0012 locally validated, CI coverage pending. F-0013 locally validated under S4-D-0002; dedicated AGENTS CI pending. S4-D-0001 product direction accepted; no model/toolchain promotion. Existing historical domain gates retain their own authority.
+G00 passed with limitations. F-0004 CLOSED on exact remote CI; F-0011/F-0012/F-0013 have bounded regression coverage; dedicated AGENTS research CI passed on prior exact commits (not integrated live acceptance). S4-D-0001 product direction accepted; no model/toolchain promotion. Existing historical domain gates retain their own authority.
 
 ## Completed slice: S4-00-001
 
@@ -121,9 +122,13 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-29_s4_02_004/WORKING_RECORD.md). Previous isolated CPU CI passed remotely. Nine controlled changes (eight advisory candidates plus yarl requirement) resolve/install; exact 173 packages, 377 offline tests pass. Complete OSV query 15 matched packages/63 associations versus prior 23/144 and original 29/212, all nine changed versions no matches. Remaining coupling documented; no active lock promotion. CI now compares CPU baseline with latest v3 research candidate. G02 open; next coupled framework migrations.
 
+## Completed slice: S4-02-005 coupled framework and scheduler profiles
+
+[Evidence](evidence/2026-11-29_s4_02_005/WORKING_RECORD.md). Previous exact remote CI 3/3 passed. Web candidate 174 packages, orchestration 177, optional-scheduler default 145; all fresh wheel-only installs, exact populations, 377 regressions each; full and lean additionally six seam tests each. Full OSV scan 7 matched packages/23 ID associations versus initial 29/212; lean subset projection 6/21. Scheduler definitions loadable, no ingestion execution. Active Poetry locks and runtime unchanged. G02 open; proposed uv/optional scheduler architecture retained research-only.
+
 ## Next bounded slices
 
-L3B0C and L1C isolated local independent reviews pending; S4-02 dependency/CI baseline is independently actionable; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.
+[Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B is the next implementation priority: coverage-aware usefulness evaluation. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
 
 ## Known initial blockers and independent work
 
@@ -133,4 +138,4 @@ L3B0C and L1C isolated local independent reviews pending; S4-02 dependency/CI ba
 - R4-GAP-007 isolated independent review remains pending; confirmed negatives zero, M5/full training and G8 not authorized. That separate evidence path can proceed without S4 context.
 - ZKML proof scope, read-only audit MCP, production signing/deployment and accepted DATA/ML roots unchanged.
 
-Next actions: L3B0C independent review, targeted external follow-ups and L3C; L1C, S4-01-003B and S4-02 independently eligible. No training without admissible evidence.
+Next actions: S4-01-003B, DATA independent/source work and bounded S4-02-006 as coordinated in the execution roadmap. No training without admissible evidence.

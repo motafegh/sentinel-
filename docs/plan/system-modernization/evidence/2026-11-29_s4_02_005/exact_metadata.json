@@ -1,0 +1,303 @@
+{
+  "metadata": [
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "starlette>=1.6.0",
+        "anyio>=4.1.0",
+        "pydantic>=2.9.0",
+        "typing-extensions>=4.8.0",
+        "typing-inspection>=0.4.2",
+        "annotated-doc>=0.0.2",
+        "opentelemetry-api>=1.44.0",
+        "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+        "fastar>=0.9.0; extra == \"standard\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+        "httpx2>=2.0.0; extra == \"standard\"",
+        "jinja2>=3.1.5; extra == \"standard\"",
+        "python-multipart>=0.0.18; extra == \"standard\"",
+        "email-validator>=2.0.0; extra == \"standard\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+        "pydantic-settings>=2.0.0; extra == \"standard\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+        "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+        "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+        "httpx2>=2.0.0; extra == \"all\"",
+        "jinja2>=3.1.5; extra == \"all\"",
+        "python-multipart>=0.0.18; extra == \"all\"",
+        "itsdangerous>=1.1.0; extra == \"all\"",
+        "pyyaml>=5.3.1; extra == \"all\"",
+        "email-validator>=2.0.0; extra == \"all\"",
+        "uvicorn[standard]>=0.12.0; extra == \"all\"",
+        "pydantic-settings>=2.0.0; extra == \"all\"",
+        "pydantic-extra-types>=2.0.0; extra == \"all\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "1336456eef8c941b21cc0f994df1f7e0a82aa37cb42d6159d6e44a0de4eb4f88"
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.7.1",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "starlette>=0.49.1",
+        "anyio>=4.7.0",
+        "uvicorn>=0.34.0; extra == \"examples\"",
+        "fastapi>=0.115.12; extra == \"examples\"",
+        "pydantic>=2; extra == \"examples\"",
+        "sqlalchemy[asyncio]>=2.0.41; extra == \"examples-db\"",
+        "aiosqlite>=0.21.0; extra == \"examples-db\"",
+        "uvicorn>=0.34.0; extra == \"uvicorn\"",
+        "granian>=2.3.1; extra == \"granian\"",
+        "daphne>=4.2.0; extra == \"daphne\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "bef237aa0ef1c105a17a95c884732d82acc936ab8d82a42668ba6179f9cade98"
+    },
+    {
+      "name": "langchain",
+      "version": "1.3.9",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "langchain-core<2.0.0,>=1.4.6",
+        "langgraph<1.3.0,>=1.2.4",
+        "pydantic<3.0.0,>=2.7.4",
+        "langchain-anthropic; extra == \"anthropic\"",
+        "langchain-aws; extra == \"aws\"",
+        "langchain-azure-ai; extra == \"azure-ai\"",
+        "langchain-baseten>=0.2.0; extra == \"baseten\"",
+        "langchain-community; extra == \"community\"",
+        "langchain-deepseek; extra == \"deepseek\"",
+        "langchain-fireworks; extra == \"fireworks\"",
+        "langchain-google-genai; extra == \"google-genai\"",
+        "langchain-google-vertexai; extra == \"google-vertexai\"",
+        "langchain-groq; extra == \"groq\"",
+        "langchain-huggingface; extra == \"huggingface\"",
+        "langchain-mistralai; extra == \"mistralai\"",
+        "langchain-ollama; extra == \"ollama\"",
+        "langchain-openai; extra == \"openai\"",
+        "langchain-perplexity; extra == \"perplexity\"",
+        "langchain-together; extra == \"together\"",
+        "langchain-xai; extra == \"xai\""
+      ],
+      "requires_python": "<4.0.0,>=3.10.0",
+      "sha256": "c8f820ba024df2b145b20d29e1a96a3bd7c14c2a8bcb9f22a0032f7be2eefe95"
+    },
+    {
+      "name": "langchain-openai",
+      "version": "1.8.2",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "certifi>=2024.6.2",
+        "langchain-core<2.0.0,>=1.8.2",
+        "openai>=2.45.0",
+        "tiktoken>=0.7.0",
+        "aiohttp>=3.11.0; extra == \"azure-identity\"",
+        "azure-identity>=1.25.0; extra == \"azure-identity\""
+      ],
+      "requires_python": "<4.0.0,>=3.11.0",
+      "sha256": "d8b1fd2d0f78c56245a1e7cb84c727a1b7c694d84e3377c3f8d3cb57b3b01da0"
+    },
+    {
+      "name": "langchain-text-splitters",
+      "version": "1.1.2",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "name": "langgraph",
+      "version": "1.2.24",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "langchain-core<2,>=1.4.7",
+        "langgraph-checkpoint<5.0.0,>=4.3.0",
+        "langgraph-prebuilt<1.2.0,>=1.1.3",
+        "langgraph-sdk<0.5.0,>=0.4.6",
+        "pydantic>=2.7.4",
+        "xxhash>=3.5.0"
+      ],
+      "requires_python": ">=3.10",
+      "sha256": "d93c03ef2260234f7310e8a7a29a714019f5412508938f6d0f55731a82041619"
+    },
+    {
+      "name": "langgraph-sdk",
+      "version": "0.4.6",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "httpx>=0.25.2",
+        "langchain-core<2,>=1.4.0",
+        "langchain-protocol>=0.0.15",
+        "orjson>=3.11.5",
+        "websockets<17,>=14"
+      ],
+      "requires_python": ">=3.10",
+      "sha256": "069f0d3f7b4be948f32b1cdfd8ba6677a95e44a2694f0d8074361b27ec5ac0d5"
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.0",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "cffi>=2.0.0; platform_python_implementation != \"PyPy\"",
+        "typing-extensions>=4.13.2; python_full_version < \"3.11\"",
+        "bcrypt>=3.1.5; extra == \"ssh\""
+      ],
+      "requires_python": "!=3.9.0,!=3.9.1,>=3.9",
+      "sha256": "4cb03a11a6a704310e9aab006acf6d4946c1543f0f8410d7188b90ec1e17f03d"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "ruff>=0.16.0; extra == \"all\"",
+        "mypy>=1.11.2; extra == \"all\"",
+        "ty>=0.0.37; extra == \"all\"",
+        "pytest>=8.3.2; extra == \"all\"",
+        "hypothesis>=6.141.1; extra == \"all\"",
+        "coverage>=7.10.0; extra == \"all\""
+      ],
+      "requires_python": ">=3.9",
+      "sha256": "e7cbd26e23ce60f6cb3a151d2adf3b1b087bb8f10ac2d9d6db70fdccbf3bb041"
+    },
+    {
+      "name": "langsmith",
+      "version": "0.16.3",
+      "status": "RETRIEVED",
+      "requires_dist": [
+        "anyio<5,>=3.5.0",
+        "distro<2,>=1.7.0",
+        "httpx2<3,>=2",
+        "orjson>=3.9.14; platform_python_implementation != \"PyPy\"",
+        "packaging>=23.2",
+        "pydantic<3,>=2",
+        "requests-toolbelt>=1.0.0",
+        "requests>=2.0.0",
+        "sniffio",
+        "typing-extensions<5,>=4.14",
+        "uuid-utils<1.0,>=0.12.0",
+        "websockets>=15.0",
+        "xxhash>=3.0.0",
+        "zstandard>=0.23.0",
+        "aiohttp<4,>=3.14.3; extra == \"aiohttp\"",
+        "httpx-aiohttp>=0.1.9; extra == \"aiohttp\"",
+        "claude-agent-sdk>=0.1.0; extra == \"claude-agent-sdk\"",
+        "google-genai>=1.75; extra == \"gemini-live\"",
+        "google-adk>=1.0.0; extra == \"google-adk\"",
+        "wrapt>=1.16.0; extra == \"google-adk\"",
+        "google-adk>=2.3.0; extra == \"google-adk-live\"",
+        "langsmith-pyo3>=0.1.0rc2; extra == \"langsmith-pyo3\"",
+        "cachetools>=5.0.0; extra == \"livekit\"",
+        "livekit-agents<2,>=1.9.0; extra == \"livekit\"",
+        "opentelemetry-api>=1.45.2; extra == \"livekit\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"livekit\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"livekit\"",
+        "openai-agents>=0.0.3; extra == \"openai-agents\"",
+        "openai-agents>=0.0.3; extra == \"openai-realtime\"",
+        "openai>=1.50; extra == \"openai-realtime\"",
+        "opentelemetry-api>=1.45.2; extra == \"otel\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"otel\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"otel\"",
+        "cachetools>=5.0.0; extra == \"pipecat\"",
+        "opentelemetry-api>=1.45.2; extra == \"pipecat\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"pipecat\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"pipecat\"",
+        "pipecat-ai>=1.0; extra == \"pipecat\"",
+        "pytest>=7.0.0; extra == \"pytest\"",
+        "rich>=13.9.4; extra == \"pytest\"",
+        "vcrpy>=7.0.0; extra == \"pytest\"",
+        "pyjwt[crypto]>=2.8.0; extra == \"sandbox-auth\"",
+        "opentelemetry-api>=1.45.2; extra == \"strands-agents\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.30.0; extra == \"strands-agents\"",
+        "opentelemetry-sdk>=1.30.0; extra == \"strands-agents\"",
+        "strands-agents-tools<0.9,>=0.2.0; extra == \"strands-agents\"",
+        "strands-agents>=0.1.0; extra == \"strands-agents\"",
+        "vcrpy>=7.0.0; extra == \"vcr\""
+      ],
+      "requires_python": ">=3.11",
+      "sha256": "3ce86bdf6708a2f1645656678d66f4feecf11a39c10ebd5ee764ed7c5a1a2eab"
+    }
+  ],
+  "advisories": [
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "ids": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.7.0",
+      "ids": []
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.7.1",
+      "ids": []
+    },
+    {
+      "name": "langchain",
+      "version": "1.3.9",
+      "ids": []
+    },
+    {
+      "name": "langchain-openai",
+      "version": "1.8.2",
+      "ids": []
+    },
+    {
+      "name": "langchain-text-splitters",
+      "version": "1.1.2",
+      "ids": []
+    },
+    {
+      "name": "langgraph",
+      "version": "1.2.24",
+      "ids": []
+    },
+    {
+      "name": "langgraph-sdk",
+      "version": "0.4.6",
+      "ids": []
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.0",
+      "ids": []
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "ids": []
+    },
+    {
+      "name": "langsmith",
+      "version": "0.16.3",
+      "ids": []
+    }
+  ]
+}

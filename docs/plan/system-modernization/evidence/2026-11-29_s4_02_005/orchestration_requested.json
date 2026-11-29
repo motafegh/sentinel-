@@ -1,0 +1,38 @@
+{
+  "langchain": {
+    "old": "1.3.1",
+    "new": "1.3.9"
+  },
+  "langchain-core": {
+    "old": "1.4.0",
+    "new": "1.8.2"
+  },
+  "langchain-openai": {
+    "old": "0.3.34",
+    "new": "1.8.2"
+  },
+  "langchain-text-splitters": {
+    "old": "0.3.11",
+    "new": "1.1.2"
+  },
+  "langgraph": {
+    "old": "1.2.0",
+    "new": "1.2.24"
+  },
+  "langgraph-sdk": {
+    "old": "0.3.14",
+    "new": "0.4.6"
+  },
+  "langgraph-prebuilt": {
+    "old": "1.1.0",
+    "new": "1.1.3"
+  },
+  "openai": {
+    "old": "1.109.1",
+    "new": "2.45.0"
+  },
+  "langsmith": {
+    "old": "0.7.26",
+    "new": "0.16.3"
+  }
+}

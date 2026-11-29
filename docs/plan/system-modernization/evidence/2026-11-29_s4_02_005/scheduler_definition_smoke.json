@@ -1,0 +1,9 @@
+{
+  "source_sha": "e7f54b20e1479757845080c8d53819996d805584",
+  "exit_code": 0,
+  "stdout": "scheduler definitions loadable\n",
+  "stderr": "",
+  "schedule_executed": false,
+  "ingestion_executed": false,
+  "network_isolated": true
+}

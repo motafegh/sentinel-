@@ -1,0 +1,8 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+  × No solution found when resolving dependencies for split (markers:
+  │ platform_machine == 'x86_64' and sys_platform == 'linux'):
+  ╰─▶ Because langchain-core==1.8.2 depends on langchain-protocol>=0.0.20 and
+      langchain-protocol==0.0.15, we can conclude that langchain-core==1.8.2
+      cannot be used.
+      And because your project depends on langchain-core==1.8.2, we can
+      conclude that your project's requirements are unsatisfiable.

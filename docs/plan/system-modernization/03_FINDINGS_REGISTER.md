@@ -82,3 +82,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## S4-02-004 targeted advisory follow-up
 
 [Evidence](evidence/2026-11-29_s4_02_004/WORKING_RECORD.md). Nine controlled package changes pass exact population, wheel-only install and 377 offline tests. Full advisory query 15 matched packages/63 associations; remaining coupling (web, LLM, ML/build, scheduler, crypto/I/O, test tooling) explicitly recorded. F-0002 and security acceptance remain open; no active lock changes.
+
+## S4-02-005 coupled framework and profile follow-up
+
+[Evidence](evidence/2026-11-29_s4_02_005/WORKING_RECORD.md). Web and orchestration coordinated migrations resolved and installed; full 177 and lean 145 exact populations pass 377+6 regressions. Full OSV 7/23, lean projection 6/21. New transitive packages reviewed at metadata/source/hash level only, no publisher attestation. S4-02/F-0002 remain open for supported runtime and security disposition. Dagster optional profile is an experiment, not retirement.

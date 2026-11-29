@@ -1,0 +1,50 @@
+{
+  "baseline": "e7f54b20e1479757845080c8d53819996d805584",
+  "previous_remote_ci_workflows_passed": 3,
+  "profiles": {
+    "web": {
+      "packages": 174,
+      "lock_sha256": "7f9ead4b110d42dfa1b2cda656355014f2b17e0e6f93c01ec138a44af9371342",
+      "install_exit": 0,
+      "install_log_sha256": "3c680aacf2bdfe00ec38611c18ae40ccc87fc1a38fad2b081dcd6a93852c4a4d",
+      "regression_passed": 377,
+      "exact_population": true
+    },
+    "orchestration": {
+      "packages": 177,
+      "lock_sha256": "4ec4e3480987cdb8baedf8d07fa14d230cd4b8d10741f45fab007527eb2a9619",
+      "install_exit": 0,
+      "install_log_sha256": "95bcfc107d69dc850fc14ba615745c8bd4a4371071916523245be01e14cd3c88",
+      "regression_passed": 377,
+      "exact_population": true,
+      "seams_passed": 6
+    },
+    "optional-scheduler": {
+      "packages": 145,
+      "lock_sha256": "2d187c5a2790d7f375d960b985e20f79cdd42634764d27a67c8b5db8dc5ee854",
+      "install_exit": 0,
+      "install_log_sha256": "cc3c3e3e8be91c46bdb3d274af26f626a10bf7811867b565a29874c316918f3b",
+      "regression_passed": 377,
+      "exact_population": true,
+      "seams_passed": 6
+    }
+  },
+  "full_advisory_scan": {
+    "completed": 177,
+    "matched_packages": 7,
+    "id_associations": 23
+  },
+  "lean_advisory_projection": {
+    "matched_packages": 6,
+    "id_associations": 21,
+    "method": "subset of identical-version full scan; not independent query"
+  },
+  "original_matched_packages": 29,
+  "original_id_associations": 212,
+  "scheduler_default_excluded": 32,
+  "scheduler_definitions_loadable": true,
+  "active_manifest_lock_hashes_unchanged": true,
+  "active_lock_promoted": false,
+  "security_acceptance": false,
+  "training_authorized": false
+}

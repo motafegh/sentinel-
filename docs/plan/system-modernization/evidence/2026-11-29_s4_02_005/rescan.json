@@ -1,0 +1,125 @@
+{
+  "queried": 177,
+  "completed": 177,
+  "matches": [
+    {
+      "package": "dagster",
+      "version": "1.12.22",
+      "ids": [
+        "GHSA-mjw2-v2hm-wj34",
+        "PYSEC-2026-2432"
+      ]
+    },
+    {
+      "package": "filelock",
+      "version": "3.25.2",
+      "ids": [
+        "GHSA-567q-5qvw-pf92",
+        "GHSA-69hj-f68j-2879",
+        "GHSA-8mx5-7m5m-r77g",
+        "GHSA-9vhv-jxww-xfm5",
+        "GHSA-cwqr-hh33-gh44",
+        "GHSA-fq56-3cx3-fjxp",
+        "GHSA-j8f7-rjxc-mr56",
+        "GHSA-rfpc-qcw5-3pc4",
+        "GHSA-v4x8-3wr5-3wq8"
+      ]
+    },
+    {
+      "package": "pytest",
+      "version": "8.4.2",
+      "ids": [
+        "GHSA-6w46-j5rx-g56g",
+        "PYSEC-2026-1845"
+      ]
+    },
+    {
+      "package": "sentence-transformers",
+      "version": "5.5.0",
+      "ids": [
+        "GHSA-jhr6-gm9c-rqjv",
+        "PYSEC-2026-4164"
+      ]
+    },
+    {
+      "package": "setuptools",
+      "version": "81.0.0",
+      "ids": [
+        "GHSA-h35f-9h28-mq5c",
+        "GHSA-xmj3-9gf7-h52w",
+        "PYSEC-2026-3447"
+      ]
+    },
+    {
+      "package": "torch",
+      "version": "2.11.0",
+      "ids": [
+        "GHSA-rrmf-rvhw-rf47"
+      ]
+    },
+    {
+      "package": "transformers",
+      "version": "5.8.1",
+      "ids": [
+        "GHSA-x9r9-c232-4q39",
+        "GHSA-xrqw-3rrv-vx5w",
+        "PYSEC-2026-3929",
+        "PYSEC-2026-4174"
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "a97b693d2e180240c1eb2be03c1d7c4ce625e2823b9546dd25d1991f5d0d723e"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "65cb2408766f2c85be6bb6b39cf9f12b1ccd9c06fe947b9b4ba2cd13d32e3434"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "0e63e70a83d4de16e007dc24507a2212c2c34ee18011494266631920602d7125"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "a97b693d2e180240c1eb2be03c1d7c4ce625e2823b9546dd25d1991f5d0d723e"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "a97b693d2e180240c1eb2be03c1d7c4ce625e2823b9546dd25d1991f5d0d723e"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "6c167823af8babe671881160d376afd199ff84726eebc99753fcdc5937a52408"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "7056e86067800f44ca0df290ee1f185b1df0e4fb94f505ffe3f1d0596437cf04"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "0b273e2711a910d278e2459d0cc9b342af99220076ef049c275e3fde525cd03e"
+    },
+    {
+      "count": 17,
+      "status": "COMPLETED",
+      "sha256": "3b17e6bb1d0f0dc0fdfb37da0b71d0884db12f22629a5b5b8d4f537e8102558f"
+    }
+  ],
+  "status": "COMPLETE",
+  "old_affected_packages": 15,
+  "observed_matched_packages": 7,
+  "old_id_associations": 63,
+  "observed_id_associations": 23,
+  "torch_query_scope": "upstream base version (conservative)",
+  "production_accepted": false
+}
