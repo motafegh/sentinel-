@@ -1,0 +1,20 @@
+{
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "/usr/bin/python3.12: No module named pytest\n",
+  "source_sha": "9954a33cd95b07d3537dbfcd84f9cbd4dfb0a524",
+  "tests": [
+    "test_report_adequacy.py",
+    "test_graph_routing.py",
+    "test_gateway.py",
+    "test_routing_phase0.py",
+    "test_verdict_fuse.py",
+    "test_rag_query.py",
+    "test_audit_mcp_readonly.py",
+    "test_routing_isolation.py"
+  ],
+  "network_namespace": true,
+  "current_runtime_only": false,
+  "clean_install": true,
+  "seconds": 0.013
+}

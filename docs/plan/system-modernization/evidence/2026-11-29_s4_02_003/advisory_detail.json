@@ -1,0 +1,2738 @@
+{
+  "all_ids": 212,
+  "selected": 118,
+  "retrieved": 56,
+  "details": [
+    {
+      "id": "GHSA-24c4-3p7v-29cm",
+      "status": "RETRIEVED",
+      "sha256": "26416a705261cdee54f8d258bc346952d8838ec8140fb004e3a99e829c75a5a7",
+      "aliases": [
+        "CVE-2026-128127",
+        "PYSEC-2026-4394"
+      ],
+      "summary": "AIOHTTP: Base64 multipart parts bypass client_max_size",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-27vj-qcqg-25rc",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-28qf-cpwq-vmc2",
+      "status": "RETRIEVED",
+      "sha256": "562e7e0ca7eedba38a4e127dca7e38f8a5dafda40e72f6ab733c247dfaa41647",
+      "aliases": [
+        "CVE-2026-128130",
+        "PYSEC-2026-4398"
+      ],
+      "summary": "AIOHTTP: Pure-Python parser request replay and buffer growth behind a declined upgrade",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2c2j-9gv5-cj73",
+      "status": "RETRIEVED",
+      "sha256": "36f97067cfdf648aeef9c3a64eb9d7b7c181d16720d80be91385a7f27396e2d0",
+      "aliases": [
+        "CVE-2025-54121",
+        "PYSEC-2026-1941"
+      ],
+      "summary": "Starlette has possible denial-of-service vector when parsing large files in multipart forms",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "starlette",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/starlette"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.47.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2fqr-mr3j-6wp8",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-2g87-pp6c-29x5",
+      "status": "RETRIEVED",
+      "sha256": "a50645a7a26c073719d7981b7b650a97f7efe0f6d23b46c7d663e083240b4c44",
+      "aliases": [
+        "CVE-2026-123817",
+        "PYSEC-2026-4389"
+      ],
+      "summary": "aiohttp: Multiple instances of excessive or unbounded memory/CPU use",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2gx3-rcp4-g85q",
+      "status": "RETRIEVED",
+      "sha256": "93a27fb663a00f3b6100481664892af2d3ae4258e20dcc099105c9ca23676032",
+      "aliases": [
+        "CVE-2026-101917",
+        "PYSEC-2026-4140"
+      ],
+      "summary": "PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.14.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-2h4p-vjrc-8xpq",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-3644-q5cj-c5c7",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-3rp8-rxj8-mvjw",
+      "status": "RETRIEVED",
+      "sha256": "a5aadff235d573776b15c182a0c686a9ba338196e7f0e9c67d693bb830d5cf22",
+      "aliases": [
+        "CVE-2026-128128",
+        "PYSEC-2026-4395"
+      ],
+      "summary": "AIOHTTP: WebSocket max_msg_size bypass via integer overflow",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-42vr-xj54-vc7v",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-47pj-3jcm-6whg",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-494j-54xm-rwp3",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-4fvr-rgm6-gqmc",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-4m7w-qmgq-4wj5",
+      "status": "RETRIEVED",
+      "sha256": "50358c64c111e2eb5a846f31efa9c63315a6ab0c6ec4f27241a381e752926808",
+      "aliases": [
+        "CVE-2026-54275",
+        "PYSEC-2026-237"
+      ],
+      "summary": "aiohttp: TLS Server Hostname Override Is Ignored When Reusing HTTPS Connections",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:U"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-4xgf-cpjx-pc3j",
+      "status": "RETRIEVED",
+      "sha256": "5937d02fc23d3efd8bc0cddd7065f2c147065c9e5d2f2f13d28f71d6e8ecf648",
+      "aliases": [
+        "CVE-2026-58203"
+      ],
+      "summary": "pydantic-settings: NestedSecretsSettingsSource follows symlinks outside secrets_dir, enabling local file read and bypassing secrets_dir_max_size",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pydantic-settings",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pydantic-settings"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.12.0"
+                },
+                {
+                  "fixed": "2.14.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-537c-gmf6-5ccf",
+      "status": "RETRIEVED",
+      "sha256": "73997b7167f684a77b1df97d52b7a8d1f057ac5e14b3d65972dffcf6cf6d7462",
+      "aliases": [],
+      "summary": "Vulnerable OpenSSL included in cryptography wheels",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "cryptography",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/cryptography"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0.5.0"
+                },
+                {
+                  "fixed": "48.0.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-54p9-h82j-f925",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-5639-2j2p-m4mx",
+      "status": "RETRIEVED",
+      "sha256": "8e46d2df6a2d87ee43d6b2a50d5e38aa95f6a710db55923321bc03edf94d023b",
+      "aliases": [
+        "CVE-2026-102991",
+        "PYSEC-2026-4243"
+      ],
+      "summary": "Mako: Path traversal via drive-letter URI on Windows in TemplateLookup",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "mako",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/mako"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.4.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-567q-5qvw-pf92",
+      "status": "RETRIEVED",
+      "sha256": "9f5e5fb5809a74396ae2f41feb660b1c0558e30d42ab171e9f6ef03a28db6a13",
+      "aliases": [
+        "CVE-2026-112907"
+      ],
+      "summary": "filelock: On Windows an oplock on a soft lock's marker holds SoftFileLock.acquire() past its timeout and blocks the stale break",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "filelock",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/filelock"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.22.0"
+                },
+                {
+                  "fixed": "4.2.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5h93-6whr-6q8j",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-5p39-cfhj-2xmp",
+      "status": "RETRIEVED",
+      "sha256": "3cb4b8ad196b2b17f57332386180a85147340496b495ec64629f9c164e239f9b",
+      "aliases": [
+        "CVE-2026-64847",
+        "PYSEC-2026-4024"
+      ],
+      "summary": "AnyIO process-pool workers can block indefinitely on undrained stderr",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "anyio",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/anyio"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.14.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5pv8-vvhc-h7jv",
+      "status": "RETRIEVED",
+      "sha256": "ca6bc127a9f156c2a00c478e1907a26f3d6c9d8bd181b9d410376e41296cd422",
+      "aliases": [
+        "CVE-2026-128125",
+        "PYSEC-2026-4392"
+      ],
+      "summary": "AIOHTTP: Unbounded cookie storage in client CookieJar",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5rmc-48h2-hvcm",
+      "status": "RETRIEVED",
+      "sha256": "33bae48f878139209c8f9aa53e750a83438bd08fcc332d414efbb0603efd2cf6",
+      "aliases": [
+        "CVE-2026-128132",
+        "PYSEC-2026-4400"
+      ],
+      "summary": "AIOHTTP: WebSocket receive queue limits bypassed by small or compressed messages",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5rvq-cxj2-64vf",
+      "status": "RETRIEVED",
+      "sha256": "a3cc77284aac79160f12e420d3b28cced4d4a3f8c5c2493eb4dc1ffacf283f4a",
+      "aliases": [
+        "CVE-2026-53539",
+        "PYSEC-2026-3036"
+      ],
+      "summary": "python-multipart: Quadratic-time querystring parsing with semicolon separators causes CPU denial of service",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "python-multipart",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/python-multipart"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.0.30"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-5wr8-gcqf-gqf3",
+      "status": "RETRIEVED",
+      "sha256": "d42845602ba18feb819a0dc43b452fd8f84717f16c896b467e3345867225ac56",
+      "aliases": [
+        "CVE-2026-111064",
+        "PYSEC-2026-4366"
+      ],
+      "summary": "aiohttp server lacks an initial request/header timeout",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-63hw-fmq6-xxg2",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-65pc-fj4g-8rjx",
+      "status": "RETRIEVED",
+      "sha256": "9befa5e746f1f4cf09bd283ed811df56512794580c57fe3f500caab950949935",
+      "aliases": [
+        "CVE-2026-45409",
+        "PYSEC-2026-215"
+      ],
+      "summary": "Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-3651 fix",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "idna",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/idna"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.15"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-69hj-f68j-2879",
+      "status": "RETRIEVED",
+      "sha256": "4bf33131b6e2e7782690e972822ba59eeab6d689325feb97b97c09d4eb3460cc",
+      "aliases": [
+        "CVE-2026-112909"
+      ],
+      "summary": "filelock: UnixFileLock truncates and chmods any regular file another user renames or hard-links onto the lock path",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "filelock",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/filelock"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.2.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6cjc-53gc-5rqm",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-6hmw-9432-67qq",
+      "status": "RETRIEVED",
+      "sha256": "f9cee3d7e83f812ac46f773005913a042c63811d27849fd6c30d024c54647e95",
+      "aliases": [
+        "CVE-2026-115883"
+      ],
+      "summary": "LangGraph: Namespace labels containing `.` reach other namespaces in Postgres and SQLite stores",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "langgraph-checkpoint-postgres",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/langgraph-checkpoint-postgres"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.1.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "langgraph-checkpoint-sqlite",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/langgraph-checkpoint-sqlite"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.1.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6jv3-5f52-599m",
+      "status": "RETRIEVED",
+      "sha256": "489ce4bd0eb3a17fe00b196f6821a4e3f9ea3bcb63efc3403433c74114000ee1",
+      "aliases": [
+        "CVE-2026-53538",
+        "PYSEC-2026-3037"
+      ],
+      "summary": "python-multipart: Semicolon treated as querystring field separator enables parameter smuggling",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "python-multipart",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/python-multipart"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.0.30"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6q48-6c7w-9gw2",
+      "status": "RETRIEVED",
+      "sha256": "a0dd4bedfe80103764b56ff3b0b44afab7a1820265cd9b9e5c965b20daa08fb8",
+      "aliases": [
+        "PYSEC-2026-4320"
+      ],
+      "summary": "certifi bundles emSign root CAs with compromised intermediate CA keys",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "certifi",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/certifi"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2019.03.09"
+                },
+                {
+                  "fixed": "2026.10.18"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6w46-j5rx-g56g",
+      "status": "RETRIEVED",
+      "sha256": "5424a9a0b1e6cd3a59661c2c5c7e174fe293c4ceb8cab15d373df404b8439b5b",
+      "aliases": [
+        "CVE-2025-71176",
+        "PYSEC-2026-1845"
+      ],
+      "summary": "pytest has vulnerable tmpdir handling",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pytest",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pytest"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "9.0.3"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-7f5h-v6xp-fcq8",
+      "status": "RETRIEVED",
+      "sha256": "d8f15240193b3652a529574b1d74e4fb36200bd57b6ff0a7083d3da301227800",
+      "aliases": [
+        "CVE-2025-62727",
+        "PYSEC-2026-1942"
+      ],
+      "summary": "Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.responses.FileResponse``",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "starlette",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/starlette"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0.39.0"
+                },
+                {
+                  "fixed": "0.49.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-82r6-8w77-94w6",
+      "status": "RETRIEVED",
+      "sha256": "6fe35e98ee7b0a08d78443b89ef8616b3fbb355ed5b10b572d9b7c434d60e67f",
+      "aliases": [
+        "CVE-2026-63374",
+        "PYSEC-2026-4025"
+      ],
+      "summary": "AnyIO: TLSStream IDNA 2003 host name encoding enables potential TLS certificate spoofing",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "anyio",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/anyio"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.14.2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-82w8-qh3p-5jfq",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-84m7-p3x7-pcfv",
+      "status": "RETRIEVED",
+      "sha256": "5fc193e5e9a48468a81112b7b190329a83df5428ab53f8f158e763b9ce5045ea",
+      "aliases": [
+        "CVE-2026-59951"
+      ],
+      "summary": "MCP Python SDK: Unbounded Session Accumulation in StreamableHTTP Transport Enables Resource Exhaustion",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "mcp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/mcp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.8.0"
+                },
+                {
+                  "fixed": "1.30.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "mcp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/mcp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.0.0"
+                },
+                {
+                  "fixed": "2.2.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-86qp-5c8j-p5mr",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-8988-9cw3-xx77",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-8mx5-7m5m-r77g",
+      "status": "RETRIEVED",
+      "sha256": "d20dd1b07240ba7e5bcee2e4eb608bd8b5b30902a16feafe2330e9c6bc0e49df",
+      "aliases": [
+        "CVE-2026-112910"
+      ],
+      "summary": "filelock: WindowsFileLock ignores mode: a 0o600 lock file and the ReadWriteLock database inherit the directory ACL",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "filelock",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/filelock"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.10.0"
+                },
+                {
+                  "fixed": "4.2.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-993g-76c3-p5m4",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-9v7f-9g4p-ffgj",
+      "status": "RETRIEVED",
+      "sha256": "1432df645c7e8212b665e90084fca4269313a5fbc37bf993ecb15bb87522db90",
+      "aliases": [
+        "CVE-2026-102267",
+        "PYSEC-2026-4144"
+      ],
+      "summary": "PyJWT: PyJWKClient follows redirects when fetching JWKS",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.14.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9vhv-jxww-xfm5",
+      "status": "RETRIEVED",
+      "sha256": "3db3bfc799f7a277a033482b9802d1d79eca5b102750cfac09d5fcf74cc8d619",
+      "aliases": [
+        "CVE-2026-112913"
+      ],
+      "summary": "filelock: ReadWriteLock on Windows acts on SQLite side files another local user places beside its database",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "filelock",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/filelock"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.20.4"
+                },
+                {
+                  "fixed": "4.2.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-9x8q-7h8h-wcw9",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-9xw5-w5jj-pvcg",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-cq5v-8q36-5273",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-cwqr-hh33-gh44",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-f4xh-w4cj-qxq8",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-f9xw-jh8m-3mwq",
+      "status": "RETRIEVED",
+      "sha256": "83c31f8d001376d55b86ecc93014d362ee328c542b9ca069a1d2fab8c3a7e42d",
+      "aliases": [
+        "CVE-2026-111748",
+        "PYSEC-2026-4369"
+      ],
+      "summary": "AIOHTTP: Absolute-form request targets can spoof Request.scheme",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ffc3-869f-jxw9",
+      "status": "RETRIEVED",
+      "sha256": "ae0d734aee3811fcb0cef4a91c12d452af3cf54a1f706f9d8488c72e0dd76910",
+      "aliases": [
+        "CVE-2026-102268",
+        "PYSEC-2026-4145"
+      ],
+      "summary": "PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.14.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fhv5-28vv-h8m8",
+      "status": "RETRIEVED",
+      "sha256": "3566f885822e76e10110e7880b7d4286482038f1b56af87147dae6faef90eb51",
+      "aliases": [
+        "CVE-2026-48524",
+        "PYSEC-2026-177"
+      ],
+      "summary": "PyJWKClient unbounded JWKS endpoint requests via attacker-controlled kid values (DoS)",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.0.0"
+                },
+                {
+                  "fixed": "2.13.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-fjqc-hq36-qh5p",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-fq56-3cx3-fjxp",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-fv5p-p927-qmxr",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-fvww-7h3r-vfhp",
+      "status": "RETRIEVED",
+      "sha256": "1f72ed61408d648fbc84646a5a50ad47b3650be0253fdcd490e37f88be6c558e",
+      "aliases": [
+        "CVE-2026-104873",
+        "PYSEC-2026-4240"
+      ],
+      "summary": "LangGraph SDK custom auth silently ignores actions= on resource decorators",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "langgraph-sdk",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/langgraph-sdk"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0.1.45"
+                },
+                {
+                  "fixed": "0.4.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-g3cq-j2xw-wf74",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-g6cj-pr64-35w5",
+      "status": "RETRIEVED",
+      "sha256": "b3719e062058934e050faa677c66415f6bdd6e83239f97042dcb2df819cef217",
+      "aliases": [
+        "CVE-2026-69247",
+        "PYSEC-2026-3552"
+      ],
+      "summary": "cryptography: PKCS#7 EnvelopedData decryption exposes a Bleichenbacher oracle through distinguishable errors and timing",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "cryptography",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/cryptography"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "44.0.0"
+                },
+                {
+                  "fixed": "50.0.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gh4c-6fx4-qh6g",
+      "status": "RETRIEVED",
+      "sha256": "f0d0779f7737ebf210e130713cccd93c4a4c5600ab2a5f0f71806630743623fa",
+      "aliases": [
+        "CVE-2026-97688",
+        "PYSEC-2026-4176"
+      ],
+      "summary": "urllib3: Chunked Deflate streaming can enter an infinite loop",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "urllib3",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/urllib3"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.6.2"
+                },
+                {
+                  "fixed": "2.8.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gr75-jv2w-4656",
+      "status": "RETRIEVED",
+      "sha256": "4eac05fe9c1a27ef60d7da84255b07cf840cbbd13b613fae4a748aca7fc89016",
+      "aliases": [
+        "CVE-2026-55443",
+        "PYSEC-2026-2192",
+        "PYSEC-2026-2556"
+      ],
+      "summary": "LangChain: Path traversal and sandbox escape in LangChain file-search middleware and loaders",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "langchain",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/langchain"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.3.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "langchain-anthropic",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/langchain-anthropic"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.4.6"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-gvp8-978c-rx2q",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-gx76-c99x-2c96",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-h35f-9h28-mq5c",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-h4cc-hm5h-fmm9",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-hg6j-4rv6-33pg",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-hpj7-wq8m-9hgp",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-hvrp-rf83-w775",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-hxm8-2xgr-2p9m",
+      "status": "RETRIEVED",
+      "sha256": "c84376c58118f3a0b03723208890cebb72c2ba5d91c2ab2ea804790d939701f0",
+      "aliases": [
+        "CVE-2026-102269",
+        "PYSEC-2026-4147"
+      ],
+      "summary": "PyJWT: Non-canonical signature segments enable raw-token revocation bypass",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.14.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j8f7-rjxc-mr56",
+      "status": "RETRIEVED",
+      "sha256": "88fce8bb7c84f3c429adc4f6ed41e30ddd54193cdcae3bda4b52a868f33ba47a",
+      "aliases": [
+        "CVE-2026-112936"
+      ],
+      "summary": "filelock: ReadWriteLock follows a symlink at the lock path into SQLite",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "filelock",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/filelock"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.20.4"
+                },
+                {
+                  "fixed": "4.0.9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jg22-mg44-37j8",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-jhr6-gm9c-rqjv",
+      "status": "RETRIEVED",
+      "sha256": "5ef85f0649bfbb053e4889167a12c0ec6335959cfcf5fdb6f8a4024718951570",
+      "aliases": [
+        "CVE-2026-68770",
+        "PYSEC-2026-4164"
+      ],
+      "summary": "sentence-transformers local model loading bypasses trust_remote_code and executes custom Python",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "sentence-transformers",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/sentence-transformers"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.6.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jm3w-gw2p-xjfj",
+      "status": "RETRIEVED",
+      "sha256": "c6520d114a852d97089f9523b643587235ce922915ee0a57975275630c8ad8c9",
+      "aliases": [
+        "CVE-2026-128124",
+        "PYSEC-2026-4391"
+      ],
+      "summary": "AIOHTTP: Event loop stall in add_domain() wildcard matching",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jp82-jpqv-5vv3",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-jpw9-pfvf-9f58",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-jq35-7prp-9v3f",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-jwrc-g2q2-pq5p",
+      "status": "RETRIEVED",
+      "sha256": "99c66cdb495fb123aa961c5cc3191de86b00a78ddfcf717eeda343d6f96bc0ea",
+      "aliases": [
+        "CVE-2026-102270",
+        "PYSEC-2026-4148"
+      ],
+      "summary": "PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.14.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-jwv3-5hgf-82ww",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-m2h6-j472-rp4c",
+      "status": "RETRIEVED",
+      "sha256": "30f92a206bca5e8c529a3cb4c2be5b52f173f87ce8ff682e414ae7f7133f917f",
+      "aliases": [
+        "CVE-2026-69248",
+        "PYSEC-2026-3554"
+      ],
+      "summary": "python-cryptography verifier accepts wildcard DNS names allowing escape from permittedSubtrees",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "cryptography",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/cryptography"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "45.0.0"
+                },
+                {
+                  "fixed": "49.0.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-m6qw-4cw2-hm4m",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-mf9v-mfxr-j63j",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-mfx4-hv73-q22v",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-mj87-hwqh-73pj",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-mjw2-v2hm-wj34",
+      "status": "RETRIEVED",
+      "sha256": "63ccdbd3cdaff8a2bb118f18ff657432e9125957bdf2d8971ba995546134ec57",
+      "aliases": [
+        "CVE-2026-41490",
+        "PYSEC-2026-2432",
+        "PYSEC-2026-2433",
+        "PYSEC-2026-2434",
+        "PYSEC-2026-2435",
+        "PYSEC-2026-2436",
+        "PYSEC-2026-2437"
+      ],
+      "summary": "Dagster Vulnerable to SQL Injection via Dynamic Partition Keys in Database I/O Manager Integrations",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "dagster-duckdb",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/dagster-duckdb"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.29.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "dagster-snowflake",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/dagster-snowflake"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.29.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "dagster-gcp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/dagster-gcp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.29.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "dagster",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/dagster"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.13.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "dagster-deltalake",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/dagster-deltalake"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.29.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "dagster-snowflake-polars",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/dagster-snowflake-polars"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.29.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-mq44-7p77-q5h7",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-p423-j2cm-9vmq",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-p4g4-x82p-q773",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-pp6c-gr5w-3c5g",
+      "status": "RETRIEVED",
+      "sha256": "a94cbf54ed3b53a59bad4c55da3f7e1be246eade4c5e38c893c160f198ec02b8",
+      "aliases": [
+        "CVE-2026-42561",
+        "PYSEC-2026-3039"
+      ],
+      "summary": "python-multipart has Denial of Service via unbounded multipart part headers",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "python-multipart",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/python-multipart"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.0.27"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pqxq-w44r-73xw",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-pw86-h8fm-j323",
+      "status": "RETRIEVED",
+      "sha256": "4fb9bc4e3c772341094e33b9a77a98c61fcb59e9fafdfd530c2df785dae683fd",
+      "aliases": [
+        "CVE-2026-128129",
+        "PYSEC-2026-4397"
+      ],
+      "summary": "AIOHTTP: Unbounded buffering of data received during an upgrade request",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "aiohttp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/aiohttp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "3.14.4"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-qccp-gfcp-xxvc",
+      "status": "RETRIEVED",
+      "sha256": "a354063b615b5cd8075057235cd6775494f7192617fc1ea3b8807896bfc39794",
+      "aliases": [
+        "CVE-2026-44431",
+        "PYSEC-2026-141"
+      ],
+      "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "urllib3",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/urllib3"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.23"
+                },
+                {
+                  "fixed": "2.7.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qx49-fqc8-xw99",
+      "status": "RETRIEVED",
+      "sha256": "4bc8c9018f736f1a11ff172c68ccc7ed74affadb18a9402501f436931f526ec9",
+      "aliases": [
+        "CVE-2026-115563"
+      ],
+      "summary": "Model Context Protocol Python SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "mcp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/mcp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.0.0a1"
+                },
+                {
+                  "fixed": "2.2.0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "mcp",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/mcp"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.9.1"
+                },
+                {
+                  "fixed": "1.30.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r77w-qph3-7vf8",
+      "status": "RETRIEVED",
+      "sha256": "7eb1c77f1a6cf70f015ef78dac6857320e22ec229a7efe5e0cad61d90e93a098",
+      "aliases": [
+        "CVE-2026-75508"
+      ],
+      "summary": "GraphQL-core: Denial of service via comment tokens bypassing the parser's max_tokens limit",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "graphql-core",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/graphql-core"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.2.3"
+                },
+                {
+                  "fixed": "3.2.12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "graphql-core",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/graphql-core"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.3.0a3"
+                },
+                {
+                  "fixed": "3.3.0rc1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-r7w7-9xr2-qq2r",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-rfpc-qcw5-3pc4",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-rr7j-v2q5-chgv",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-rrmf-rvhw-rf47",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-rwrf-2pqf-9j8j",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-v4x8-3wr5-3wq8",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-v92g-xgxw-vvmm",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-v9pg-7xvm-68hf",
+      "status": "RETRIEVED",
+      "sha256": "8f1d9abc16046d0bb873bc669ea7237369ecb7dd6771a867cc2f85cd805f0e8e",
+      "aliases": [
+        "CVE-2026-53540",
+        "PYSEC-2026-3040"
+      ],
+      "summary": "python-multipart: Negative Content-Length in parse_form buffers the entire body in memory",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "python-multipart",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/python-multipart"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.0.31"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vffw-93wf-4j4q",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-vj7q-gjh5-988w",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-vj8h-fx38-h3vc",
+      "status": "RETRIEVED",
+      "sha256": "56682ac0b92c512b8110dfa247ce4725e56ee4f4ba94c32c30e47ddfa4b9229e",
+      "aliases": [
+        "CVE-2026-75507"
+      ],
+      "summary": "GraphQL-core: Denial of service via quadratic complexity in the OverlappingFieldsCanBeMerged validation rule",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "graphql-core",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/graphql-core"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.0.0"
+                },
+                {
+                  "fixed": "3.2.12"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "graphql-core",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/graphql-core"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "3.3.0a1"
+                },
+                {
+                  "fixed": "3.3.0rc1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-vxq7-64xx-v4gw",
+      "status": "RETRIEVED",
+      "sha256": "b820ccdb9eed03db4a08dbadcc60250bd147bd1ef0977bbccb6683c853371c52",
+      "aliases": [
+        "CVE-2026-97689",
+        "PYSEC-2026-4177"
+      ],
+      "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "urllib3",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/urllib3"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.10.3"
+                },
+                {
+                  "fixed": "2.8.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w39p-vh2g-g8g5",
+      "status": "RETRIEVED",
+      "sha256": "4dac22a19f4ee65f95d9262a5d2d951960b25d0549b830dab9a9fdf9aeeb3420",
+      "aliases": [
+        "CVE-2026-48776",
+        "PYSEC-2026-2194",
+        "PYSEC-2026-2575"
+      ],
+      "summary": "LangGraph SDK has unsafe URL path construction",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "langgraph-sdk",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/langgraph-sdk"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.3.15"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w4fh-qvv9-3v23",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-w6j9-cwv2-h6wq",
+      "status": "RETRIEVED",
+      "sha256": "1af640ab1a05ff52073fd7ff85fb54139feb167cf6976877788c8925f6b3492f",
+      "aliases": [
+        "CVE-2026-102274",
+        "PYSEC-2026-4152"
+      ],
+      "summary": "PyJWT: Malformed RSA JWK aborts parsing of an entire JWK Set",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.9.0"
+                },
+                {
+                  "fixed": "2.14.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-w7vc-732c-9m39",
+      "status": "RETRIEVED",
+      "sha256": "754efeb1d0d4d34b7cf8a2dfebc45940de43e876d56c43ee62daca6c843eedbe",
+      "aliases": [
+        "CVE-2026-48525",
+        "PYSEC-2026-178"
+      ],
+      "summary": "PyJWT: Unauthenticated DoS via unbounded Base64URL decoding of unused payload segment in b64=false detached JWS",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.8.0"
+                },
+                {
+                  "fixed": "2.13.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-wqp7-x3pw-xc5r",
+      "status": "RETRIEVED",
+      "sha256": "50e918123d020a3b6a4f100e521d7647ae3166a16224cd8151215d0762e1dd4c",
+      "aliases": [
+        "CVE-2026-48818",
+        "PYSEC-2026-2281"
+      ],
+      "summary": "Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "starlette",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/starlette"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.1.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-x33g-cr3x-6449",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-x746-7m8f-x49c",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-x9r9-c232-4q39",
+      "status": "RETRIEVED",
+      "sha256": "b7549f5a91ea3b456f2a590dbd4ad85584bf46a45386e02235620df6b549f684",
+      "aliases": [
+        "CVE-2026-80047",
+        "PYSEC-2026-4174"
+      ],
+      "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "transformers",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/transformers"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "4.49.0"
+                },
+                {
+                  "last_affected": "5.8.1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xcgm-r5h9-7989",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-xgmm-8j9v-c9wx",
+      "status": "RETRIEVED",
+      "sha256": "870e2e2ed4a04a17b9ae080684f0bdf410d251494b16c4771b883ab23861bd38",
+      "aliases": [
+        "CVE-2026-48526",
+        "PYSEC-2026-179"
+      ],
+      "summary": "PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed",
+      "withdrawn": null,
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "name": "pyjwt",
+            "ecosystem": "PyPI",
+            "purl": "pkg:pypi/pyjwt"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.13.0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xgw8-8ccx-rmqh",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-xmj3-9gf7-h52w",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "id": "GHSA-xrqw-3rrv-vx5w",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    }
+  ],
+  "limitations": "Subset detail query; aliases not fully deduplicated, fixes/reachability not established, advisory silence not safety."
+}

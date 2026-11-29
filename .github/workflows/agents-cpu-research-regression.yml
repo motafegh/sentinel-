@@ -1,0 +1,77 @@
+name: AGENTS isolated CPU research regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'agents/src/**'
+      - 'agents/tests/**'
+      - 'agents/configs/**'
+      - 'agents/pyproject.toml'
+      - 'ml/src/inference/execution_status.py'
+      - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_003/**'
+      - '.github/workflows/agents-cpu-research-regression.yml'
+  pull_request:
+    paths:
+      - 'agents/**'
+      - 'ml/src/inference/execution_status.py'
+      - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_003/**'
+      - '.github/workflows/agents-cpu-research-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cpu-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned resolver
+        run: python -m pip install --disable-pip-version-check uv==0.9.26
+      - name: Check frozen profiles and install CPU research lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          ev=docs/plan/system-modernization/evidence/2026-11-29_s4_02_003
+          python "$ev/verify_profiles.py" --uv "$(command -v uv)" --python "$(command -v python)" --output "$RUNNER_TEMP/profiles.json"
+          python "$ev/verify_security_tranche.py" --uv "$(command -v uv)" --python "$(command -v python)" --output "$RUNNER_TEMP/tranche.json"
+          cp -a "$ev/cpu" "$RUNNER_TEMP/sentinel-cpu"
+          (cd "$RUNNER_TEMP/sentinel-cpu"; uv --no-config sync --locked --no-build --python "$(command -v python)")
+          cp -a "$ev/security-tranche-v2" "$RUNNER_TEMP/sentinel-security-tranche"
+          (cd "$RUNNER_TEMP/sentinel-security-tranche"; uv --no-config sync --locked --no-build --python "$(command -v python)")
+      - name: Verify installed population and run isolated regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          ev=docs/plan/system-modernization/evidence/2026-11-29_s4_02_003
+          host_ns="$(readlink /proc/self/ns/net)"
+          interpreter="$RUNNER_TEMP/sentinel-cpu/.venv/bin/python"
+          system_python="$(command -v python)"
+          uv_bin="$(command -v uv)"
+          # Privileged namespace creation only; execute test harness as runner.
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/verify_installed_cpu.py" --outer-netns "$host_ns" --uv "$uv_bin" --python "$interpreter" --output "$RUNNER_TEMP/installed-cpu.json"
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/capture_cpu_regression.py" --outer-netns "$host_ns" --python "$interpreter" --output "$RUNNER_TEMP/cpu-regression.json" --extended
+          tranche_python="$RUNNER_TEMP/sentinel-security-tranche/.venv/bin/python"
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/verify_installed_cpu.py" --profile security-tranche-v2 --outer-netns "$host_ns" --uv "$uv_bin" --python "$tranche_python" --output "$RUNNER_TEMP/installed-tranche.json"
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/capture_cpu_regression.py" --outer-netns "$host_ns" --python "$tranche_python" --output "$RUNNER_TEMP/tranche-regression.json" --extended
+          git diff --exit-code
+      - name: Preserve research results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agents-cpu-research-results
+          path: |
+            ${{ runner.temp }}/profiles.json
+            ${{ runner.temp }}/tranche.json
+            ${{ runner.temp }}/installed-tranche.json
+            ${{ runner.temp }}/tranche-regression.json
+            ${{ runner.temp }}/installed-cpu.json
+            ${{ runner.temp }}/cpu-regression.json
+          if-no-files-found: warn

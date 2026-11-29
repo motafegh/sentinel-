@@ -1,0 +1,508 @@
+{
+  "new_packages_prior_unconstrained_candidate": [
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "status": "METADATA_RETRIEVED",
+      "response_sha256": "19f4edccd3efa6a82381af9c36269319875f03c5c9c2def93146be6d8d63f131",
+      "project_urls": {
+        "Homepage": "https://github.com/cloudpipe/cloudpickle"
+      },
+      "summary": "Pickler class to extend the standard pickle.Pickler functionality",
+      "release_file_count": 2,
+      "all_yanked": false,
+      "upload_times": [
+        "2026-11-18T10:27:17.534446Z",
+        "2026-11-18T10:27:18.820726Z"
+      ],
+      "pypi_vulnerability_ids": []
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.16.2",
+      "status": "METADATA_RETRIEVED",
+      "response_sha256": "f13430b39ef492d90faaf3d3faa70886557d1bf621d7ce411e0a1c9b00caabef",
+      "project_urls": {
+        "Changelog": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2/CHANGELOG.md",
+        "Homepage": "https://github.com/pydantic/httpx2",
+        "Source": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2"
+      },
+      "summary": "A minimal low-level HTTP client.",
+      "release_file_count": 2,
+      "all_yanked": false,
+      "upload_times": [
+        "2026-11-16T10:12:16.674805Z",
+        "2026-11-16T10:12:19.491591Z"
+      ],
+      "pypi_vulnerability_ids": []
+    },
+    {
+      "name": "httpx2",
+      "version": "2.16.2",
+      "status": "METADATA_RETRIEVED",
+      "response_sha256": "8cb454b83f94ed17f8ffbb5b555f61d515d9c2e4925b8fdc3e789469706408f7",
+      "project_urls": {
+        "Changelog": "https://github.com/pydantic/httpx2/blob/main/src/httpx2/CHANGELOG.md",
+        "Homepage": "https://github.com/pydantic/httpx2",
+        "Source": "https://github.com/pydantic/httpx2"
+      },
+      "summary": "The next generation HTTP client.",
+      "release_file_count": 2,
+      "all_yanked": false,
+      "upload_times": [
+        "2026-11-16T10:12:18.192333Z",
+        "2026-11-16T10:12:20.490478Z"
+      ],
+      "pypi_vulnerability_ids": []
+    },
+    {
+      "name": "narwhals",
+      "version": "2.29.0",
+      "status": "METADATA_RETRIEVED",
+      "response_sha256": "5840ba5f3607f1ea0d7a4575cc9d17acec5e16b724171d31b19cc2b7efd92c51",
+      "project_urls": {
+        "Bug Tracker": "https://github.com/narwhals-dev/narwhals/issues",
+        "Documentation": "https://narwhals-dev.github.io/narwhals/",
+        "Homepage": "https://github.com/narwhals-dev/narwhals",
+        "Repository": "https://github.com/narwhals-dev/narwhals"
+      },
+      "summary": "Extremely lightweight compatibility layer between dataframe libraries",
+      "release_file_count": 2,
+      "all_yanked": false,
+      "upload_times": [
+        "2026-11-17T15:30:41.263643Z",
+        "2026-11-17T15:30:43.030844Z"
+      ],
+      "pypi_vulnerability_ids": []
+    },
+    {
+      "name": "py-ecc",
+      "version": "8.0.0",
+      "status": "METADATA_RETRIEVED",
+      "response_sha256": "ebbeef1cf9c51fee1befb73b86f05c69d8f5a6240bfc0ff080b8a123016e5381",
+      "project_urls": {
+        "Homepage": "https://github.com/ethereum/py_ecc"
+      },
+      "summary": "py-ecc: Elliptic curve crypto in python including secp256k1, alt_bn128, and bls12_381",
+      "release_file_count": 2,
+      "all_yanked": false,
+      "upload_times": [
+        "2025-04-14T16:14:01.827421Z",
+        "2025-04-14T16:14:03.290410Z"
+      ],
+      "pypi_vulnerability_ids": []
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "status": "METADATA_RETRIEVED",
+      "response_sha256": "3aa1222ab6468e1e01b751aeda8db44afca8117297c93cb497c8d27e8f37e17b",
+      "project_urls": {
+        "Documentation": "https://truststore.readthedocs.io",
+        "Source": "https://github.com/sethmlarson/truststore"
+      },
+      "summary": "Verify certificates using native system trust stores",
+      "release_file_count": 2,
+      "all_yanked": false,
+      "upload_times": [
+        "2026-10-12T22:27:30.377491Z",
+        "2026-10-12T22:27:31.808128Z"
+      ],
+      "pypi_vulnerability_ids": []
+    }
+  ],
+  "observed_closure_osv": {
+    "status": "COMPLETED",
+    "response_sha256": "30684c665fe855d592964babf7543076956c1e2504c0e67adc602720ae55e386",
+    "queried": 192,
+    "matches": [
+      {
+        "package": "aiohttp",
+        "version": "3.13.5",
+        "ids": [
+          "GHSA-24c4-3p7v-29cm",
+          "GHSA-28qf-cpwq-vmc2",
+          "GHSA-2fqr-mr3j-6wp8",
+          "GHSA-2g87-pp6c-29x5",
+          "GHSA-3rp8-rxj8-mvjw",
+          "GHSA-494j-54xm-rwp3",
+          "GHSA-4fvr-rgm6-gqmc",
+          "GHSA-4m7w-qmgq-4wj5",
+          "GHSA-5pv8-vvhc-h7jv",
+          "GHSA-5rmc-48h2-hvcm",
+          "GHSA-5wr8-gcqf-gqf3",
+          "GHSA-63hw-fmq6-xxg2",
+          "GHSA-6cjc-53gc-5rqm",
+          "GHSA-9x8q-7h8h-wcw9",
+          "GHSA-9xw5-w5jj-pvcg",
+          "GHSA-cq5v-8q36-5273",
+          "GHSA-f9xw-jh8m-3mwq",
+          "GHSA-g3cq-j2xw-wf74",
+          "GHSA-gx76-c99x-2c96",
+          "GHSA-h4cc-hm5h-fmm9",
+          "GHSA-hg6j-4rv6-33pg",
+          "GHSA-hpj7-wq8m-9hgp",
+          "GHSA-jg22-mg44-37j8",
+          "GHSA-jm3w-gw2p-xjfj",
+          "GHSA-m6qw-4cw2-hm4m",
+          "GHSA-mfx4-hv73-q22v",
+          "GHSA-mq44-7p77-q5h7",
+          "GHSA-pqxq-w44r-73xw",
+          "GHSA-pw86-h8fm-j323",
+          "GHSA-xcgm-r5h9-7989",
+          "GHSA-xgw8-8ccx-rmqh",
+          "PYSEC-2026-2104",
+          "PYSEC-2026-2105",
+          "PYSEC-2026-2106",
+          "PYSEC-2026-2107",
+          "PYSEC-2026-2108",
+          "PYSEC-2026-2109",
+          "PYSEC-2026-2110",
+          "PYSEC-2026-2111",
+          "PYSEC-2026-2112",
+          "PYSEC-2026-2113",
+          "PYSEC-2026-237",
+          "PYSEC-2026-3545",
+          "PYSEC-2026-3546",
+          "PYSEC-2026-3547",
+          "PYSEC-2026-4365",
+          "PYSEC-2026-4366",
+          "PYSEC-2026-4367",
+          "PYSEC-2026-4368",
+          "PYSEC-2026-4369",
+          "PYSEC-2026-4370",
+          "PYSEC-2026-4371",
+          "PYSEC-2026-4389",
+          "PYSEC-2026-4391",
+          "PYSEC-2026-4392",
+          "PYSEC-2026-4393",
+          "PYSEC-2026-4394",
+          "PYSEC-2026-4395",
+          "PYSEC-2026-4397",
+          "PYSEC-2026-4398",
+          "PYSEC-2026-4399",
+          "PYSEC-2026-4400"
+        ]
+      },
+      {
+        "package": "anyio",
+        "version": "4.13.0",
+        "ids": [
+          "GHSA-5p39-cfhj-2xmp",
+          "GHSA-82r6-8w77-94w6",
+          "PYSEC-2026-4024",
+          "PYSEC-2026-4025"
+        ]
+      },
+      {
+        "package": "certifi",
+        "version": "2026.2.25",
+        "ids": [
+          "GHSA-6q48-6c7w-9gw2",
+          "PYSEC-2026-4320"
+        ]
+      },
+      {
+        "package": "cryptography",
+        "version": "46.0.6",
+        "ids": [
+          "GHSA-537c-gmf6-5ccf",
+          "GHSA-g6cj-pr64-35w5",
+          "GHSA-jwv3-5hgf-82ww",
+          "GHSA-m2h6-j472-rp4c",
+          "GHSA-p423-j2cm-9vmq",
+          "PYSEC-2026-3552",
+          "PYSEC-2026-3553",
+          "PYSEC-2026-3554",
+          "PYSEC-2026-36"
+        ]
+      },
+      {
+        "package": "dagster",
+        "version": "1.12.22",
+        "ids": [
+          "GHSA-mjw2-v2hm-wj34",
+          "PYSEC-2026-2432"
+        ]
+      },
+      {
+        "package": "filelock",
+        "version": "3.25.2",
+        "ids": [
+          "GHSA-567q-5qvw-pf92",
+          "GHSA-69hj-f68j-2879",
+          "GHSA-8mx5-7m5m-r77g",
+          "GHSA-9vhv-jxww-xfm5",
+          "GHSA-cwqr-hh33-gh44",
+          "GHSA-fq56-3cx3-fjxp",
+          "GHSA-j8f7-rjxc-mr56",
+          "GHSA-rfpc-qcw5-3pc4",
+          "GHSA-v4x8-3wr5-3wq8"
+        ]
+      },
+      {
+        "package": "fsspec",
+        "version": "2026.3.0",
+        "ids": [
+          "GHSA-27vj-qcqg-25rc",
+          "PYSEC-2026-4217"
+        ]
+      },
+      {
+        "package": "graphql-core",
+        "version": "3.2.8",
+        "ids": [
+          "GHSA-r77w-qph3-7vf8",
+          "GHSA-vj8h-fx38-h3vc"
+        ]
+      },
+      {
+        "package": "idna",
+        "version": "3.11",
+        "ids": [
+          "GHSA-65pc-fj4g-8rjx",
+          "PYSEC-2026-215"
+        ]
+      },
+      {
+        "package": "langchain",
+        "version": "1.3.1",
+        "ids": [
+          "GHSA-gr75-jv2w-4656",
+          "PYSEC-2026-2192"
+        ]
+      },
+      {
+        "package": "langchain-openai",
+        "version": "0.3.34",
+        "ids": [
+          "GHSA-r7w7-9xr2-qq2r",
+          "PYSEC-2026-76"
+        ]
+      },
+      {
+        "package": "langchain-text-splitters",
+        "version": "0.3.11",
+        "ids": [
+          "GHSA-fv5p-p927-qmxr",
+          "PYSEC-2026-77"
+        ]
+      },
+      {
+        "package": "langgraph-checkpoint",
+        "version": "4.1.0",
+        "ids": [
+          "GHSA-fjqc-hq36-qh5p",
+          "PYSEC-2026-2573"
+        ]
+      },
+      {
+        "package": "langgraph-checkpoint-sqlite",
+        "version": "3.1.0",
+        "ids": [
+          "GHSA-47pj-3jcm-6whg",
+          "GHSA-6hmw-9432-67qq",
+          "PYSEC-2026-3636"
+        ]
+      },
+      {
+        "package": "langgraph-sdk",
+        "version": "0.3.14",
+        "ids": [
+          "GHSA-fvww-7h3r-vfhp",
+          "GHSA-w39p-vh2g-g8g5",
+          "PYSEC-2026-2575",
+          "PYSEC-2026-4240"
+        ]
+      },
+      {
+        "package": "langsmith",
+        "version": "0.7.26",
+        "ids": [
+          "GHSA-3644-q5cj-c5c7",
+          "GHSA-f4xh-w4cj-qxq8",
+          "GHSA-rr7j-v2q5-chgv",
+          "PYSEC-2026-2582",
+          "PYSEC-2026-2583"
+        ]
+      },
+      {
+        "package": "mako",
+        "version": "1.3.10",
+        "ids": [
+          "GHSA-2h4p-vjrc-8xpq",
+          "GHSA-5639-2j2p-m4mx",
+          "GHSA-v92g-xgxw-vvmm",
+          "PYSEC-2026-2617",
+          "PYSEC-2026-4243",
+          "PYSEC-2026-88"
+        ]
+      },
+      {
+        "package": "mcp",
+        "version": "1.27.0",
+        "ids": [
+          "GHSA-5h93-6whr-6q8j",
+          "GHSA-84m7-p3x7-pcfv",
+          "GHSA-hvrp-rf83-w775",
+          "GHSA-jpw9-pfvf-9f58",
+          "GHSA-qx49-fqc8-xw99",
+          "GHSA-rwrf-2pqf-9j8j",
+          "GHSA-vj7q-gjh5-988w",
+          "GHSA-w4fh-qvv9-3v23",
+          "PYSEC-2026-3481",
+          "PYSEC-2026-3482",
+          "PYSEC-2026-3483"
+        ]
+      },
+      {
+        "package": "multidict",
+        "version": "6.7.1",
+        "ids": [
+          "GHSA-54p9-h82j-f925",
+          "PYSEC-2026-4244"
+        ]
+      },
+      {
+        "package": "pydantic-settings",
+        "version": "2.13.1",
+        "ids": [
+          "GHSA-4xgf-cpjx-pc3j"
+        ]
+      },
+      {
+        "package": "pyjwt",
+        "version": "2.12.1",
+        "ids": [
+          "GHSA-2gx3-rcp4-g85q",
+          "GHSA-42vr-xj54-vc7v",
+          "GHSA-993g-76c3-p5m4",
+          "GHSA-9v7f-9g4p-ffgj",
+          "GHSA-ffc3-869f-jxw9",
+          "GHSA-fhv5-28vv-h8m8",
+          "GHSA-gvp8-978c-rx2q",
+          "GHSA-hxm8-2xgr-2p9m",
+          "GHSA-jq35-7prp-9v3f",
+          "GHSA-jwrc-g2q2-pq5p",
+          "GHSA-p4g4-x82p-q773",
+          "GHSA-pxh4-856f-4h89",
+          "GHSA-w6j9-cwv2-h6wq",
+          "GHSA-w7vc-732c-9m39",
+          "GHSA-x33g-cr3x-6449",
+          "GHSA-xgmm-8j9v-c9wx",
+          "PYSEC-2026-175",
+          "PYSEC-2026-177",
+          "PYSEC-2026-178",
+          "PYSEC-2026-179",
+          "PYSEC-2026-4140",
+          "PYSEC-2026-4141",
+          "PYSEC-2026-4144",
+          "PYSEC-2026-4145",
+          "PYSEC-2026-4146",
+          "PYSEC-2026-4147",
+          "PYSEC-2026-4148",
+          "PYSEC-2026-4149",
+          "PYSEC-2026-4152",
+          "PYSEC-2026-4183"
+        ]
+      },
+      {
+        "package": "pytest",
+        "version": "8.4.2",
+        "ids": [
+          "GHSA-6w46-j5rx-g56g",
+          "PYSEC-2026-1845"
+        ]
+      },
+      {
+        "package": "python-multipart",
+        "version": "0.0.24",
+        "ids": [
+          "GHSA-5rvq-cxj2-64vf",
+          "GHSA-6jv3-5f52-599m",
+          "GHSA-mj87-hwqh-73pj",
+          "GHSA-pp6c-gr5w-3c5g",
+          "GHSA-v9pg-7xvm-68hf",
+          "GHSA-vffw-93wf-4j4q",
+          "PYSEC-2026-3036",
+          "PYSEC-2026-3037",
+          "PYSEC-2026-3038",
+          "PYSEC-2026-3039",
+          "PYSEC-2026-3040",
+          "PYSEC-2026-3041"
+        ]
+      },
+      {
+        "package": "sentence-transformers",
+        "version": "5.5.0",
+        "ids": [
+          "GHSA-jhr6-gm9c-rqjv",
+          "PYSEC-2026-4164"
+        ]
+      },
+      {
+        "package": "setuptools",
+        "version": "81.0.0",
+        "ids": [
+          "GHSA-h35f-9h28-mq5c",
+          "GHSA-xmj3-9gf7-h52w",
+          "PYSEC-2026-3447"
+        ]
+      },
+      {
+        "package": "starlette",
+        "version": "0.46.2",
+        "ids": [
+          "GHSA-2c2j-9gv5-cj73",
+          "GHSA-7f5h-v6xp-fcq8",
+          "GHSA-82w8-qh3p-5jfq",
+          "GHSA-86qp-5c8j-p5mr",
+          "GHSA-jp82-jpqv-5vv3",
+          "GHSA-wqp7-x3pw-xc5r",
+          "GHSA-x746-7m8f-x49c",
+          "PYSEC-2026-161",
+          "PYSEC-2026-1941",
+          "PYSEC-2026-1942",
+          "PYSEC-2026-2280",
+          "PYSEC-2026-2281",
+          "PYSEC-2026-248",
+          "PYSEC-2026-249"
+        ]
+      },
+      {
+        "package": "torch",
+        "version": "2.11.0",
+        "ids": [
+          "GHSA-rrmf-rvhw-rf47"
+        ]
+      },
+      {
+        "package": "transformers",
+        "version": "5.8.1",
+        "ids": [
+          "GHSA-x9r9-c232-4q39",
+          "GHSA-xrqw-3rrv-vx5w",
+          "PYSEC-2026-3929",
+          "PYSEC-2026-4174"
+        ]
+      },
+      {
+        "package": "urllib3",
+        "version": "2.6.3",
+        "ids": [
+          "GHSA-8988-9cw3-xx77",
+          "GHSA-gh4c-6fx4-qh6g",
+          "GHSA-mf9v-mfxr-j63j",
+          "GHSA-qccp-gfcp-xxvc",
+          "GHSA-vxq7-64xx-v4gw",
+          "PYSEC-2026-141",
+          "PYSEC-2026-142",
+          "PYSEC-2026-4175",
+          "PYSEC-2026-4176",
+          "PYSEC-2026-4177"
+        ]
+      }
+    ]
+  },
+  "limitations": "Self-reported metadata and public advisory lookup do not establish trust, exploitability or absence of vulnerabilities. No code imported."
+}

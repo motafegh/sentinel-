@@ -1,0 +1,8 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+  × No solution found when resolving dependencies for split (markers:
+  │ platform_machine == 'x86_64' and sys_platform == 'linux'):
+  ╰─▶ Because langgraph-checkpoint-sqlite==3.1.2 depends on
+      langgraph-checkpoint>=4.3.0,<5.0.0 and langgraph-checkpoint==4.1.1, we
+      can conclude that langgraph-checkpoint-sqlite==3.1.2 cannot be used.
+      And because your project depends on langgraph-checkpoint-sqlite==3.1.2,
+      we can conclude that your project's requirements are unsatisfiable.

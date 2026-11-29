@@ -1,0 +1,26 @@
+{
+  "langgraph-checkpoint": {
+    "old": "4.1.0",
+    "new": "4.1.1"
+  },
+  "langgraph-checkpoint-sqlite": {
+    "old": "3.1.0",
+    "new": "3.1.2"
+  },
+  "mcp": {
+    "old": "1.27.0",
+    "new": "1.30.0"
+  },
+  "pyjwt": {
+    "old": "2.12.1",
+    "new": "2.15.0"
+  },
+  "python-multipart": {
+    "old": "0.0.24",
+    "new": "0.0.31"
+  },
+  "urllib3": {
+    "old": "2.6.3",
+    "new": "2.8.0"
+  }
+}

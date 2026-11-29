@@ -1,0 +1,1547 @@
+{
+  "packages": [
+    {
+      "package": "aiohttp",
+      "old": "3.13.5",
+      "status": "RETRIEVED",
+      "available_newer": 6,
+      "sha256": "cfcf228e6b87f966a0c34e2eb65ae8fc372fe22df276ada678c266c6501ad796",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "3.14.0",
+          "ids": null
+        },
+        {
+          "version": "3.14.1",
+          "ids": null
+        },
+        {
+          "version": "3.14.2",
+          "ids": null
+        },
+        {
+          "version": "3.14.3",
+          "ids": null
+        },
+        {
+          "version": "3.14.4",
+          "ids": null
+        },
+        {
+          "version": "3.14.5",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "anyio",
+      "old": "4.13.0",
+      "status": "RETRIEVED",
+      "available_newer": 6,
+      "sha256": "00f4748f63a708c237d66b173efea5bc93ec9e674214d2d66dd5a963b8851e96",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "4.14.0",
+          "ids": null
+        },
+        {
+          "version": "4.14.1",
+          "ids": null
+        },
+        {
+          "version": "4.14.2",
+          "ids": null
+        },
+        {
+          "version": "4.15.0",
+          "ids": null
+        },
+        {
+          "version": "4.15.1",
+          "ids": null
+        },
+        {
+          "version": "4.16.0",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "certifi",
+      "old": "2026.2.25",
+      "status": "RETRIEVED",
+      "available_newer": 8,
+      "sha256": "67cc2b2e2f4b91a4d324f1d0bc842dc36e0184d7939649b02f07c89884713359",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "2026.4.22",
+          "ids": null
+        },
+        {
+          "version": "2026.5.20",
+          "ids": null
+        },
+        {
+          "version": "2026.6.17",
+          "ids": null
+        },
+        {
+          "version": "2026.7.22",
+          "ids": null
+        },
+        {
+          "version": "2026.10.18",
+          "ids": null
+        },
+        {
+          "version": "2026.10.19",
+          "ids": null
+        },
+        {
+          "version": "2026.10.23",
+          "ids": null
+        },
+        {
+          "version": "2026.11.20",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "cryptography",
+      "old": "46.0.6",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError",
+      "direct_constraint": null,
+      "queried": [],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "dagster",
+      "old": "1.12.22",
+      "status": "RETRIEVED",
+      "available_newer": 32,
+      "sha256": "6a7bf0573a6b94f4dbf74c7f3c3d4c10561a421e6154f46c14dab6d28d3a310f",
+      "direct_constraint": "^1.12.22",
+      "queried": [
+        {
+          "version": "1.13.0",
+          "ids": null
+        },
+        {
+          "version": "1.13.1",
+          "ids": null
+        },
+        {
+          "version": "1.13.2",
+          "ids": null
+        },
+        {
+          "version": "1.13.3",
+          "ids": null
+        },
+        {
+          "version": "1.13.4",
+          "ids": null
+        },
+        {
+          "version": "1.13.5",
+          "ids": null
+        },
+        {
+          "version": "1.13.6",
+          "ids": null
+        },
+        {
+          "version": "1.13.7",
+          "ids": null
+        },
+        {
+          "version": "1.13.28",
+          "ids": null
+        },
+        {
+          "version": "1.13.29",
+          "ids": null
+        },
+        {
+          "version": "1.13.30",
+          "ids": null
+        },
+        {
+          "version": "1.13.31",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "filelock",
+      "old": "3.25.2",
+      "status": "RETRIEVED",
+      "available_newer": 55,
+      "sha256": "a1a120b70821afc0204ca189da5e8552167acc3e53196195ab0856e6ec682efa",
+      "direct_constraint": "^3.13",
+      "queried": [
+        {
+          "version": "3.28.0",
+          "ids": null
+        },
+        {
+          "version": "3.29.0",
+          "ids": null
+        },
+        {
+          "version": "3.29.1",
+          "ids": null
+        },
+        {
+          "version": "3.29.2",
+          "ids": null
+        },
+        {
+          "version": "3.29.3",
+          "ids": null
+        },
+        {
+          "version": "3.29.4",
+          "ids": null
+        },
+        {
+          "version": "3.29.5",
+          "ids": null
+        },
+        {
+          "version": "3.29.6",
+          "ids": null
+        },
+        {
+          "version": "4.2.12",
+          "ids": null
+        },
+        {
+          "version": "4.3.0",
+          "ids": null
+        },
+        {
+          "version": "4.3.1",
+          "ids": null
+        },
+        {
+          "version": "4.3.2",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "fsspec",
+      "old": "2026.3.0",
+      "status": "RETRIEVED",
+      "available_newer": 4,
+      "sha256": "248a373709712c1dd645772cfa5c74b1d26b7e5f6678e0132c8c856109c6cf4d",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "2026.4.0",
+          "ids": null
+        },
+        {
+          "version": "2026.6.0",
+          "ids": null
+        },
+        {
+          "version": "2026.7.0",
+          "ids": null
+        },
+        {
+          "version": "2026.9.0",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "graphql-core",
+      "old": "3.2.8",
+      "status": "RETRIEVED",
+      "available_newer": 9,
+      "sha256": "d7ec2b8e175412fada2aa92d16015b427830b63f680b4931071c188d57c4e69e",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "3.2.9",
+          "ids": null
+        },
+        {
+          "version": "3.2.10",
+          "ids": null
+        },
+        {
+          "version": "3.2.11",
+          "ids": null
+        },
+        {
+          "version": "3.2.12",
+          "ids": null
+        },
+        {
+          "version": "3.2.13",
+          "ids": null
+        },
+        {
+          "version": "3.2.14",
+          "ids": null
+        },
+        {
+          "version": "3.3.0",
+          "ids": null
+        },
+        {
+          "version": "3.3.1",
+          "ids": null
+        },
+        {
+          "version": "3.3.2",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "idna",
+      "old": "3.11",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError",
+      "direct_constraint": null,
+      "queried": [],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "langchain",
+      "old": "1.3.1",
+      "status": "RETRIEVED",
+      "available_newer": 30,
+      "sha256": "671176be774290bf7dea65e01ddd88a5a3e75e2fbc4c069b6362e05aecc3be1a",
+      "direct_constraint": "^1.3",
+      "queried": [
+        {
+          "version": "1.3.2",
+          "ids": null
+        },
+        {
+          "version": "1.3.3",
+          "ids": null
+        },
+        {
+          "version": "1.3.4",
+          "ids": null
+        },
+        {
+          "version": "1.3.6",
+          "ids": null
+        },
+        {
+          "version": "1.3.7",
+          "ids": null
+        },
+        {
+          "version": "1.3.8",
+          "ids": null
+        },
+        {
+          "version": "1.3.9",
+          "ids": null
+        },
+        {
+          "version": "1.3.10",
+          "ids": null
+        },
+        {
+          "version": "1.4.10",
+          "ids": null
+        },
+        {
+          "version": "1.5.0",
+          "ids": null
+        },
+        {
+          "version": "1.5.1",
+          "ids": null
+        },
+        {
+          "version": "1.5.2",
+          "ids": null
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "langchain-openai",
+      "old": "0.3.34",
+      "status": "RETRIEVED",
+      "available_newer": 57,
+      "sha256": "b1e177b4d978ae0fe40ecd0322b1fda33aa44495f5f67bf0ab7c99d294ea5a6c",
+      "direct_constraint": "^0.3",
+      "queried": [
+        {
+          "version": "0.3.35",
+          "ids": null
+        },
+        {
+          "version": "1.0.0",
+          "ids": null
+        },
+        {
+          "version": "1.0.1",
+          "ids": null
+        },
+        {
+          "version": "1.0.2",
+          "ids": null
+        },
+        {
+          "version": "1.0.3",
+          "ids": null
+        },
+        {
+          "version": "1.1.0",
+          "ids": null
+        },
+        {
+          "version": "1.1.1",
+          "ids": null
+        },
+        {
+          "version": "1.1.2",
+          "ids": null
+        },
+        {
+          "version": "1.8.2",
+          "ids": null
+        },
+        {
+          "version": "1.8.3",
+          "ids": null
+        },
+        {
+          "version": "1.8.4",
+          "ids": null
+        },
+        {
+          "version": "1.8.5",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": "1.8.5"
+    },
+    {
+      "package": "langchain-text-splitters",
+      "old": "0.3.11",
+      "status": "RETRIEVED",
+      "available_newer": 6,
+      "sha256": "0d9105340afee07a1f559f3b30414f2e94c068f170a5c62d055324bdf8886c94",
+      "direct_constraint": "^0.3",
+      "queried": [
+        {
+          "version": "1.0.0",
+          "ids": [
+            "GHSA-fv5p-p927-qmxr",
+            "PYSEC-2026-77"
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "ids": [
+            "GHSA-fv5p-p927-qmxr",
+            "PYSEC-2026-77"
+          ]
+        },
+        {
+          "version": "1.1.1",
+          "ids": [
+            "GHSA-fv5p-p927-qmxr",
+            "PYSEC-2026-77"
+          ]
+        },
+        {
+          "version": "1.1.2",
+          "ids": []
+        },
+        {
+          "version": "1.1.3",
+          "ids": []
+        },
+        {
+          "version": "1.2.0",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": "1.1.2"
+    },
+    {
+      "package": "langgraph-checkpoint",
+      "old": "4.1.0",
+      "status": "RETRIEVED",
+      "available_newer": 5,
+      "sha256": "4008e5653eb2f027234fdb94f856ddfdc9c73a8bacb78a415a254a5d3be28777",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "4.1.1",
+          "ids": []
+        },
+        {
+          "version": "4.2.0",
+          "ids": []
+        },
+        {
+          "version": "4.3.0",
+          "ids": []
+        },
+        {
+          "version": "4.3.1",
+          "ids": []
+        },
+        {
+          "version": "4.3.2",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "4.1.1",
+      "candidate_even_if_constraint_changes": "4.1.1"
+    },
+    {
+      "package": "langgraph-checkpoint-sqlite",
+      "old": "3.1.0",
+      "status": "RETRIEVED",
+      "available_newer": 3,
+      "sha256": "0b3500d107e98ddd5f645c3132e87a6d887f27d2b2bc07a459d018c8477d6628",
+      "direct_constraint": ">=1.0",
+      "queried": [
+        {
+          "version": "3.1.1",
+          "ids": [
+            "GHSA-6hmw-9432-67qq"
+          ]
+        },
+        {
+          "version": "3.1.2",
+          "ids": []
+        },
+        {
+          "version": "3.1.3",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "3.1.2",
+      "candidate_even_if_constraint_changes": "3.1.2"
+    },
+    {
+      "package": "langgraph-sdk",
+      "old": "0.3.14",
+      "status": "RETRIEVED",
+      "available_newer": 16,
+      "sha256": "0386a8525e7c4e8ed2300d2401665397deced2cb49bd99c0ba766668d766fa34",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "0.3.15",
+          "ids": [
+            "GHSA-fvww-7h3r-vfhp",
+            "PYSEC-2026-4240"
+          ]
+        },
+        {
+          "version": "0.4.0",
+          "ids": [
+            "GHSA-3fx2-cqw9-xr3c",
+            "GHSA-fvww-7h3r-vfhp",
+            "PYSEC-2026-4240"
+          ]
+        },
+        {
+          "version": "0.4.1",
+          "ids": [
+            "GHSA-3fx2-cqw9-xr3c",
+            "GHSA-fvww-7h3r-vfhp",
+            "PYSEC-2026-4240"
+          ]
+        },
+        {
+          "version": "0.4.2",
+          "ids": [
+            "GHSA-3fx2-cqw9-xr3c",
+            "GHSA-fvww-7h3r-vfhp",
+            "PYSEC-2026-4240"
+          ]
+        },
+        {
+          "version": "0.4.3",
+          "ids": [
+            "GHSA-3fx2-cqw9-xr3c",
+            "GHSA-fvww-7h3r-vfhp",
+            "PYSEC-2026-4240"
+          ]
+        },
+        {
+          "version": "0.4.4",
+          "ids": [
+            "GHSA-3fx2-cqw9-xr3c"
+          ]
+        },
+        {
+          "version": "0.4.5",
+          "ids": [
+            "GHSA-3fx2-cqw9-xr3c"
+          ]
+        },
+        {
+          "version": "0.4.6",
+          "ids": []
+        },
+        {
+          "version": "0.4.11",
+          "ids": []
+        },
+        {
+          "version": "0.4.12",
+          "ids": []
+        },
+        {
+          "version": "0.4.13",
+          "ids": []
+        },
+        {
+          "version": "0.4.14",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "0.4.6",
+      "candidate_even_if_constraint_changes": "0.4.6"
+    },
+    {
+      "package": "langsmith",
+      "old": "0.7.26",
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError",
+      "direct_constraint": null,
+      "queried": [],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": null
+    },
+    {
+      "package": "mako",
+      "old": "1.3.10",
+      "status": "RETRIEVED",
+      "available_newer": 5,
+      "sha256": "d5d50a3e5eca1c6b5c723efb09085f6482f3e27b5762b5a067a51e59af232a4e",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "1.3.11",
+          "ids": [
+            "GHSA-2h4p-vjrc-8xpq",
+            "GHSA-5639-2j2p-m4mx",
+            "PYSEC-2026-2617",
+            "PYSEC-2026-4243"
+          ]
+        },
+        {
+          "version": "1.3.12",
+          "ids": [
+            "GHSA-5639-2j2p-m4mx",
+            "PYSEC-2026-4243"
+          ]
+        },
+        {
+          "version": "1.4.1",
+          "ids": [
+            "GHSA-5639-2j2p-m4mx",
+            "PYSEC-2026-4243"
+          ]
+        },
+        {
+          "version": "1.4.2",
+          "ids": []
+        },
+        {
+          "version": "1.4.3",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "1.4.2",
+      "candidate_even_if_constraint_changes": "1.4.2"
+    },
+    {
+      "package": "mcp",
+      "old": "1.27.0",
+      "status": "RETRIEVED",
+      "available_newer": 13,
+      "sha256": "dbf6d84210b202e6bdeecd90e6c386c41c4727d4f4bbafe7807eccf464f5f204",
+      "direct_constraint": "^1.0",
+      "queried": [
+        {
+          "version": "1.27.1",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-hvrp-rf83-w775",
+            "GHSA-jpw9-pfvf-9f58",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-vj7q-gjh5-988w",
+            "GHSA-w4fh-qvv9-3v23",
+            "PYSEC-2026-3481",
+            "PYSEC-2026-3482",
+            "PYSEC-2026-3483"
+          ]
+        },
+        {
+          "version": "1.27.2",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-vj7q-gjh5-988w",
+            "GHSA-w4fh-qvv9-3v23",
+            "PYSEC-2026-3483"
+          ]
+        },
+        {
+          "version": "1.28.0",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-vj7q-gjh5-988w",
+            "GHSA-w4fh-qvv9-3v23",
+            "PYSEC-2026-3483"
+          ]
+        },
+        {
+          "version": "1.28.1",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-w4fh-qvv9-3v23"
+          ]
+        },
+        {
+          "version": "1.29.0",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-w4fh-qvv9-3v23"
+          ]
+        },
+        {
+          "version": "1.29.1",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-w4fh-qvv9-3v23"
+          ]
+        },
+        {
+          "version": "1.30.0",
+          "ids": []
+        },
+        {
+          "version": "2.0.0",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-w4fh-qvv9-3v23"
+          ]
+        },
+        {
+          "version": "2.1.0",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-w4fh-qvv9-3v23"
+          ]
+        },
+        {
+          "version": "2.1.1",
+          "ids": [
+            "GHSA-5h93-6whr-6q8j",
+            "GHSA-84m7-p3x7-pcfv",
+            "GHSA-qx49-fqc8-xw99",
+            "GHSA-rwrf-2pqf-9j8j",
+            "GHSA-w4fh-qvv9-3v23"
+          ]
+        },
+        {
+          "version": "2.2.0",
+          "ids": []
+        },
+        {
+          "version": "2.3.0",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "1.30.0",
+      "candidate_even_if_constraint_changes": "1.30.0"
+    },
+    {
+      "package": "multidict",
+      "old": "6.7.1",
+      "status": "RETRIEVED",
+      "available_newer": 7,
+      "sha256": "fad8dadde79e8d44f36d477c15be6ab06e6897b4df9385a794bab56feec3232a",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "6.8.0",
+          "ids": [
+            "GHSA-54p9-h82j-f925",
+            "PYSEC-2026-4244"
+          ]
+        },
+        {
+          "version": "6.9.0",
+          "ids": [
+            "GHSA-54p9-h82j-f925",
+            "PYSEC-2026-4244"
+          ]
+        },
+        {
+          "version": "6.9.1",
+          "ids": []
+        },
+        {
+          "version": "7.0.0",
+          "ids": []
+        },
+        {
+          "version": "7.1.0",
+          "ids": []
+        },
+        {
+          "version": "7.2.0",
+          "ids": []
+        },
+        {
+          "version": "7.2.1",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "6.9.1",
+      "candidate_even_if_constraint_changes": "6.9.1"
+    },
+    {
+      "package": "pydantic-settings",
+      "old": "2.13.1",
+      "status": "RETRIEVED",
+      "available_newer": 8,
+      "sha256": "bef8e952bc5673313614d17638e57dad03011c59b135d3b27e14fe38bf58cf9d",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "2.14.0",
+          "ids": [
+            "GHSA-4xgf-cpjx-pc3j"
+          ]
+        },
+        {
+          "version": "2.14.1",
+          "ids": [
+            "GHSA-4xgf-cpjx-pc3j"
+          ]
+        },
+        {
+          "version": "2.14.2",
+          "ids": []
+        },
+        {
+          "version": "2.15.0",
+          "ids": []
+        },
+        {
+          "version": "2.16.0",
+          "ids": []
+        },
+        {
+          "version": "2.16.1",
+          "ids": []
+        },
+        {
+          "version": "2.16.2",
+          "ids": []
+        },
+        {
+          "version": "2.16.3",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "2.14.2",
+      "candidate_even_if_constraint_changes": "2.14.2"
+    },
+    {
+      "package": "pyjwt",
+      "old": "2.12.1",
+      "status": "RETRIEVED",
+      "available_newer": 4,
+      "sha256": "f27b70fef1d687acbb556d995f87431a32e6c231b711d4325b7877314a7f3227",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "2.13.0",
+          "ids": [
+            "GHSA-2gx3-rcp4-g85q",
+            "GHSA-42vr-xj54-vc7v",
+            "GHSA-8wjv-2p76-3863",
+            "GHSA-9j54-fg26-wv3r",
+            "GHSA-9v7f-9g4p-ffgj",
+            "GHSA-ffc3-869f-jxw9",
+            "GHSA-gvp8-978c-rx2q",
+            "GHSA-hxm8-2xgr-2p9m",
+            "GHSA-jwrc-g2q2-pq5p",
+            "GHSA-p4g4-x82p-q773",
+            "GHSA-pxh4-856f-4h89",
+            "GHSA-r6x4-923q-g947",
+            "GHSA-w2cx-738m-mc7w",
+            "GHSA-w6j9-cwv2-h6wq",
+            "GHSA-x33g-cr3x-6449",
+            "PYSEC-2026-4140",
+            "PYSEC-2026-4141",
+            "PYSEC-2026-4142",
+            "PYSEC-2026-4143",
+            "PYSEC-2026-4144",
+            "PYSEC-2026-4145",
+            "PYSEC-2026-4146",
+            "PYSEC-2026-4147",
+            "PYSEC-2026-4148",
+            "PYSEC-2026-4149",
+            "PYSEC-2026-4150",
+            "PYSEC-2026-4151",
+            "PYSEC-2026-4152",
+            "PYSEC-2026-4183"
+          ]
+        },
+        {
+          "version": "2.14.0",
+          "ids": [
+            "GHSA-42vr-xj54-vc7v",
+            "GHSA-x33g-cr3x-6449",
+            "PYSEC-2026-4141",
+            "PYSEC-2026-4183"
+          ]
+        },
+        {
+          "version": "2.15.0",
+          "ids": []
+        },
+        {
+          "version": "2.15.1",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "2.15.0",
+      "candidate_even_if_constraint_changes": "2.15.0"
+    },
+    {
+      "package": "pytest",
+      "old": "8.4.2",
+      "status": "RETRIEVED",
+      "available_newer": 7,
+      "sha256": "57f548cb785c5d41f5292b34e956c60c7a44cfa06ab1fd17e6969b6208a3cb60",
+      "direct_constraint": "^8.0",
+      "queried": [
+        {
+          "version": "9.0.0",
+          "ids": [
+            "GHSA-6w46-j5rx-g56g",
+            "PYSEC-2026-1845"
+          ]
+        },
+        {
+          "version": "9.0.1",
+          "ids": [
+            "GHSA-6w46-j5rx-g56g",
+            "PYSEC-2026-1845"
+          ]
+        },
+        {
+          "version": "9.0.2",
+          "ids": [
+            "GHSA-6w46-j5rx-g56g",
+            "PYSEC-2026-1845"
+          ]
+        },
+        {
+          "version": "9.0.3",
+          "ids": []
+        },
+        {
+          "version": "9.1.0",
+          "ids": []
+        },
+        {
+          "version": "9.1.1",
+          "ids": []
+        },
+        {
+          "version": "9.2.0",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": null,
+      "candidate_even_if_constraint_changes": "9.0.3"
+    },
+    {
+      "package": "python-multipart",
+      "old": "0.0.24",
+      "status": "RETRIEVED",
+      "available_newer": 10,
+      "sha256": "af7bde200fa18d37fd16a989abfcb9e29f51e079e38677146410a0753d6a511e",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "0.0.25",
+          "ids": [
+            "GHSA-5rvq-cxj2-64vf",
+            "GHSA-6jv3-5f52-599m",
+            "GHSA-mj87-hwqh-73pj",
+            "GHSA-pp6c-gr5w-3c5g",
+            "GHSA-v9pg-7xvm-68hf",
+            "GHSA-vffw-93wf-4j4q",
+            "PYSEC-2026-3036",
+            "PYSEC-2026-3037",
+            "PYSEC-2026-3038",
+            "PYSEC-2026-3039",
+            "PYSEC-2026-3040",
+            "PYSEC-2026-3041"
+          ]
+        },
+        {
+          "version": "0.0.26",
+          "ids": [
+            "GHSA-5rvq-cxj2-64vf",
+            "GHSA-6jv3-5f52-599m",
+            "GHSA-pp6c-gr5w-3c5g",
+            "GHSA-v9pg-7xvm-68hf",
+            "GHSA-vffw-93wf-4j4q",
+            "PYSEC-2026-3036",
+            "PYSEC-2026-3037",
+            "PYSEC-2026-3039",
+            "PYSEC-2026-3040",
+            "PYSEC-2026-3041"
+          ]
+        },
+        {
+          "version": "0.0.27",
+          "ids": [
+            "GHSA-5rvq-cxj2-64vf",
+            "GHSA-6jv3-5f52-599m",
+            "GHSA-v9pg-7xvm-68hf",
+            "GHSA-vffw-93wf-4j4q",
+            "PYSEC-2026-3036",
+            "PYSEC-2026-3037",
+            "PYSEC-2026-3040",
+            "PYSEC-2026-3041"
+          ]
+        },
+        {
+          "version": "0.0.28",
+          "ids": [
+            "GHSA-5rvq-cxj2-64vf",
+            "GHSA-6jv3-5f52-599m",
+            "GHSA-v9pg-7xvm-68hf",
+            "GHSA-vffw-93wf-4j4q",
+            "PYSEC-2026-3036",
+            "PYSEC-2026-3037",
+            "PYSEC-2026-3040",
+            "PYSEC-2026-3041"
+          ]
+        },
+        {
+          "version": "0.0.29",
+          "ids": [
+            "GHSA-5rvq-cxj2-64vf",
+            "GHSA-6jv3-5f52-599m",
+            "GHSA-v9pg-7xvm-68hf",
+            "GHSA-vffw-93wf-4j4q",
+            "PYSEC-2026-3036",
+            "PYSEC-2026-3037",
+            "PYSEC-2026-3040",
+            "PYSEC-2026-3041"
+          ]
+        },
+        {
+          "version": "0.0.30",
+          "ids": [
+            "GHSA-v9pg-7xvm-68hf",
+            "PYSEC-2026-3040"
+          ]
+        },
+        {
+          "version": "0.0.31",
+          "ids": []
+        },
+        {
+          "version": "0.0.32",
+          "ids": []
+        },
+        {
+          "version": "0.0.33",
+          "ids": []
+        },
+        {
+          "version": "0.0.34",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "0.0.31",
+      "candidate_even_if_constraint_changes": "0.0.31"
+    },
+    {
+      "package": "sentence-transformers",
+      "old": "5.5.0",
+      "status": "RETRIEVED",
+      "available_newer": 9,
+      "sha256": "3ca54e865a75d2fea76ccb697e1ff800da7c44aea4d46ab804f83e9020baca1a",
+      "direct_constraint": "^5.5",
+      "queried": [
+        {
+          "version": "5.5.1",
+          "ids": [
+            "GHSA-jhr6-gm9c-rqjv",
+            "PYSEC-2026-4164"
+          ]
+        },
+        {
+          "version": "5.6.0",
+          "ids": []
+        },
+        {
+          "version": "5.6.1",
+          "ids": []
+        },
+        {
+          "version": "5.7.0",
+          "ids": []
+        },
+        {
+          "version": "6.0.0",
+          "ids": []
+        },
+        {
+          "version": "6.0.1",
+          "ids": []
+        },
+        {
+          "version": "6.1.0",
+          "ids": []
+        },
+        {
+          "version": "6.2.0",
+          "ids": []
+        },
+        {
+          "version": "6.3.0",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "5.6.0",
+      "candidate_even_if_constraint_changes": "5.6.0"
+    },
+    {
+      "package": "setuptools",
+      "old": "81.0.0",
+      "status": "RETRIEVED",
+      "available_newer": 7,
+      "sha256": "1b84d1a1e6d5469d9ac64f06e612b57d2d049b73df26f46e29771eaf34ed7006",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "82.0.0",
+          "ids": [
+            "GHSA-h35f-9h28-mq5c",
+            "GHSA-xmj3-9gf7-h52w",
+            "PYSEC-2026-3447"
+          ]
+        },
+        {
+          "version": "82.0.1",
+          "ids": [
+            "GHSA-h35f-9h28-mq5c",
+            "GHSA-xmj3-9gf7-h52w",
+            "PYSEC-2026-3447"
+          ]
+        },
+        {
+          "version": "83.0.0",
+          "ids": [
+            "GHSA-xmj3-9gf7-h52w"
+          ]
+        },
+        {
+          "version": "84.0.0",
+          "ids": [
+            "GHSA-xmj3-9gf7-h52w"
+          ]
+        },
+        {
+          "version": "84.1.0",
+          "ids": []
+        },
+        {
+          "version": "84.2.0",
+          "ids": []
+        },
+        {
+          "version": "84.2.1",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "84.1.0",
+      "candidate_even_if_constraint_changes": "84.1.0"
+    },
+    {
+      "package": "starlette",
+      "old": "0.46.2",
+      "status": "RETRIEVED",
+      "available_newer": 29,
+      "sha256": "b8a932130ab9a2412b94771b15dc841b1e1115d628451ecff87de551b78d373f",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "0.47.0",
+          "ids": [
+            "GHSA-2c2j-9gv5-cj73",
+            "GHSA-7f5h-v6xp-fcq8",
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-1941",
+            "PYSEC-2026-1942",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "0.47.1",
+          "ids": [
+            "GHSA-2c2j-9gv5-cj73",
+            "GHSA-7f5h-v6xp-fcq8",
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-1941",
+            "PYSEC-2026-1942",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "0.47.2",
+          "ids": [
+            "GHSA-7f5h-v6xp-fcq8",
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-1942",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "0.47.3",
+          "ids": [
+            "GHSA-7f5h-v6xp-fcq8",
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-1942",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "0.48.0",
+          "ids": [
+            "GHSA-7f5h-v6xp-fcq8",
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-1942",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "0.49.0",
+          "ids": [
+            "GHSA-7f5h-v6xp-fcq8",
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-1942",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "0.49.1",
+          "ids": [
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "0.49.2",
+          "ids": [
+            "GHSA-82w8-qh3p-5jfq",
+            "GHSA-86qp-5c8j-p5mr",
+            "GHSA-jp82-jpqv-5vv3",
+            "GHSA-wqp7-x3pw-xc5r",
+            "GHSA-x746-7m8f-x49c",
+            "PYSEC-2026-161",
+            "PYSEC-2026-2280",
+            "PYSEC-2026-2281",
+            "PYSEC-2026-248",
+            "PYSEC-2026-249"
+          ]
+        },
+        {
+          "version": "1.7.0",
+          "ids": []
+        },
+        {
+          "version": "1.8.0",
+          "ids": []
+        },
+        {
+          "version": "1.9.0",
+          "ids": []
+        },
+        {
+          "version": "1.10.0",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "1.7.0",
+      "candidate_even_if_constraint_changes": "1.7.0"
+    },
+    {
+      "package": "torch",
+      "old": "2.11.0",
+      "status": "RETRIEVED",
+      "available_newer": 6,
+      "sha256": "d701ff3e0226814ef0fcdf5a4e8f8cb6167aead26ae304a90631bb5bad9b3289",
+      "direct_constraint": "^2.11.0",
+      "queried": [
+        {
+          "version": "2.12.0",
+          "ids": [
+            "GHSA-rrmf-rvhw-rf47"
+          ]
+        },
+        {
+          "version": "2.12.1",
+          "ids": [
+            "GHSA-rrmf-rvhw-rf47"
+          ]
+        },
+        {
+          "version": "2.13.0",
+          "ids": []
+        },
+        {
+          "version": "2.14.0",
+          "ids": []
+        },
+        {
+          "version": "2.14.1",
+          "ids": []
+        },
+        {
+          "version": "2.15.0",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "2.13.0",
+      "candidate_even_if_constraint_changes": "2.13.0"
+    },
+    {
+      "package": "transformers",
+      "old": "5.8.1",
+      "status": "RETRIEVED",
+      "available_newer": 29,
+      "sha256": "5de5c58b055ec2ad3a04bd62ad6bc0d094e9e89fa9c6fc106cef3c328a28fc33",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "5.9.0",
+          "ids": [
+            "GHSA-xrqw-3rrv-vx5w",
+            "PYSEC-2026-3929"
+          ]
+        },
+        {
+          "version": "5.10.1",
+          "ids": []
+        },
+        {
+          "version": "5.10.2",
+          "ids": []
+        },
+        {
+          "version": "5.10.4",
+          "ids": []
+        },
+        {
+          "version": "5.11.0",
+          "ids": []
+        },
+        {
+          "version": "5.12.0",
+          "ids": []
+        },
+        {
+          "version": "5.12.1",
+          "ids": []
+        },
+        {
+          "version": "5.13.0",
+          "ids": []
+        },
+        {
+          "version": "5.22.2",
+          "ids": []
+        },
+        {
+          "version": "5.23.0",
+          "ids": []
+        },
+        {
+          "version": "5.24.0",
+          "ids": []
+        },
+        {
+          "version": "5.24.1",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "5.10.1",
+      "candidate_even_if_constraint_changes": "5.10.1"
+    },
+    {
+      "package": "urllib3",
+      "old": "2.6.3",
+      "status": "RETRIEVED",
+      "available_newer": 2,
+      "sha256": "fe033abdf4e116777f2062304b5442660092498d27f55f0ff6968f86d064bb5c",
+      "direct_constraint": null,
+      "queried": [
+        {
+          "version": "2.7.0",
+          "ids": [
+            "GHSA-8988-9cw3-xx77",
+            "GHSA-gh4c-6fx4-qh6g",
+            "GHSA-vxq7-64xx-v4gw",
+            "PYSEC-2026-4175",
+            "PYSEC-2026-4176",
+            "PYSEC-2026-4177"
+          ]
+        },
+        {
+          "version": "2.8.0",
+          "ids": []
+        }
+      ],
+      "candidate_within_original_direct_constraint": "2.8.0",
+      "candidate_even_if_constraint_changes": "2.8.0"
+    }
+  ],
+  "queries": 208,
+  "batches": [
+    {
+      "count": 80,
+      "status": "UNAVAILABLE",
+      "error": "JSONDecodeError"
+    },
+    {
+      "count": 80,
+      "status": "COMPLETED",
+      "sha256": "9e08695bc47b86595b1446f7ab6160b1f92642310af1a85c7d5cdab3b2b96865"
+    },
+    {
+      "count": 48,
+      "status": "COMPLETED",
+      "sha256": "b3863bed6c039b2bd0729dae34539c9fcb1bf62acf79b87b057ef8a6c757793d"
+    }
+  ],
+  "limitations": "Nearest eight and latest four compatible-Python non-yanked stable releases only; OSV no-match is not proof of safety. No resolution, wheel compatibility, direct constraint amendment or reachability acceptance. Torch candidates require CPU index validation separately."
+}

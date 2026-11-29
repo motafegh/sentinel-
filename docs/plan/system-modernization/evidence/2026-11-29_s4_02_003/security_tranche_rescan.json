@@ -1,0 +1,342 @@
+{
+  "queried": 173,
+  "completed": 173,
+  "matches": [
+    {
+      "package": "aiohttp",
+      "version": "3.13.5",
+      "ids": [
+        "GHSA-24c4-3p7v-29cm",
+        "GHSA-28qf-cpwq-vmc2",
+        "GHSA-2fqr-mr3j-6wp8",
+        "GHSA-2g87-pp6c-29x5",
+        "GHSA-3rp8-rxj8-mvjw",
+        "GHSA-494j-54xm-rwp3",
+        "GHSA-4fvr-rgm6-gqmc",
+        "GHSA-4m7w-qmgq-4wj5",
+        "GHSA-5pv8-vvhc-h7jv",
+        "GHSA-5rmc-48h2-hvcm",
+        "GHSA-5wr8-gcqf-gqf3",
+        "GHSA-63hw-fmq6-xxg2",
+        "GHSA-6cjc-53gc-5rqm",
+        "GHSA-9x8q-7h8h-wcw9",
+        "GHSA-9xw5-w5jj-pvcg",
+        "GHSA-cq5v-8q36-5273",
+        "GHSA-f9xw-jh8m-3mwq",
+        "GHSA-g3cq-j2xw-wf74",
+        "GHSA-gx76-c99x-2c96",
+        "GHSA-h4cc-hm5h-fmm9",
+        "GHSA-hg6j-4rv6-33pg",
+        "GHSA-hpj7-wq8m-9hgp",
+        "GHSA-jg22-mg44-37j8",
+        "GHSA-jm3w-gw2p-xjfj",
+        "GHSA-m6qw-4cw2-hm4m",
+        "GHSA-mfx4-hv73-q22v",
+        "GHSA-mq44-7p77-q5h7",
+        "GHSA-pqxq-w44r-73xw",
+        "GHSA-pw86-h8fm-j323",
+        "GHSA-xcgm-r5h9-7989",
+        "GHSA-xgw8-8ccx-rmqh",
+        "PYSEC-2026-2104",
+        "PYSEC-2026-2105",
+        "PYSEC-2026-2106",
+        "PYSEC-2026-2107",
+        "PYSEC-2026-2108",
+        "PYSEC-2026-2109",
+        "PYSEC-2026-2110",
+        "PYSEC-2026-2111",
+        "PYSEC-2026-2112",
+        "PYSEC-2026-2113",
+        "PYSEC-2026-237",
+        "PYSEC-2026-3545",
+        "PYSEC-2026-3546",
+        "PYSEC-2026-3547",
+        "PYSEC-2026-4365",
+        "PYSEC-2026-4366",
+        "PYSEC-2026-4367",
+        "PYSEC-2026-4368",
+        "PYSEC-2026-4369",
+        "PYSEC-2026-4370",
+        "PYSEC-2026-4371",
+        "PYSEC-2026-4389",
+        "PYSEC-2026-4391",
+        "PYSEC-2026-4392",
+        "PYSEC-2026-4393",
+        "PYSEC-2026-4394",
+        "PYSEC-2026-4395",
+        "PYSEC-2026-4397",
+        "PYSEC-2026-4398",
+        "PYSEC-2026-4399",
+        "PYSEC-2026-4400"
+      ]
+    },
+    {
+      "package": "anyio",
+      "version": "4.13.0",
+      "ids": [
+        "GHSA-5p39-cfhj-2xmp",
+        "GHSA-82r6-8w77-94w6",
+        "PYSEC-2026-4024",
+        "PYSEC-2026-4025"
+      ]
+    },
+    {
+      "package": "certifi",
+      "version": "2026.2.25",
+      "ids": [
+        "GHSA-6q48-6c7w-9gw2",
+        "PYSEC-2026-4320"
+      ]
+    },
+    {
+      "package": "cryptography",
+      "version": "46.0.6",
+      "ids": [
+        "GHSA-537c-gmf6-5ccf",
+        "GHSA-g6cj-pr64-35w5",
+        "GHSA-jwv3-5hgf-82ww",
+        "GHSA-m2h6-j472-rp4c",
+        "GHSA-p423-j2cm-9vmq",
+        "PYSEC-2026-3552",
+        "PYSEC-2026-3553",
+        "PYSEC-2026-3554",
+        "PYSEC-2026-36"
+      ]
+    },
+    {
+      "package": "dagster",
+      "version": "1.12.22",
+      "ids": [
+        "GHSA-mjw2-v2hm-wj34",
+        "PYSEC-2026-2432"
+      ]
+    },
+    {
+      "package": "filelock",
+      "version": "3.25.2",
+      "ids": [
+        "GHSA-567q-5qvw-pf92",
+        "GHSA-69hj-f68j-2879",
+        "GHSA-8mx5-7m5m-r77g",
+        "GHSA-9vhv-jxww-xfm5",
+        "GHSA-cwqr-hh33-gh44",
+        "GHSA-fq56-3cx3-fjxp",
+        "GHSA-j8f7-rjxc-mr56",
+        "GHSA-rfpc-qcw5-3pc4",
+        "GHSA-v4x8-3wr5-3wq8"
+      ]
+    },
+    {
+      "package": "fsspec",
+      "version": "2026.3.0",
+      "ids": [
+        "GHSA-27vj-qcqg-25rc",
+        "PYSEC-2026-4217"
+      ]
+    },
+    {
+      "package": "graphql-core",
+      "version": "3.2.8",
+      "ids": [
+        "GHSA-r77w-qph3-7vf8",
+        "GHSA-vj8h-fx38-h3vc"
+      ]
+    },
+    {
+      "package": "idna",
+      "version": "3.11",
+      "ids": [
+        "GHSA-65pc-fj4g-8rjx",
+        "PYSEC-2026-215"
+      ]
+    },
+    {
+      "package": "langchain",
+      "version": "1.3.1",
+      "ids": [
+        "GHSA-gr75-jv2w-4656",
+        "PYSEC-2026-2192"
+      ]
+    },
+    {
+      "package": "langchain-openai",
+      "version": "0.3.34",
+      "ids": [
+        "GHSA-r7w7-9xr2-qq2r",
+        "PYSEC-2026-76"
+      ]
+    },
+    {
+      "package": "langchain-text-splitters",
+      "version": "0.3.11",
+      "ids": [
+        "GHSA-fv5p-p927-qmxr",
+        "PYSEC-2026-77"
+      ]
+    },
+    {
+      "package": "langgraph-sdk",
+      "version": "0.3.14",
+      "ids": [
+        "GHSA-fvww-7h3r-vfhp",
+        "GHSA-w39p-vh2g-g8g5",
+        "PYSEC-2026-2575",
+        "PYSEC-2026-4240"
+      ]
+    },
+    {
+      "package": "langsmith",
+      "version": "0.7.26",
+      "ids": [
+        "GHSA-3644-q5cj-c5c7",
+        "GHSA-f4xh-w4cj-qxq8",
+        "GHSA-rr7j-v2q5-chgv",
+        "PYSEC-2026-2582",
+        "PYSEC-2026-2583"
+      ]
+    },
+    {
+      "package": "mako",
+      "version": "1.3.10",
+      "ids": [
+        "GHSA-2h4p-vjrc-8xpq",
+        "GHSA-5639-2j2p-m4mx",
+        "GHSA-v92g-xgxw-vvmm",
+        "PYSEC-2026-2617",
+        "PYSEC-2026-4243",
+        "PYSEC-2026-88"
+      ]
+    },
+    {
+      "package": "multidict",
+      "version": "6.7.1",
+      "ids": [
+        "GHSA-54p9-h82j-f925",
+        "PYSEC-2026-4244"
+      ]
+    },
+    {
+      "package": "pydantic-settings",
+      "version": "2.13.1",
+      "ids": [
+        "GHSA-4xgf-cpjx-pc3j"
+      ]
+    },
+    {
+      "package": "pytest",
+      "version": "8.4.2",
+      "ids": [
+        "GHSA-6w46-j5rx-g56g",
+        "PYSEC-2026-1845"
+      ]
+    },
+    {
+      "package": "sentence-transformers",
+      "version": "5.5.0",
+      "ids": [
+        "GHSA-jhr6-gm9c-rqjv",
+        "PYSEC-2026-4164"
+      ]
+    },
+    {
+      "package": "setuptools",
+      "version": "81.0.0",
+      "ids": [
+        "GHSA-h35f-9h28-mq5c",
+        "GHSA-xmj3-9gf7-h52w",
+        "PYSEC-2026-3447"
+      ]
+    },
+    {
+      "package": "starlette",
+      "version": "0.46.2",
+      "ids": [
+        "GHSA-2c2j-9gv5-cj73",
+        "GHSA-7f5h-v6xp-fcq8",
+        "GHSA-82w8-qh3p-5jfq",
+        "GHSA-86qp-5c8j-p5mr",
+        "GHSA-jp82-jpqv-5vv3",
+        "GHSA-wqp7-x3pw-xc5r",
+        "GHSA-x746-7m8f-x49c",
+        "PYSEC-2026-161",
+        "PYSEC-2026-1941",
+        "PYSEC-2026-1942",
+        "PYSEC-2026-2280",
+        "PYSEC-2026-2281",
+        "PYSEC-2026-248",
+        "PYSEC-2026-249"
+      ]
+    },
+    {
+      "package": "torch",
+      "version": "2.11.0",
+      "ids": [
+        "GHSA-rrmf-rvhw-rf47"
+      ]
+    },
+    {
+      "package": "transformers",
+      "version": "5.8.1",
+      "ids": [
+        "GHSA-x9r9-c232-4q39",
+        "GHSA-xrqw-3rrv-vx5w",
+        "PYSEC-2026-3929",
+        "PYSEC-2026-4174"
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "41e780f4248446a1ac1b01d9aeca4323e954a495e8b23ff68dbd834298943613"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "65cb2408766f2c85be6bb6b39cf9f12b1ccd9c06fe947b9b4ba2cd13d32e3434"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "2d8d7c6605015619bc2f15da3be3a9cc44619f80eea0bb44903e3a837a4539f4"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "4117df2d748d6fcc526dd616652384f39d29493d2f5eb7ab560e14c4913ccd3e"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "c64f8de050ea7863c879978c508b468a322b290a9ca7c99927c76019b11ef821"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "d3a3594e4d5913fb5f793ce50aa6b8a9eaa954d6982f8abd1aa159be847f0f15"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "374892d881cbf4a15f52bc8564fdc3d7b433ec5d7098448909f5548864d1b47f"
+    },
+    {
+      "count": 20,
+      "status": "COMPLETED",
+      "sha256": "d1d78299491429047f0d6d9211eba1200a6dea7eb2e182b7fe8704e1a4f1a41c"
+    },
+    {
+      "count": 13,
+      "status": "COMPLETED",
+      "sha256": "461d5eb572d4184ee4f477bdab287ce066b0af5ce944da26eae6334a4919e5bb"
+    }
+  ],
+  "status": "COMPLETE",
+  "old_affected_packages": 29,
+  "observed_matched_packages": 23,
+  "old_id_associations": 212,
+  "observed_id_associations": 144,
+  "torch_query_scope": "upstream base version (conservative)",
+  "production_accepted": false
+}

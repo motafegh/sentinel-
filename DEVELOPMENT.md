@@ -143,6 +143,8 @@ poetry install
 poetry run pytest -q
 ```
 
+A separate **offline research/test setup** is available through the frozen CPU and six-package security-tranche uv candidates in [S4-02-003](docs/plan/system-modernization/evidence/2026-11-29_s4_02_003/WORKING_RECORD.md). Both installed in isolated local environments and passed the 377-test bounded regression suite. They are not the active AGENTS manifest or production runtime: known dependency advisories and compatibility/coverage work remain open. Do not substitute them for a network-exposed service or a live audit environment.
+
 The AGENTS pytest configuration intentionally belongs to `agents/pyproject.toml`; do not rely on the repository-root pytest configuration for this module.
 
 Starting the full runtime additionally requires the relevant external services/artifacts. The gateway remains off-chain and the live audit MCP on port 8012 remains read-only.

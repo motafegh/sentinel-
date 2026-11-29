@@ -74,3 +74,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## S4-02-002 AGENTS candidate and regression follow-up
 
 [Evidence](evidence/2026-11-28_s4_02_002/WORKING_RECORD.md). F-0002 remains open: uv candidate resolves but 98 transitive common-version changes prevent equivalence claim; no clean install. Three stale legacy graph assertions exposed by expanded regression, reconciled against existing report policy with raw fusion assertions preserved (215/215 after). No runtime logic changes. Candidate integrity CI is not runtime CI.
+
+## S4-02-003 reproducibility and advisory follow-up
+
+[Evidence](evidence/2026-11-29_s4_02_003/WORKING_RECORD.md). F-0002: exact host parity lock and clean CPU research install plus 377 isolated tests established; six-package security tranche independently installed and regression passes, active stale Poetry lock retained pending supported-runtime acceptance. OSV baseline 29 matched packages/212 associations, tranche 23/144 (not unique vulnerabilities), incomplete detail/reachability analysis. Security exposure remains open under S4-02/S4-07; no production acceptance.

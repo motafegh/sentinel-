@@ -1,0 +1,20 @@
+{
+  "bootstrap": "PASS",
+  "uv": "0.9.26",
+  "parity_resolution_exit": 0,
+  "cpu_resolution_exit": 0,
+  "parity_resolution_reported_seconds": 8.76,
+  "cpu_resolution_reported_seconds": 9.17,
+  "cpu_install_exit": 0,
+  "cpu_install_process_seconds": 78.39,
+  "cpu_install_log_sha256": "3069a6d5e2f0dea6694074cb3607953cbe68a1d015f770dcdb2e858211edef4c",
+  "parity_lock_sha256": "99e3f90f1c09df615647e39d87fd70ec303b0f57aa240c7d27d8715783fba0b5",
+  "cpu_lock_sha256": "c38832c77665e47d8886618aa4ae00b6fd94f9ff8507ae4dd2891bac8badb80f",
+  "cpu_actual_install_count": 173,
+  "source_builds_allowed": false,
+  "fresh_virtual_environment": true,
+  "local_only_path": "data_module/data/s4-agents-environment-v1/cpu/.venv",
+  "prior_environment_approx_gib": 5.8,
+  "cpu_environment_approx_gib": 1.4,
+  "security_acceptance": false
+}

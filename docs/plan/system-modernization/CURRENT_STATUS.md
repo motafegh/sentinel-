@@ -113,6 +113,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-28_s4_02_002/WORKING_RECORD.md). 27 verified direct pins, 192-package marker/extra-aware installed closure (377 edges, no metadata conflicts). Same input: Poetry 65s timeout; uv 0.9.26 resolved 204 entries, fresh-cache offline lock check/dry-run pass. Host plan 197 packages, 98 common version changes, six added/one absent; research candidate only, no clean install or migration. Current-runtime regression 212 pass/3 stale assertions; test-only reconciliation preserves raw fusion and checks adequacy projection, 215 pass. Candidate lock-only CI added. Active environments/locks unchanged. Next: parity-constrained candidate, package provenance/advisories, isolated CPU install and runtime acceptance.
 
+## Completed slice: S4-02-003 host-parity and isolated CPU candidates
+
+[Evidence](evidence/2026-11-29_s4_02_003/WORKING_RECORD.md). Host parity lock selects exact 192 observed versions; CPU lock selects 173 packages with only Torch CPU variant and 19 GPU packages absent. Fresh CPU installation, exact population, dependency check and 377 isolated tests pass. Security tranche six upgrades resolves after checkpoint constraint repair; independently installed 173 packages, 377 tests pass. OSV original 29 matched packages/212 associations, follow-up 23/144; all six updated versions no matches in follow-up, remaining risk and incomplete advisory details block promotion. Dedicated CPU research CI added; no active lock/environment replacement. Next: targeted advisory/compatibility remediation, runtime acceptance and DATA/ML environment work. G02 open.
+
 ## Next bounded slices
 
 L3B0C and L1C isolated local independent reviews pending; S4-02 dependency/CI baseline is independently actionable; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.

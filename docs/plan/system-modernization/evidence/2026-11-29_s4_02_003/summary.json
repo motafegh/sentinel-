@@ -1,0 +1,49 @@
+{
+  "baseline": "9954a33cd95b07d3537dbfcd84f9cbd4dfb0a524",
+  "original_manifest_lock_hashes_unchanged": true,
+  "parity_packages": 192,
+  "cpu_packages": 173,
+  "cpu_clean_install": true,
+  "cpu_exact_population": true,
+  "cpu_regression": 377,
+  "security_tranche_clean_install": true,
+  "security_tranche_exact_population": true,
+  "security_tranche_regression": 377,
+  "security_tranche_lock_sha256": "3052db36730f8f9dbefb027b237fdf5155ffbda61aff9d6a7c03a36b95091d8a",
+  "security_tranche_install_log_sha256": "6cd815b60395d9cccdc690947e6e4411ab7325fffdb083c406f162b40065103a",
+  "security_tranche_install_exit": 0,
+  "security_tranche_changes": {
+    "langgraph-checkpoint": {
+      "new": "4.3.0",
+      "old": "4.1.0"
+    },
+    "langgraph-checkpoint-sqlite": {
+      "new": "3.1.2",
+      "old": "3.1.0"
+    },
+    "mcp": {
+      "new": "1.30.0",
+      "old": "1.27.0"
+    },
+    "pyjwt": {
+      "new": "2.15.0",
+      "old": "2.12.1"
+    },
+    "python-multipart": {
+      "new": "0.0.31",
+      "old": "0.0.24"
+    },
+    "urllib3": {
+      "new": "2.8.0",
+      "old": "2.6.3"
+    }
+  },
+  "advisory_original_packages": 29,
+  "advisory_original_associations": 212,
+  "advisory_followup_packages": 23,
+  "advisory_followup_associations": 144,
+  "updated_packages_no_matches_in_followup": 6,
+  "security_acceptance": false,
+  "active_lock_promoted": false,
+  "training_authorized": false
+}
