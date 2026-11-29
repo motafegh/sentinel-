@@ -1,0 +1,748 @@
+{
+  "rows": [
+    {
+      "package": "cryptography",
+      "version": "46.0.6",
+      "id_associations": 9,
+      "group": "crypto-and-io",
+      "active_base_reverse_requirements": [],
+      "observed_no_match_alternatives": [
+        {
+          "version": "50.0.0",
+          "blocking_installed_parents": []
+        }
+      ]
+    },
+    {
+      "package": "dagster",
+      "version": "1.12.22",
+      "id_associations": 2,
+      "group": "scheduler",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "dagster-webserver",
+          "version": "1.12.22",
+          "requirement": "dagster==1.12.22"
+        },
+        {
+          "parent": "dagster-graphql",
+          "version": "1.12.22",
+          "requirement": "dagster==1.12.22"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "1.13.1",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.2",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.3",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.4",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.5",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.6",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.7",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.28",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.29",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.30",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        },
+        {
+          "version": "1.13.31",
+          "blocking_installed_parents": [
+            {
+              "parent": "dagster-webserver",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            },
+            {
+              "parent": "dagster-graphql",
+              "version": "1.12.22",
+              "requirement": "dagster==1.12.22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "filelock",
+      "version": "3.25.2",
+      "id_associations": 9,
+      "group": "crypto-and-io",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "huggingface-hub",
+          "version": "1.15.0",
+          "requirement": "filelock>=3.10.0"
+        },
+        {
+          "parent": "dagster",
+          "version": "1.12.22",
+          "requirement": "filelock"
+        },
+        {
+          "parent": "torch",
+          "version": "2.11.0+cpu",
+          "requirement": "filelock"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "4.2.12",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "4.3.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "4.3.1",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "4.3.2",
+          "blocking_installed_parents": []
+        }
+      ]
+    },
+    {
+      "package": "idna",
+      "version": "3.11",
+      "id_associations": 2,
+      "group": "crypto-and-io",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "httpx",
+          "version": "0.27.2",
+          "requirement": "idna"
+        },
+        {
+          "parent": "yarl",
+          "version": "1.25.1",
+          "requirement": "idna>=2.0"
+        },
+        {
+          "parent": "requests",
+          "version": "2.33.1",
+          "requirement": "idna<4,>=2.5"
+        },
+        {
+          "parent": "anyio",
+          "version": "4.14.2",
+          "requirement": "idna>=2.8"
+        }
+      ],
+      "observed_no_match_alternatives": []
+    },
+    {
+      "package": "langchain",
+      "version": "1.3.1",
+      "id_associations": 2,
+      "group": "llm-orchestration",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "langchain-community",
+          "version": "0.3.31",
+          "requirement": "langchain<2.0.0,>=0.3.27"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "1.3.9",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.3.10",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.4.10",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.5.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.5.1",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.5.2",
+          "blocking_installed_parents": []
+        }
+      ]
+    },
+    {
+      "package": "langchain-openai",
+      "version": "0.3.34",
+      "id_associations": 2,
+      "group": "llm-orchestration",
+      "active_base_reverse_requirements": [],
+      "observed_no_match_alternatives": [
+        {
+          "version": "1.8.2",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.8.3",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.8.4",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.8.5",
+          "blocking_installed_parents": []
+        }
+      ]
+    },
+    {
+      "package": "langchain-text-splitters",
+      "version": "0.3.11",
+      "id_associations": 2,
+      "group": "llm-orchestration",
+      "active_base_reverse_requirements": [],
+      "observed_no_match_alternatives": [
+        {
+          "version": "1.1.2",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.1.3",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "1.2.0",
+          "blocking_installed_parents": []
+        }
+      ]
+    },
+    {
+      "package": "langgraph-sdk",
+      "version": "0.3.14",
+      "id_associations": 4,
+      "group": "llm-orchestration",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "langgraph",
+          "version": "1.2.0",
+          "requirement": "langgraph-sdk<0.4.0,>=0.3.0"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "0.4.6",
+          "blocking_installed_parents": [
+            {
+              "parent": "langgraph",
+              "version": "1.2.0",
+              "requirement": "langgraph-sdk<0.4.0,>=0.3.0"
+            }
+          ]
+        },
+        {
+          "version": "0.4.11",
+          "blocking_installed_parents": [
+            {
+              "parent": "langgraph",
+              "version": "1.2.0",
+              "requirement": "langgraph-sdk<0.4.0,>=0.3.0"
+            }
+          ]
+        },
+        {
+          "version": "0.4.12",
+          "blocking_installed_parents": [
+            {
+              "parent": "langgraph",
+              "version": "1.2.0",
+              "requirement": "langgraph-sdk<0.4.0,>=0.3.0"
+            }
+          ]
+        },
+        {
+          "version": "0.4.13",
+          "blocking_installed_parents": [
+            {
+              "parent": "langgraph",
+              "version": "1.2.0",
+              "requirement": "langgraph-sdk<0.4.0,>=0.3.0"
+            }
+          ]
+        },
+        {
+          "version": "0.4.14",
+          "blocking_installed_parents": [
+            {
+              "parent": "langgraph",
+              "version": "1.2.0",
+              "requirement": "langgraph-sdk<0.4.0,>=0.3.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "langsmith",
+      "version": "0.7.26",
+      "id_associations": 5,
+      "group": "llm-orchestration",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "langchain-community",
+          "version": "0.3.31",
+          "requirement": "langsmith<1.0.0,>=0.1.125"
+        },
+        {
+          "parent": "langchain-core",
+          "version": "1.4.0",
+          "requirement": "langsmith<1.0.0,>=0.3.45"
+        }
+      ],
+      "observed_no_match_alternatives": []
+    },
+    {
+      "package": "pytest",
+      "version": "8.4.2",
+      "id_associations": 2,
+      "group": "test-tooling",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "pytest-asyncio",
+          "version": "0.23.8",
+          "requirement": "pytest<9,>=7.0.0"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "9.0.3",
+          "blocking_installed_parents": [
+            {
+              "parent": "pytest-asyncio",
+              "version": "0.23.8",
+              "requirement": "pytest<9,>=7.0.0"
+            }
+          ]
+        },
+        {
+          "version": "9.1.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "pytest-asyncio",
+              "version": "0.23.8",
+              "requirement": "pytest<9,>=7.0.0"
+            }
+          ]
+        },
+        {
+          "version": "9.1.1",
+          "blocking_installed_parents": [
+            {
+              "parent": "pytest-asyncio",
+              "version": "0.23.8",
+              "requirement": "pytest<9,>=7.0.0"
+            }
+          ]
+        },
+        {
+          "version": "9.2.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "pytest-asyncio",
+              "version": "0.23.8",
+              "requirement": "pytest<9,>=7.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "sentence-transformers",
+      "version": "5.5.0",
+      "id_associations": 2,
+      "group": "ml-and-build",
+      "active_base_reverse_requirements": [],
+      "observed_no_match_alternatives": [
+        {
+          "version": "5.6.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.6.1",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.7.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "6.0.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "6.0.1",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "6.1.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "6.2.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "6.3.0",
+          "blocking_installed_parents": []
+        }
+      ]
+    },
+    {
+      "package": "setuptools",
+      "version": "81.0.0",
+      "id_associations": 3,
+      "group": "ml-and-build",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "torch",
+          "version": "2.11.0+cpu",
+          "requirement": "setuptools<82"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "84.1.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "torch",
+              "version": "2.11.0+cpu",
+              "requirement": "setuptools<82"
+            }
+          ]
+        },
+        {
+          "version": "84.2.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "torch",
+              "version": "2.11.0+cpu",
+              "requirement": "setuptools<82"
+            }
+          ]
+        },
+        {
+          "version": "84.2.1",
+          "blocking_installed_parents": [
+            {
+              "parent": "torch",
+              "version": "2.11.0+cpu",
+              "requirement": "setuptools<82"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "starlette",
+      "version": "0.46.2",
+      "id_associations": 14,
+      "group": "web-framework",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "mcp",
+          "version": "1.30.0",
+          "requirement": "starlette>=0.27; python_version < \"3.14\""
+        },
+        {
+          "parent": "dagster-webserver",
+          "version": "1.12.22",
+          "requirement": "starlette!=0.36.0"
+        },
+        {
+          "parent": "sse-starlette",
+          "version": "2.1.3",
+          "requirement": "starlette"
+        },
+        {
+          "parent": "fastapi",
+          "version": "0.116.2",
+          "requirement": "starlette<0.49.0,>=0.40.0"
+        },
+        {
+          "parent": "dagster-graphql",
+          "version": "1.12.22",
+          "requirement": "starlette"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "1.7.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "fastapi",
+              "version": "0.116.2",
+              "requirement": "starlette<0.49.0,>=0.40.0"
+            }
+          ]
+        },
+        {
+          "version": "1.8.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "fastapi",
+              "version": "0.116.2",
+              "requirement": "starlette<0.49.0,>=0.40.0"
+            }
+          ]
+        },
+        {
+          "version": "1.9.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "fastapi",
+              "version": "0.116.2",
+              "requirement": "starlette<0.49.0,>=0.40.0"
+            }
+          ]
+        },
+        {
+          "version": "1.10.0",
+          "blocking_installed_parents": [
+            {
+              "parent": "fastapi",
+              "version": "0.116.2",
+              "requirement": "starlette<0.49.0,>=0.40.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "torch",
+      "version": "2.11.0",
+      "id_associations": 1,
+      "group": "ml-and-build",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "sentence-transformers",
+          "version": "5.5.0",
+          "requirement": "torch>=1.11.0"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "2.13.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "2.14.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "2.14.1",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "2.15.0",
+          "blocking_installed_parents": []
+        }
+      ]
+    },
+    {
+      "package": "transformers",
+      "version": "5.8.1",
+      "id_associations": 4,
+      "group": "ml-and-build",
+      "active_base_reverse_requirements": [
+        {
+          "parent": "sentence-transformers",
+          "version": "5.5.0",
+          "requirement": "transformers<6.0.0,>=4.41.0"
+        }
+      ],
+      "observed_no_match_alternatives": [
+        {
+          "version": "5.10.1",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.10.2",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.10.4",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.11.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.12.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.12.1",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.13.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.22.2",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.23.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.24.0",
+          "blocking_installed_parents": []
+        },
+        {
+          "version": "5.24.1",
+          "blocking_installed_parents": []
+        }
+      ]
+    }
+  ],
+  "limitations": "Active base requirements only, not exhaustive extra-aware resolution; no-match is not safety; parent constraint blockers require coupled solve. Direct manifest pins also need explicit review."
+}

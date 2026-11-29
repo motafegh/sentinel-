@@ -117,6 +117,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-29_s4_02_003/WORKING_RECORD.md). Host parity lock selects exact 192 observed versions; CPU lock selects 173 packages with only Torch CPU variant and 19 GPU packages absent. Fresh CPU installation, exact population, dependency check and 377 isolated tests pass. Security tranche six upgrades resolves after checkpoint constraint repair; independently installed 173 packages, 377 tests pass. OSV original 29 matched packages/212 associations, follow-up 23/144; all six updated versions no matches in follow-up, remaining risk and incomplete advisory details block promotion. Dedicated CPU research CI added; no active lock/environment replacement. Next: targeted advisory/compatibility remediation, runtime acceptance and DATA/ML environment work. G02 open.
 
+## Completed slice: S4-02-004 targeted advisory remediation
+
+[Evidence](evidence/2026-11-29_s4_02_004/WORKING_RECORD.md). Previous isolated CPU CI passed remotely. Nine controlled changes (eight advisory candidates plus yarl requirement) resolve/install; exact 173 packages, 377 offline tests pass. Complete OSV query 15 matched packages/63 associations versus prior 23/144 and original 29/212, all nine changed versions no matches. Remaining coupling documented; no active lock promotion. CI now compares CPU baseline with latest v3 research candidate. G02 open; next coupled framework migrations.
+
 ## Next bounded slices
 
 L3B0C and L1C isolated local independent reviews pending; S4-02 dependency/CI baseline is independently actionable; L3B1/B2/B3 targeted rights/source/run follow-ups, L3C Bastet/ScaBench/EVMbench eligible; L1C independent reviews pending. S4-01-003B and S4-02 independently eligible. Audit legacy integration before enabling source connectors. L-G1/G01 open; no training/promotion.

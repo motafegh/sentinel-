@@ -78,3 +78,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## S4-02-003 reproducibility and advisory follow-up
 
 [Evidence](evidence/2026-11-29_s4_02_003/WORKING_RECORD.md). F-0002: exact host parity lock and clean CPU research install plus 377 isolated tests established; six-package security tranche independently installed and regression passes, active stale Poetry lock retained pending supported-runtime acceptance. OSV baseline 29 matched packages/212 associations, tranche 23/144 (not unique vulnerabilities), incomplete detail/reachability analysis. Security exposure remains open under S4-02/S4-07; no production acceptance.
+
+## S4-02-004 targeted advisory follow-up
+
+[Evidence](evidence/2026-11-29_s4_02_004/WORKING_RECORD.md). Nine controlled package changes pass exact population, wheel-only install and 377 offline tests. Full advisory query 15 matched packages/63 associations; remaining coupling (web, LLM, ML/build, scheduler, crypto/I/O, test tooling) explicitly recorded. F-0002 and security acceptance remain open; no active lock changes.

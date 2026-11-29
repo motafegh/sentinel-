@@ -10,12 +10,14 @@ on:
       - 'agents/pyproject.toml'
       - 'ml/src/inference/execution_status.py'
       - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_003/**'
+      - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_004/**'
       - '.github/workflows/agents-cpu-research-regression.yml'
   pull_request:
     paths:
       - 'agents/**'
       - 'ml/src/inference/execution_status.py'
       - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_003/**'
+      - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_004/**'
       - '.github/workflows/agents-cpu-research-regression.yml'
   workflow_dispatch:
 
@@ -41,10 +43,11 @@ jobs:
           set -euo pipefail
           ev=docs/plan/system-modernization/evidence/2026-11-29_s4_02_003
           python "$ev/verify_profiles.py" --uv "$(command -v uv)" --python "$(command -v python)" --output "$RUNNER_TEMP/profiles.json"
-          python "$ev/verify_security_tranche.py" --uv "$(command -v uv)" --python "$(command -v python)" --output "$RUNNER_TEMP/tranche.json"
+          latest=docs/plan/system-modernization/evidence/2026-11-29_s4_02_004
+          python "$latest/verify_candidate.py" --uv "$(command -v uv)" --python "$(command -v python)" --output "$RUNNER_TEMP/tranche.json"
           cp -a "$ev/cpu" "$RUNNER_TEMP/sentinel-cpu"
           (cd "$RUNNER_TEMP/sentinel-cpu"; uv --no-config sync --locked --no-build --python "$(command -v python)")
-          cp -a "$ev/security-tranche-v2" "$RUNNER_TEMP/sentinel-security-tranche"
+          cp -a "$latest/candidate" "$RUNNER_TEMP/sentinel-security-tranche"
           (cd "$RUNNER_TEMP/sentinel-security-tranche"; uv --no-config sync --locked --no-build --python "$(command -v python)")
       - name: Verify installed population and run isolated regressions
         shell: bash
@@ -58,8 +61,9 @@ jobs:
           # Privileged namespace creation only; execute test harness as runner.
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/verify_installed_cpu.py" --outer-netns "$host_ns" --uv "$uv_bin" --python "$interpreter" --output "$RUNNER_TEMP/installed-cpu.json"
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/capture_cpu_regression.py" --outer-netns "$host_ns" --python "$interpreter" --output "$RUNNER_TEMP/cpu-regression.json" --extended
+          latest=docs/plan/system-modernization/evidence/2026-11-29_s4_02_004
           tranche_python="$RUNNER_TEMP/sentinel-security-tranche/.venv/bin/python"
-          sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/verify_installed_cpu.py" --profile security-tranche-v2 --outer-netns "$host_ns" --uv "$uv_bin" --python "$tranche_python" --output "$RUNNER_TEMP/installed-tranche.json"
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$latest/verify_installed.py" --outer-netns "$host_ns" --uv "$uv_bin" --python "$tranche_python" --output "$RUNNER_TEMP/installed-tranche.json"
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$ev/capture_cpu_regression.py" --outer-netns "$host_ns" --python "$tranche_python" --output "$RUNNER_TEMP/tranche-regression.json" --extended
           git diff --exit-code
       - name: Preserve research results

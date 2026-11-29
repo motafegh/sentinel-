@@ -1,0 +1,64 @@
+{
+  "baseline": "6c48213e296e4e7bd3dc44d6fc56bd7ae7127dc2",
+  "previous_ci_workflows_passed": 3,
+  "requery_coverage": {
+    "completed": 80,
+    "requested": 88
+  },
+  "original_manifest_lock_hashes_unchanged": true,
+  "candidate_install_exit": 0,
+  "candidate_install_log_sha256": "78957215b88f1772d0a092afe1b75b638a4122ef80971cfe821ce5fb94e32cf1",
+  "candidate_lock_sha256": "9068e27e870f368f5ebce67f79833a2d536b7b76bbe35ff295ac9e83424747d0",
+  "candidate_packages": 173,
+  "changes": {
+    "aiohttp": {
+      "new": "3.14.4",
+      "old": "3.13.5"
+    },
+    "anyio": {
+      "new": "4.14.2",
+      "old": "4.13.0"
+    },
+    "certifi": {
+      "new": "2026.10.18",
+      "old": "2026.2.25"
+    },
+    "fsspec": {
+      "new": "2026.6.0",
+      "old": "2026.3.0"
+    },
+    "graphql-core": {
+      "new": "3.2.12",
+      "old": "3.2.8"
+    },
+    "mako": {
+      "new": "1.4.2",
+      "old": "1.3.10"
+    },
+    "multidict": {
+      "new": "6.9.1",
+      "old": "6.7.1"
+    },
+    "pydantic-settings": {
+      "new": "2.14.2",
+      "old": "2.13.1"
+    },
+    "yarl": {
+      "new": "1.25.1",
+      "old": "1.23.0"
+    }
+  },
+  "exact_population": true,
+  "regression_passed": 377,
+  "rescan_completed": 173,
+  "original_matched_packages": 29,
+  "previous_matched_packages": 23,
+  "current_matched_packages": 15,
+  "original_id_associations": 212,
+  "previous_id_associations": 144,
+  "current_id_associations": 63,
+  "updated_packages_no_matches": 9,
+  "security_acceptance": false,
+  "active_lock_promoted": false,
+  "training_authorized": false
+}
