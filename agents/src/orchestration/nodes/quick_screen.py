@@ -11,6 +11,7 @@ from loguru import logger
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from src.orchestration.state import AuditState
+from src.orchestration.static_scope import slither_scope
 from src.orchestration.nodes._helpers import AderynRunError, _run_aderyn_on_file
 
 
@@ -74,7 +75,7 @@ async def quick_screen(state: AuditState) -> dict[str, Any]:
         return {
             "quick_screen_hits": {"slither": [], "aderyn": []},
             "tool_status": {
-                "slither": {"ran": False, "reason": "empty_contract_code"},
+                "slither": {"ran": False, "reason": "empty_contract_code", "screen_scope": slither_scope(contract_code, requested=_SCREEN_SLITHER_DETECTORS, registered=[], completed=False, reason="empty_contract_code")},
                 "aderyn":  {"ran": False, "reason": "empty_contract_code"},
             },
         }
@@ -88,6 +89,11 @@ async def quick_screen(state: AuditState) -> dict[str, Any]:
     aderyn_hits:  list[str] = []
     tmp_path: str | None    = None
     slither_status: dict = {"ran": False, "reason": "not_started"}
+
+    registered: list[str] = []
+
+    def scope(completed: bool, reason: str | None = None) -> dict:
+        return slither_scope(contract_code, requested=_SCREEN_SLITHER_DETECTORS, registered=registered, completed=completed, reason=reason)
 
     try:
         import inspect
@@ -123,6 +129,7 @@ async def quick_screen(state: AuditState) -> dict[str, Any]:
             if getattr(d, "ARGUMENT", "") in _SCREEN_SLITHER_DETECTORS
         ]
 
+        registered = [d.ARGUMENT for d in sl._detectors]
         for result in sl.run_detectors():
             for finding in result:
                 impact = finding.get("impact", "")
@@ -136,15 +143,15 @@ async def quick_screen(state: AuditState) -> dict[str, Any]:
             slither_hits,
             state.get("contract_address", "unknown"),
         )
-        slither_status = {"ran": True, "n_findings": len(slither_hits)}
+        slither_status = {"ran": True, "n_findings": len(slither_hits), "screen_scope": scope(True)}
 
     except ImportError:
         logger.warning("quick_screen | slither not installed — skipping slither screen")
-        slither_status = {"ran": False, "reason": "not_installed"}
+        slither_status = {"ran": False, "reason": "not_installed", "screen_scope": scope(False, "not_installed")}
 
     except Exception as exc:
         logger.warning("quick_screen | slither error (non-fatal): {}", exc)
-        slither_status = {"ran": False, "reason": "slither_error", "detail": str(exc)}
+        slither_status = {"ran": False, "reason": "slither_error", "detail": str(exc), "screen_scope": scope(False, "slither_error")}
 
     # ── Aderyn ────────────────────────────────────────────────────────────────
     # Delegates to _run_aderyn_on_file (defined below) — fixed 2026-06-21 to use

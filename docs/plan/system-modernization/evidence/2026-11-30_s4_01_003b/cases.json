@@ -1,0 +1,49 @@
+{
+  "policy": "task-scoped-utility-v1",
+  "cases": [
+    {
+      "id": "timestamp-01",
+      "source": "pragma solidity 0.8.22;\ncontract ClockGate {\n function allowed(uint256 deadline) external view returns (bool) {\n  require(block.timestamp >= deadline, \"wait\");\n  return true;\n }\n}\n",
+      "expected_status": "COMPLETED",
+      "expected_detector": "timestamp",
+      "expected_line": 4,
+      "question": "Does a timestamp-dependent guard appear in the exact input? A detector observation, not an exploit or class adjudication.",
+      "source_sha256": "c1819d1f7f54453200266141bcb934f9038d11a7ac6e02990c73aef6189481b2",
+      "detector": "timestamp",
+      "expected_outcome": "OBSERVED"
+    },
+    {
+      "id": "arithmetic-01",
+      "source": "pragma solidity 0.8.22;\ncontract Arithmetic {\n function add(uint256 a, uint256 b) external pure returns (uint256) {\n  return a + b;\n }\n}\n",
+      "expected_status": "COMPLETED",
+      "expected_detector": null,
+      "expected_line": null,
+      "question": "Can a completed timestamp-only scan return no findings without establishing global safety?",
+      "source_sha256": "184008553ce830ba992a78384ad376be929e9b490be29c7b54ec8cd4cde65dfc",
+      "detector": "timestamp",
+      "expected_outcome": "NO_OBSERVATION_IN_SCOPE"
+    },
+    {
+      "id": "compile-01",
+      "source": "pragma solidity 0.8.22;\ncontract Broken { function f( external {} }\n",
+      "expected_status": "FAILED",
+      "expected_detector": null,
+      "expected_line": null,
+      "question": "Can a failed compilation be distinguished from successful detector silence?",
+      "source_sha256": "3c4a5f3f1fc72f17cc7087b5eb46cc74f4fead385d4deb2f9df0ce3b444fbb3c",
+      "detector": "timestamp",
+      "expected_outcome": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "unchecked-01",
+      "source": "pragma solidity 0.8.22;\ncontract RawCall {\n function invoke(address target) external {\n  target.call(\"\");\n }\n}\n",
+      "source_sha256": "cc1d76d73411e490306034f08b6222e9a25f52f7d02b3e1f1d88791cbb140add",
+      "detector": "unchecked-lowlevel",
+      "expected_detector": "unchecked-lowlevel",
+      "expected_line": 4,
+      "expected_outcome": "OBSERVED",
+      "question": "Does the analyzer report the discarded low-level result at the authored line? Observation only, not a scientific class label."
+    }
+  ],
+  "scope": "Authored fixtures, no R4 labels or held-out performance claim"
+}

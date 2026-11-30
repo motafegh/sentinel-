@@ -41,16 +41,10 @@ CLASS_TO_DETECTORS: dict[str, list[str]] = {
         "reentrancy-events",
         "reentrancy-benign",
     ],
-    "IntegerUO": [
-        # 2026-06-21: "integer-overflow" and "toctou" do NOT exist as Slither
-        # 0.11.5 detector ARGUMENT values — verified via direct enumeration of
-        # slither.detectors.all_detectors (101 detectors, neither name present).
-        # Both were removed upstream (Solidity >=0.8 has built-in checked
-        # arithmetic; Slither dropped the dedicated overflow detector with no
-        # direct replacement). Previously these were silent dead entries —
-        # IntegerUO got zero real corroboration from either name.
-        "unchecked-lowlevel",
-    ],
+    # No established arithmetic detector in this mapping for Slither 0.11.5.
+    # unchecked-lowlevel detects discarded low-level call results, not
+    # arithmetic overflow/underflow; preserve it under MishandledException.
+    "IntegerUO": [],
     "GasException": [
         "costly-loop",
         "calls-loop",

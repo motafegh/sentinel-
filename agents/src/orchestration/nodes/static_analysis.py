@@ -18,6 +18,7 @@ from src.orchestration.nodes._helpers import (
 from src.orchestration.provenance import eligible_ml_result
 from src.orchestration.routing import CLASS_TO_DETECTORS
 from src.orchestration.state import AuditState
+from src.orchestration.static_scope import slither_scope
 
 
 async def static_analysis(state: AuditState) -> dict[str, Any]:
@@ -67,7 +68,7 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
     contract_code = state.get("contract_code", "")
     if not contract_code or not contract_code.strip():
         logger.warning("static_analysis | contract_code empty — skipping")
-        return {"static_findings": []}
+        return {"static_findings": [], "tool_status": {"slither": {"ran": False, "reason": "empty_contract_code", "deep_scope": slither_scope(contract_code, requested=[], registered=[], completed=False, reason="empty_contract_code")}}}
 
     # Collect detector names relevant to classes above DEEP_THRESHOLDS.
     # Prefer probabilities dict (all 10 classes) over legacy vulnerabilities list.
@@ -94,6 +95,10 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
 
     tmp_path: str | None = None
     slither_status: dict = {"ran": False, "reason": "not_started"}
+    registered: list[str] = []
+
+    def scope(completed: bool, reason: str | None = None) -> dict:
+        return slither_scope(contract_code, requested=scoped_detectors, registered=registered, completed=completed, reason=reason)
     try:
         import inspect
 
@@ -141,6 +146,8 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
                 if getattr(d, "ARGUMENT", "") in scoped_detectors
             ]
 
+        registered = [d.ARGUMENT for d in sl._detectors]
+
         # ExternalBug structural gap fix: GNN sees call_target_typed=1.00 for
         # typed interface calls (looks safe). Extract inter-contract call graph
         # so rag_research and synthesizer can reason about oracle/price manipulation.
@@ -180,7 +187,7 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
                     }
                 )
 
-        slither_status = {"ran": True, "n_findings": len(findings)}
+        slither_status = {"ran": True, "n_findings": len(findings), "deep_scope": scope(True)}
 
         # Run Aderyn on the same source — adds findings with tool="aderyn".
         # Rule 5C (CLAUDE.md): this call may raise FileNotFoundError
@@ -240,7 +247,7 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
 
     except ImportError:
         logger.warning("static_analysis | slither not installed — skipping")
-        slither_status = {"ran": False, "reason": "not_installed"}
+        slither_status = {"ran": False, "reason": "not_installed", "deep_scope": scope(False, "not_installed")}
         return {
             "static_findings": [],
             "external_call_summary": [],
@@ -249,7 +256,7 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
 
     except Exception as exc:
         logger.error("static_analysis failed: {}", exc)
-        slither_status = {"ran": False, "reason": "error", "detail": str(exc)}
+        slither_status = {"ran": False, "reason": "error", "detail": str(exc), "deep_scope": scope(False, "error")}
         return {
             "static_findings": [],
             "external_call_summary": [],

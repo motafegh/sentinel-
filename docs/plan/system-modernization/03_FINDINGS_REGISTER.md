@@ -86,3 +86,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## S4-02-005 coupled framework and profile follow-up
 
 [Evidence](evidence/2026-11-29_s4_02_005/WORKING_RECORD.md). Web and orchestration coordinated migrations resolved and installed; full 177 and lean 145 exact populations pass 377+6 regressions. Full OSV 7/23, lean projection 6/21. New transitive packages reviewed at metadata/source/hash level only, no publisher attestation. S4-02/F-0002 remain open for supported runtime and security disposition. Dagster optional profile is an experiment, not retirement.
+
+## S4-01-003B observed detector and coverage findings
+
+[Evidence](evidence/2026-11-30_s4_01_003b/WORKING_RECORD.md). Reproduced wrong unchecked-lowlevel → IntegerUO signal, removed mapping and retained MishandledException, verified real graph and 401 tests. Source-bound Slither execution receipts added. Aderyn fails compiler metadata acquisition in offline environment; graph-explain returns empty result on transport failure without explicit tool status. Both remain open; broader mapping semantics and optional contribution comparison not established.

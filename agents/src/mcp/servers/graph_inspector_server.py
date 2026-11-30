@@ -88,8 +88,8 @@ _DETECTOR_CLASS_MAP: dict[str, str] = {
     "reentrancy-events":            "Reentrancy",
     "reentrancy-benign":            "Reentrancy",
     # 2026-06-21: "integer-overflow" / "toctou" removed from Slither entirely
-    # (no replacement) — IntegerUO now has no surviving Slither-fallback signal
-    # beyond unchecked-lowlevel.
+    # No arithmetic-specific fallback is established; unchecked-lowlevel
+    # detects low-level return handling, not arithmetic.
     "unchecked-lowlevel":           "MishandledException",
     "costly-loop":                  "GasException",
     "calls-loop":                   "GasException",

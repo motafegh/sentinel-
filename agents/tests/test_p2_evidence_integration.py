@@ -126,7 +126,8 @@ class TestEmitStatic:
         evidence = emit_static_evidence(STATIC_FINDINGS)
         classes = {e.vuln_class for e in evidence}
         assert "Reentrancy" in classes
-        assert "IntegerUO" in classes
+        assert "MishandledException" in classes
+        assert "IntegerUO" not in classes
 
     def test_all_are_deterministic(self):
         evidence = emit_static_evidence(STATIC_FINDINGS)

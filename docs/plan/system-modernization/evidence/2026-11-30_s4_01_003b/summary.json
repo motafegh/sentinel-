@@ -1,0 +1,54 @@
+{
+  "baseline": "b137762c7a0260fe61487e30b5b3cee4fba6b226",
+  "prior_remote_ci_passed": 3,
+  "cases": 4,
+  "checks_passed": 31,
+  "regression_passed": 401,
+  "scope": "authored single-file fixtures; detector observation only",
+  "cases_detail": [
+    {
+      "id": "timestamp-01",
+      "outcome": "OBSERVED",
+      "report_verdict": "WATCH",
+      "direct_seconds": 0.359,
+      "graph_seconds": 0.649,
+      "direct_classes": [
+        "Timestamp"
+      ]
+    },
+    {
+      "id": "arithmetic-01",
+      "outcome": "NO_OBSERVATION_IN_SCOPE",
+      "report_verdict": "INCONCLUSIVE",
+      "direct_seconds": 0.317,
+      "graph_seconds": 0.404,
+      "direct_classes": []
+    },
+    {
+      "id": "compile-01",
+      "outcome": "NOT_ESTABLISHED",
+      "report_verdict": "INCONCLUSIVE",
+      "direct_seconds": 0.312,
+      "graph_seconds": 0.435,
+      "direct_classes": []
+    },
+    {
+      "id": "unchecked-01",
+      "outcome": "OBSERVED",
+      "report_verdict": "DISPUTED",
+      "direct_seconds": 0.333,
+      "graph_seconds": 0.479,
+      "direct_classes": [
+        "CallToUnknown",
+        "ExternalBug",
+        "MishandledException"
+      ]
+    }
+  ],
+  "aderyn_completed_cases": 0,
+  "ml_available": false,
+  "rag_live": false,
+  "llm_live": false,
+  "class_accuracy_established": false,
+  "training_authorized": false
+}

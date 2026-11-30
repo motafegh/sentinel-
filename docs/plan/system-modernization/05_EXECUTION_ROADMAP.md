@@ -1,4 +1,4 @@
-# S4 execution roadmap — reconciled 2026-11-29
+# S4 execution roadmap — reconciled 2026-11-30
 
 This is a sequencing and restart aid, not a replacement for [master program](00_MASTER_PROGRAM.md), [current status](CURRENT_STATUS.md), [technical completion roadmap](../system-finalization/technical-completion/00_MASTER_TECHNICAL_COMPLETION_ROADMAP.md) or [R4 authority](../ml-R4/PLAN_STATUS_MATRIX.md). Exact evidence and gates remain with their owners. No percentage completion is inferred from stage or test counts.
 
@@ -9,7 +9,7 @@ Primary product (S4-D-0001): evidence-first off-chain Solidity security investig
 | Stage | Current bounded result | Required next evidence |
 |---|---|---|
 | S4-00 | G00 PASS_WITH_LIMITATIONS, inventory and G4 repair | Historical findings reconciliation remains cross-cutting |
-| S4-01 | 001/002/003A complete: direction, routing/per-job LLM disable, adequacy policy, three real static cases | 003B coverage-aware actual comparative evaluation, G01 open |
+| S4-01 | 001/002/003A complete: direction, routing/per-job LLM disable, adequacy policy, three real static cases; 003B four actual graph baseline cases, coverage receipts and mapping repair | 003B controlled optional-component comparison, G01 open |
 | S4-02 | 001–005: environment audit, lock gates, uv profiles, clean CPU installs, targeted security updates and CI, 177/145 profiles | G02 open: residual risk, supported AGENTS setup/rollback, DATA/ML environment parity, external tooling/CI supply-chain review |
 | S4-03 | L0 reconciled, L1 primary/pkts, L3 external preflights/observation ledger/21 review packets, 237 reserved groups guarded prospectively | Independent adjudication, rights/run/source linkage, corrected candidate ledger, successor reservation integration, L-G1/G03 open |
 | S4-04 | Stage not started; R4 M0–M4 historically complete | ML/inference correctness and alternatives; negative support zero, M5 hold |
@@ -23,7 +23,7 @@ Primary product (S4-D-0001): evidence-first off-chain Solidity security investig
 
 ## Bounded next sequence
 
-1. **S4-01-003B (next implementation).** Establish task-scoped evaluator and actual deterministic report baseline on known source cases, then independently enable eligible optional components with measured time/coverage/unsupported claims. Never substitute raw fusion for ground truth. Goal: prove useful product behavior, not add more components.
+1. **S4-01-003B (next implementation).** Deterministic baseline and task-scoped evaluator established on four authored cases. Resolve explicit tool-status and offline compiler prerequisites; independently enable eligible optional components with measured time/coverage/unsupported claims. Never substitute raw fusion for ground truth. Goal: prove useful product behavior, not add more components.
 2. **S4-03 independent track.** L1C (11 neutral packets), L3B0C (21 neutral packets), and R4-GAP-007 v2 independent review require isolation from prior conclusions. Coordinator cannot impersonate independent reviewer. Continue Gas Gauge/CVE/FORGE rights, exact source/run and grouping follow-ups and L3C project evaluation candidates. Build successor reservation guard integration before any new target publication. Preserve UNKNOWN and no implicit negative/optimizer authority.
 3. **S4-02-006 bounded closeout work.** Remaining full-profile matches: Dagster, filelock, pytest, sentence-transformers, setuptools, torch, transformers. Assess actual reachability, version constraints, scheduler optionality, clean supported setup and rollback. Do not demand zero advisory IDs as a substitute for threat assessment. uv preferred candidate, not active migration; test actual live boundaries and review publisher/CI supply-chain. Resolve DATA 71 common-name version drift and ML Web3/WebSockets conflict without changing historical lineage. G02 cannot be declared passed by research CI alone.
 4. **S4-04 and S4-05 bounded audits** can begin before G02/G03 full closure where prerequisites are valid: runtime data/ML interface, masks, inference and model artifacts; real tool/RAG/LLM contribution, recovery and report coverage. Hold full training/promotion until separate R4 authority permits; if negative evidence acquisition remains insufficient, evaluate alternative research paths.
