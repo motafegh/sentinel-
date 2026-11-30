@@ -1,0 +1,130 @@
+[
+  {
+    "case": "timestamp-01",
+    "seconds": 0.138,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  },
+  {
+    "case": "arithmetic-01",
+    "seconds": 0.081,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  },
+  {
+    "case": "compile-01",
+    "seconds": 0.128,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  },
+  {
+    "case": "unchecked-01",
+    "seconds": 0.129,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  },
+  {
+    "case": "import-01",
+    "seconds": 0.077,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  },
+  {
+    "case": "version-01",
+    "seconds": 0.078,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  },
+  {
+    "case": "suppressed-01",
+    "seconds": 0.079,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  },
+  {
+    "case": "unsupported-detector-01",
+    "seconds": 0.079,
+    "receipt": {
+      "schema": "wake-execution-v1",
+      "completed": false,
+      "reason": "execution_not_established",
+      "worker_receipt": {
+        "schema": "wake-execution-v1",
+        "completed": false,
+        "reason": "worker_error",
+        "error_type": "ModuleNotFoundError",
+        "detail": "No module named 'wake.config'; 'wake' is not a package"
+      }
+    }
+  }
+]

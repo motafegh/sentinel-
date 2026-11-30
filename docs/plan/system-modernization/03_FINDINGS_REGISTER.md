@@ -98,3 +98,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## T1 Wake completion and tool profile findings
 
 [Evidence](evidence/2026-11-30_tool_static_pilot/WORKING_RECORD.md). Wake 4.22.1 can exit zero with no compiled files or unsupported requested detector; guard pilot rejects both. Two source-only dependencies and two advisory-matched packages require explicit disposition. Slither 0.11.6 installed 47 exact packages and preserved authored observations. No default-policy promotion.
+
+## T2-A Wake receipt and graph-inspector truth
+
+[Evidence](evidence/2026-11-30_tool_t2/WORKING_RECORD.md). Actual Wake compilation/detector population guard passes eight controls; source containment incomplete, research-only. Graph inspector previously fabricated mock hotspots on analysis failure; now explicit unavailable, node rejects mock/unknown backend, four graph replays preserve report status. Remote source identity unverified; proposed alternate policy not active. 430 bounded tests.

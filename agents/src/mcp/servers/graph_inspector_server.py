@@ -10,19 +10,21 @@ not actual model attention.
 
 Phase 2 calls the ML inference API's /hotspots endpoint, which returns
 per-function GNN embedding-norm scores — the real signal the model used to
-generate its predictions. This makes the hotspot data ground-truth attribution
-rather than a correlated proxy.
+generate its predictions. These norms are model-derived contextual signals, not ground-truth
+class attribution or vulnerability proof.
 
 Fallback chain (in order):
   1. ML API /hotspots  — real GNN attention scores  (preferred)
   2. Slither analysis  — structural proxy scoring    (if ML API unreachable)
-  3. Mock data         — deterministic stub          (if Slither unavailable or MOCK_MODE)
+  3. Unavailable       — explicit failure when neither backend succeeds
+  Mock data            — deterministic stub only in explicit MOCK_MODE
 
 ANALYSIS MODES
 ──────────────
   "gnn_attention"  — /hotspots returned valid data; scores are real model signal
   "slither"        — ML API unreachable; Slither structural scoring used
-  "mock"           — both unavailable; deterministic stub returned
+  "unavailable"    — analysis failed; no fabricated hotspots
+  "mock"           — explicitly configured synthetic stub
 
 Tools:
   get_graph_hotspots(contract_code, flagged_classes)
@@ -272,6 +274,7 @@ def _analyze_hotspots_slither(
               + high_level_calls    × 0.4
               + is_external_facing  × 0.2
     """
+    tmp_path = None
     try:
         import inspect
 
@@ -409,11 +412,6 @@ def _analyze_hotspots_slither(
         hotspots.sort(key=lambda h: h["score"], reverse=True)
         all_fns = [fn for c in sl.contracts for fn in c.functions_and_modifiers]
 
-        try:
-            os.unlink(tmp_path)
-        except OSError:
-            pass
-
         return {
             "hotspots":      hotspots[:20],
             "graph_stats": {
@@ -426,15 +424,23 @@ def _analyze_hotspots_slither(
         }
 
     except ImportError:
-        logger.warning("graph_inspector | slither not installed — returning mock")
-        return _mock_hotspots(flagged_classes)
+        logger.warning("graph_inspector | slither not installed")
+        return {"analysis_mode": "unavailable", "error": "slither_not_installed",
+                "hotspots": [], "graph_stats": {}}
     except Exception as exc:
         logger.error("graph_inspector | Slither analysis failed: {}", exc)
-        return _mock_hotspots(flagged_classes)
+        return {"analysis_mode": "unavailable", "error": "slither_analysis_failed",
+                "hotspots": [], "graph_stats": {}}
+    finally:
+        if tmp_path is not None:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
 
 
 def _mock_hotspots(flagged_classes: list[str]) -> dict[str, Any]:
-    """Deterministic mock — returned when both GNN and Slither are unavailable."""
+    """Deterministic synthetic mock — explicit mock mode only."""
     classes = flagged_classes or ["Reentrancy", "ExternalBug"]
     return {
         "hotspots": [

@@ -13,6 +13,7 @@ on:
       - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_004/**'
       - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_005/**'
       - 'docs/plan/system-modernization/evidence/2026-11-30_s4_01_003b/**'
+      - 'docs/plan/system-modernization/evidence/2026-11-30_tool_t2/**'
       - '.github/workflows/agents-cpu-research-regression.yml'
   pull_request:
     paths:
@@ -22,6 +23,7 @@ on:
       - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_004/**'
       - 'docs/plan/system-modernization/evidence/2026-11-29_s4_02_005/**'
       - 'docs/plan/system-modernization/evidence/2026-11-30_s4_01_003b/**'
+      - 'docs/plan/system-modernization/evidence/2026-11-30_tool_t2/**'
       - '.github/workflows/agents-cpu-research-regression.yml'
   workflow_dispatch:
 
@@ -68,7 +70,7 @@ jobs:
           for profile in orchestration optional-scheduler; do
             if [ "$profile" = orchestration ]; then interpreter="$RUNNER_TEMP/sentinel-full/.venv/bin/python"; else interpreter="$RUNNER_TEMP/sentinel-lean/.venv/bin/python"; fi
             sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$latest/verify_installed.py" --profile "$profile" --outer-netns "$host_ns" --uv "$uv_bin" --python "$interpreter" --output "$RUNNER_TEMP/installed-$profile.json"
-            sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "docs/plan/system-modernization/evidence/2026-11-30_s4_01_003b/capture_regression.py" --outer-netns "$host_ns" --python "$interpreter" --output "$RUNNER_TEMP/regression-$profile.json" --extended
+            sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "docs/plan/system-modernization/evidence/2026-11-30_tool_t2/capture_regression.py" --outer-netns "$host_ns" --python "$interpreter" --output "$RUNNER_TEMP/regression-$profile.json" --extended
             sudo unshare --net --fork -- runuser -u "$(id -un)" -- "$system_python" "$latest/capture_seams.py" --outer-netns "$host_ns" --python "$interpreter" --output "$RUNNER_TEMP/seams-$profile.json"
           done
           git diff --exit-code

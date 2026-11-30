@@ -1,0 +1,20 @@
+{
+  "baseline": "5fcc22160cef91340afb20e47ccc4a5035e7a723",
+  "previous_remote_ci": 2,
+  "wake_controls": 8,
+  "wake_completed": 5,
+  "wake_unavailable": 3,
+  "executed_detectors_per_completed_case": 26,
+  "wake_observations_retained": 2,
+  "graph_replay_cases": 4,
+  "graph_replay_checks": 31,
+  "graph_inspector_explicit_unavailable": 4,
+  "regression_passed": 430,
+  "new_regression_tests": 29,
+  "manifest_lock_hashes_unchanged": true,
+  "active_screen_policy_changed": false,
+  "wake_active_routing": false,
+  "untrusted_filesystem_containment_established": false,
+  "scientific_labels_changed": false,
+  "training_authorized": false
+}

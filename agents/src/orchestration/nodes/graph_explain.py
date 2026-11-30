@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import os
+import hashlib
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -37,9 +39,17 @@ async def graph_explain(state: AuditState) -> dict[str, Any]:
         graph_explanations → per-class hotspot breakdown + graph topology stats
     """
     contract_code = state.get("contract_code", "")
+    source_sha = hashlib.sha256(contract_code.encode("utf-8")).hexdigest()
+
+    def unavailable(reason: str, mode: str | None = None) -> dict[str, Any]:
+        return {"ml_hotspots": [], "graph_explanations": {},
+                "tool_status": {"graph_inspector": {"ran": False, "reason": reason,
+                   "analysis_mode": mode, "requested_source_sha256": source_sha,
+                   "source_identity_verified": False, "n_hotspots": 0}}}
+
     if not contract_code or not contract_code.strip():
         logger.info("graph_explain | contract_code empty — skipping")
-        return {"ml_hotspots": [], "graph_explanations": {}}
+        return unavailable("empty_contract_code")
 
     ml_result = eligible_ml_result(state, purpose="graph explanation")
     confirmed = ml_result.get("confirmed", [])
@@ -61,13 +71,29 @@ async def graph_explain(state: AuditState) -> dict[str, Any]:
             },
         )
 
-        if "error" in result:
-            logger.warning("graph_explain | inspector error: {}", result["error"])
-            return {"ml_hotspots": [], "graph_explanations": {}}
+        if not isinstance(result, dict):
+            return unavailable("invalid_response")
+        if "error" in result or result.get("analysis_mode") == "unavailable":
+            logger.warning("graph_explain | inspector unavailable")
+            return unavailable("inspector_error", result.get("analysis_mode"))
 
-        hotspots = result.get("hotspots", [])
-        graph_stats = result.get("graph_stats", {})
-        mode = result.get("analysis_mode", "unknown")
+        mode = result.get("analysis_mode")
+        if mode not in ("slither", "gnn_attention"):
+            return unavailable("mock_or_unknown_backend", mode if isinstance(mode, str) else None)
+        hotspots = result.get("hotspots")
+        graph_stats = result.get("graph_stats")
+        if not isinstance(hotspots, list) or not isinstance(graph_stats, dict):
+            return unavailable("invalid_response", mode)
+        for h in hotspots:
+            if (not isinstance(h, dict) or not isinstance(h.get("function"), str)
+                    or not isinstance(h.get("vulnerability_classes"), list)
+                    or not all(isinstance(cls, str) for cls in h["vulnerability_classes"])
+                    or not isinstance(h.get("lines"), list)
+                    or not all(type(line) is int and line > 0 for line in h["lines"])
+                    or type(h.get("score")) not in (int, float)
+                    or not math.isfinite(h["score"])
+                    or h.get("source", mode) != mode):
+                return unavailable("invalid_hotspot", mode)
 
         # Build per-class breakdown for state.graph_explanations
         hotspots_by_class: dict[str, list[dict]] = {}
@@ -101,8 +127,13 @@ async def graph_explain(state: AuditState) -> dict[str, Any]:
             len(hotspots),
             graph_stats.get("num_contracts", 0),
         )
-        return {"ml_hotspots": ml_hotspots, "graph_explanations": graph_explanations}
+        return {"ml_hotspots": ml_hotspots, "graph_explanations": graph_explanations,
+                "tool_status": {"graph_inspector": {"ran": True,
+                   "reason": None, "analysis_mode": mode,
+                   "requested_source_sha256": source_sha,
+                   "source_identity_verified": False, "n_hotspots": len(hotspots),
+                   "scope": "contextual_hotspots_not_vulnerability_proof"}}}
 
     except Exception as exc:
         logger.error("graph_explain failed: {}", exc)
-        return {"ml_hotspots": [], "graph_explanations": {}}
+        return unavailable("transport_or_processing_error")
