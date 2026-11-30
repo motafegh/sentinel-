@@ -1,0 +1,18 @@
+{
+  "sdist": {
+    "url": "https://files.pythonhosted.org/packages/ad/03/2d8d0ac1c3107945956bcef379ae11b4ecd7898147f1719911e7684afca1/parsimonious-0.9.0.tar.gz",
+    "hash": "sha256:b2ad1ae63a2f65bd78f5e0a8ac510a98f3607a43f1db2a8d46636a5d9e4a30c1",
+    "size": 48675,
+    "upload-time": "2022-03-31T10:16:49.746Z"
+  },
+  "build_files": [
+    {
+      "name": "parsimonious-0.9.0/setup.cfg",
+      "content": "[egg_info]\ntag_build = \ntag_date = 0\n\n"
+    },
+    {
+      "name": "parsimonious-0.9.0/setup.py",
+      "content": "from sys import version_info\n\nfrom io import open\nfrom setuptools import setup, find_packages\n\nlong_description=open('README.rst', 'r', encoding='utf8').read()\n\nsetup(\n    name='parsimonious',\n    version='0.9.0',\n    description='(Soon to be) the fastest pure-Python PEG parser I could muster',\n    long_description=long_description,\n    author='Erik Rose',\n    author_email='erikrose@grinchcentral.com',\n    license='MIT',\n    packages=find_packages(exclude=['ez_setup']),\n    test_suite='tests',\n    url='https://github.com/erikrose/parsimonious',\n    include_package_data=True,\n    install_requires=['regex>=2022.3.15'],\n    classifiers=[\n        'Intended Audience :: Developers',\n        'Natural Language :: English',\n        'Development Status :: 3 - Alpha',\n        'License :: OSI Approved :: MIT License',\n        'Operating System :: OS Independent',\n        'Programming Language :: Python :: 3 :: Only',\n        'Programming Language :: Python :: 3',\n        'Programming Language :: Python :: 3.7',\n        'Programming Language :: Python :: 3.8',\n        'Programming Language :: Python :: 3.9',\n        'Programming Language :: Python :: 3.10',\n        'Topic :: Scientific/Engineering :: Information Analysis',\n        'Topic :: Software Development :: Libraries',\n        'Topic :: Text Processing :: General'],\n    keywords=['parse', 'parser', 'parsing', 'peg', 'packrat', 'grammar', 'language'],\n)\n"
+    }
+  ]
+}

@@ -1,0 +1,667 @@
+{
+  "initial": [
+    {
+      "package": "abch-tree-sitter",
+      "version": "1.1.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "abch-tree-sitter-solidity",
+      "version": "1.3.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "aiofiles",
+      "version": "0.8.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "aiohappyeyeballs",
+      "version": "2.7.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "aiohttp",
+      "version": "3.14.5",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "aiosignal",
+      "version": "1.4.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "annotated-types",
+      "version": "0.8.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "asttokens",
+      "version": "3.0.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "attrs",
+      "version": "26.1.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "bitarray",
+      "version": "2.9.3",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "bitarray",
+      "version": "3.12.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "cbor2",
+      "version": "6.3.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "certifi",
+      "version": "2026.11.20",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "charset-normalizer",
+      "version": "3.5.3",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "ckzg",
+      "version": "2.1.8",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "click",
+      "version": "8.5.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "crytic-compile",
+      "version": "0.4.2",
+      "ids": [],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "cytoolz",
+      "version": "1.2.0",
+      "ids": [],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "decorator",
+      "version": "5.3.2",
+      "ids": [],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "eth-abi",
+      "version": "4.2.1",
+      "ids": [
+        "GHSA-3qwc-47jf-5rf7"
+      ],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "eth-abi",
+      "version": "6.0.0",
+      "ids": [],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "eth-account",
+      "version": "0.14.0",
+      "ids": [],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "eth-account",
+      "version": "0.8.0",
+      "ids": [],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "eth-hash",
+      "version": "0.8.0",
+      "ids": [],
+      "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+    },
+    {
+      "package": "eth-keyfile",
+      "version": "0.10.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-keyfile",
+      "version": "0.6.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-keys",
+      "version": "0.4.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-keys",
+      "version": "0.8.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-rlp",
+      "version": "0.3.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-rlp",
+      "version": "3.0.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-typing",
+      "version": "3.5.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-typing",
+      "version": "6.0.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-utils",
+      "version": "2.3.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-utils",
+      "version": "6.0.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "eth-wake",
+      "version": "4.22.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "executing",
+      "version": "2.3.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "frozenlist",
+      "version": "1.8.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "graphviz",
+      "version": "0.19.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "hexbytes",
+      "version": "0.3.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "hexbytes",
+      "version": "2.0.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "idna",
+      "version": "3.20",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "iniconfig",
+      "version": "2.3.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "intervaltree",
+      "version": "3.2.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "ipdb",
+      "version": "0.13.13",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "ipython",
+      "version": "9.19.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "ipython-pygments-lexers",
+      "version": "1.1.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "jedi",
+      "version": "0.20.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "jschema-to-python",
+      "version": "1.2.3",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "jsonpickle",
+      "version": "4.1.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "lazy-import",
+      "version": "0.2.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "markdown-it-py",
+      "version": "4.3.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "matplotlib-inline",
+      "version": "0.2.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "mdurl",
+      "version": "0.1.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "multidict",
+      "version": "7.2.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "networkx",
+      "version": "2.8.8",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "packaging",
+      "version": "26.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "parsimonious",
+      "version": "0.10.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "parsimonious",
+      "version": "0.9.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "parso",
+      "version": "0.8.7",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pathvalidate",
+      "version": "2.5.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pbr",
+      "version": "7.1.3",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pexpect",
+      "version": "4.9.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pluggy",
+      "version": "1.7.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "prettytable",
+      "version": "3.19.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "prompt-toolkit",
+      "version": "3.0.53",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "propcache",
+      "version": "0.5.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "psutil",
+      "version": "7.2.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "ptyprocess",
+      "version": "0.7.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pure-eval",
+      "version": "0.2.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "py-ecc",
+      "version": "8.0.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pycryptodome",
+      "version": "3.24.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pydantic",
+      "version": "2.14.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "pydantic-core",
+      "version": "2.50.5",
+      "ids": [],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "pygments",
+      "version": "2.21.0",
+      "ids": [],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "pytest",
+      "version": "7.4.4",
+      "ids": [
+        "GHSA-6w46-j5rx-g56g",
+        "PYSEC-2026-1845"
+      ],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "pyunormalize",
+      "version": "18.0.0",
+      "ids": [],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "regex",
+      "version": "2026.11.30",
+      "ids": [],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "requests",
+      "version": "2.34.2",
+      "ids": [],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "rich",
+      "version": "13.9.4",
+      "ids": [],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "rich-click",
+      "version": "1.9.9",
+      "ids": [],
+      "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+    },
+    {
+      "package": "rlp",
+      "version": "3.0.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "rlp",
+      "version": "5.0.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "sarif-om",
+      "version": "1.0.4",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "setuptools",
+      "version": "84.2.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "six",
+      "version": "1.17.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "slither-analyzer",
+      "version": "0.11.6",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "solc-select",
+      "version": "1.2.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "sortedcontainers",
+      "version": "2.4.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "stack-data",
+      "version": "0.6.3",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "tblib",
+      "version": "1.7.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "tomli",
+      "version": "2.5.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "tomli-w",
+      "version": "1.2.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "toolz",
+      "version": "1.2.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "traitlets",
+      "version": "5.16.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "types-requests",
+      "version": "2.33.0.20261030",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "typing-inspection",
+      "version": "0.4.5",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "urllib3",
+      "version": "2.8.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "watchdog",
+      "version": "4.0.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "wcwidth",
+      "version": "0.9.5",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "web3",
+      "version": "7.16.0",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "websocket-client",
+      "version": "1.9.2",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "websockets",
+      "version": "15.0.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    },
+    {
+      "package": "yarl",
+      "version": "1.25.1",
+      "ids": [],
+      "response_sha256": "8aae3a3ad412749da492a6354f42d562767be8de4a8ef26071e143a7f7c0e20c"
+    }
+  ],
+  "retry": [],
+  "profiles": {
+    "wake": {
+      "requested": 78,
+      "completed": 78,
+      "matches": [
+        {
+          "package": "eth-abi",
+          "version": "4.2.1",
+          "ids": [
+            "GHSA-3qwc-47jf-5rf7"
+          ],
+          "response_sha256": "afb05e01f11a515df440ef20e0f51f2169428621914999ab9378f219013e0304"
+        },
+        {
+          "package": "pytest",
+          "version": "7.4.4",
+          "ids": [
+            "GHSA-6w46-j5rx-g56g",
+            "PYSEC-2026-1845"
+          ],
+          "response_sha256": "2488242582b44035a8cf598fdb67d6e85513bcad010b50d58bcaa1c1636d0f88"
+        }
+      ],
+      "unavailable": []
+    },
+    "slither": {
+      "requested": 47,
+      "completed": 47,
+      "matches": [],
+      "unavailable": []
+    }
+  },
+  "scope": "package-version matches, not reachability or security assurance"
+}

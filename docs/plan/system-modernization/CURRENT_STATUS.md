@@ -134,6 +134,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Selection and evidence](evidence/2026-11-30_tool_landscape/TOOL_SELECTION.md). Aderyn officially retired and archived 2026-11-17; replacement feasibility prioritized over permanent repair. Wake stable and Slither update candidates, Echidna 2.4.0 experimental MCP and Foundry replay prioritized. Existing Echidna 2.3.2 offline constant-property controls passed expected outcomes; no new tool installed or accepted. Current routing unchanged until alternate screen policy validated. Previous exact CI 4/4 passed.
 
+## Tool modernization T1 static pilot (2026-11-30)
+
+[Evidence](evidence/2026-11-30_tool_static_pilot/WORKING_RECORD.md). Separate Wake 4.22.1 (78 exact packages, two explicit offline source-build exceptions) and Slither 0.11.6 (47 wheel-only packages) installed. Eight authored controls across three tools, 24/24 expected completion outcomes after Wake compiler-population/unknown-detector checks; two initial false-success controls preserved. Slither parity and +1 detector; Wake unchecked-return localization/suppression, two-file compilation. OSV 78/78 (2 packages/3 associations) and 47/47 (zero matches). Research-only; T2 actual coverage receipts and alternate-screen policy, broader cases, graph-inspector status next. No active environment/label changes.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

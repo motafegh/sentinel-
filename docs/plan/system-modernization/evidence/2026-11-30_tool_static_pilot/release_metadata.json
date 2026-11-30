@@ -1,0 +1,114 @@
+[
+  {
+    "name": "eth-wake",
+    "version": "4.22.1",
+    "status": "RETRIEVED",
+    "requires_python": "<4.0,>=3.8",
+    "requires_dist": [
+      "GitPython<4.0.0,>=3.1.20; extra == \"tests\"",
+      "abch_tree_sitter<2.0.0,>=1.1.2",
+      "abch_tree_sitter_solidity<2.0.0,>=1.3.0",
+      "aiofiles<0.9,>=0.8",
+      "aiohttp<4.0,>=3.8; python_version < \"3.12\"",
+      "aiohttp>=3.9.0b1; python_version >= \"3.12\"",
+      "black<23,>=22; extra == \"dev\"",
+      "cairosvg<3.0,>=2.7; extra == \"dev\"",
+      "certifi>=2024.2.2; sys_platform == \"darwin\"",
+      "click<9,>=8",
+      "eth-abi<5.0.0,>=4.0.0b2",
+      "eth-account<0.9,>=0.8",
+      "eth-utils<3.0,>=2.1",
+      "graphviz<0.20,>=0.19",
+      "importlib-metadata<5.0,>=4.13; python_version < \"3.10\"",
+      "intervaltree<4.0,>=3.1",
+      "ipdb<0.14.0,>=0.13.9",
+      "isort<6,>=5; extra == \"dev\"",
+      "jschema-to-python<2.0.0,>=1.2.3",
+      "lazy-import<0.3.0,>=0.2.2",
+      "mike<3.0.0,>=2.0.0; extra == \"dev\"",
+      "mkdocs-material<10.0.0,>=9.5.17; extra == \"dev\"",
+      "mkdocstrings<0.27,>=0.26; extra == \"dev\"",
+      "mkdocstrings-python<2.0,>=1.11; extra == \"dev\"",
+      "networkx<3.0,>=2.5",
+      "packaging>=22.0",
+      "parsimonious<0.10,>=0.9",
+      "pathvalidate<3.0,>=2.5",
+      "pillow<11.0,>=10.1; python_version >= \"3.12\" and extra == \"dev\"",
+      "pillow<10,>=9; python_version < \"3.12\" and extra == \"dev\"",
+      "pycryptodome>=3.19.0",
+      "pydantic<3.0,>=2.7",
+      "pygments<3,>=2; extra == \"dev\"",
+      "pymdown-extensions<11,>=10; extra == \"dev\"",
+      "pytest<8,>=7",
+      "pytest-asyncio<0.18,>=0.17; extra == \"tests\"",
+      "pywin32>=302; sys_platform == \"win32\"",
+      "rich<14.0.0,>=13.3.2",
+      "rich-click<2.0.0,>=1.7.1",
+      "sarif-om<2.0.0,>=1.0.4",
+      "tblib<2.0,>=1.7",
+      "tomli<3,>=2",
+      "tomli-w<2.0.0,>=1.0.0",
+      "typing-extensions>=4.12",
+      "watchdog<5,>=4",
+      "websocket-client<2.0,>=1.4"
+    ],
+    "project_urls": {
+      "Documentation": "https://ackee.xyz/wake/docs/latest",
+      "Homepage": "https://getwake.io",
+      "Repository": "https://github.com/Ackee-Blockchain/wake",
+      "VS Code Extension": "https://marketplace.visualstudio.com/items?itemName=AckeeBlockchain.tools-for-solidity"
+    },
+    "license": "ISC",
+    "files": [
+      {
+        "filename": "eth_wake-4.22.1-py3-none-any.whl",
+        "sha256": "f3347499012b8592ad5327fac732133626d7e12c69037d43d87ce098b445b4fc",
+        "yanked": false,
+        "size": 1101737
+      },
+      {
+        "filename": "eth_wake-4.22.1.tar.gz",
+        "sha256": "e35a2ac1589a1770833665dbe8414c177b42203c309c34da45aad727d31e9eef",
+        "yanked": false,
+        "size": 900617
+      }
+    ],
+    "metadata_sha256": "74faa9dc4b40fed215998379736a0213bedc72b3662a007874d6869e309377bb"
+  },
+  {
+    "name": "slither-analyzer",
+    "version": "0.11.6",
+    "status": "RETRIEVED",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "crytic-compile<0.5.0,>=0.4.2",
+      "eth-abi>=5.0.1",
+      "eth-typing>=5.0.0",
+      "eth-utils>=5.0.0",
+      "packaging",
+      "prettytable>=3.10.2",
+      "pycryptodome>=3.4.6",
+      "web3<8,>=7.10",
+      "fasttext>=0.9.0; extra == \"simil\""
+    ],
+    "project_urls": {
+      "Homepage": "https://github.com/crytic/slither"
+    },
+    "license": "AGPL-3.0",
+    "files": [
+      {
+        "filename": "slither_analyzer-0.11.6-py3-none-any.whl",
+        "sha256": "01f809198d3f171e2d768569c0054c96af5736614e183c64f42c9b51636c33c1",
+        "yanked": false,
+        "size": 765009
+      },
+      {
+        "filename": "slither_analyzer-0.11.6.tar.gz",
+        "sha256": "72aff6c1924a8641c1c8e4d84f9a4e6c97b5bfb3221bf71a11ffaee46d2f7da2",
+        "yanked": false,
+        "size": 15516372
+      }
+    ],
+    "metadata_sha256": "ea6a1a8748ecebbbca42681d6a425344ffb3a85877a1b96f2c9b4cd291eb74d4"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "sdist": {
+    "url": "https://files.pythonhosted.org/packages/44/2e/5378f9b9cbc893826c2ecb022646c97ece9efbaad351adf89425fff33990/lazy_import-0.2.2.tar.gz",
+    "hash": "sha256:2149aef8579459407c62cfeccf118527939c9931ace124f355236360644f8a3d",
+    "size": 15265,
+    "upload-time": "2018-01-22T02:19:32.029Z"
+  },
+  "build_files": [
+    {
+      "name": "lazy_import-0.2.2/setup.py",
+      "content": "#!/usr/bin/env python\n\nfrom setuptools import setup, find_packages\n\nwith open('README.rst') as infile:\n    readme = infile.read()\n\nwith open('lazy_import/VERSION') as infile:\n    version = infile.read().strip()\n\ntests_require = ['pytest', 'pytest-xdist']\n\nsetup(name='lazy_import',\n      version=version,\n      description='A module for lazy loading of Python modules',\n      long_description=readme,\n      url='https://github.com/mnmelo/lazy_import',\n      author='Manuel Nuno Melo',\n      author_email='manuel.nuno.melo@gmail.com',\n      license='GPL',\n      platforms = [\"any\"],\n      classifiers=['Development Status :: 4 - Beta',\n                   # Indicate who your project is intended for\n                   'Intended Audience :: Developers',\n                   'Topic :: Software Development :: Libraries :: '\n                     'Python Modules',\n\n                   'License :: OSI Approved :: '\n                     'GNU General Public License v3 or later (GPLv3+)',\n\n                   'Programming Language :: Python :: 2',\n                   'Programming Language :: Python :: 2.7',\n                   'Programming Language :: Python :: 3',\n                   'Programming Language :: Python :: 3.3',\n                   'Programming Language :: Python :: 3.4',\n                   'Programming Language :: Python :: 3.5',\n                   'Programming Language :: Python :: 3.6',\n\n                   'Operating System :: OS Independent',\n                   ],\n      packages=find_packages(),\n      install_requires=['six'],\n      test_suite='lazy_import.test_lazy',\n      tests_require=tests_require,\n      extras_require={'test': tests_require},\n      package_data={'lazy_import': ['VERSION']}\n      )\n"
+    },
+    {
+      "name": "lazy_import-0.2.2/setup.cfg",
+      "content": "[bdist_wheel]\nuniversal = 1\n\n[egg_info]\ntag_build = \ntag_date = 0\n\n"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Would create project environment at: .venv
+Resolved 79 packages in 0.68ms
+error: Distribution `lazy-import==0.2.2 @ registry+https://pypi.org/simple` can't be installed because it is marked as `--no-build` but has no binary distribution

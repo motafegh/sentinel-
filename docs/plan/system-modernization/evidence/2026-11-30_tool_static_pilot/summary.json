@@ -1,0 +1,50 @@
+{
+  "baseline": "87e8c35547087355f9c2f5f053120e0a337d0ee0",
+  "prior_remote_ci": 3,
+  "installed": {
+    "wake": 78,
+    "slither": 47
+  },
+  "source_build_exceptions": [
+    "lazy-import==0.2.2",
+    "parsimonious==0.9.0"
+  ],
+  "cases": 8,
+  "tool_runs": 24,
+  "expected_completion_matches": 24,
+  "successful_tool_runs": 15,
+  "not_established": 9,
+  "initial_false_completion_cases": [
+    "version-01",
+    "unsupported-detector-01"
+  ],
+  "slither_normalized_observation_parity": true,
+  "slither_detector_roster": {
+    "old": 101,
+    "new": 102,
+    "added": [
+      "msg-value-in-nonpayable"
+    ]
+  },
+  "wake_listed_detectors": 26,
+  "wake_unchecked_return_location_retained": true,
+  "wake_suppression_retained": true,
+  "advisory_profiles": {
+    "wake": {
+      "completed": 78,
+      "requested": 78,
+      "matched_packages": 2,
+      "associations": 3
+    },
+    "slither": {
+      "completed": 47,
+      "requested": 47,
+      "matched_packages": 0,
+      "associations": 0
+    }
+  },
+  "decision": "RESEARCH_CANDIDATES_ONLY",
+  "active_runtime_changed": false,
+  "scientific_labels_changed": false,
+  "training_authorized": false
+}

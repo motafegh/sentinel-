@@ -1,0 +1,20 @@
+{
+  "wake": {
+    "lock_sha256": "c622168d700b4ffc2aa2497716af1e3ce91590e062235e9108f990747362963e",
+    "registry_entries": 78
+  },
+  "slither": {
+    "lock_sha256": "472af5a6fe484c00d6c259042ca1e586abb35bcaf28c0e8cda58c8cd3892c377",
+    "registry_entries": 47
+  },
+  "local_wheels": [
+    {
+      "filename": "lazy_import-0.2.2-py2.py3-none-any.whl",
+      "sha256": "6c82e7acee70d7a92633d7ab71e93beeed728e2642746e6114c865b13f90f5b0"
+    },
+    {
+      "filename": "parsimonious-0.9.0-py3-none-any.whl",
+      "sha256": "4984e56a8dbf821bd8155655d206f10021a5b6ef76671db0c011bcd3fb691c5f"
+    }
+  ]
+}

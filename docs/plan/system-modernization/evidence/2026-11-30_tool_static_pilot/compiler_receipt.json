@@ -1,0 +1,21 @@
+{
+  "index_source": "https://api.github.com/repos/argotorg/solc-bin/contents/linux-amd64/list.json?ref=gh-pages",
+  "index_scope": "single-version projection of connector result; not full upstream index",
+  "subset_sha256": "2a27c15d7505f9f6725812768880adf3e4c9c3386d0fc379fe9bc47aa9be724d",
+  "release": {
+    "path": "solc-linux-amd64-v0.8.22+commit.4fc1097e",
+    "version": "0.8.22",
+    "build": "commit.4fc1097e",
+    "longVersion": "0.8.22+commit.4fc1097e",
+    "keccak256": "0x0e8190e07b0928bb7c9523cc5f992430fffec6bccc0dd4bec7937039ceac20b8",
+    "sha256": "0x8be0aeb74fc1b8213292a09a84cb524a403602526df87ecad5f5cd2a7ea7d089",
+    "urls": [
+      "dweb:/ipfs/QmNaGrJcjMiTU66QndCZMSHeTv2WbCvWyP1R5KankxeZHt"
+    ]
+  },
+  "cached_binary_sha256": "8be0aeb74fc1b8213292a09a84cb524a403602526df87ecad5f5cd2a7ea7d089",
+  "failed_attempts": [
+    "binaries.soliditylang.org HTTP 403",
+    "ethereum/solc-bin raw list truncated JSON"
+  ]
+}

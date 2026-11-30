@@ -29,6 +29,10 @@ Primary product (S4-D-0001): evidence-first off-chain Solidity security investig
 4. **S4-04 and S4-05 bounded audits** can begin before G02/G03 full closure where prerequisites are valid: runtime data/ML interface, masks, inference and model artifacts; real tool/RAG/LLM contribution, recovery and report coverage. Hold full training/promotion until separate R4 authority permits; if negative evidence acquisition remains insufficient, evaluate alternative research paths.
 5. **S4-06/07/08** audit proof scope, trust boundaries, security/reliability, and maintainability. S4-09/10 consolidate experiments and implementation incrementally; S4-11 integrates exact-identity results and residual restrictions. No public deployment or real chain signing/broadcast by implication.
 
+## Tool modernization sub-sequence (S4-01/05/09)
+
+T1 static comparison: [authored-control pilot complete](evidence/2026-11-30_tool_static_pilot/WORKING_RECORD.md), Wake 4.22.1 and Slither 0.11.6 separately installed; broader project/adapter acceptance pending. T2 explicit execution status, semantic mappings, alternate screen policy with strict coverage and suppression handling; never infer empty as safe. T3 Echidna 2.4.0 verified artifact, local-only bounded MCP campaign and Foundry replay. T4 SMTChecker/Halmos/property quality and mutation experiments; Medusa/Chimera/Gambit only if incremental value. T5 optional-component controlled usefulness comparison. These slices do not supersede G01/G02/G03 or R4 authority.
+
 ## Progress discipline
 
 Keep active product work, scientific evidence and infrastructure in balance. Do not make dependent tracks wait for unrelated work, nor confuse ready-to-audit with accepted runtime. Main is the publication branch; isolated environments and evidence remain versioned. Next slices stop at a meaningful, recorded checkpoint. Protected artifacts, no training, no production credentials or unapproved source redistribution.
