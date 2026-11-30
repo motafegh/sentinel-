@@ -142,6 +142,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-30_tool_t2/WORKING_RECORD.md). Actual version-bound Wake worker/receipt validator: eight authored controls, five complete (26 actual detectors), three unavailable; source population, compiler identity and suppression preserved. Research-only trusted fixtures; not full containment. Graph inspector explicit unavailable and no synthetic fallback after failure; four graph replays preserve 31 checks and report unavailable. 430 bounded regressions pass. [Alternate-screen policy](evidence/2026-11-30_tool_t2/ALTERNATE_SCREEN_POLICY.md) proposed, current routing unchanged. T2-B mapping, containment, project-level and AGENTS-only Slither upgrade acceptance next.
 
+## T2-B1 semantic mapping and Slither AGENTS candidate (2026-11-30)
+
+[Evidence](evidence/2026-11-30_tool_t2b/WORKING_RECORD.md). 19 legacy detector identifiers reviewed; static-class-support-v2 separates broad scope from exact class signals and removes unvalidated Aderyn substring support. Eight actual graph controls/67 checks, 470 regressions in both Slither profiles. Separate 145-package candidate changes only Slither 0.11.6 and crytic-compile 0.4.2; exact locked install/re-sync, offline and CPU checks pass. No matches for changed versions; residual risks remain. Active locks and screen policy unchanged. T2-B2 containment/project-level/alternate-screen acceptance pending.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

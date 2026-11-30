@@ -1,0 +1,154 @@
+{
+  "arbitrary-send-eth": {
+    "description": "Unprotected call to a function sending Ether to an arbitrary address.",
+    "help": "Functions that send Ether to arbitrary destinations",
+    "implementation": "arbitrary_send_eth.py",
+    "implementation_sha256": "b06291fc7cbac9db55d4409357749f8f14743c32757570c67a1e7fadd19b10ed",
+    "title": "Functions that send Ether to arbitrary destinations",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations"
+  },
+  "calls-loop": {
+    "description": "Calls inside a loop might lead to a denial-of-service attack.",
+    "help": "Multiple calls in a loop",
+    "implementation": "calls_in_loop.py",
+    "implementation_sha256": "daef123d94e8672d67a6520f472f88f063c71075776ac3cc93deb7fdd358c667",
+    "title": "Calls inside a loop",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop"
+  },
+  "controlled-delegatecall": {
+    "description": "`Delegatecall` or `callcode` to an address controlled by the user.",
+    "help": "Controlled delegatecall destination",
+    "implementation": "controlled_delegatecall.py",
+    "implementation_sha256": "cabd11a90dc95d29cae1facb0036c3f73dac6fc810f77e050e6b42377dd9ff66",
+    "title": "Controlled Delegatecall",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#controlled-delegatecall"
+  },
+  "costly-loop": {
+    "description": "Costly operations inside a loop might waste gas, so optimizations are justified.",
+    "help": "Costly operations in a loop",
+    "implementation": "costly_operations_in_loop.py",
+    "implementation_sha256": "30992da92b2f3177665160d7a097b750a6e4cb83e963a1f90cfe6bb32fcff86d",
+    "title": "Costly operations inside a loop",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop"
+  },
+  "delegatecall-loop": {
+    "description": "Detect the use of `delegatecall` inside a loop in a payable function.",
+    "help": "Payable functions using `delegatecall` inside a loop",
+    "implementation": "delegatecall_in_loop.py",
+    "implementation_sha256": "53c98ea2738c6ee17bc4a6f39fba0788636a4ba9ac26c2cc7210f142a29bf324",
+    "title": "Payable functions using `delegatecall` inside a loop",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation/#payable-functions-using-delegatecall-inside-a-loop"
+  },
+  "incorrect-exp": {
+    "description": "Detect use of bitwise `xor ^` instead of exponential `**`",
+    "help": "Incorrect exponentiation",
+    "implementation": "incorrect_exp.py",
+    "implementation_sha256": "4979adb3a41186d1f2942005f763108aba39421f3eff2f60207ad803cb92b3e0",
+    "title": "Incorrect exponentiation",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-exponentiation"
+  },
+  "low-level-calls": {
+    "description": "The use of low-level calls is error-prone. Low-level calls do not check for [code existence](https://solidity.readthedocs.io/en/v0.4.25/control-structures.html#error-handling-assert-require-revert-and-exceptions) or call success.",
+    "help": "Low level calls",
+    "implementation": "low_level_calls.py",
+    "implementation_sha256": "079d0ee17bbea4b1d66d3f5704d8cb70b63dbaf1e63ae2b251911d409ae84e65",
+    "title": "Low-level calls",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+  },
+  "msg-value-loop": {
+    "description": "Detect the use of `msg.value` inside a loop.",
+    "help": "msg.value inside a loop",
+    "implementation": "msg_value_in_loop.py",
+    "implementation_sha256": "3ca44a4650be8cbe47019e25dddd2c2dc498d6f7454b2a09b9555382c97a86f6",
+    "title": "`msg.value` inside a loop",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation/#msgvalue-inside-a-loop"
+  },
+  "reentrancy-benign": {
+    "description": "\nDetection of the [reentrancy bug](https://github.com/trailofbits/not-so-smart-contracts/tree/master/reentrancy).\nOnly report reentrancy that acts as a double call (see `reentrancy-eth`, `reentrancy-no-eth`).",
+    "help": "Benign reentrancy vulnerabilities",
+    "implementation": "reentrancy_benign.py",
+    "implementation_sha256": "e8450c962bbc6d01e5adb3ce0bfd936e923340b9cad4f2e4c45746243c830757",
+    "title": "Reentrancy vulnerabilities",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3"
+  },
+  "reentrancy-eth": {
+    "description": "\nDetection of the [reentrancy bug](https://github.com/trailofbits/not-so-smart-contracts/tree/master/reentrancy).\nDo not report reentrancies that don't involve Ether (see `reentrancy-no-eth`)",
+    "help": "Reentrancy vulnerabilities (theft of ethers)",
+    "implementation": "reentrancy_eth.py",
+    "implementation_sha256": "360db5d45e628da863fd1cb90e8c9ce9fd2719ce40dd710e15ddb6a59ebbadaf",
+    "title": "Reentrancy vulnerabilities",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1"
+  },
+  "reentrancy-events": {
+    "description": "\nDetects [reentrancies](https://github.com/trailofbits/not-so-smart-contracts/tree/master/reentrancy) that allow manipulation of the order or value of events.",
+    "help": "Reentrancy vulnerabilities leading to out-of-order Events",
+    "implementation": "reentrancy_events.py",
+    "implementation_sha256": "2eaeadbf11f8946d88a37879142cb085c0e39297597f3ab9fdcfc16b1f268694",
+    "title": "Reentrancy vulnerabilities",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4"
+  },
+  "reentrancy-no-eth": {
+    "description": "\nDetection of the [reentrancy bug](https://github.com/trailofbits/not-so-smart-contracts/tree/master/reentrancy).\nDo not report reentrancies that involve Ether (see `reentrancy-eth`).",
+    "help": "Reentrancy vulnerabilities (no theft of ethers)",
+    "implementation": "reentrancy_read_before_write.py",
+    "implementation_sha256": "1f48490032ae4a662925539e525bd464a15ecf2dbe9e2415c63f09a77568f04e",
+    "title": "Reentrancy vulnerabilities",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2"
+  },
+  "return-bomb": {
+    "description": "A low level callee may consume all callers gas unexpectedly.",
+    "help": "A low level callee may consume all callers gas unexpectedly.",
+    "implementation": "return_bomb.py",
+    "implementation_sha256": "3d45eb020f92ce5d1c097cc58ce193111d5681572454be5985e59b9c4477f924",
+    "title": "Return Bomb",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#return-bomb"
+  },
+  "timestamp": {
+    "description": "Dangerous usage of `block.timestamp`. `block.timestamp` can be manipulated by miners.",
+    "help": "Dangerous usage of `block.timestamp`",
+    "implementation": "block_timestamp.py",
+    "implementation_sha256": "fc7de69106920489423bcee3749563a7daead8c125866c9906adbab13340a364",
+    "title": "Block timestamp",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+  },
+  "tx-origin": {
+    "description": "`tx.origin`-based protection can be abused by a malicious contract if a legitimate user interacts with the malicious contract.",
+    "help": "Dangerous usage of `tx.origin`",
+    "implementation": "tx_origin.py",
+    "implementation_sha256": "476df72bcc1274c8f783c2269522bc63097983b8eb9d65e3f499b78cc476dcb3",
+    "title": "Dangerous usage of `tx.origin`",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin"
+  },
+  "unchecked-lowlevel": {
+    "description": "The return value of a low-level call is not checked.",
+    "help": "Unchecked low-level calls",
+    "implementation": "unchecked_low_level_return_values.py",
+    "implementation_sha256": "f65e19ff8c078bde2a4603617effd3e3898622e97012356686063cd0a471c08d",
+    "title": "Unchecked low-level calls",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#unchecked-low-level-calls"
+  },
+  "unchecked-send": {
+    "description": "The return value of a `send` is not checked.",
+    "help": "Unchecked send",
+    "implementation": "unchecked_send_return_value.py",
+    "implementation_sha256": "c31342d58e01b7cbe2081fd0340443c27b40171467ecc9a38a5581a2a02b0059",
+    "title": "Unchecked Send",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#unchecked-send"
+  },
+  "unchecked-transfer": {
+    "description": "The return value of an external transfer/transferFrom call is not checked",
+    "help": "Unchecked tokens transfer",
+    "implementation": "unchecked_transfer.py",
+    "implementation_sha256": "52e295fcb22a305c1edca462bc12d3580752d8ef48aa2f6b46a1d2ec83b99754",
+    "title": "Unchecked transfer",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#unchecked-transfer"
+  },
+  "unused-return": {
+    "description": "The return value of an external call is not stored in a local or state variable.",
+    "help": "Unused return values",
+    "implementation": "unused_return_values.py",
+    "implementation_sha256": "e8153e7ee0c4685ba12459d7e9fd2eb62d314210ef740fb15e27159ef06f7126",
+    "title": "Unused return",
+    "wiki": "https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return"
+  }
+}

@@ -10,6 +10,7 @@ from typing import Any
 from src.orchestration.routing import CLASS_TO_DETECTORS, compute_active_tools, compute_overall_verdict
 from src.orchestration.verdict.evidence import Evidence, Polarity
 from src.orchestration.verdict.fuse import fuse
+from src.orchestration.detector_semantics import POLICY as STATIC_SUPPORT_POLICY
 
 POLICY = "evidence-adequacy-v1"
 
@@ -86,6 +87,7 @@ def project_assessment(
         overall = "INCONCLUSIVE"
     return projected, overall, {
         "policy": POLICY,
+        "static_class_support_policy": STATIC_SUPPORT_POLICY,
         "coverage": coverage,
         "coverage_reasons": reasons,
         "abstained": overall == "INCONCLUSIVE",

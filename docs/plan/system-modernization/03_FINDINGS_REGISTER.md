@@ -102,3 +102,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## T2-A Wake receipt and graph-inspector truth
 
 [Evidence](evidence/2026-11-30_tool_t2/WORKING_RECORD.md). Actual Wake compilation/detector population guard passes eight controls; source containment incomplete, research-only. Graph inspector previously fabricated mock hotspots on analysis failure; now explicit unavailable, node rejects mock/unknown backend, four graph replays preserve report status. Remote source identity unverified; proposed alternate policy not active. 430 bounded tests.
+
+## T2-B1 detector class-support correction
+
+[Evidence](evidence/2026-11-30_tool_t2b/WORKING_RECORD.md). Reviewed 19 legacy detector names; removed misleading class support and Aderyn substring inference; raw observations remain, broad routing preserved. Slither 0.11.6 AGENTS candidate exact 145 population, 470 tests each old/new, eight actual graph cases/67 checks. Context not class truth, alternate-screen and containment open.

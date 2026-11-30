@@ -162,7 +162,7 @@ class TestConsensusEngineNode:
             {
                 "ml_result": {"probabilities": {"CallToUnknown": 0.22}},
                 "static_findings": [
-                    {"tool": "slither", "detector": "low-level-calls", "impact": "High"},
+                    {"tool": "slither", "detector": "controlled-delegatecall", "impact": "High"},
                 ],
             }
         )

@@ -82,31 +82,8 @@ _CLASS_STRUCTURAL_SIGNALS: dict[str, list[str]] = {
     "DenialOfService":     ["loops", "array_operations", "external_calls_in_loops"],
 }
 
-# Slither detector → vulnerability class (Slither fallback path).
-_DETECTOR_CLASS_MAP: dict[str, str] = {
-    "reentrancy-eth":               "Reentrancy",
-    "reentrancy-no-eth":            "Reentrancy",
-    # 2026-06-21: renamed from "reentrancy-events-and-order" in Slither 0.11.5.
-    "reentrancy-events":            "Reentrancy",
-    "reentrancy-benign":            "Reentrancy",
-    # 2026-06-21: "integer-overflow" / "toctou" removed from Slither entirely
-    # No arithmetic-specific fallback is established; unchecked-lowlevel
-    # detects low-level return handling, not arithmetic.
-    "unchecked-lowlevel":           "MishandledException",
-    "costly-loop":                  "GasException",
-    "calls-loop":                   "GasException",
-    "timestamp":                    "Timestamp",
-    "tx-origin":                    "TransactionOrderDependence",
-    "controlled-delegatecall":      "CallToUnknown",
-    "arbitrary-send-eth":           "ExternalBug",
-    "low-level-calls":              "CallToUnknown",
-    "unchecked-send":               "MishandledException",
-    "unchecked-transfer":           "MishandledException",
-    "return-bomb":                  "MishandledException",
-    "unused-return":                "UnusedReturn",
-    "msg-value-loop":               "DenialOfService",
-    "delegatecall-loop":            "CallToUnknown",
-}
+# Detector-derived contextual classes use reviewed exact associations.
+from src.orchestration.detector_semantics import supported_classes
 
 # ---------------------------------------------------------------------------
 # Server instantiation
@@ -338,9 +315,10 @@ def _analyze_hotspots_slither(
                 detector     = finding.get("check", "")
                 impact       = finding.get("impact", "")
                 impact_weight = {"High": 3.0, "Medium": 2.0, "Low": 1.0}.get(impact, 0.5)
-                cls          = _DETECTOR_CLASS_MAP.get(detector, "")
-
-                if flagged_classes and cls not in flagged_classes:
+                classes = set(supported_classes("slither", detector))
+                if flagged_classes:
+                    classes &= set(flagged_classes)
+                if not classes:
                     continue
 
                 for elem in finding.get("elements", []):
@@ -351,9 +329,8 @@ def _analyze_hotspots_slither(
 
                     entry = _get_or_create(con_name, fn_name)
                     entry["lines"].update(int(ln) for ln in lines if isinstance(ln, int))
-                    if cls:
-                        entry["vulnerability_classes"].add(cls)
-                        entry["signals"].append(f"{detector}({impact})")
+                    entry["vulnerability_classes"].update(classes)
+                    entry["signals"].append(f"{detector}({impact})")
                     entry["score"] += impact_weight
 
         # Score from function structural features

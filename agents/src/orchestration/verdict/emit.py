@@ -76,64 +76,24 @@ def emit_ml_evidence(
 def emit_static_evidence(
     static_findings: list[dict[str, Any]],
 ) -> list[Evidence]:
-    """
-    Slither + Aderyn findings → Evidence list.
-    Uses CLASS_TO_DETECTORS to map detector names → vulnerability classes.
-    """
-    from src.orchestration.routing import CLASS_TO_DETECTORS
+    """Emit reviewed static class signals, retaining other observations raw."""
+    from src.orchestration.detector_semantics import supported_classes
 
     evidence: list[Evidence] = []
-    seen: set[tuple[str, str, str]] = set()  # (source, cls, detector) dedup
-
+    seen: set[tuple[str, str, str]] = set()
     for finding in static_findings:
         tool = finding.get("tool", "")
         detector = finding.get("detector", "")
-        impact = finding.get("impact", "Low")
-        description = finding.get("description", "")
-        lines = finding.get("lines", [])
-
-        if tool not in ("slither", "aderyn"):
-            continue
-
-        for cls, detectors in CLASS_TO_DETECTORS.items():
-            if tool == "slither" and detector.lower() in detectors:
-                key = ("slither", cls, detector)
-            elif tool == "aderyn":
-                tokens = {tok for det in detectors for tok in det.split("-") if len(tok) > 3}
-                if any(tok in detector.lower() for tok in tokens):
-                    key = ("aderyn", cls, detector)
-                else:
-                    continue
-            else:
-                continue
-
+        for cls in supported_classes(tool, detector):
+            key = (tool, cls, detector)
             if key in seen:
                 continue
             seen.add(key)
-
-            if tool == "slither":
-                evidence.append(
-                    Evidence.slither(
-                        cls,
-                        impact,
-                        description,
-                        reliability=get_reliability("slither", cls),
-                        detector=detector,
-                        lines=lines,
-                    )
-                )
-            else:
-                evidence.append(
-                    Evidence.aderyn(
-                        cls,
-                        impact,
-                        description,
-                        reliability=get_reliability("aderyn", cls),
-                        detector=detector,
-                        lines=lines,
-                    )
-                )
-
+            evidence.append(Evidence.slither(
+                cls, finding.get("impact", "Low"), finding.get("description", ""),
+                reliability=get_reliability("slither", cls), detector=detector,
+                lines=finding.get("lines", []),
+            ))
     return evidence
 
 
@@ -213,23 +173,12 @@ def emit_debate_evidence(
 def emit_quick_screen_evidence(
     quick_screen_hits: dict[str, list[str]],
 ) -> list[Evidence]:
-    """
-    Quick-screen hits → Evidence list.
-    High/Critical Slither/Aderyn findings that forced a deep-path escalation.
-    """
-    from src.orchestration.routing import CLASS_TO_DETECTORS
+    """Emit class signals only from reviewed detector associations."""
+    from src.orchestration.detector_semantics import supported_classes
 
-    evidence: list[Evidence] = []
-    for tool, hits in quick_screen_hits.items():
-        for hit in hits:
-            for cls, detectors in CLASS_TO_DETECTORS.items():
-                if tool == "slither" and hit.lower() in detectors:
-                    evidence.append(Evidence.quick_screen(cls, hit, "High"))
-                elif tool == "aderyn":
-                    tokens = {tok for det in detectors for tok in det.split("-") if len(tok) > 3}
-                    if any(tok in hit.lower() for tok in tokens):
-                        evidence.append(Evidence.quick_screen(cls, hit, "High"))
-    return evidence
+    return [Evidence.quick_screen(cls, hit, "High")
+            for tool, hits in quick_screen_hits.items()
+            for hit in hits for cls in supported_classes(tool, hit)]
 
 
 def emit_halmos_evidence(

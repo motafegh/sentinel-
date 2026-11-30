@@ -1,0 +1,2 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Resolved 178 packages in 5.14s

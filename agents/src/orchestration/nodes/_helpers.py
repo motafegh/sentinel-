@@ -242,19 +242,13 @@ def _extract_external_call_summary(sl: Any) -> list[dict[str, Any]]:
 # ── Signal detection ─────────────────────────────────────────────────────────
 
 def _signals_for_class(class_name: str, static_findings: list[dict]) -> tuple[bool, bool]:
-    detectors = CLASS_TO_DETECTORS.get(class_name, [])
-    tokens = {tok for det in detectors for tok in det.split("-") if len(tok) > 3}
+    from src.orchestration.detector_semantics import supported_classes
 
-    slither_found = False
-    aderyn_found = False
-    for f in static_findings:
-        det = str(f.get("detector", "")).lower()
-        tool = f.get("tool", "")
-        if tool == "slither" and det in detectors:
-            slither_found = True
-        elif tool == "aderyn" and any(tok in det for tok in tokens):
-            aderyn_found = True
-    return slither_found, aderyn_found
+    return (
+        any(class_name in supported_classes(f.get("tool", ""), f.get("detector", ""))
+            for f in static_findings),
+        False,  # legacy Aderyn raw observations are not reviewed class support
+    )
 
 
 def _best_rag_score(class_name: str, rag_results: list[dict]) -> float:

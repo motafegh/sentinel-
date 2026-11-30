@@ -109,17 +109,16 @@ async def cross_validator(state: AuditState) -> dict[str, Any]:
     logger.info("cross_validator | adjudicating {} class(es)", len(all_flagged))
 
     # Build Slither-finding index keyed by vuln class (without importing routing again)
-    from src.orchestration.routing import CLASS_TO_DETECTORS
+    from src.orchestration.detector_semantics import supported_classes
 
     slither_by_class: dict[str, list[str]] = {}
     for finding in static_findings:
         detector = finding.get("detector", "")
-        for cls, detectors in CLASS_TO_DETECTORS.items():
-            if detector in detectors:
-                slither_by_class.setdefault(cls, []).append(
-                    f"{finding.get('impact', '')} {detector}: "
-                    f"{finding.get('description', '')[:80]}"
-                )
+        for cls in supported_classes(finding.get("tool", ""), detector):
+            slither_by_class.setdefault(cls, []).append(
+                f"{finding.get('impact', '')} {detector}: "
+                f"{finding.get('description', '')[:80]}"
+            )
 
     rag_topics = [
         c.get("metadata", {}).get("vulnerability_type", "")

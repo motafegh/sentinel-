@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from src.orchestration.state import AuditState
 from src.orchestration.nodes._helpers import _llm_enabled
-from src.orchestration.routing import CLASS_TO_DETECTORS
+from src.orchestration.detector_semantics import supported_classes
 from src.orchestration.timing import step_timer
 from src.orchestration.timeouts import (
     ENV_REFLECTION_TIMEOUT_S,
@@ -59,8 +59,7 @@ async def reflection(state: AuditState) -> dict[str, Any]:
     uncited_static = [
         f.get("detector") for f in static_findings
         if f.get("impact") in ("High", "Medium")
-        and not any(d in CLASS_TO_DETECTORS.get(c, []) for c in cited_classes
-                    for d in [f.get("detector")])
+        and not set(supported_classes(f.get("tool", ""), f.get("detector", ""))) & cited_classes
     ]
     if uncited_static:
         unused_evidence.append(

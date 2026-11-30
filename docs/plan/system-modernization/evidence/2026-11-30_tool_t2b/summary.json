@@ -1,0 +1,86 @@
+{
+  "baseline": "c2749799777e7461113ff3de74c3f600878a0b09",
+  "previous_remote_ci": 4,
+  "semantic_policy": "static-class-support-v2",
+  "reviewed_detector_identifiers": 19,
+  "regression_baseline_passed": 470,
+  "regression_candidate_passed": 470,
+  "new_mapping_tests": 25,
+  "additional_existing_consensus_tests": 15,
+  "graph_cases": 8,
+  "graph_checks": 67,
+  "cases": [
+    {
+      "case": "timestamp-01",
+      "observation": "OBSERVED",
+      "direct_classes": [
+        "Timestamp"
+      ],
+      "overall": "WATCH"
+    },
+    {
+      "case": "arithmetic-01",
+      "observation": "NO_OBSERVATION_IN_SCOPE",
+      "direct_classes": [],
+      "overall": "INCONCLUSIVE"
+    },
+    {
+      "case": "compile-01",
+      "observation": "NOT_ESTABLISHED",
+      "direct_classes": [],
+      "overall": "INCONCLUSIVE"
+    },
+    {
+      "case": "unchecked-01",
+      "observation": "OBSERVED",
+      "direct_classes": [
+        "MishandledException"
+      ],
+      "overall": "DISPUTED"
+    },
+    {
+      "case": "origin-01",
+      "observation": "OBSERVED",
+      "direct_classes": [
+        "ExternalBug"
+      ],
+      "overall": "WATCH"
+    },
+    {
+      "case": "fixed-call-01",
+      "observation": "OBSERVED",
+      "direct_classes": [],
+      "overall": "INCONCLUSIVE"
+    },
+    {
+      "case": "xor-01",
+      "observation": "OBSERVED",
+      "direct_classes": [],
+      "overall": "INCONCLUSIVE"
+    },
+    {
+      "case": "costly-loop-01",
+      "observation": "OBSERVED",
+      "direct_classes": [],
+      "overall": "INCONCLUSIVE"
+    }
+  ],
+  "candidate_packages": 145,
+  "candidate_version_delta": {
+    "crytic-compile": [
+      "0.3.11",
+      "0.4.2"
+    ],
+    "slither-analyzer": [
+      "0.11.5",
+      "0.11.6"
+    ]
+  },
+  "active_manifest_lock_hashes_unchanged": true,
+  "active_screen_policy_changed": false,
+  "active_slither_version_changed": false,
+  "wake_active_routing": false,
+  "full_filesystem_containment_established": false,
+  "real_project_acceptance_established": false,
+  "training_authorized": false
+}

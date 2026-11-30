@@ -27,9 +27,9 @@ def __getattr__(name: str):
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 # ---------------------------------------------------------------------------
-# Slither detector name → vulnerability class mapping.
+# Broad class → Slither investigation scope (not class corroboration).
 # Used by static_analysis node (detector scoping) and by synthesizer
-# (matching Slither findings to ML-flagged classes for verdict computation).
+# Scope only; class support is defined separately in detector_semantics.py.
 # ---------------------------------------------------------------------------
 
 CLASS_TO_DETECTORS: dict[str, list[str]] = {
@@ -59,6 +59,7 @@ CLASS_TO_DETECTORS: dict[str, list[str]] = {
         "msg-value-loop",
     ],
     "ExternalBug": [
+        "tx-origin",
         "arbitrary-send-eth",
         "low-level-calls",
         "unchecked-send",
@@ -218,9 +219,12 @@ def compute_verdict(
     if path_taken == "fast":
         return "LIKELY", [f"ml:{prob:.3f}"]
 
-    relevant_detectors = set(CLASS_TO_DETECTORS.get(cls, []))
+    from src.orchestration.detector_semantics import supported_classes
+    # Legacy helper accepts historic tool-less Slither records.
+    def relevant(f):
+        return cls in supported_classes(f.get("tool", "slither"), f.get("detector", ""))
     slither_match = any(
-        f.get("detector", "") in relevant_detectors
+        relevant(f)
         and f.get("impact", "") in ("High", "Medium")
         for f in static_findings
     )
@@ -232,7 +236,7 @@ def compute_verdict(
         matching = [
             f.get("detector", "")
             for f in static_findings
-            if f.get("detector", "") in relevant_detectors
+            if relevant(f)
         ]
         sources.append(f"slither:{','.join(matching[:2])}")
     if rag_score >= 0.50:

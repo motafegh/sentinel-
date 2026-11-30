@@ -1,0 +1,47 @@
+{
+  "Reentrancy": [
+    "reentrancy-eth",
+    "reentrancy-no-eth",
+    "reentrancy-events",
+    "reentrancy-benign"
+  ],
+  "IntegerUO": [],
+  "GasException": [
+    "costly-loop",
+    "calls-loop",
+    "incorrect-exp"
+  ],
+  "Timestamp": [
+    "timestamp"
+  ],
+  "TransactionOrderDependence": [
+    "tx-origin",
+    "controlled-delegatecall",
+    "msg-value-loop"
+  ],
+  "ExternalBug": [
+    "arbitrary-send-eth",
+    "low-level-calls",
+    "unchecked-send",
+    "controlled-delegatecall"
+  ],
+  "CallToUnknown": [
+    "low-level-calls",
+    "controlled-delegatecall",
+    "delegatecall-loop"
+  ],
+  "MishandledException": [
+    "unchecked-send",
+    "unchecked-lowlevel",
+    "unchecked-transfer",
+    "return-bomb"
+  ],
+  "UnusedReturn": [
+    "unused-return"
+  ],
+  "DenialOfService": [
+    "calls-loop",
+    "costly-loop",
+    "msg-value-loop"
+  ]
+}
