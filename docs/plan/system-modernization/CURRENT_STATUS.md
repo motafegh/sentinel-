@@ -130,9 +130,13 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-30_s4_01_003b/WORKING_RECORD.md). Source-bound Slither screen/deep receipts and task-scoped evaluation distinguish observations, completed silence and unavailable coverage. Four actual graph cases, 31/31 conditional checks after repairing unsupported unchecked-lowlevel → IntegerUO mapping; 401 bounded regressions pass. Aderyn compiler-list acquisition failed offline; graph-inspector unavailable without explicit status; ML/RAG/LLM contributions unestablished. G01 open, next controlled live-boundary and optional contribution comparison. Prior remote CI 3/3 passed. No scientific label or active environment changes.
 
+## Tool landscape follow-up (2026-11-30)
+
+[Selection and evidence](evidence/2026-11-30_tool_landscape/TOOL_SELECTION.md). Aderyn officially retired and archived 2026-11-17; replacement feasibility prioritized over permanent repair. Wake stable and Slither update candidates, Echidna 2.4.0 experimental MCP and Foundry replay prioritized. Existing Echidna 2.3.2 offline constant-property controls passed expected outcomes; no new tool installed or accepted. Current routing unchanged until alternate screen policy validated. Previous exact CI 4/4 passed.
+
 ## Next bounded slices
 
-[Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn and graph-explain status. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
+[Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
 
 ## Known initial blockers and independent work
 

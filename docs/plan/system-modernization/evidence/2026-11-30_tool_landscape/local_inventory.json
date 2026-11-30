@@ -1,0 +1,69 @@
+{
+  "scope": "PATH plus explicit known installation locations; absence not exhaustive",
+  "tools": {
+    "aderyn": [
+      {
+        "location": "~/.cargo/bin/aderyn",
+        "sha256": "a268d616826901e17717b1bc6368d8b2c063045a46fb99a0c0f657f102d977ca",
+        "version_exit": 0,
+        "version_output": "aderyn 0.6.8\n"
+      }
+    ],
+    "echidna": [
+      {
+        "location": "~/.local/bin/echidna",
+        "sha256": "3a337e4d99850367f64cbfc15c0894438baa986c6134b919075cd838a80e0cca",
+        "version_exit": 0,
+        "version_output": "Echidna 2.3.2\n"
+      }
+    ],
+    "forge": [
+      {
+        "location": "~/.foundry/bin/forge",
+        "sha256": "53fdff34c3ed4d825a00a93f24b387a5891c634000d5611efbed24f77c14b0cc",
+        "version_exit": 0,
+        "version_output": "forge Version: 1.5.1-stable\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\nBuild Timestamp: 2025-12-22T11:39:01.425730780Z (1766403541)\nBuild Profile: maxperf\n"
+      }
+    ],
+    "anvil": [
+      {
+        "location": "~/.foundry/bin/anvil",
+        "sha256": "1eaa28361b8ef92f80a0eaf4f1d90e42744e07e79a3bee5e5de95e178c8aeedf",
+        "version_exit": 0,
+        "version_output": "anvil Version: 1.5.1-stable\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\nBuild Timestamp: 2025-12-22T11:39:01.425730780Z (1766403541)\nBuild Profile: maxperf\n"
+      }
+    ],
+    "cast": [
+      {
+        "location": "~/.foundry/bin/cast",
+        "sha256": "2584527ee7889591a3d4c15a208338535aa946531ccd1fd4605b291b42ca99fb",
+        "version_exit": 0,
+        "version_output": "cast Version: 1.5.1-stable\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\nBuild Timestamp: 2025-12-22T11:39:01.425730780Z (1766403541)\nBuild Profile: maxperf\n"
+      }
+    ],
+    "halmos": [
+      {
+        "location": "~/projects/sentinel/agents/.venv/bin/halmos",
+        "sha256": "6d6446de5e34b5d4366e088175a9f23298c26b2b97d85166a030b5406bc70722",
+        "version_exit": 0,
+        "version_output": "halmos 0.3.3\n"
+      }
+    ],
+    "wake": [],
+    "medusa": [],
+    "slither": [
+      {
+        "location": "~/projects/sentinel/agents/.venv/bin/slither",
+        "sha256": "5b9f7c72d331a79063595a01c77b3ba842ac2bcd5f2205e3b0cf7b820f191d0d",
+        "version_exit": 0,
+        "version_output": "0.11.5\n"
+      },
+      {
+        "location": "~/projects/sentinel/data_module/data/s4-agents-environment-v1/optional-scheduler-candidate/.venv/bin/slither",
+        "sha256": "ab54a9bd3f829b9d2418ba03ad5cd90084dd2b2c6bd5164e79aba985b3adbeff",
+        "version_exit": 0,
+        "version_output": "0.11.5\n"
+      }
+    ]
+  }
+}

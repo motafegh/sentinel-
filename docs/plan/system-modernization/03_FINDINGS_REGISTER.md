@@ -90,3 +90,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## S4-01-003B observed detector and coverage findings
 
 [Evidence](evidence/2026-11-30_s4_01_003b/WORKING_RECORD.md). Reproduced wrong unchecked-lowlevel → IntegerUO signal, removed mapping and retained MishandledException, verified real graph and 401 tests. Source-bound Slither execution receipts added. Aderyn fails compiler metadata acquisition in offline environment; graph-explain returns empty result on transport failure without explicit tool status. Both remain open; broader mapping semantics and optional contribution comparison not established.
+
+## Tool maintenance and evidence follow-up (2026-11-30)
+
+[Tool research](evidence/2026-11-30_tool_landscape/TOOL_SELECTION.md). Aderyn archived/retired, supported install paths withdrawn; current mandatory screen dependency is lifecycle risk. Keep legacy evidence, evaluate maintained replacement and explicit policy. Echidna 2.4.0 experimental MCP offers bounded agent-guided fuzzing research; existing CLI controls only, no integration yet.
