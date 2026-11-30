@@ -106,3 +106,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## T2-B1 detector class-support correction
 
 [Evidence](evidence/2026-11-30_tool_t2b/WORKING_RECORD.md). Reviewed 19 legacy detector names; removed misleading class support and Aderyn substring inference; raw observations remain, broad routing preserved. Slither 0.11.6 AGENTS candidate exact 145 population, 470 tests each old/new, eight actual graph cases/67 checks. Context not class truth, alternate-screen and containment open.
+
+## T2-B2-A containment/project evidence and tool-risk disposition
+
+[Evidence](evidence/2026-11-30_tool_t2b2/WORKING_RECORD.md). Measured Landlock filesystem controls and resource limits, not hostile-code sandbox; exact project dependency closure matched upstream, all three tools executed. Wake high contextual observations and Slither new detector reachability concern require local behavioral/source review. Two wheels reproduce exact bytes; two patched dependency pins independently unsatisfiable. Fixed shadow screen never authorizes route. 497 bounded tests each. [Explicit closure sequence](evidence/2026-11-30_tool_t2b2/ACCEPTANCE_DISPOSITION.md).

@@ -146,6 +146,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-30_tool_t2b/WORKING_RECORD.md). 19 legacy detector identifiers reviewed; static-class-support-v2 separates broad scope from exact class signals and removes unvalidated Aderyn substring support. Eight actual graph controls/67 checks, 470 regressions in both Slither profiles. Separate 145-package candidate changes only Slither 0.11.6 and crytic-compile 0.4.2; exact locked install/re-sync, offline and CPU checks pass. No matches for changed versions; residual risks remain. Active locks and screen policy unchanged. T2-B2 containment/project-level/alternate-screen acceptance pending.
 
+## T2-B2-A contained project analysis and acceptance disposition (2026-11-30)
+
+[Evidence](evidence/2026-11-30_tool_t2b2/WORKING_RECORD.md) and [closure sequence](evidence/2026-11-30_tool_t2b2/ACCEPTANCE_DISPOSITION.md). Landlock ABI7 controls pass; 25-source local project closure, 22 upstream source and two license matches; three actual analyzers complete, source triage retained. Two source wheels reproduce exact bytes twice; Wake patched dependency pins independently unsatisfiable, restricted research-only. Six actual shadow controls require deep, 497 tests in each Slither profile. No active runtime/policy promotion. Next explicit Slither-only deep candidate/Aderyn legacy disposition, supported setup/rollback, then T3.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

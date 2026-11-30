@@ -1,0 +1,8 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+  × No solution found when resolving dependencies:
+  ╰─▶ Because eth-wake==4.22.1 depends on pytest>=7,<8 and your project
+      depends on eth-wake==4.22.1, we can conclude that your project depends
+      on pytest>=7,<8.
+      And because your project depends on pytest==9.0.3, we can conclude that
+      your project's requirements are unsatisfiable.
+exit_code=1

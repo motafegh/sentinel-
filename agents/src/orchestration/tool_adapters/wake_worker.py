@@ -9,6 +9,7 @@ import asyncio
 import hashlib
 import importlib.metadata
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -52,7 +53,16 @@ async def analyze(request: dict) -> dict:
     expected = request["source_sha256"]
     requested = request["detectors"]
     config = WakeConfig(project_root_path=root)
-    config.update({"compiler": {"solc": {"target_version": "0.8.22"}}, "detectors": {"ignore_paths": [], "exclude_paths": [], "exclude": [], "only": requested}}, [])
+    profile = request.get("project_profile")
+    solc = {"target_version": "0.8.22"}
+    if profile == "sentinel-contracts-0.8.22-v1":
+        solc.update({"remappings": [
+            "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+            "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+        ], "optimizer": {"enabled": True, "runs": 200}})
+    elif profile is not None:
+        raise RuntimeError("unsupported_project_profile")
+    config.update({"compiler": {"solc": solc}, "detectors": {"ignore_paths": [], "exclude_paths": [], "exclude": [], "only": requested}}, [])
     manager = SolcVersionManager(config)
     if not manager.installed("0.8.22"):
         raise RuntimeError("compiler_unavailable")
@@ -62,7 +72,7 @@ async def analyze(request: dict) -> dict:
     available = sorted(set(run_detect.list_commands(None, plugin_paths=frozenset())) - {"all", "list"})
     wanted = available if requested is None else requested
     receipt = {"schema": "wake-execution-v1", "version": version,
-               "compiler_sha256": compiler_hash, "expected_sources": expected,
+               "compiler_sha256": compiler_hash, "project_profile": profile, "expected_sources": expected,
                "compiled_sources": {}, "available_detectors": available,
                "requested_detectors": wanted, "executed_detectors": [],
                "detector_errors": {}, "observations": [], "completed": False,
@@ -105,6 +115,8 @@ def main() -> None:
     except Exception as exc:
         result = {"schema": "wake-execution-v1", "completed": False,
                   "reason": "worker_error", "error_type": type(exc).__name__, "detail": str(exc)[:500]}
+    result["containment"] = os.environ.get("SENTINEL_WAKE_CONTAINMENT")
+    result["landlock_abi"] = int(os.environ.get("SENTINEL_WAKE_LANDLOCK_ABI", "0"))
     Path(sys.argv[2]).write_text(json.dumps(result, indent=2) + "\n")
 
 

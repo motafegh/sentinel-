@@ -1,0 +1,7 @@
+[project]
+name="sentinel-wake-remediation-research"
+version="0.0.0"
+requires-python=">=3.12,<3.13"
+dependencies=["eth-wake==4.22.1","eth-abi==5.0.1"]
+[tool.uv]
+package=false

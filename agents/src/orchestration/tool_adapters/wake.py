@@ -1,7 +1,7 @@
 """Research adapter for operator-prepared local Solidity fixtures.
 
 The worker uses a separately installed Wake 4.22.1 and a pinned compiler cache.
-Network isolation is mandatory; this is not filesystem containment. No automatic
+Network isolation and Landlock allowlist are mandatory; not a full sandbox. No automatic
 execution of downloaded/untrusted projects, no default routing eligibility.
 """
 from __future__ import annotations
@@ -21,6 +21,7 @@ SCHEMA = "wake-execution-v1"
 COMPILER_SHA256 = "8be0aeb74fc1b8213292a09a84cb524a403602526df87ecad5f5cd2a7ea7d089"
 COMPILER_NAME = "solc-linux-amd64-v0.8.22+commit.4fc1097e"
 WORKER = Path(__file__).with_name("wake_worker.py")
+LAUNCHER = Path(__file__).with_name("containment.py")
 EXPECTED_ROSTER = frozenset(['abi-encode-with-signature', 'array-delete-nullification', 'axelar-proxy-contract-id', 'balance-relied-on', 'call-options-not-called', 'calldata-tuple-reencoding-head-overflow-bug', 'chainlink-deprecated-function', 'complex-struct-getter', 'empty-byte-array-copy-bug', 'incorrect-interface', 'invalid-memory-safe-assembly', 'missing-return', 'msg-value-nonpayable-function', 'reentrancy', 'struct-mapping-deletion', 'tx-origin', 'unchecked-return-value', 'unprotected-selfdestruct', 'unsafe-delegatecall', 'unsafe-erc20-call', 'unused-contract', 'unused-error', 'unused-event', 'unused-function', 'unused-import', 'unused-modifier'])
 
 
@@ -83,10 +84,12 @@ def validate_receipt(receipt: Any, expected: dict[str, str],
 
 def run_wake(sources: Mapping[str, str], *, python: Path, compiler_cache: Path,
              requested: list[str] | None = None, timeout: float = 25,
-             trusted_fixture: bool = False) -> dict:
+             trusted_fixture: bool = False, project_profile: str | None = None) -> dict:
     """Run a bounded trusted fixture in scratch; no configuration from the target."""
     if not trusted_fixture:
         return _failure("trusted_fixture_required")
+    if project_profile not in (None, "sentinel-contracts-0.8.22-v1"):
+        return _failure("unsupported_project_profile")
     if not 0 < timeout <= 60:
         return _failure("invalid_timeout")
     if not sources or len(sources) > 32:
@@ -132,14 +135,20 @@ def run_wake(sources: Mapping[str, str], *, python: Path, compiler_cache: Path,
                 target = project / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(value.encode())
+            worker = scratch / "wake_worker.py"
+            launcher = scratch / "containment.py"
+            shutil.copyfile(WORKER, worker)
+            shutil.copyfile(LAUNCHER, launcher)
             request = scratch / "request.json"
             output = scratch / "receipt.json"
             request.write_text(json.dumps({"source_sha256": expected,
-                "detectors": requested, "compiler_sha256": COMPILER_SHA256}))
+                "detectors": requested, "compiler_sha256": COMPILER_SHA256,
+                "project_profile": project_profile}))
             env = {"HOME": str(home), "XDG_DATA_HOME": str(xdg), "PATH": "/usr/bin:/bin",
                    "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1",
                    "TMPDIR": t}
-            with subprocess.Popen(["unshare", "-Urn", "--", str(python), "-I", str(WORKER),
+            with subprocess.Popen(["unshare", "-Urn", "--", str(python), "-I", str(launcher),
+                                  str(scratch), str(python.parent.parent), str(worker),
                                   str(request), str(output)], cwd=project, env=env,
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                   start_new_session=True) as proc:
@@ -149,9 +158,14 @@ def run_wake(sources: Mapping[str, str], *, python: Path, compiler_cache: Path,
                     os.killpg(proc.pid, signal.SIGKILL)
                     proc.wait()
                     return _failure("timeout")
-            if code != 0 or not output.is_file() or output.stat().st_size > 8_000_000:
+            if code != 0 or output.is_symlink() or not output.is_file() or output.stat().st_size > 8_000_000:
                 return _failure("worker_output_unavailable", exit_code=code)
-            result = validate_receipt(json.loads(output.read_text()), expected, requested)
+            raw = json.loads(output.read_text())
+            if not isinstance(raw, dict) or raw.get("containment") != "wake-landlock-v1" or type(raw.get("landlock_abi")) is not int or raw["landlock_abi"] < 3:
+                return _failure("containment_not_established", worker_receipt=raw)
+            if raw.get("completed") is True and raw.get("project_profile") != project_profile:
+                return _failure("project_profile_mismatch", worker_receipt=raw)
+            result = validate_receipt(raw, expected, requested)
             # Bound exact byte ranges against supplied source text.
             def within(loc):
                 return (loc["end_offset"] <= len(sources[loc["path"]].encode())

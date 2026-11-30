@@ -1,0 +1,40 @@
+{
+  "exit_code": 0,
+  "stderr": "",
+  "launcher_sha256": "3e48f4bc49ffecf00b972d50e96f4c6763c9b3409524f2887f8065dcc74d9d19",
+  "checks": {
+    "outside_read_denied": true,
+    "outside_write_denied": true,
+    "outside_create_denied": true,
+    "outside_exec_denied": true,
+    "child_read_denied": true,
+    "scratch_read_write": true,
+    "runtime_import": true,
+    "limits": {
+      "RLIMIT_AS": [
+        2147483648,
+        2147483648
+      ],
+      "RLIMIT_CPU": [
+        20,
+        22
+      ],
+      "RLIMIT_FSIZE": [
+        8000000,
+        8000000
+      ],
+      "RLIMIT_NOFILE": [
+        128,
+        128
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "landlock_abi": 7,
+    "file_size_denied": true,
+    "network_namespace_distinct": true,
+    "outside_canary_intact": true
+  }
+}

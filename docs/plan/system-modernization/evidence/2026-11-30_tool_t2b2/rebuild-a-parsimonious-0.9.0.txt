@@ -1,0 +1,84 @@
+Building wheel from source distribution...
+/home/motafeq/projects/sentinel/data_module/data/s4-tool-static-v1/build-tools-pinned/.venv/lib/python3.12/site-packages/setuptools/_distutils/dist.py:287: UserWarning: Unknown distribution option: 'test_suite'
+  warnings.warn(msg)
+/home/motafeq/projects/sentinel/data_module/data/s4-tool-static-v1/build-tools-pinned/.venv/lib/python3.12/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running bdist_wheel
+running build
+running build_py
+creating build/lib/parsimonious
+copying parsimonious/expressions.py -> build/lib/parsimonious
+copying parsimonious/utils.py -> build/lib/parsimonious
+copying parsimonious/exceptions.py -> build/lib/parsimonious
+copying parsimonious/grammar.py -> build/lib/parsimonious
+copying parsimonious/__init__.py -> build/lib/parsimonious
+copying parsimonious/nodes.py -> build/lib/parsimonious
+creating build/lib/parsimonious/tests
+copying parsimonious/tests/test_benchmarks.py -> build/lib/parsimonious/tests
+copying parsimonious/tests/test_expressions.py -> build/lib/parsimonious/tests
+copying parsimonious/tests/test_grammar.py -> build/lib/parsimonious/tests
+copying parsimonious/tests/test_nodes.py -> build/lib/parsimonious/tests
+copying parsimonious/tests/__init__.py -> build/lib/parsimonious/tests
+copying parsimonious/tests/benchmarks.py -> build/lib/parsimonious/tests
+running egg_info
+writing parsimonious.egg-info/PKG-INFO
+writing dependency_links to parsimonious.egg-info/dependency_links.txt
+writing requirements to parsimonious.egg-info/requires.txt
+writing top-level names to parsimonious.egg-info/top_level.txt
+reading manifest file 'parsimonious.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+adding license file 'LICENSE'
+writing manifest file 'parsimonious.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/parsimonious
+copying build/lib/parsimonious/expressions.py -> build/bdist.linux-x86_64/wheel/./parsimonious
+copying build/lib/parsimonious/utils.py -> build/bdist.linux-x86_64/wheel/./parsimonious
+creating build/bdist.linux-x86_64/wheel/parsimonious/tests
+copying build/lib/parsimonious/tests/test_benchmarks.py -> build/bdist.linux-x86_64/wheel/./parsimonious/tests
+copying build/lib/parsimonious/tests/test_expressions.py -> build/bdist.linux-x86_64/wheel/./parsimonious/tests
+copying build/lib/parsimonious/tests/test_grammar.py -> build/bdist.linux-x86_64/wheel/./parsimonious/tests
+copying build/lib/parsimonious/tests/test_nodes.py -> build/bdist.linux-x86_64/wheel/./parsimonious/tests
+copying build/lib/parsimonious/tests/__init__.py -> build/bdist.linux-x86_64/wheel/./parsimonious/tests
+copying build/lib/parsimonious/tests/benchmarks.py -> build/bdist.linux-x86_64/wheel/./parsimonious/tests
+copying build/lib/parsimonious/exceptions.py -> build/bdist.linux-x86_64/wheel/./parsimonious
+copying build/lib/parsimonious/grammar.py -> build/bdist.linux-x86_64/wheel/./parsimonious
+copying build/lib/parsimonious/__init__.py -> build/bdist.linux-x86_64/wheel/./parsimonious
+copying build/lib/parsimonious/nodes.py -> build/bdist.linux-x86_64/wheel/./parsimonious
+running install_egg_info
+Copying parsimonious.egg-info to build/bdist.linux-x86_64/wheel/./parsimonious-0.9.0-py3.12.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/parsimonious-0.9.0.dist-info/WHEEL
+creating '/home/motafeq/projects/sentinel/data_module/data/s4-tool-static-v1/rebuild-a/wheels/.tmp-nczb4yzq/parsimonious-0.9.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'parsimonious/__init__.py'
+adding 'parsimonious/exceptions.py'
+adding 'parsimonious/expressions.py'
+adding 'parsimonious/grammar.py'
+adding 'parsimonious/nodes.py'
+adding 'parsimonious/utils.py'
+adding 'parsimonious/tests/__init__.py'
+adding 'parsimonious/tests/benchmarks.py'
+adding 'parsimonious/tests/test_benchmarks.py'
+adding 'parsimonious/tests/test_expressions.py'
+adding 'parsimonious/tests/test_grammar.py'
+adding 'parsimonious/tests/test_nodes.py'
+adding 'parsimonious-0.9.0.dist-info/licenses/LICENSE'
+adding 'parsimonious-0.9.0.dist-info/METADATA'
+adding 'parsimonious-0.9.0.dist-info/WHEEL'
+adding 'parsimonious-0.9.0.dist-info/top_level.txt'
+adding 'parsimonious-0.9.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built data_module/data/s4-tool-static-v1/rebuild-a/wheels/parsimonious-0.9.0-py3-none-any.whl

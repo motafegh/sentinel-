@@ -1,0 +1,31 @@
+{
+  "baseline": "159cc9c589d017fabc677c58d16f65d5d65ae732",
+  "previous_remote_ci": 4,
+  "landlock_abi": 7,
+  "containment_boolean_controls": 10,
+  "project_sources": 25,
+  "dependency_blobs_matched": 22,
+  "license_blobs_matched": 2,
+  "project_tool_runs": 3,
+  "project_raw_observations": {
+    "slither-0.11.5": 63,
+    "slither-0.11.6": 64,
+    "wake-4.22.1": 62
+  },
+  "reproducible_local_wheels": 2,
+  "wake_remediation_solver_conflicts": 2,
+  "wake_controls": 8,
+  "wake_completed": 5,
+  "shadow_controls": 6,
+  "shadow_deep_required": 6,
+  "regression_baseline_passed": 497,
+  "regression_candidate_passed": 497,
+  "additional_tests": 27,
+  "active_manifest_lock_hashes_unchanged": true,
+  "active_screen_policy_changed": false,
+  "active_slither_version_changed": false,
+  "wake_active_routing": false,
+  "full_hostile_code_sandbox_established": false,
+  "supported_runtime_accepted": false,
+  "training_authorized": false
+}

@@ -1,0 +1,26 @@
+{
+  "build_lock_sha256": "2c19bfba1e2c481fdc7e4de341290cb96dcb00fb9e5656f576c8d023df95fb82",
+  "builder_versions": {
+    "setuptools": "81.0.0",
+    "wheel": "0.45.1"
+  },
+  "rows": [
+    {
+      "filename": "lazy_import-0.2.2-py2.py3-none-any.whl",
+      "previous_sha256": "6c82e7acee70d7a92633d7ab71e93beeed728e2642746e6114c865b13f90f5b0",
+      "rebuild_a": "6c82e7acee70d7a92633d7ab71e93beeed728e2642746e6114c865b13f90f5b0",
+      "rebuild_b": "6c82e7acee70d7a92633d7ab71e93beeed728e2642746e6114c865b13f90f5b0",
+      "repeat_equal": true,
+      "previous_equal": true
+    },
+    {
+      "filename": "parsimonious-0.9.0-py3-none-any.whl",
+      "previous_sha256": "4984e56a8dbf821bd8155655d206f10021a5b6ef76671db0c011bcd3fb691c5f",
+      "rebuild_a": "4984e56a8dbf821bd8155655d206f10021a5b6ef76671db0c011bcd3fb691c5f",
+      "rebuild_b": "4984e56a8dbf821bd8155655d206f10021a5b6ef76671db0c011bcd3fb691c5f",
+      "repeat_equal": true,
+      "previous_equal": true
+    }
+  ],
+  "scope": "two same-host offline rebuilds; no cross-host reproducibility or full code audit"
+}

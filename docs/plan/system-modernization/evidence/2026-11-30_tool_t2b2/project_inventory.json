@@ -1,0 +1,398 @@
+{
+  "entries": [
+    "src/AuditRegistry.sol",
+    "src/SentinelToken.sol",
+    "src/IZKMLVerifier.sol"
+  ],
+  "excluded": [
+    "src/ZKMLVerifier.sol (separate compiler lineage)"
+  ],
+  "remappings": {
+    "@openzeppelin/contracts/": "lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/": "lib/openzeppelin-contracts-upgradeable/contracts/"
+  },
+  "compiler": "0.8.22",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "foundry_lock_sha256": "ac6997d1268a82d598809e91b58657486a25a4a426327f8fbfcac6c2e0f84ca6",
+  "expected_releases": {
+    "lib/forge-std": {
+      "tag": {
+        "name": "v1.12.0",
+        "rev": "7117c90c8cf6c68e5acce4f09a6b24715cea4de6"
+      }
+    },
+    "lib/openzeppelin-contracts": {
+      "tag": {
+        "name": "v5.6.0-rc.0",
+        "rev": "f910b26cfeeec28f793ef3cf1938da4b40082d5c"
+      }
+    },
+    "lib/openzeppelin-contracts-upgradeable": {
+      "tag": {
+        "name": "v5.6.0-rc.0",
+        "rev": "37d55aa59ee263673badb8a7c97dc78c72d4e27e"
+      }
+    }
+  },
+  "files": {
+    "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol": {
+      "sha256": "d20bb6bb32dd1fdb895914012ad08dc1e4bbd66df2e75a02c1ca97d884df70ed",
+      "git_blob_sha1": "1697c76b95bec9de041e0a4b49e58ac9c0e4ba98",
+      "size": 4046,
+      "imports": [
+        "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol",
+        "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol": {
+      "sha256": "a8b2a4ade9afe90f8e5026906c69911489389f2a892c5e4fe3de5cb918869251",
+      "git_blob_sha1": "b5f26b5e2f7c4824e7c62271caa7fcb046092413",
+      "size": 144,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol": {
+      "sha256": "18fd32f4ee1c70a19b089839935db44400e59c4724b7e02e430defd1eb670eb5",
+      "git_blob_sha1": "e869ba6ba96cb10fee0e4ee26a50b364941bb852",
+      "size": 148,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol"
+      ],
+      "pragma": [
+        "^0.8.22"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol": {
+      "sha256": "caf06b4c93bbc1d54eb772e76e949bd4a2520c535cc591d07e57cbafaf90b2fd",
+      "git_blob_sha1": "d6a4a1f445201908396e4b3ca516a7d822f2432e",
+      "size": 1215,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts-upgradeable/contracts/utils/PausableUpgradeable.sol": {
+      "sha256": "033d129c20add72b7117a086b11d789bcabdda2b6d64311031747a61fc856e0f",
+      "git_blob_sha1": "f3d904bf12445e7be599aed7f279904e0abdcaf1",
+      "size": 3680,
+      "imports": [
+        "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol",
+        "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/access/Ownable.sol": {
+      "sha256": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+      "git_blob_sha1": "bd96f6661dcbf7b2d4948823ac0e7bfb4ba31fb1",
+      "size": 3102,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/utils/Context.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol": {
+      "sha256": "c4e901318ab6d4963582c62c62ce988a34c68dbae71846b67decacde79e9a317",
+      "git_blob_sha1": "95d222ec61eb05bb6e9d4fa89b7233b0326e8cdc",
+      "size": 637,
+      "imports": [],
+      "pragma": [
+        ">=0.4.11"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol": {
+      "sha256": "73653312bc2eda0ec231553a5295242eaef2d4f46a023532d45fe76cbd0f565f",
+      "git_blob_sha1": "2edb85deb174e6bc0553125d7f90af88b8632076",
+      "size": 882,
+      "imports": [],
+      "pragma": [
+        ">=0.4.16"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol": {
+      "sha256": "fa7068f56bc180571a6095be6eaef06d51dbe81e30cb128397d993c9599ecc30",
+      "git_blob_sha1": "e9d6249ef521e073253a8681aa8f022af7640850",
+      "size": 6540,
+      "imports": [],
+      "pragma": [
+        ">=0.8.4"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol": {
+      "sha256": "39bcd063c55267f9c9014ed9da0e0641c1e25f9dca531043c67fa6d23a77b3e9",
+      "git_blob_sha1": "4660b61d2ebfc235da5d9c2b5a338328d54ef8dc",
+      "size": 6265,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol",
+        "lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol",
+        "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+        "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+      ],
+      "pragma": [
+        "^0.8.21"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol": {
+      "sha256": "c1c9726bbb0ec4c540c7c98059dcded69a8586b46c168036672381033ee76239",
+      "git_blob_sha1": "f911b15a01bd21545c67a617e7deee967ef7ddb4",
+      "size": 473,
+      "imports": [],
+      "pragma": [
+        ">=0.4.16"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol": {
+      "sha256": "f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b",
+      "git_blob_sha1": "0d05fdb0e134edd9f0705e7270408da7fb277c1e",
+      "size": 9279,
+      "imports": [],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol": {
+      "sha256": "b5af3bfd79a32c6da2d09b0be38d9b63dcd0d159a1a4a0198431fd00acc1fd52",
+      "git_blob_sha1": "da3eac79de76852fd4baf8434a3198eeb22df263",
+      "size": 6323,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol",
+        "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol"
+      ],
+      "pragma": [
+        "^0.8.22"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol": {
+      "sha256": "50f34ae16a067a41c2c1091445d11d63788e54c717677cb6d6b0e4cdea2ad21d",
+      "git_blob_sha1": "4d9d6b6d1c1f33e7cc3013d70e6c5af900bcbe9a",
+      "size": 10800,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+        "lib/openzeppelin-contracts/contracts/utils/Context.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": {
+      "sha256": "01b6f5c4fa45fd38822b286ecef6daf983d27306dd6362496fa71b3e4600b72c",
+      "git_blob_sha1": "b493743a10c4fba04d91014cbdb7f69b639480c1",
+      "size": 2781,
+      "imports": [],
+      "pragma": [
+        ">=0.4.16"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol": {
+      "sha256": "0b7132f17d14d1d84b41b0bb429be62dafdff00fd3470f68724d8018eb07f57a",
+      "git_blob_sha1": "87bbafa84b834af1da027455bdc2e8a87beeb438",
+      "size": 684,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+      ],
+      "pragma": [
+        ">=0.6.2"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/utils/Address.sol": {
+      "sha256": "73e54e15285455f0e01e136c3663732641537614723ae5dbd820eb3cb036b1fd",
+      "git_blob_sha1": "e31fdb3fcc2038d675aad1e55eba8ab8e3bc7475",
+      "size": 6803,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+        "lib/openzeppelin-contracts/contracts/utils/LowLevelCall.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/utils/Context.sol": {
+      "sha256": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+      "git_blob_sha1": "4e535fe03c243f864568b8f4430c17c25dbadb47",
+      "size": 963,
+      "imports": [],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/utils/Errors.sol": {
+      "sha256": "0704b9d6c032cca8512a3bc3f30f49f86f1f03102d2896a3d23e794b82efea66",
+      "git_blob_sha1": "442fc18920f87e8d8923e8e86c4b3de6b529d01c",
+      "size": 896,
+      "imports": [],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/utils/LowLevelCall.sol": {
+      "sha256": "46fdd614fc3ffa83484d94c8797f4b6c03dbf93800a7b5397fd050bb16ffc581",
+      "git_blob_sha1": "3ef0f58b75506259789a1290521eb90fc6705b78",
+      "size": 5534,
+      "imports": [],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol": {
+      "sha256": "75704538dcb223239280c6726d9a31cf769a7816718517c997fc7d63bdb70778",
+      "git_blob_sha1": "aebb10524a2c82aa78ceb8394e5f3c1b0e5abeea",
+      "size": 4182,
+      "imports": [],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": {
+      "sha256": "4cd776a09e394357a8915cc3e7fe084cab67e6e96eacdb3f494694fcf7eb4666",
+      "git_blob_sha1": "4c0fe96f6ad8d022f46e09d943f42e4e25874159",
+      "size": 12157,
+      "imports": [],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "src/AuditRegistry.sol": {
+      "sha256": "f0af5d4a1dccfd55db4b87d2f20c9f1e6ce51ada3b1b6aa285b49ccb5ce4b967",
+      "git_blob_sha1": "02dc1ca943f652999b677872d5aff66cf9373767",
+      "size": 20175,
+      "imports": [
+        "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol",
+        "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol",
+        "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol",
+        "lib/openzeppelin-contracts-upgradeable/contracts/utils/PausableUpgradeable.sol",
+        "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+        "src/IZKMLVerifier.sol",
+        "src/SentinelToken.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "src/IZKMLVerifier.sol": {
+      "sha256": "ca03bc099b5df457838b288d6f5946e93c5794740093359fcc62e04cb518528a",
+      "git_blob_sha1": "3be86356504b1d0db87b5c84f3756842dede4162",
+      "size": 554,
+      "imports": [],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    },
+    "src/SentinelToken.sol": {
+      "sha256": "d2ab5860552df235e1190d87fb40bc3c90c518f7b60791c047da3714f5c7cd59",
+      "git_blob_sha1": "e49cdbb0f9947a42416af1b2ea0d300d4f802828",
+      "size": 2293,
+      "imports": [
+        "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol"
+      ],
+      "pragma": [
+        "^0.8.20"
+      ],
+      "spdx": [
+        "MIT"
+      ]
+    }
+  },
+  "source_count": 25,
+  "bytes": 110556,
+  "license_receipts": {
+    "lib/openzeppelin-contracts/LICENSE": {
+      "sha256": "13cd784a6c31361f0e0c6aa3b410a1cb9a079868b7314c13e3eb8a75351746b9",
+      "first_line": "The MIT License (MIT)"
+    },
+    "lib/openzeppelin-contracts-upgradeable/LICENSE": {
+      "sha256": "13cd784a6c31361f0e0c6aa3b410a1cb9a079868b7314c13e3eb8a75351746b9",
+      "first_line": "The MIT License (MIT)"
+    }
+  },
+  "dependency_local_git_identity": "unavailable_broken_git_metadata"
+}

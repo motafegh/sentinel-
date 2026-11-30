@@ -1,0 +1,188 @@
+{
+  "sources": [
+    {
+      "name": "openzeppelin-contracts",
+      "sha": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "tree_sha": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "truncated": false
+    },
+    {
+      "name": "openzeppelin-contracts-upgradeable",
+      "sha": "37d55aa59ee263673badb8a7c97dc78c72d4e27e",
+      "tree_sha": "37d55aa59ee263673badb8a7c97dc78c72d4e27e",
+      "truncated": false
+    }
+  ],
+  "rows": [
+    {
+      "path": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "bd96f6661dcbf7b2d4948823ac0e7bfb4ba31fb1",
+      "local_blob_sha1": "bd96f6661dcbf7b2d4948823ac0e7bfb4ba31fb1",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "95d222ec61eb05bb6e9d4fa89b7233b0326e8cdc",
+      "local_blob_sha1": "95d222ec61eb05bb6e9d4fa89b7233b0326e8cdc",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "2edb85deb174e6bc0553125d7f90af88b8632076",
+      "local_blob_sha1": "2edb85deb174e6bc0553125d7f90af88b8632076",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "e9d6249ef521e073253a8681aa8f022af7640850",
+      "local_blob_sha1": "e9d6249ef521e073253a8681aa8f022af7640850",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "4660b61d2ebfc235da5d9c2b5a338328d54ef8dc",
+      "local_blob_sha1": "4660b61d2ebfc235da5d9c2b5a338328d54ef8dc",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "f911b15a01bd21545c67a617e7deee967ef7ddb4",
+      "local_blob_sha1": "f911b15a01bd21545c67a617e7deee967ef7ddb4",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "0d05fdb0e134edd9f0705e7270408da7fb277c1e",
+      "local_blob_sha1": "0d05fdb0e134edd9f0705e7270408da7fb277c1e",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "da3eac79de76852fd4baf8434a3198eeb22df263",
+      "local_blob_sha1": "da3eac79de76852fd4baf8434a3198eeb22df263",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "4d9d6b6d1c1f33e7cc3013d70e6c5af900bcbe9a",
+      "local_blob_sha1": "4d9d6b6d1c1f33e7cc3013d70e6c5af900bcbe9a",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "b493743a10c4fba04d91014cbdb7f69b639480c1",
+      "local_blob_sha1": "b493743a10c4fba04d91014cbdb7f69b639480c1",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "87bbafa84b834af1da027455bdc2e8a87beeb438",
+      "local_blob_sha1": "87bbafa84b834af1da027455bdc2e8a87beeb438",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "e31fdb3fcc2038d675aad1e55eba8ab8e3bc7475",
+      "local_blob_sha1": "e31fdb3fcc2038d675aad1e55eba8ab8e3bc7475",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "4e535fe03c243f864568b8f4430c17c25dbadb47",
+      "local_blob_sha1": "4e535fe03c243f864568b8f4430c17c25dbadb47",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "442fc18920f87e8d8923e8e86c4b3de6b529d01c",
+      "local_blob_sha1": "442fc18920f87e8d8923e8e86c4b3de6b529d01c",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/LowLevelCall.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "3ef0f58b75506259789a1290521eb90fc6705b78",
+      "local_blob_sha1": "3ef0f58b75506259789a1290521eb90fc6705b78",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "aebb10524a2c82aa78ceb8394e5f3c1b0e5abeea",
+      "local_blob_sha1": "aebb10524a2c82aa78ceb8394e5f3c1b0e5abeea",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+      "commit": "f910b26cfeeec28f793ef3cf1938da4b40082d5c",
+      "upstream_blob_sha1": "4c0fe96f6ad8d022f46e09d943f42e4e25874159",
+      "local_blob_sha1": "4c0fe96f6ad8d022f46e09d943f42e4e25874159",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol",
+      "commit": "37d55aa59ee263673badb8a7c97dc78c72d4e27e",
+      "upstream_blob_sha1": "1697c76b95bec9de041e0a4b49e58ac9c0e4ba98",
+      "local_blob_sha1": "1697c76b95bec9de041e0a4b49e58ac9c0e4ba98",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol",
+      "commit": "37d55aa59ee263673badb8a7c97dc78c72d4e27e",
+      "upstream_blob_sha1": "b5f26b5e2f7c4824e7c62271caa7fcb046092413",
+      "local_blob_sha1": "b5f26b5e2f7c4824e7c62271caa7fcb046092413",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "commit": "37d55aa59ee263673badb8a7c97dc78c72d4e27e",
+      "upstream_blob_sha1": "e869ba6ba96cb10fee0e4ee26a50b364941bb852",
+      "local_blob_sha1": "e869ba6ba96cb10fee0e4ee26a50b364941bb852",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol",
+      "commit": "37d55aa59ee263673badb8a7c97dc78c72d4e27e",
+      "upstream_blob_sha1": "d6a4a1f445201908396e4b3ca516a7d822f2432e",
+      "local_blob_sha1": "d6a4a1f445201908396e4b3ca516a7d822f2432e",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/PausableUpgradeable.sol",
+      "commit": "37d55aa59ee263673badb8a7c97dc78c72d4e27e",
+      "upstream_blob_sha1": "f3d904bf12445e7be599aed7f279904e0abdcaf1",
+      "local_blob_sha1": "f3d904bf12445e7be599aed7f279904e0abdcaf1",
+      "match": true
+    }
+  ],
+  "matched": 22,
+  "count": 22,
+  "licenses": [
+    {
+      "path": "lib/openzeppelin-contracts/LICENSE",
+      "upstream": "367f411ba024255417ea85307a142e809ee20c82",
+      "local": "367f411ba024255417ea85307a142e809ee20c82",
+      "match": true
+    },
+    {
+      "path": "lib/openzeppelin-contracts-upgradeable/LICENSE",
+      "upstream": "367f411ba024255417ea85307a142e809ee20c82",
+      "local": "367f411ba024255417ea85307a142e809ee20c82",
+      "match": true
+    }
+  ]
+}
