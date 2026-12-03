@@ -1,0 +1,1239 @@
+{
+  "checks": [
+    {
+      "id": "raw_byte_tamper",
+      "observed": [
+        {
+          "actual": "0c2a40b36b0d9b385a93bbce40c2bf62bb65c993c415e63e97b81b6b17dd8552",
+          "expected": "c429ab2988c8e3e8e6177c4523415137694afad20f43e6408ef968671239e21f",
+          "path": "Unchecked-Send/strong-0-0.sol",
+          "reason": "sha256_mismatch"
+        }
+      ],
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "raw_manifest_dive",
+      "observed": 4,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "raw_manifest_smartbugs_curated",
+      "observed": 9,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "raw_manifest_solidifi",
+      "observed": 20,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "incomplete_preprocessing",
+      "observed": "repaired preprocessing is incomplete for solidifi: requested=20 manifest_total=20",
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "exact_expected_group_partition",
+      "observed": 30,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "normalized_identity_join",
+      "observed": 1,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "declared_family_join",
+      "observed": 1,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "family_namespace_isolation",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "address_nonunion",
+      "observed": {
+        "multi_artifact_address_keys": 1,
+        "top_shared_addresses": [
+          {
+            "address": "0x1111111111111111111111111111111111111111",
+            "artifact_count": 3,
+            "artifacts_preview": [
+              "139d172e7a0cb4ee67ce88911ac6b9fce37a5c0cce07e12b54501129dadbc150",
+              "391347506175b5ae5cf790ffefa65fde3d11637626e7f4500e5ca25fc0e39dd2",
+              "3b841707e231af362aa9b0b17df18c17d8996f883d2cf6c4a32610bc0687149f"
+            ],
+            "source": "solidifi"
+          }
+        ],
+        "used_as_grouping_authority": false
+      },
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "cross_source_exact_identity",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "conflicting_exact_identity",
+      "observed": "cross-source exact artifact d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759 has conflicting normalized-code identities: ['6fdac6dab7059f3eb563728d97743edfafbf63133e34682790d45b2928a22eeb', 'ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff']",
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "claim_reconstruction",
+      "observed": 33,
+      "passed": true,
+      "seam": "research QA over actual claims"
+    },
+    {
+      "id": "raw_to_claim_lineage",
+      "observed": 33,
+      "passed": true,
+      "seam": "research QA over actual claims"
+    },
+    {
+      "id": "native_conflict_preserved",
+      "observed": {
+        "MAIAN_state": "CONFLICTING",
+        "Mythril_state": "MISSING",
+        "Semgrep_state": "MISSING",
+        "Slither_state": "MISSING",
+        "Solhint_state": "MISSING",
+        "VeriSmart_state": "MISSING",
+        "conflicting_tools": 1,
+        "first_row_positive_tools": 1,
+        "missing_tools": 5,
+        "native_category": "Reentrancy",
+        "native_id": "1",
+        "native_rank": 1,
+        "observation_row_ids": [
+          "2bad8d473614b5c4558f8b6942c2fcfb5dcf13b85fe99df479a576e7a730687c",
+          "b97d81d5fda3ea05582ed4867bd585d1856097f94bb131b39d3b0c7e869fb6ac"
+        ],
+        "positive_observation_tools": 1,
+        "published_annotation": 0,
+        "zero_only_tools": 0
+      },
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "explicit_zero_distinct_from_missing",
+      "observed": {
+        "missing": {
+          "MAIAN_state": "MISSING",
+          "Mythril_state": "MISSING",
+          "Semgrep_state": "MISSING",
+          "Slither_state": "MISSING",
+          "Solhint_state": "MISSING",
+          "VeriSmart_state": "MISSING",
+          "conflicting_tools": 0,
+          "first_row_positive_tools": 0,
+          "missing_tools": 6,
+          "native_category": "Access Control",
+          "native_id": "1",
+          "native_rank": 2,
+          "observation_row_ids": [
+            "2bad8d473614b5c4558f8b6942c2fcfb5dcf13b85fe99df479a576e7a730687c",
+            "b97d81d5fda3ea05582ed4867bd585d1856097f94bb131b39d3b0c7e869fb6ac"
+          ],
+          "positive_observation_tools": 0,
+          "published_annotation": 0,
+          "zero_only_tools": 0
+        },
+        "zero": {
+          "MAIAN_state": "OBSERVED_ZERO",
+          "Mythril_state": "MISSING",
+          "Semgrep_state": "MISSING",
+          "Slither_state": "MISSING",
+          "Solhint_state": "MISSING",
+          "VeriSmart_state": "MISSING",
+          "conflicting_tools": 0,
+          "first_row_positive_tools": 0,
+          "missing_tools": 5,
+          "native_category": "Reentrancy",
+          "native_id": "1",
+          "native_rank": 1,
+          "observation_row_ids": [
+            "9342d007e1beaba0f16ecbcf162294adfb6d3de849e2a749aa695e48ceacc1b8"
+          ],
+          "positive_observation_tools": 0,
+          "published_annotation": 0,
+          "zero_only_tools": 1
+        }
+      },
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "no_physical_representations",
+      "observed": 32,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "actual_role_freeze_missing_physical_evidence",
+      "observed": "v3 population lacks three represented strong leakage groups for TRAIN/MODEL_SELECTION/INTERNAL_AUDIT coverage: {'CallToUnknown': 0, 'DenialOfService': 0, 'ExternalBug': 0, 'IntegerUO': 0, 'MishandledException': 0, 'Reentrancy': 0, 'Timestamp': 0, 'TransactionOrderDependence': 0}",
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "strong_and_no_assertion_coexist",
+      "observed": {
+        "class_index": 6,
+        "class_name": "Reentrancy",
+        "contract_id": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+        "evidence_ids": [
+          "source-record:fabricated:strong-5-0"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "ledger_version": "evidence-ledger-r4-v2",
+        "limitations": [
+          "DIVE_NO_POSITIVE_SOURCE_CLAIM",
+          "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE"
+        ],
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "reason_code": "REPAIRED_STRONG_SOURCE_CLAIM",
+        "source_claims": [
+          {
+            "artifact_id": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+            "evidence_ref": {
+              "flattened_sha256": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "6707f1926462c7b9ebabfd376b3ded32b090c5648384cd1d5f4f9b725ae7f16e"
+            },
+            "mapped_class_name": null,
+            "native_category": null,
+            "original_path": "uncategorized/1.sol",
+            "outcome_state": "UNKNOWN",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "DIVE_NO_POSITIVE_SOURCE_CLAIM",
+            "source": "dive",
+            "source_claim_state": "NO_ASSERTION",
+            "source_record_id": "fabricated:cross-source-exact",
+            "target_value": null,
+            "training_strength": "NONE"
+          },
+          {
+            "artifact_id": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+            "evidence_ref": {
+              "flattened_sha256": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "939b2a0f4f830a73c6aa731cf3d6aba7ffb01185cf82e6d0845c3974d3364667"
+            },
+            "mapped_class_name": "Reentrancy",
+            "native_category": "Re-entrancy",
+            "original_path": "Re-entrancy/strong-5-0.sol",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE",
+            "source": "solidifi",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:strong-5-0",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "source_policy_loss_eligible": true,
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "STRONG"
+      },
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "group_members_do_not_inherit_labels",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "unknown_not_negative",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "unsupported_positive_masked",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "ambiguous_native_mapping_withheld",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "no_target_zero",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "target_zero_outside_builder_domain",
+      "observed": "repaired source claim illegally contains target 0",
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "out_of_domain_conflict_withheld_by_qa",
+      "observed": {
+        "builder_outcome": "CONFIRMED_POSITIVE",
+        "disposition": "WITHHELD_UNSUPPORTED_CLAIM_DOMAIN",
+        "qa_errors": [
+          "claim_reconstruction_mismatch",
+          "conflicting_outcome_withheld"
+        ]
+      },
+      "passed": true,
+      "seam": "research QA; actual builder gap"
+    },
+    {
+      "id": "duplicate_claim_rejected",
+      "observed": [
+        "claim_reconstruction_mismatch",
+        "duplicate_claim"
+      ],
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "altered_claim_provenance_rejected",
+      "observed": null,
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "hypothetical_role_assignment_atomic",
+      "observed": {
+        "INTERNAL_AUDIT": 8,
+        "MODEL_SELECTION": 8,
+        "TRAIN_STRONG": 8,
+        "TRAIN_UNLABELED": 5,
+        "TRAIN_WEAK": 1
+      },
+      "passed": true,
+      "seam": "actual algorithm; assumed availability only"
+    },
+    {
+      "id": "role_assignment_deterministic",
+      "observed": null,
+      "passed": true,
+      "seam": "actual algorithm; assumed availability only"
+    },
+    {
+      "id": "evidence_to_eligibility",
+      "observed": {
+        "cells": 320,
+        "effective_loss_cells": 9,
+        "metric_cells": 16
+      },
+      "passed": true,
+      "seam": "research QA over actual projection; assumed availability"
+    },
+    {
+      "id": "weak_metric_withheld",
+      "observed": {
+        "class_index": 8,
+        "class_name": "TransactionOrderDependence",
+        "contract_id": "15dbc9c995431a9e526811b684e71839c8368bf5524cf08603479cd14e5eb1e1",
+        "effective_loss_mask": true,
+        "evidence_ids": [
+          "source-record:fabricated:weak-only"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "DIVE_TOD_WEAK_POSITIVE_ONLY",
+          "REPAIRED_WEAK_SOURCE_CLAIM"
+        ],
+        "loss_eligible": true,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "TRAIN_WEAK",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "15dbc9c995431a9e526811b684e71839c8368bf5524cf08603479cd14e5eb1e1",
+            "evidence_ref": {
+              "flattened_sha256": "15dbc9c995431a9e526811b684e71839c8368bf5524cf08603479cd14e5eb1e1",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "ac6d1cf1656ea5d6fc3a355347764e6f5549182727f318fad54e2bd95f100ea0"
+            },
+            "mapped_class_name": "TransactionOrderDependence",
+            "native_category": "Front Running",
+            "original_path": "uncategorized/2.sol",
+            "outcome_state": "NOT_REVIEWED",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "DIVE_TOD_WEAK_POSITIVE_ONLY",
+            "source": "dive",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:weak-only",
+            "target_value": 1,
+            "training_strength": "WEAK"
+          }
+        ],
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "WEAK"
+      },
+      "passed": true,
+      "seam": "actual projection; assumed availability"
+    },
+    {
+      "id": "unbound_cell_evidence_rejected",
+      "observed": null,
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "altered_eligibility_rejected",
+      "observed": null,
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "reservation_preflight",
+      "observed": {
+        "accepted_reserved_groups": 1,
+        "optimizer_contracts": 9,
+        "projected_reserved_groups": 1,
+        "proposed_groups": 30,
+        "reserved_contracts": 1
+      },
+      "passed": true,
+      "seam": "actual validation; fabricated rows"
+    },
+    {
+      "id": "cross_role_group_detected",
+      "observed": null,
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "same_group_role_conflict_rejected",
+      "observed": "inconsistent group roles",
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "missing_partition_member_rejected",
+      "observed": null,
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "altered_declared_membership_rejected",
+      "observed": null,
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "renamed_group_leak_detected",
+      "observed": null,
+      "passed": true,
+      "seam": "research QA"
+    },
+    {
+      "id": "reserved_member_training_merge_rejected",
+      "observed": "optimizer reservation overlap: 1 groups",
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "queue_reservation_not_truth",
+      "observed": {
+        "available_unreserved_groups_by_class": {
+          "Reentrancy": 5,
+          "Timestamp": 4
+        },
+        "candidates": [
+          {
+            "candidate_id": "r4neg-1af456805a208d8be74cd213c8af1b48",
+            "candidate_status": "PENDING_REVIEW",
+            "class_index": 6,
+            "class_name": "Reentrancy",
+            "contract_id": "a39409ac578b54699b86ec8d6d166bb3ab06c020528f3e5ed29a72fcbadd772b",
+            "current_outcome_state": "UNKNOWN",
+            "current_target_value": null,
+            "dataset_version": "fabricated-only",
+            "group_id": "r4grp-35427ee49b72002464f8ff06907acbf5",
+            "negative_truth_claim": false,
+            "partition_version": "fabricated-only",
+            "publication_manifest_sha256": "b8d4cd136191f43328714914f441c08d91458c8ccc9d791ff500ed2b2b6ad4aa",
+            "queue_ordinal_within_class": 1,
+            "reason": "UNKNOWN_CLASS_CELL_IN_CURRENTLY_UNLABELED_GROUP;SOURCE_ABSENCE_IS_NOT_NEGATIVE_EVIDENCE",
+            "reservation_policy": "REVIEW_PENDING_DO_NOT_ADD_GROUP_TO_FUTURE_OPTIMIZER",
+            "role_at_queue_creation": "TRAIN_UNLABELED",
+            "schema": "sentinel-r4-confirmed-negative-review-queue-v1",
+            "source": "fabricated-only"
+          },
+          {
+            "candidate_id": "r4neg-d27baebf5483c4e86a5f99a0cde38d7b",
+            "candidate_status": "PENDING_REVIEW",
+            "class_index": 7,
+            "class_name": "Timestamp",
+            "contract_id": "85c0f8f3025a8008446391ecf1e14dc5a64419f4ebf6b3a0aa3bbfbe325b22f7",
+            "current_outcome_state": "UNKNOWN",
+            "current_target_value": null,
+            "dataset_version": "fabricated-only",
+            "group_id": "r4grp-1cb1b46d2eb7d7a0dab9a975a0bdfec0",
+            "negative_truth_claim": false,
+            "partition_version": "fabricated-only",
+            "publication_manifest_sha256": "b8d4cd136191f43328714914f441c08d91458c8ccc9d791ff500ed2b2b6ad4aa",
+            "queue_ordinal_within_class": 1,
+            "reason": "UNKNOWN_CLASS_CELL_IN_CURRENTLY_UNLABELED_GROUP;SOURCE_ABSENCE_IS_NOT_NEGATIVE_EVIDENCE",
+            "reservation_policy": "REVIEW_PENDING_DO_NOT_ADD_GROUP_TO_FUTURE_OPTIMIZER",
+            "role_at_queue_creation": "TRAIN_UNLABELED",
+            "schema": "sentinel-r4-confirmed-negative-review-queue-v1",
+            "source": "fabricated-only"
+          }
+        ],
+        "dataset_version": "fabricated-only",
+        "eligible_roles": [
+          "TRAIN_UNLABELED"
+        ],
+        "enabled_classes": [
+          "Reentrancy",
+          "Timestamp"
+        ],
+        "future_optimizer_rule": "Any queue or accepted-evaluation group must remain outside a future PU/unlabeled optimizer population until a new role policy explicitly reconciles the reservation.",
+        "group_uniqueness_scope": "GLOBAL_ACROSS_ENABLED_CLASSES",
+        "negative_truth_claim": false,
+        "partition_version": "fabricated-only",
+        "publication_manifest_sha256": "b8d4cd136191f43328714914f441c08d91458c8ccc9d791ff500ed2b2b6ad4aa",
+        "queued_cells": 2,
+        "queued_cells_by_class": {
+          "Reentrancy": 1,
+          "Timestamp": 1
+        },
+        "requested_per_enabled_class": 1,
+        "reserved_group_ids": [
+          "r4grp-1cb1b46d2eb7d7a0dab9a975a0bdfec0",
+          "r4grp-35427ee49b72002464f8ff06907acbf5"
+        ],
+        "schema": "sentinel-r4-confirmed-negative-review-queue-v1",
+        "seed_salt": "r4-phase8-confirmed-negative-pilot-v1",
+        "status": "PILOT_REVIEW_QUEUE_NOT_NEGATIVE_TRUTH"
+      },
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "synthetic_explicit_assessment_schema",
+      "observed": {
+        "real_admitted_negatives": 0,
+        "synthetic_schema_accepted": 1,
+        "usage": "EVALUATION_ONLY_NOT_TRAINING_AUTHORITY",
+        "validator_status": "PASS"
+      },
+      "passed": true,
+      "seam": "actual schema validator; invented review fields, not independent evidence"
+    },
+    {
+      "id": "unconfirmed_assessment_no_target",
+      "observed": null,
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "contradictory_positive_review",
+      "observed": [
+        {
+          "candidate_id": "r4neg-1af456805a208d8be74cd213c8af1b48",
+          "error": "primary_review.contradictory_positive_evidence_found must be false"
+        }
+      ],
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "incomplete_scope",
+      "observed": [
+        {
+          "candidate_id": "r4neg-1af456805a208d8be74cd213c8af1b48",
+          "error": "primary_review.code_scope_complete must be true"
+        }
+      ],
+      "passed": true,
+      "seam": "actual"
+    },
+    {
+      "id": "self_review_rejected",
+      "observed": [
+        {
+          "candidate_id": "r4neg-1af456805a208d8be74cd213c8af1b48",
+          "error": "independent verification reviewer must differ from primary reviewer"
+        }
+      ],
+      "passed": true,
+      "seam": "actual"
+    }
+  ],
+  "checks_passed": 47,
+  "checks_total": 47,
+  "digests": {
+    "claims": "274229e5bda7d27998cd13c581e52a91f45eb9078560ddbd7e5bb05b9b46c145",
+    "fabricated_label_csv": "3aa4fe913563e4a0aebba0ee14134f16fe09cd44462dbddfeaa941f1e9412744",
+    "grouping": "df641ea88fdd36390d6738eb047439d66f89deb3c49122082cbc76cba101e63c",
+    "policy": "b1cfce9cf85c49e4eea533808005d466e0872e98737d366641e287e2a8cfe094",
+    "projected_cells": "5bed01083c7562e6752dd66d8f8b534162950d036b6ed7e18081e6bebc0b5aa5",
+    "role_rows": "b8d4cd136191f43328714914f441c08d91458c8ccc9d791ff500ed2b2b6ad4aa"
+  },
+  "gaps": [
+    "No full physical representation or Parquet publication/binding; actual role freeze refuses missing representation.",
+    "Positive-only builder rejects target 0 but accepts an out-of-domain contradictory null-target claim alongside a strong positive; research QA withholds it. No production change.",
+    "Review validator checks declared fields and distinct IDs, not genuine reviewer independence or source truth.",
+    "Grouping uses supplied normalized and family metadata; no actual normalization, near-duplicate similarity, or family authority verification."
+  ],
+  "grouping": {
+    "address_edges": 0,
+    "explicit_family_edges": 1,
+    "normalized_edges": 1
+  },
+  "not_run": [
+    "source acquisition",
+    "Solidity preprocessing/compilation",
+    "physical representations",
+    "full logical publication",
+    "model training",
+    "threshold or calibration fitting",
+    "T3 campaigns"
+  ],
+  "overall": "PASS_WITH_LIMITATIONS",
+  "population": {
+    "artifacts": 32,
+    "claims": 33,
+    "contract_class_cells": 320,
+    "groups": 30,
+    "source_records": 33,
+    "sources": [
+      "dive",
+      "smartbugs_curated",
+      "solidifi"
+    ]
+  },
+  "raw_manifest_sha256": {
+    "dive": "19127c98a1a6ba9e272f3b99e9e209c287aeb7499194e0eb8180e61d732e06cc",
+    "smartbugs_curated": "d956456d45af3ef1d9d9fcc258d20d4597949bf5112ef658f36b3323bcc314b4",
+    "solidifi": "8e202646a3e33757f3f9e797207a759d0f0901560e9b15ad6a8cc486c673ab71"
+  },
+  "real_labels_admitted": 0,
+  "representative_lineage": [
+    {
+      "fixture": "strong-5-0",
+      "group_id": "r4grp-20db29849da8eee5722452b0c764a980",
+      "projected": {
+        "class_index": 6,
+        "class_name": "Reentrancy",
+        "contract_id": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+        "effective_loss_mask": false,
+        "evidence_ids": [
+          "source-record:fabricated:strong-5-0"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "DIVE_NO_POSITIVE_SOURCE_CLAIM",
+          "REPAIRED_STRONG_SOURCE_CLAIM",
+          "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE"
+        ],
+        "loss_eligible": true,
+        "outcome_metric_eligible": true,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "MODEL_SELECTION"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+            "evidence_ref": {
+              "flattened_sha256": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "6707f1926462c7b9ebabfd376b3ded32b090c5648384cd1d5f4f9b725ae7f16e"
+            },
+            "mapped_class_name": null,
+            "native_category": null,
+            "original_path": "uncategorized/1.sol",
+            "outcome_state": "UNKNOWN",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "DIVE_NO_POSITIVE_SOURCE_CLAIM",
+            "source": "dive",
+            "source_claim_state": "NO_ASSERTION",
+            "source_record_id": "fabricated:cross-source-exact",
+            "target_value": null,
+            "training_strength": "NONE"
+          },
+          {
+            "artifact_id": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+            "evidence_ref": {
+              "flattened_sha256": "d7b6a72484210bfabd819c369d46d8cd0994d90c34cf53559522dcbd0cb2a759",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "939b2a0f4f830a73c6aa731cf3d6aba7ffb01185cf82e6d0845c3974d3364667"
+            },
+            "mapped_class_name": "Reentrancy",
+            "native_category": "Re-entrancy",
+            "original_path": "Re-entrancy/strong-5-0.sol",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE",
+            "source": "solidifi",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:strong-5-0",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "STRONG"
+      },
+      "role": "MODEL_SELECTION"
+    },
+    {
+      "fixture": "normalized-twin",
+      "group_id": "r4grp-1670249a339a38510c895e8b5fc8992e",
+      "projected": {
+        "class_index": 0,
+        "class_name": "CallToUnknown",
+        "contract_id": "b4cb22cb76d65e6a3785e6ceea7ccac7f73cb0427f39878b92b41ea07064a997",
+        "effective_loss_mask": false,
+        "evidence_ids": [],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "NO_AUTHORIZED_CLASS_TARGET",
+          "SMARTBUGS_CATEGORY_NOT_BOUND_IN_PROVENANCE"
+        ],
+        "loss_eligible": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "INTERNAL_AUDIT",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "b4cb22cb76d65e6a3785e6ceea7ccac7f73cb0427f39878b92b41ea07064a997",
+            "evidence_ref": {
+              "flattened_sha256": "b4cb22cb76d65e6a3785e6ceea7ccac7f73cb0427f39878b92b41ea07064a997",
+              "ingestion_entry": {
+                "project_id": "foreign"
+              },
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "e683e70b10f3a023d53b9821a174a45bcf1d4751fdf90f5ffb82659c8b066eea"
+            },
+            "mapped_class_name": null,
+            "native_category": null,
+            "original_path": "uncategorized/normalized-twin.sol",
+            "outcome_state": "UNKNOWN",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SMARTBUGS_CATEGORY_NOT_BOUND_IN_PROVENANCE",
+            "source": "smartbugs_curated",
+            "source_claim_state": "NO_ASSERTION",
+            "source_record_id": "fabricated:normalized-twin",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "INTERNAL_AUDIT"
+    },
+    {
+      "fixture": "family-variant",
+      "group_id": "r4grp-1670249a339a38510c895e8b5fc8992e",
+      "projected": {
+        "class_index": 0,
+        "class_name": "CallToUnknown",
+        "contract_id": "500701b76ec4ffbb59fbd4ceae3ad66f0a60b70a4d9947645728921568ee4b87",
+        "effective_loss_mask": false,
+        "evidence_ids": [],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "NO_AUTHORIZED_CLASS_TARGET",
+          "SOLIDIFI_INJECTION_CATEGORY_NOT_BOUND_IN_PROVENANCE"
+        ],
+        "loss_eligible": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "INTERNAL_AUDIT",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "500701b76ec4ffbb59fbd4ceae3ad66f0a60b70a4d9947645728921568ee4b87",
+            "evidence_ref": {
+              "flattened_sha256": "500701b76ec4ffbb59fbd4ceae3ad66f0a60b70a4d9947645728921568ee4b87",
+              "ingestion_entry": {
+                "project_id": "family-alpha"
+              },
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "704fefb182688ca5ec6fe2cf897d45fc5b038a8e8c43deec3877215541fe6d0b"
+            },
+            "mapped_class_name": null,
+            "native_category": null,
+            "original_path": "uncategorized/family-variant.sol",
+            "outcome_state": "UNKNOWN",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SOLIDIFI_INJECTION_CATEGORY_NOT_BOUND_IN_PROVENANCE",
+            "source": "solidifi",
+            "source_claim_state": "NO_ASSERTION",
+            "source_record_id": "fabricated:family-variant",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "INTERNAL_AUDIT"
+    },
+    {
+      "fixture": "weak-only",
+      "group_id": "r4grp-44155437fd7157a37cb6970526b16d93",
+      "projected": {
+        "class_index": 8,
+        "class_name": "TransactionOrderDependence",
+        "contract_id": "15dbc9c995431a9e526811b684e71839c8368bf5524cf08603479cd14e5eb1e1",
+        "effective_loss_mask": true,
+        "evidence_ids": [
+          "source-record:fabricated:weak-only"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "DIVE_TOD_WEAK_POSITIVE_ONLY",
+          "REPAIRED_WEAK_SOURCE_CLAIM"
+        ],
+        "loss_eligible": true,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "TRAIN_WEAK",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "15dbc9c995431a9e526811b684e71839c8368bf5524cf08603479cd14e5eb1e1",
+            "evidence_ref": {
+              "flattened_sha256": "15dbc9c995431a9e526811b684e71839c8368bf5524cf08603479cd14e5eb1e1",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "ac6d1cf1656ea5d6fc3a355347764e6f5549182727f318fad54e2bd95f100ea0"
+            },
+            "mapped_class_name": "TransactionOrderDependence",
+            "native_category": "Front Running",
+            "original_path": "uncategorized/2.sol",
+            "outcome_state": "NOT_REVIEWED",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "DIVE_TOD_WEAK_POSITIVE_ONLY",
+            "source": "dive",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:weak-only",
+            "target_value": 1,
+            "training_strength": "WEAK"
+          }
+        ],
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "WEAK"
+      },
+      "role": "TRAIN_WEAK"
+    },
+    {
+      "fixture": "masked-native",
+      "group_id": "r4grp-68a07159626a25e8caa5898ff76fcd66",
+      "projected": {
+        "class_index": 9,
+        "class_name": "UnusedReturn",
+        "contract_id": "60858d347f92614e189434c12cdf8a6304dbf2213cb2f9c7f5bba95cde72c11c",
+        "effective_loss_mask": false,
+        "evidence_ids": [
+          "source-record:fabricated:masked-native"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "DIVE_NATIVE_POSITIVE_MASKED_BY_ACCEPTED_POLICY",
+          "SUPERVISION_DISABLED_PENDING_EVIDENCE"
+        ],
+        "loss_eligible": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "TRAIN_UNLABELED",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "60858d347f92614e189434c12cdf8a6304dbf2213cb2f9c7f5bba95cde72c11c",
+            "evidence_ref": {
+              "flattened_sha256": "60858d347f92614e189434c12cdf8a6304dbf2213cb2f9c7f5bba95cde72c11c",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "9506e52f9efb5562705b5548044160a25965ff4f1245a41160188b799f29f5ee"
+            },
+            "mapped_class_name": "UnusedReturn",
+            "native_category": "Unchecked Return Values",
+            "original_path": "uncategorized/3.sol",
+            "outcome_state": "NOT_REVIEWED",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "DIVE_NATIVE_POSITIVE_MASKED_BY_ACCEPTED_POLICY",
+            "source": "dive",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:masked-native",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "TRAIN_UNLABELED"
+    },
+    {
+      "fixture": "unknown",
+      "group_id": "r4grp-35427ee49b72002464f8ff06907acbf5",
+      "projected": {
+        "class_index": 6,
+        "class_name": "Reentrancy",
+        "contract_id": "a39409ac578b54699b86ec8d6d166bb3ab06c020528f3e5ed29a72fcbadd772b",
+        "effective_loss_mask": false,
+        "evidence_ids": [],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "DIVE_NO_POSITIVE_SOURCE_CLAIM",
+          "NO_AUTHORIZED_CLASS_TARGET"
+        ],
+        "loss_eligible": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "TRAIN_UNLABELED",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "a39409ac578b54699b86ec8d6d166bb3ab06c020528f3e5ed29a72fcbadd772b",
+            "evidence_ref": {
+              "flattened_sha256": "a39409ac578b54699b86ec8d6d166bb3ab06c020528f3e5ed29a72fcbadd772b",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "028ad0b84ad3a19879d8734608e39a4200230e9e7f333af0413b706f83a8a6d3"
+            },
+            "mapped_class_name": null,
+            "native_category": null,
+            "original_path": "uncategorized/4.sol",
+            "outcome_state": "UNKNOWN",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "DIVE_NO_POSITIVE_SOURCE_CLAIM",
+            "source": "dive",
+            "source_claim_state": "NO_ASSERTION",
+            "source_record_id": "fabricated:unknown",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "TRAIN_UNLABELED"
+    },
+    {
+      "fixture": "ambiguous",
+      "group_id": "r4grp-8d992c492c39a2ab23bbbd8380082c39",
+      "projected": {
+        "class_index": 7,
+        "class_name": "Timestamp",
+        "contract_id": "6d704290489fe2b2cc757937d3b0d9771c67f38e71856fe5e7930a4e89e68599",
+        "effective_loss_mask": false,
+        "evidence_ids": [],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "NO_AUTHORIZED_CLASS_TARGET",
+          "SMARTBUGS_LOSSY_NO_CANONICAL_TARGET"
+        ],
+        "loss_eligible": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "TRAIN_UNLABELED",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "6d704290489fe2b2cc757937d3b0d9771c67f38e71856fe5e7930a4e89e68599",
+            "evidence_ref": {
+              "flattened_sha256": "6d704290489fe2b2cc757937d3b0d9771c67f38e71856fe5e7930a4e89e68599",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "5dde2fc33ed2dc777ad9df9445e80ea270bd5c020044aea925a96542eb39eb7c"
+            },
+            "mapped_class_name": null,
+            "native_category": "bad_randomness",
+            "original_path": "bad_randomness/ambiguous.sol",
+            "outcome_state": "NOT_REVIEWED",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SMARTBUGS_LOSSY_NO_CANONICAL_TARGET",
+            "source": "smartbugs_curated",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:ambiguous",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "TRAIN_UNLABELED"
+    },
+    {
+      "fixture": "strong-role:TRAIN_STRONG",
+      "group_id": "r4grp-69d4af1d4078dca0aad2db2d72f7655b",
+      "projected": {
+        "class_index": 0,
+        "class_name": "CallToUnknown",
+        "contract_id": "2301e43b36bfc045af959f4d5c507ac92bdd0253211f02c622b54009375d528a",
+        "effective_loss_mask": true,
+        "evidence_ids": [
+          "source-record:fabricated:strong-0-2"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "REPAIRED_STRONG_SOURCE_CLAIM",
+          "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE"
+        ],
+        "loss_eligible": true,
+        "outcome_metric_eligible": false,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "TRAIN_STRONG",
+          "EXCLUDE_OUTCOME_METRICS"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "2301e43b36bfc045af959f4d5c507ac92bdd0253211f02c622b54009375d528a",
+            "evidence_ref": {
+              "flattened_sha256": "2301e43b36bfc045af959f4d5c507ac92bdd0253211f02c622b54009375d528a",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "7501bc76128887329770a40f0ef8a437c52dc247f715077b183e76657b52e6b2"
+            },
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "Unchecked-Send",
+            "original_path": "Unchecked-Send/strong-0-2.sol",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE",
+            "source": "solidifi",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:strong-0-2",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "STRONG"
+      },
+      "role": "TRAIN_STRONG"
+    },
+    {
+      "fixture": "strong-role:MODEL_SELECTION",
+      "group_id": "r4grp-2f24e2c7d3c07dc96ad4b38a2870dba1",
+      "projected": {
+        "class_index": 5,
+        "class_name": "MishandledException",
+        "contract_id": "166790905d4c35525d659edd43bc797fb83ed2d75a76023ee04145619d833f1e",
+        "effective_loss_mask": false,
+        "evidence_ids": [
+          "source-record:fabricated:strong-4-1"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "REPAIRED_STRONG_SOURCE_CLAIM",
+          "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE"
+        ],
+        "loss_eligible": true,
+        "outcome_metric_eligible": true,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "MODEL_SELECTION"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "166790905d4c35525d659edd43bc797fb83ed2d75a76023ee04145619d833f1e",
+            "evidence_ref": {
+              "flattened_sha256": "166790905d4c35525d659edd43bc797fb83ed2d75a76023ee04145619d833f1e",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "65a68f19e173482a0233ac87e3f7dfc772c5b15d468e0fe579680f0837fa6006"
+            },
+            "mapped_class_name": "MishandledException",
+            "native_category": "Unhandled-Exceptions",
+            "original_path": "Unhandled-Exceptions/strong-4-1.sol",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE",
+            "source": "solidifi",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:strong-4-1",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "STRONG"
+      },
+      "role": "MODEL_SELECTION"
+    },
+    {
+      "fixture": "strong-role:INTERNAL_AUDIT",
+      "group_id": "r4grp-e5e5a11658851b406b7b200647b3f3b2",
+      "projected": {
+        "class_index": 8,
+        "class_name": "TransactionOrderDependence",
+        "contract_id": "054711464aec9c3b7b148e33002c2041d153724d8b68fedc0ac8999375af7ec5",
+        "effective_loss_mask": false,
+        "evidence_ids": [
+          "source-record:fabricated:strong-7-2"
+        ],
+        "historical_state": "HISTORICAL_MISSING",
+        "limitations": [
+          "REPAIRED_STRONG_SOURCE_CLAIM",
+          "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE"
+        ],
+        "loss_eligible": true,
+        "outcome_metric_eligible": true,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "policy_decision_id": "R4-D-002",
+        "policy_version": "data-vnext-policy-v1",
+        "role_eligibility": [
+          "INTERNAL_AUDIT"
+        ],
+        "source_claims": [
+          {
+            "artifact_id": "054711464aec9c3b7b148e33002c2041d153724d8b68fedc0ac8999375af7ec5",
+            "evidence_ref": {
+              "flattened_sha256": "054711464aec9c3b7b148e33002c2041d153724d8b68fedc0ac8999375af7ec5",
+              "ingestion_entry": {},
+              "provenance_schema": "r4-provenance-v1",
+              "raw_sha256": "881b51c77a292c1324132e944ff187891b2ffaed83cba4dd1af7e8bd5a215af4"
+            },
+            "mapped_class_name": "TransactionOrderDependence",
+            "native_category": "TOD",
+            "original_path": "TOD/strong-7-2.sol",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "policy_version": "data-vnext-policy-v1",
+            "reason_code": "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE",
+            "source": "solidifi",
+            "source_claim_state": "POSITIVE",
+            "source_record_id": "fabricated:strong-7-2",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "STRONG"
+      },
+      "role": "INTERNAL_AUDIT"
+    }
+  ],
+  "role_scenario": {
+    "availability_assumption": "hypothetical in-memory role planner input only",
+    "effective_loss_cells": 9,
+    "metric_cells": 16,
+    "physical_representation_validated": false,
+    "role_counts": {
+      "INTERNAL_AUDIT": 10,
+      "MODEL_SELECTION": 8,
+      "TRAIN_STRONG": 8,
+      "TRAIN_UNLABELED": 5,
+      "TRAIN_WEAK": 1
+    },
+    "target_counts": {
+      "1": 25,
+      "None": 295
+    }
+  },
+  "schema": "sentinel-synthetic-data-quality-v1",
+  "scope": "fabricated rows only; no dataset or label admission",
+  "source_code_sha256": {
+    "data_module/sentinel_data/__init__.py": "1f4ecf47dfe4003c0173758e4bacedba8d30092dee7e984f4e0d53bc8a771147",
+    "data_module/sentinel_data/preprocessing/__init__.py": "fccc1317ec1021eeea4b80104cc560f638e29fc0ada35085256fedf6e73678ce",
+    "data_module/sentinel_data/preprocessing/r4_completeness.py": "72db13ff6f1b7c4e61946133519d90738341b5b90bc6528f060c6e4f3c4eff57",
+    "data_module/sentinel_data/preprocessing/r4_grouping_v3.py": "c16445cad58faa9d6d2317fa9932b96faeafd5b95426c458b052044f208e0033",
+    "data_module/sentinel_data/preprocessing/r4_raw_verifier.py": "955b7dc1e5530e552ff1e6a15c6a68adfe65f6b8177eb42e03781d819afa3c63",
+    "data_module/sentinel_data/preprocessing/r4_versions.py": "b9859f9997a1350e36359dea9568ee659a11a49a065a79cb09418516a5ac9e86",
+    "data_module/sentinel_data/vnext/__init__.py": "617357714d74e18a68390eaae4d225115dc4788e782a4826f31b1711271d9736",
+    "data_module/sentinel_data/vnext/builder.py": "e8c2206c11ad7478079d3155ba4bc03fd9eeab29f3de8d3493edfb2780fe5717",
+    "data_module/sentinel_data/vnext/confirmed_negative_evaluation.py": "fe5acc8299398e71b5abc14089d6f537a56932a1b7e71959c2308b30dfb2999d",
+    "data_module/sentinel_data/vnext/dive_observations.py": "c0d22b93ae5f654ad92f6fac9917b5388e394b341e0486cacc2d388abea33044",
+    "data_module/sentinel_data/vnext/loader.py": "92a0d359df42e9bef2033392441ec2ea34cac65179786e40c2913eda7d1acf51",
+    "data_module/sentinel_data/vnext/policy.py": "db8a3fb3d966756f8b905a16d113f543ce21a530c266adf0f10dcc497b6b49b8",
+    "data_module/sentinel_data/vnext/publication.py": "7a889e33453ed66d0ea234eab2d9f5778ae73b681980ffdef46e6db20c779c55",
+    "data_module/sentinel_data/vnext/r4_builder.py": "e2a0b71beea5c0275c3f09e955c7799bd5b0cb3ada0fb6ee41b16d76b59ec81d",
+    "data_module/sentinel_data/vnext/r4_logical_v3.py": "ad80be4e05b016d353fa46f0c36ab5c7d70651a2837e3fbb29b027e66cec302a",
+    "data_module/sentinel_data/vnext/r4_source_claims.py": "f0fa041359369319bac3107c5be0d687c4c5a4a437cdac8d8ab34b9d6311f50d",
+    "data_module/sentinel_data/vnext/r4_v3_versions.py": "7503fecdd3e4cb9b545dd21e74ff309bd31003adfd09a2092508426c38e93ea8",
+    "data_module/sentinel_data/vnext/representations.py": "a15c63e6ecdecda31556718b22f34f367a1c7d515c817eb3c3871fd375f59422",
+    "data_module/sentinel_data/vnext/review_reservations.py": "cdd1ff70147e7ee62978f44d6bbc2884eda2bcd91e14fcbd15181ccd9eb547c2",
+    "data_module/sentinel_data/vnext/validator.py": "7675cea3abea7ca49808d605a49d5d8ad155bc16e3cfdb5da4dd41647ec93543",
+    "tools/data_quality/evaluate.py": "df790b86d3cf4f8400dfd85dbc20abdcd63fa0f0b11d8e10b9e3fd14f54c2264",
+    "tools/data_quality/fixtures.py": "9b5f45bafc86d35850f74d335b585069bd800dd3365332b839253a358cd0c222",
+    "tools/data_quality/qa.py": "cbd843645ea179eb9751601ec76b547e5d311a96e77fe98c3fcc1e2bc45b79be"
+  },
+  "training_authorized": false
+}

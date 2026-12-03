@@ -1,0 +1,35 @@
+name: Synthetic DATA research quality
+
+on:
+  pull_request:
+    paths:
+      - 'tools/data_quality/**'
+      - 'tools/tests/test_synthetic_data_quality.py'
+      - 'data_module/sentinel_data/**'
+      - 'docs/plan/ml-R4/specs/data_vnext_policy_v1.json'
+      - '.github/workflows/data-synthetic-quality.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'tools/data_quality/**'
+      - 'tools/tests/test_synthetic_data_quality.py'
+      - 'data_module/sentinel_data/**'
+      - 'docs/plan/ml-R4/specs/data_vnext_policy_v1.json'
+      - '.github/workflows/data-synthetic-quality.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fabricated-row-qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run synthetic research controls (no dependency installation)
+        run: |
+          python3 -S tools/data_quality/evaluate.py
+          python3 -S -m unittest discover -s tools/tests -p 'test_synthetic_data_quality.py'

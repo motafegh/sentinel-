@@ -170,6 +170,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-12-03_t3_retained_integrity/WORKING_RECORD.md). Exact 5888b91d2 CI 2/2 recorded green. Offline fixed historical reference: nine exact files, two distinct campaign receipts, byte-identical reference/replay; 30/30 controls (28 rejection, two acceptance). JSON placeholders withheld, no new compilation or campaign. File integrity only relative to trusted manifest/verifier; no execution authentication or general parser acceptance. No runtime or scientific changes. T3-D complete.
 
+## Synthetic DATA-quality qualification (2026-12-03)
+
+[Evidence](evidence/2026-12-03_s4_data_synthetic_quality/WORKING_RECORD.md). Separate offline research slice: 33 fabricated source records, 32 artifact identities, 30 groups, 320 cells; 47/47 control checks and eight regressions. Real raw/claim/grouping/reservation/adjudication seams; physical role freeze refuses missing representation, conditional role algorithm uses explicitly hypothetical availability. Positive-only builder accepts out-of-domain contradictory null-target claim; research QA withholds it. No full publication/binding, real label truth, dataset changes or training. T3 offline remains closed research-only; S4-03 and R4 independent review gates unchanged.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
