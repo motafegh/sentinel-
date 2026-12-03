@@ -1,0 +1,295 @@
+{
+  "schema": "sentinel-claim-research-clean-checkout-v1",
+  "candidate_commit": "3fde314f373e88c060dcab51262f639046afd12a",
+  "baseline_commit": "df58da0e24e20d4dd87742baea2813b36757da52",
+  "checkout": "fresh local shared-object detached sparse clone",
+  "network_isolated": true,
+  "network_namespace_probe": "net:[4026532256]",
+  "host_namespace": "net:[4026531833]",
+  "environment": {
+    "HOME": "<scratch>/home",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_LFS_SKIP_SMUDGE": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "clean_before": true,
+  "clean_after": true,
+  "materialized_files": 23,
+  "source_code_hashes_verified": 15,
+  "commands": [
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "readlink",
+        "/proc/self/ns/net"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "net:[4026532256]\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Python 3.12.3\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "git version 2.43.0\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "unshare",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "unshare from util-linux 2.39.3\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "uname",
+        "-sr"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Linux 6.18.58.1-microsoft-standard-WSL2\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "clone",
+        "--local",
+        "--shared",
+        "--no-checkout",
+        "/home/motafeq/projects/sentinel",
+        "<scratch>/checkout"
+      ],
+      "exit_code": 0,
+      "stderr": "Cloning into '<scratch>/checkout'...\ndone.\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/.github/workflows/data-synthetic-quality.yml",
+        "/data_module/sentinel_data/__init__.py",
+        "/data_module/sentinel_data/preprocessing/__init__.py",
+        "/data_module/sentinel_data/preprocessing/r4_versions.py",
+        "/data_module/sentinel_data/vnext/__init__.py",
+        "/data_module/sentinel_data/vnext/builder.py",
+        "/data_module/sentinel_data/vnext/loader.py",
+        "/data_module/sentinel_data/vnext/policy.py",
+        "/data_module/sentinel_data/vnext/publication.py",
+        "/data_module/sentinel_data/vnext/r4_builder.py",
+        "/data_module/sentinel_data/vnext/representations.py",
+        "/data_module/sentinel_data/vnext/validator.py",
+        "/docs/plan/ml-R4/specs/data_vnext_policy_v1.json",
+        "/docs/plan/system-modernization/CURRENT_STATUS.md",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/WORKING_RECORD.md",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/data_regression.txt",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/report.json",
+        "/docs/plan/system-modernization/module-audits/S4-03_LABEL_RECOVERY_PROGRAM.md",
+        "/tools/claim_research/README.md",
+        "/tools/claim_research/evaluate.py",
+        "/tools/claim_research/fixtures.py",
+        "/tools/claim_research/policy.py",
+        "/tools/tests/test_claim_research.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "-c",
+        "advice.detachedHead=false",
+        "checkout",
+        "--detach",
+        "3fde314f373e88c060dcab51262f639046afd12a"
+      ],
+      "exit_code": 0,
+      "stderr": "HEAD is now at 3fde314f3 Qualify-standalone-contradictory-observation-research\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "3fde314f373e88c060dcab51262f639046afd12a\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "ls-files",
+        "-t"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "materialized_files": [
+        ".github/workflows/data-synthetic-quality.yml",
+        "data_module/sentinel_data/__init__.py",
+        "data_module/sentinel_data/preprocessing/__init__.py",
+        "data_module/sentinel_data/preprocessing/r4_versions.py",
+        "data_module/sentinel_data/vnext/__init__.py",
+        "data_module/sentinel_data/vnext/builder.py",
+        "data_module/sentinel_data/vnext/loader.py",
+        "data_module/sentinel_data/vnext/policy.py",
+        "data_module/sentinel_data/vnext/publication.py",
+        "data_module/sentinel_data/vnext/r4_builder.py",
+        "data_module/sentinel_data/vnext/representations.py",
+        "data_module/sentinel_data/vnext/validator.py",
+        "docs/plan/ml-R4/specs/data_vnext_policy_v1.json",
+        "docs/plan/system-modernization/CURRENT_STATUS.md",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/WORKING_RECORD.md",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/data_regression.txt",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/report.json",
+        "docs/plan/system-modernization/module-audits/S4-03_LABEL_RECOVERY_PROGRAM.md",
+        "tools/claim_research/README.md",
+        "tools/claim_research/evaluate.py",
+        "tools/claim_research/fixtures.py",
+        "tools/claim_research/policy.py",
+        "tools/tests/test_claim_research.py"
+      ]
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/claim_research/evaluate.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "PASS empty\nPASS unknown_abstain_missing\nPASS unqualified_only\nPASS support_only\nPASS oppose_only\nPASS support_with_unknown\nPASS qualified_conflict_unknown_relationship\nPASS qualified_conflict_declared_distinct\nPASS unqualified_opposition\nPASS both_unqualified\nPASS same_source_conflict\nPASS same_origin_conflict\nPASS related_family_conflict\nPASS exact_duplicate\nPASS duplicate_plus_conflict\nPASS same_text_distinct_ids\nPASS transitive_related\nPASS two_distinct_supports\nPASS same_record_collision\nPASS scope_mismatch\nPASS revision_mismatch\nPASS subject_mismatch\nPASS question_mismatch\nPASS bad_text_hash\nPASS invalid_relation\nPASS contradictory_relation\nPASS invalid_state\nPASS missing_identity\nPASS strong_only\nPASS weak_only\nPASS strong_plus_unknown\nPASS null_only\nPASS unsupported_negative_null_only\nPASS unsupported_contradictory_null\nPASS explicit_target_zero\nPASS duplicate_source_record\nPASS same_source_distinct_records\nPASS same_key_conflicting_rows\nPASS_WITH_LIMITATIONS 38 / 38\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/claim_research/evaluate.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "67f325c858d1b8525019c6041788fe60123df72980739eef730058fe161e59dc",
+      "stdout_bytes": 100303
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_claim_research.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stderr": "test_actual_seam_scope_and_known_gaps (test_claim_research.ClaimResearchTests.test_actual_seam_scope_and_known_gaps) ... ok\ntest_all_permutations_preserve_multiset_and_result (test_claim_research.ClaimResearchTests.test_all_permutations_preserve_multiset_and_result) ... ok\ntest_complete_report (test_claim_research.ClaimResearchTests.test_complete_report) ... ok\ntest_declared_distinct_is_not_independent (test_claim_research.ClaimResearchTests.test_declared_distinct_is_not_independent) ... ok\ntest_integrity_reason_precedence (test_claim_research.ClaimResearchTests.test_integrity_reason_precedence) ... ok\ntest_missing_unknown_abstention_are_distinct (test_claim_research.ClaimResearchTests.test_missing_unknown_abstention_are_distinct) ... ok\ntest_partial_relation_declaration_never_implies_all_distinct (test_claim_research.ClaimResearchTests.test_partial_relation_declaration_never_implies_all_distinct) ... ok\ntest_qualification_boundary (test_claim_research.ClaimResearchTests.test_qualification_boundary) ... ok\ntest_qualified_opposition_not_majority_vote (test_claim_research.ClaimResearchTests.test_qualified_opposition_not_majority_vote) ... ok\ntest_related_and_duplicate_components (test_claim_research.ClaimResearchTests.test_related_and_duplicate_components) ... ok\ntest_report_determinism (test_claim_research.ClaimResearchTests.test_report_determinism) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.021s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "byte_identical_report_sha256": "67f325c858d1b8525019c6041788fe60123df72980739eef730058fe161e59dc",
+  "new_campaigns": 0,
+  "new_solidity_compilations": 0,
+  "accepted_rows_written": 0,
+  "training_authorized": false,
+  "independent_review_established": false,
+  "scratch_removed": true
+}
