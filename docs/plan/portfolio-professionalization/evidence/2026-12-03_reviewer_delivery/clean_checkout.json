@@ -1,0 +1,460 @@
+{
+  "schema": "sentinel-reviewer-delivery-clean-checkout-v1",
+  "candidate_commit": "77e31f83a3144faf2c5c1ec0e95abc2bfb40fb81",
+  "baseline_commit": "d5551f133e7b88a6f023712439ac7e695176a10d",
+  "historical_data_commit": "11f371e354d44e92d55cd7df7783521304d58381",
+  "checkout": "fresh local shared-object detached sparse clone",
+  "network_isolated": true,
+  "network_namespace_probe": "net:[4026532256]",
+  "host_namespace": "net:[4026531833]",
+  "environment": {
+    "HOME": "<scratch>/home",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_LFS_SKIP_SMUDGE": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "clean_before": true,
+  "clean_after": true,
+  "materialized_files": 17,
+  "commands": [
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "readlink",
+        "/proc/self/ns/net"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "net:[4026532256]\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Python 3.12.3\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "git version 2.43.0\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "unshare",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "unshare from util-linux 2.39.3\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "uname",
+        "-sr"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Linux 6.18.58.1-microsoft-standard-WSL2\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "clone",
+        "--local",
+        "--shared",
+        "--no-checkout",
+        "/home/motafeq/projects/sentinel",
+        "<scratch>/checkout"
+      ],
+      "exit_code": 0,
+      "stderr": "Cloning into '<scratch>/checkout'...\ndone.\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/.github/workflows/showcase.yml",
+        "/README.md",
+        "/SHOWCASE.md",
+        "/docs/REVIEWER_KIT.md",
+        "/docs/REVIEWER_WALKTHROUGH.md",
+        "/docs/plan/portfolio-professionalization/CURRENT_STATUS.md",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/WORKING_RECORD.md",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/archive.json",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/build.json",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/content_screen.json",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/manifest.json",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/replay.json",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/reviewer-kit-v1.zip",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/verification.json",
+        "/tools/reviewer_delivery/START_HERE.md",
+        "/tools/reviewer_delivery/kit.py",
+        "/tools/tests/test_reviewer_delivery.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "-c",
+        "advice.detachedHead=false",
+        "checkout",
+        "--detach",
+        "77e31f83a3144faf2c5c1ec0e95abc2bfb40fb81"
+      ],
+      "exit_code": 0,
+      "stderr": "HEAD is now at 77e31f83a Deliver-fixed-portable-Sentinel-reviewer-kit\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "77e31f83a3144faf2c5c1ec0e95abc2bfb40fb81\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "cat-file",
+        "-e",
+        "d5551f133e7b88a6f023712439ac7e695176a10d^{commit}"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "cat-file",
+        "-e",
+        "11f371e354d44e92d55cd7df7783521304d58381^{commit}"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "ls-files",
+        "-t"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "materialized_files": [
+        ".github/workflows/showcase.yml",
+        "README.md",
+        "SHOWCASE.md",
+        "docs/REVIEWER_KIT.md",
+        "docs/REVIEWER_WALKTHROUGH.md",
+        "docs/plan/portfolio-professionalization/CURRENT_STATUS.md",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/WORKING_RECORD.md",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/archive.json",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/build.json",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/content_screen.json",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/manifest.json",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/replay.json",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/reviewer-kit-v1.zip",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/verification.json",
+        "tools/reviewer_delivery/START_HERE.md",
+        "tools/reviewer_delivery/kit.py",
+        "tools/tests/test_reviewer_delivery.py"
+      ]
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/reviewer_delivery/kit.py",
+        "build",
+        "--output-dir",
+        "<scratch>/rebuilt",
+        "--manifest-sha256",
+        "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "0cd6ae8a0b9889e8b13fb110013570ba1ab4b2886614ddf6212d8d84fb09add1",
+      "stdout_bytes": 473
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/reviewer_delivery/kit.py",
+        "pack",
+        "--root",
+        "<scratch>/rebuilt",
+        "--output",
+        "<scratch>/rebuilt.zip",
+        "--manifest-sha256",
+        "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "785d2c866c577d7ac6c385e733496e2b92ad97e083206a40d49e493de530d165",
+      "stdout_bytes": 569
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "-m",
+        "zipfile",
+        "-e",
+        "<scratch>/checkout/docs/plan/portfolio-professionalization/evidence/2026-12-03_reviewer_delivery/reviewer-kit-v1.zip",
+        "<scratch>/portable"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-I",
+        "-B",
+        "-S",
+        "kit.py",
+        "verify",
+        "--root",
+        ".",
+        "--manifest-sha256",
+        "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "d5ca4ce6d2bc3579e541930909d6c40bd3afbd7ca309e795aa96404c7d47318e",
+      "stdout_bytes": 448
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-I",
+        "-B",
+        "-S",
+        "kit.py",
+        "replay",
+        "--root",
+        ".",
+        "--manifest-sha256",
+        "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "be60c08828013db6c73ab47f8361f55b1de6cd6a0013f0cdd45cd8ac2421bb6a",
+      "stdout_bytes": 1406
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-I",
+        "-B",
+        "-S",
+        "kit.py",
+        "replay",
+        "--root",
+        ".",
+        "--manifest-sha256",
+        "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3"
+      ],
+      "exit_code": 2,
+      "stderr": "",
+      "stdout": "{\n  \"detail\": \"missing=['core/tools/reviewer_label_controls.json'] extra=[]\",\n  \"disposition\": \"WITHHELD\",\n  \"reason\": \"KIT_POPULATION_MISMATCH\",\n  \"schema\": \"sentinel-reviewer-delivery-receipt-v1\",\n  \"training_authorized\": false\n}\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "init",
+        "-q",
+        "<scratch>/absent-history"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/reviewer_delivery/kit.py",
+        "build",
+        "--output-dir",
+        "<scratch>/no-history-output",
+        "--manifest-sha256",
+        "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3"
+      ],
+      "exit_code": 2,
+      "stderr": "",
+      "stdout": "{\n  \"detail\": \"d5551f133e7b88a6f023712439ac7e695176a10d:LICENSE\",\n  \"disposition\": \"WITHHELD\",\n  \"reason\": \"GIT_REFERENCE_UNAVAILABLE\",\n  \"schema\": \"sentinel-reviewer-delivery-receipt-v1\",\n  \"training_authorized\": false\n}\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_reviewer_delivery.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stderr": "test_archive_rebuilt_and_readable (test_reviewer_delivery.DeliveryTests.test_archive_rebuilt_and_readable) ... ok\ntest_changed_manifest_cannot_reseal (test_reviewer_delivery.DeliveryTests.test_changed_manifest_cannot_reseal) ... ok\ntest_existing_destination_untouched (test_reviewer_delivery.DeliveryTests.test_existing_destination_untouched) ... ok\ntest_extra_and_symlink_refused (test_reviewer_delivery.DeliveryTests.test_extra_and_symlink_refused) ... ok\ntest_inventory_and_first_read_links (test_reviewer_delivery.DeliveryTests.test_inventory_and_first_read_links) ... ok\ntest_mismatch_each_required_file (test_reviewer_delivery.DeliveryTests.test_mismatch_each_required_file) ... ok\ntest_missing_delivery_wrapper_no_output (test_reviewer_delivery.DeliveryTests.test_missing_delivery_wrapper_no_output) ... ok\ntest_missing_each_required_file (test_reviewer_delivery.DeliveryTests.test_missing_each_required_file) ... ok\ntest_no_git_reference_no_output (test_reviewer_delivery.DeliveryTests.test_no_git_reference_no_output) ... ok\ntest_portable_replay_and_refusal_before_execution (test_reviewer_delivery.DeliveryTests.test_portable_replay_and_refusal_before_execution) ... ok\ntest_replay_mismatch_not_a_pass (test_reviewer_delivery.DeliveryTests.test_replay_mismatch_not_a_pass) ... ok\ntest_schema_refuses_missing_or_unsafe_paths (test_reviewer_delivery.DeliveryTests.test_schema_refuses_missing_or_unsafe_paths) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.651s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "byte_identical_outputs": {
+    "build.json": "0cd6ae8a0b9889e8b13fb110013570ba1ab4b2886614ddf6212d8d84fb09add1",
+    "archive.json": "785d2c866c577d7ac6c385e733496e2b92ad97e083206a40d49e493de530d165",
+    "reviewer-kit-v1.zip": "930593d66bae55291b3fb1ebf3f9126ff42431904369b259a4750023f8acbdb5",
+    "verification.json": "d5ca4ce6d2bc3579e541930909d6c40bd3afbd7ca309e795aa96404c7d47318e",
+    "replay.json": "be60c08828013db6c73ab47f8361f55b1de6cd6a0013f0cdd45cd8ac2421bb6a"
+  },
+  "portable_extracted_from_committed_archive": true,
+  "portable_without_git_directory": true,
+  "portable_inventory_files": 73,
+  "missing_required_fixture_refusal": {
+    "detail": "missing=['core/tools/reviewer_label_controls.json'] extra=[]",
+    "disposition": "WITHHELD",
+    "reason": "KIT_POPULATION_MISMATCH",
+    "schema": "sentinel-reviewer-delivery-receipt-v1",
+    "training_authorized": false
+  },
+  "missing_git_history_refusal": {
+    "detail": "d5551f133e7b88a6f023712439ac7e695176a10d:LICENSE",
+    "disposition": "WITHHELD",
+    "reason": "GIT_REFERENCE_UNAVAILABLE",
+    "schema": "sentinel-reviewer-delivery-receipt-v1",
+    "training_authorized": false
+  },
+  "missing_history_created_output": false,
+  "closed_claim_study_replayed": false,
+  "new_campaigns": 0,
+  "new_solidity_compilations": 0,
+  "training_authorized": false,
+  "independent_review_established": false,
+  "scratch_removed": true
+}
