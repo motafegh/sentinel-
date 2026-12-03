@@ -1,0 +1,17 @@
+{
+  "all_utf8_text": true,
+  "bytes": 895373,
+  "files": 73,
+  "findings": [],
+  "pattern_ids": [
+    "private_key_assignment",
+    "pem_private_key",
+    "github_token",
+    "aws_access_key_id",
+    "credentialed_provider_rpc",
+    "mnemonic_assignment"
+  ],
+  "scanner_sha256": "c24c40049c73ee656a92e15756bfe7898579726acff216bee10e236d4ca3cecf",
+  "schema": "sentinel-reviewer-kit-bounded-content-screen-v1",
+  "scope": "explicit allowlist only; bounded high-signal patterns, not proof of no secrets or redistribution rights"
+}

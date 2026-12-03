@@ -53,3 +53,9 @@ jobs:
 
       - name: Offline reviewer regression controls
         run: python3 -m unittest discover -s tools/tests -p 'test_reviewer.py'
+
+      - name: Fetch fixed reviewer-kit source references
+        run: git fetch --no-tags --depth=1 origin d5551f133e7b88a6f023712439ac7e695176a10d 11f371e354d44e92d55cd7df7783521304d58381
+
+      - name: Verify fixed reviewer delivery and portable replay
+        run: python3 -B -S -m unittest discover -s tools/tests -p 'test_reviewer_delivery.py'

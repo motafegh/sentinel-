@@ -1,0 +1,35 @@
+{
+  "closed_claim_study": "REFERENCE_ONLY_NOT_REPLAYED",
+  "disposition": "VERIFIED_REPLAY",
+  "files": 73,
+  "git_required_for_replay": false,
+  "historical_reconstruction": "NOT_RUN_GIT_DEPENDENT",
+  "independent_review_established": false,
+  "live_paths": "NOT_RUN",
+  "manifest_sha256": "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3",
+  "schema": "sentinel-reviewer-delivery-receipt-v1",
+  "steps": [
+    {
+      "byte_identical": true,
+      "exit_code": 0,
+      "expected_path": "core/docs/plan/portfolio-professionalization/evidence/2026-12-03_offline_reviewer/showcase.json",
+      "output_sha256": "e192db3340500efcee1e7b4da5a4d39290e90b4830d2ed2a598f0743ee45c985",
+      "step": "static_showcase"
+    },
+    {
+      "byte_identical": true,
+      "exit_code": 0,
+      "expected_path": "core/docs/plan/portfolio-professionalization/evidence/2026-12-03_offline_reviewer/walkthrough.json",
+      "output_sha256": "5dca5763019675791e48a6c097708ec08a1a1861356c56c7c2dd60a5d627cbf4",
+      "step": "reviewer_walkthrough"
+    },
+    {
+      "byte_identical": true,
+      "exit_code": 0,
+      "expected_path": "core/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/verification.json",
+      "output_sha256": "8e421bee3ee3ad03b3d0ab094844a2d8fcbd1f5e477903ce4001b553296d89ac",
+      "step": "portable_data_provenance"
+    }
+  ],
+  "training_authorized": false
+}

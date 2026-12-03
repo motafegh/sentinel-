@@ -1,0 +1,14 @@
+{
+  "archive_bytes": 910563,
+  "archive_sha256": "930593d66bae55291b3fb1ebf3f9126ff42431904369b259a4750023f8acbdb5",
+  "closed_claim_study": "REFERENCE_ONLY_NOT_REPLAYED",
+  "disposition": "PACKED_VERIFIED_KIT",
+  "files": 73,
+  "format": "ZIP_STORED_FIXED_METADATA",
+  "historical_reconstruction": "NOT_RUN_GIT_DEPENDENT",
+  "independent_review_established": false,
+  "live_paths": "NOT_RUN",
+  "manifest_sha256": "12e5606cb0b76552249579d8b96e68e7ff0cc5b48d43d7c86bf94e86bdd5d2e3",
+  "schema": "sentinel-reviewer-delivery-receipt-v1",
+  "training_authorized": false
+}

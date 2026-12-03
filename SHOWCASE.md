@@ -11,6 +11,8 @@ The default showcase is deliberately **boundary-focused**. It runs with the Pyth
 
 Anything that is not actually exercised is emitted as `NOT_RUN`. That is intentional: in SENTINEL, unavailable or unexecuted evidence is not equivalent to a clean result.
 
+For a complete portable offline delivery, see [the first-read reviewer kit](docs/REVIEWER_KIT.md).
+
 ## Run it
 
 From the repository root:

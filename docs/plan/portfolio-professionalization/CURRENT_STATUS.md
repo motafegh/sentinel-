@@ -112,3 +112,7 @@ For DATA/ML R4, the next legitimate technical path remains the separately versio
 ## 2026-12-03 offline reviewer readiness increment
 
 The [offline reviewer walkthrough](../../REVIEWER_WALKTHROUGH.md) adds fabricated label-policy controls and closed T3 retained-evidence verification to the static showcase. See [working record](evidence/2026-12-03_offline_reviewer/WORKING_RECORD.md). Research-only, no new campaign, production or R4 authority.
+
+## 2026-12-03 portable reviewer delivery increment
+
+[First-read kit](../../REVIEWER_KIT.md) and [delivery evidence](evidence/2026-12-03_reviewer_delivery/WORKING_RECORD.md): fixed 73-file public-safe ZIP, exact inventory, offline replay of three existing entry points, Git-dependent rebuild, closed contradiction study reference only. Not a formal release/tag or scientific admission; prior security follow-up remains open.

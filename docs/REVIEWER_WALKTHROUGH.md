@@ -2,6 +2,8 @@
 
 **Start here for a reproducible engineering review, not a live contract audit.** SENTINEL is research software. This walkthrough uses fabricated label metadata and the already closed [T3-D retained evidence](plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/HANDOFF.md). It neither compiles Solidity nor runs Echidna, external analyzers, live services, proof generation or training. No supplied contract, URL or arbitrary receipt is accepted.
 
+For the portable, inventory-checked delivery of this walkthrough and the DATA provenance verifier, see [the first-read reviewer kit](REVIEWER_KIT.md).
+
 ## Reproduce
 
 From the repository root in a trusted checkout, Python 3.11+ (validated on 3.12.3), standard library only:

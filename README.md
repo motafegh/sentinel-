@@ -80,6 +80,10 @@ Three boundaries are intentionally separate:
 
 The handbook’s [Current architecture](docs/handbook/01_architecture.md) owns the four canonical technical views: whole-system ownership, normal audit request flow, DATA/ML lifecycle, and proof/attestation/on-chain trust path. See also [Runtime flows](docs/handbook/02_runtime_flows.md) and [Security and trust](docs/handbook/12_security_and_trust.md).
 
+## Offline reviewer kit
+
+For a first review without datasets, Git history or installed project dependencies, use the [first-read reviewer kit](docs/REVIEWER_KIT.md). Download the fixed ZIP, verify its published hashes and replay the existing benign evidence. The kit is not a live audit or independent review.
+
 ## Try the fresh-clone showcase
 
 The fastest reproducible project demonstration needs only Python and the committed repository:
