@@ -1,0 +1,15 @@
+{
+  "scope": "two actual captured cases and eight synthetic receipt mutations; not additional campaigns",
+  "checks": {
+    "actual_pass": true,
+    "actual_compile_failure": true,
+    "empty_output": true,
+    "nonzero_exit": true,
+    "timeout": true,
+    "short_budget": true,
+    "over_budget": true,
+    "missing_stop": true,
+    "wrong_seed": true,
+    "missing_property": true
+  }
+}

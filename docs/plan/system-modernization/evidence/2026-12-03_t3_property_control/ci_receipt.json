@@ -1,0 +1,84 @@
+[
+  {
+    "label": "prior",
+    "runs": [
+      {
+        "name": "AGENTS isolated CPU research regression",
+        "head_sha": "ccdf2f15082dfc6ef903478f11c18fbf8da0a6b5",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 46490262610,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/46490262610",
+        "updated_at": "2026-11-30T19:01:21Z"
+      },
+      {
+        "name": "Security hygiene",
+        "head_sha": "ccdf2f15082dfc6ef903478f11c18fbf8da0a6b5",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 46490262557,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/46490262557",
+        "updated_at": "2026-11-30T19:02:30Z"
+      },
+      {
+        "name": "Handbook",
+        "head_sha": "ccdf2f15082dfc6ef903478f11c18fbf8da0a6b5",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 46490262587,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/46490262587",
+        "updated_at": "2026-11-30T19:00:00Z"
+      },
+      {
+        "name": "Portfolio showcase",
+        "head_sha": "ccdf2f15082dfc6ef903478f11c18fbf8da0a6b5",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 46490262588,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/46490262588",
+        "updated_at": "2026-11-30T19:00:00Z"
+      }
+    ]
+  },
+  {
+    "label": "t2_closeout",
+    "runs": [
+      {
+        "name": "AGENTS isolated CPU research regression",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743095,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743095",
+        "updated_at": "2026-12-03T13:17:20Z"
+      },
+      {
+        "name": "Security hygiene",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743260,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743260",
+        "updated_at": "2026-12-03T13:18:12Z"
+      },
+      {
+        "name": "Portfolio showcase",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743112,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743112",
+        "updated_at": "2026-12-03T13:15:51Z"
+      },
+      {
+        "name": "Handbook",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743111,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743111",
+        "updated_at": "2026-12-03T13:15:39Z"
+      }
+    ]
+  }
+]

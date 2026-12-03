@@ -1,0 +1,62 @@
+{
+  "baseline": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+  "prior_remote_ci": 4,
+  "exact_closeout_remote_ci": 4,
+  "actual_cases": 2,
+  "receipt_checks": 10,
+  "outcomes": [
+    {
+      "case": "passing",
+      "compile_exit": 0,
+      "campaign_exit": 0,
+      "campaign_seconds": 0.52,
+      "outcome": "PASS_BOUNDED",
+      "reason": "budget_completed_no_counterexample",
+      "reported_fuzzing_count": 44,
+      "reported_test_limit": 40,
+      "property_record": {
+        "contract": "",
+        "error": null,
+        "events": [],
+        "name": "name",
+        "status": "fuzzing",
+        "transactions": null,
+        "type": "property"
+      }
+    },
+    {
+      "case": "compilation_failure",
+      "compile_exit": 1,
+      "campaign_exit": 1,
+      "campaign_seconds": 0.146,
+      "outcome": "NOT_ESTABLISHED",
+      "reason": "compiler_preflight_failed"
+    }
+  ],
+  "tool_identity": {
+    "echidna": {
+      "version": "Echidna 2.3.2",
+      "sha256": "3a337e4d99850367f64cbfc15c0894438baa986c6134b919075cd838a80e0cca"
+    },
+    "solc": {
+      "version": "solc, the solidity compiler commandline interface\nVersion: 0.8.22+commit.4fc1097e.Linux.g++",
+      "sha256": "8be0aeb74fc1b8213292a09a84cb524a403602526df87ecad5f5cd2a7ea7d089"
+    },
+    "crytic-compile": {
+      "version": "0.3.11",
+      "sha256": "87f622f2af64e3f315f14b067f14aff3af9473813d4902a67c75892e81c05168"
+    }
+  },
+  "budget": {
+    "workers": 1,
+    "test_limit": 40,
+    "sequence_length": 4,
+    "seed": 123,
+    "wall_seconds_per_process": 25
+  },
+  "active_manifest_lock_hashes_unchanged": true,
+  "production_default_changed": false,
+  "training_authorized": false,
+  "dataset_changes": false,
+  "next": "T3 remaining acquisition/MCP/Foundry not performed in this increment"
+}

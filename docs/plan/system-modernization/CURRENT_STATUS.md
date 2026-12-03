@@ -154,6 +154,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-12-03_tool_closeout/WORKING_RECORD.md) and [runbook](evidence/2026-12-03_tool_closeout/RUNBOOK.md). Explicit development/test slither-deep-v1 skips Tier-0 and Aderyn, requires full known Slither roster and deep route, no fast clearance. Default legacy unchanged, production rejects candidate. Actual four graph cases each profile, 51+35 checks, zero vs ten failing-stub Aderyn attempts, 512 tests each. T2 bounded closeout complete; T3 Echidna/Foundry next. Supported runtime and risk remain S4-02-006, live optional provenance S4-05/T5.
 
+## T3-A bounded property execution control (2026-12-03)
+
+[Evidence](evidence/2026-12-03_t3_property_control/WORKING_RECORD.md). Exact T2 closeout CI 4/4 green (separate prior 4/4). Existing Echidna 2.3.2/solc 0.8.22: authored bounded invariant PASS_BOUNDED, syntax-invalid variant NOT_ESTABLISHED; actual compiler/campaign exits 0/0 and 1/1; budget 40, observed 44/40, 10 receipt checks (two actual receipts/eight synthetic). No production or scientific changes. T3-A bounded increment complete, 2.4.0/MCP/Foundry and broader evaluation open; stop as requested.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
