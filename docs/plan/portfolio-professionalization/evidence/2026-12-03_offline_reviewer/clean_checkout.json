@@ -1,0 +1,286 @@
+{
+  "candidate_commit": "38a95dec1f74875c45a14cca2718b7a9117f4fca",
+  "checkout": "fresh local shared-object detached sparse clone",
+  "network_isolated": true,
+  "network_namespace_probe": "net:[4026532254]",
+  "host_namespace": "net:[4026531833]",
+  "environment": {
+    "HOME": "<scratch>/home",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_LFS_SKIP_SMUDGE": "1",
+    "GIT_TERMINAL_PROMPT": "0"
+  },
+  "clean_before": true,
+  "clean_after": true,
+  "materialized_files": 44,
+  "commands": [
+    {
+      "command": [
+        "readlink",
+        "/proc/self/ns/net"
+      ],
+      "exit_code": 0,
+      "stdout": "net:[4026532254]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.12.3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.43.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "unshare from util-linux 2.39.3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uname",
+        "-sr"
+      ],
+      "exit_code": 0,
+      "stdout": "Linux 6.18.58.1-microsoft-standard-WSL2\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--local",
+        "--shared",
+        "--no-checkout",
+        "/home/motafeq/projects/sentinel",
+        "<scratch>/checkout"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Cloning into '<scratch>/checkout'...\ndone.\n"
+    },
+    {
+      "command": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/tools/showcase_sentinel.py",
+        "/tools/reviewer_walkthrough.py",
+        "/tools/reviewer_label_controls.json",
+        "/tools/tests/test_reviewer.py",
+        "/.github/workflows/showcase.yml",
+        "/README.md",
+        "/SHOWCASE.md",
+        "/VALIDATION.md",
+        "/docs/REVIEWER_WALKTHROUGH.md",
+        "/docs/plan/portfolio-professionalization/evidence/2026-12-03_offline_reviewer/",
+        "/agents/src/orchestration/graph.py",
+        "/agents/src/mcp/servers/audit/_readonly_handlers.py",
+        "/zkml/src/distillation/proxy_model.py",
+        "/zkml/ezkl/settings.json",
+        "/docs/plan/ml-R4/PLAN_STATUS_MATRIX.md",
+        "/docs/handbook/_meta/current_r4.json",
+        "/docs/plan/ml-R4/evidence/2026-09-02_v10_v26_physical_acceptance/acceptance.json",
+        "/docs/plan/ml-R4/evidence/2026-09-29_guarded_token_physical_acceptance/acceptance.json",
+        "/docs/plan/ml-R4/evidence/2026-08-15_phase8_logical_v3/logical_v3_acceptance.json",
+        "/docs/plan/ml-R4/specs/data_vnext_policy_v1.json",
+        "/data_module/sentinel_data/vnext/policy.py",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/Control.sol",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/capture.py",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/qualify.py",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/raw_results.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/qualification.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/qualification_checks.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/summary.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_receipt_qualification/raw_results.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_t3_property_control/probe.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-c",
+        "advice.detachedHead=false",
+        "checkout",
+        "--detach",
+        "38a95dec1f74875c45a14cca2718b7a9117f4fca"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at 38a95dec1 Add-offline-Sentinel-reviewer-walkthrough-and-regression-controls\n"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "38a95dec1f74875c45a14cca2718b7a9117f4fca\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "ls-files",
+        "-t"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "materialized_files": [
+        ".github/workflows/showcase.yml",
+        "README.md",
+        "SHOWCASE.md",
+        "VALIDATION.md",
+        "agents/src/mcp/servers/audit/_readonly_handlers.py",
+        "agents/src/orchestration/graph.py",
+        "data_module/sentinel_data/vnext/policy.py",
+        "docs/REVIEWER_WALKTHROUGH.md",
+        "docs/handbook/_meta/current_r4.json",
+        "docs/plan/ml-R4/PLAN_STATUS_MATRIX.md",
+        "docs/plan/ml-R4/evidence/2026-08-15_phase8_logical_v3/logical_v3_acceptance.json",
+        "docs/plan/ml-R4/evidence/2026-09-02_v10_v26_physical_acceptance/acceptance.json",
+        "docs/plan/ml-R4/evidence/2026-09-29_guarded_token_physical_acceptance/acceptance.json",
+        "docs/plan/ml-R4/specs/data_vnext_policy_v1.json",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_offline_reviewer/WORKING_RECORD.md",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_offline_reviewer/showcase.json",
+        "docs/plan/portfolio-professionalization/evidence/2026-12-03_offline_reviewer/walkthrough.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/Control.sol",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/capture.py",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/qualification.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/qualification_checks.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/qualify.py",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/raw_results.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_multi_property/summary.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_property_control/probe.py",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_receipt_qualification/raw_results.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/HANDOFF.md",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/WORKING_RECORD.md",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/build_reference.py",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/check_integrity.py",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/ci_receipt.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/integrity.py",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/integrity_checks.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/manifest.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/receipt_json.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/receipt_text.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/summary.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/verification.json",
+        "tools/reviewer_label_controls.json",
+        "tools/reviewer_walkthrough.py",
+        "tools/showcase_sentinel.py",
+        "tools/tests/test_reviewer.py",
+        "zkml/ezkl/settings.json",
+        "zkml/src/distillation/proxy_model.py"
+      ]
+    },
+    {
+      "command": [
+        "python3",
+        "tools/showcase_sentinel.py"
+      ],
+      "exit_code": 0,
+      "stdout": "SENTINEL fresh-clone boundary showcase\n==========================================\n[PASS] orchestration_topology: nodes=14 entry=ml_assessment exit=visualizer\n[PASS] audit_mcp_surface: declared_read_only_boundary=matched allowlist=['check_audit_exists', 'get_audit_history', 'get_latest_audit'] advertised=['get_latest_audit', 'get_audit_history', 'check_audit_exists'] rejection_gate=True\n[PASS_WITH_LIMITATION] zkml_proxy_boundary: proxy=128→64→32→10 public_signals=138 check_mode=UNSAFE\n[PASS] r4_authority: phase8=IN_PROGRESS d011_digest=d9f925588913… full_training_authorized=false confirmed_negatives=0\n\nExplicitly not exercised:\n[NOT_RUN] live_ml_inference: Run12 checkpoint/service availability is local and not guaranteed in a fresh clone.\n[NOT_RUN] external_analyzers_and_formal_tools: Slither/Aderyn/Halmos-style live execution requires module/toolchain prerequisites.\n[NOT_RUN] live_langgraph_audit: The showcase inspects committed orchestration topology; it does not claim a live audit completed.\n[NOT_RUN] zk_proof_generation: Tracked proof metadata is inspected, but witness/proving prerequisites are not assumed.\n[NOT_RUN] v3_signing_and_broadcast: No production signer/broadcaster is claimed by the current analysis service.\n\nOverall: PASS\nPASS means selected static source/config and recorded governance checks matched; no runtime behavior was exercised. It does not establish live-service availability, model quality, vulnerability correctness, proof generation, or transaction submission.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/showcase_sentinel.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"checked\": [\n    {\n      \"detail\": \"nodes=14 entry=ml_assessment exit=visualizer\",\n      \"evidence\": \"agents/src/orchestration/graph.py\",\n      \"name\": \"orchestration_topology\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"detail\": \"declared_read_only_boundary=matched allowlist=['check_audit_exists', 'get_audit_history', 'get_latest_audit'] advertised=['get_latest_audit', 'get_audit_history', 'check_audit_exists'] rejection_gate=True\",\n      \"evidence\": \"agents/src/mcp/servers/audit/_readonly_handlers.py\",\n      \"name\": \"audit_mcp_surface\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"detail\": \"proxy=128\\u219264\\u219232\\u219210 public_signals=138 check_mode=UNSAFE\",\n      \"evidence\": \"zkml/src/distillation/proxy_model.py; zkml/ezkl/settings.json\",\n      \"name\": \"zkml_proxy_boundary\",\n      \"status\": \"PASS_WITH_LIMITATION\"\n    },\n    {\n      \"detail\": \"phase8=IN_PROGRESS d011_digest=d9f925588913\\u2026 full_training_authorized=false confirmed_negatives=0\",\n      \"evidence\": \"docs/plan/ml-R4/PLAN_STATUS_MATRIX.md; docs/plan/ml-R4/evidence/2026-09-02_v10_v26_physical_acceptance/acceptance.json; docs/plan/ml-R4/evidence/2026-09-29_guarded_token_physical_acceptance/acceptance.json; docs/plan/ml-R4/evidence/2026-08-15_phase8_logical_v3/logical_v3_acceptance.json; docs/handbook/_meta/current_r4.json\",\n      \"name\": \"r4_authority\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"claim_boundary\": \"PASS means selected static source/config and recorded governance checks matched; no runtime behavior was exercised. It does not establish live-service availability, model quality, vulnerability correctness, proof generation, or transaction submission.\",\n  \"not_run\": [\n    {\n      \"detail\": \"Run12 checkpoint/service availability is local and not guaranteed in a fresh clone.\",\n      \"evidence\": \"ml runtime\",\n      \"name\": \"live_ml_inference\",\n      \"status\": \"NOT_RUN\"\n    },\n    {\n      \"detail\": \"Slither/Aderyn/Halmos-style live execution requires module/toolchain prerequisites.\",\n      \"evidence\": \"agents runtime\",\n      \"name\": \"external_analyzers_and_formal_tools\",\n      \"status\": \"NOT_RUN\"\n    },\n    {\n      \"detail\": \"The showcase inspects committed orchestration topology; it does not claim a live audit completed.\",\n      \"evidence\": \"agents runtime\",\n      \"name\": \"live_langgraph_audit\",\n      \"status\": \"NOT_RUN\"\n    },\n    {\n      \"detail\": \"Tracked proof metadata is inspected, but witness/proving prerequisites are not assumed.\",\n      \"evidence\": \"zkml runtime\",\n      \"name\": \"zk_proof_generation\",\n      \"status\": \"NOT_RUN\"\n    },\n    {\n      \"detail\": \"No production signer/broadcaster is claimed by the current analysis service.\",\n      \"evidence\": \"V3 transaction authority\",\n      \"name\": \"v3_signing_and_broadcast\",\n      \"status\": \"NOT_RUN\"\n    }\n  ],\n  \"overall\": \"PASS\",\n  \"showcase\": \"SENTINEL fresh-clone boundary showcase\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/reviewer_walkthrough.py"
+      ],
+      "exit_code": 0,
+      "stdout": "SENTINEL offline reviewer walkthrough\n[PASS] historical_zero: UNKNOWN target=None strength=NONE loss=False metric=False\n[PASS] missing_assertion: UNKNOWN target=None strength=NONE loss=False metric=False\n[PASS] unsupported_class: NOT_REVIEWED target=None strength=NONE loss=False metric=False\n[PASS] ambiguous_mapping: NOT_REVIEWED target=None strength=NONE loss=False metric=False\n[PASS] weak_positive: NOT_REVIEWED target=1 strength=WEAK loss=True metric=False\n[PASS] strong_positive_train: CONFIRMED_POSITIVE target=1 strength=STRONG loss=True metric=False\n[PASS] strong_positive_selection: CONFIRMED_POSITIVE target=1 strength=STRONG loss=False metric=True\n[PASS] positive_integrity: ACCEPTED_RETAINED_EVIDENCE\n[PASS] inconclusive_identity: INCONCLUSIVE\n[PASS] tampered_artifact: REJECTED_INTEGRITY\nOverall: PASS\nNo labels admitted; synthetic loss masks are policy outputs, not training authorization. No vulnerability reproduction, authenticated execution or general parser acceptance.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "tools/reviewer_walkthrough.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"claim_boundary\": \"No labels admitted; synthetic loss masks are policy outputs, not training authorization. No vulnerability reproduction, authenticated execution or general parser acceptance.\",\n  \"input_sha256\": {\n    \"data_module/sentinel_data/vnext/policy.py\": \"db8a3fb3d966756f8b905a16d113f543ce21a530c266adf0f10dcc497b6b49b8\",\n    \"docs/plan/ml-R4/specs/data_vnext_policy_v1.json\": \"b1cfce9cf85c49e4eea533808005d466e0872e98737d366641e287e2a8cfe094\",\n    \"docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/integrity.py\": \"23e3e801a82b0d32fb432456c9b9e869ee70e893ddde0e4e3cbec2795b9ecdf8\",\n    \"docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/manifest.json\": \"b2cc5e6f54aabf2b9386ea6be3cb4427da0b23fb6ab505867e38dc934d67ab3a\",\n    \"tools/reviewer_label_controls.json\": \"a7b4dacd4cef9392b830f5d7c597eeb5dc3bbed3435528a40ffb2de3a4efcdc1\"\n  },\n  \"label_controls\": [\n    {\n      \"check\": \"PASS\",\n      \"expected\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"UNKNOWN\",\n        \"source_claim_state\": \"EXPLICIT_ZERO\",\n        \"target_value\": null,\n        \"training_strength\": \"NONE\"\n      },\n      \"id\": \"historical_zero\",\n      \"input\": {\n        \"class_index\": 6,\n        \"class_name\": \"Reentrancy\",\n        \"contract_id\": \"synthetic-metadata-only-historical_zero\",\n        \"historical_target\": 0,\n        \"primary_source\": \"solidifi\",\n        \"source_native_state\": \"EXPLICIT_NEGATIVE\"\n      },\n      \"observed\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"UNKNOWN\",\n        \"policy_decision_id\": \"R4-D-002\",\n        \"reason_code\": \"MASKED_OR_UNLABELED_NO_AUTHORIZED_TARGET\",\n        \"source_claim_state\": \"EXPLICIT_ZERO\",\n        \"source_policy_loss_eligible\": false,\n        \"target_value\": null,\n        \"training_signal\": \"NONE\",\n        \"training_strength\": \"NONE\"\n      },\n      \"role\": \"TRAIN_UNLABELED\"\n    },\n    {\n      \"check\": \"PASS\",\n      \"expected\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"UNKNOWN\",\n        \"source_claim_state\": \"NO_ASSERTION\",\n        \"target_value\": null,\n        \"training_strength\": \"NONE\"\n      },\n      \"id\": \"missing_assertion\",\n      \"input\": {\n        \"class_index\": 6,\n        \"class_name\": \"Reentrancy\",\n        \"contract_id\": \"synthetic-metadata-only-missing_assertion\",\n        \"historical_target\": null,\n        \"primary_source\": \"dive\",\n        \"source_native_state\": \"ABSENT\"\n      },\n      \"observed\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"UNKNOWN\",\n        \"policy_decision_id\": \"R4-D-002\",\n        \"reason_code\": \"MASKED_OR_UNLABELED_NO_AUTHORIZED_TARGET\",\n        \"source_claim_state\": \"NO_ASSERTION\",\n        \"source_policy_loss_eligible\": false,\n        \"target_value\": null,\n        \"training_signal\": \"NONE\",\n        \"training_strength\": \"NONE\"\n      },\n      \"role\": \"TRAIN_UNLABELED\"\n    },\n    {\n      \"check\": \"PASS\",\n      \"expected\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"NOT_REVIEWED\",\n        \"source_claim_state\": \"UNSUPPORTED\",\n        \"target_value\": null,\n        \"training_strength\": \"NONE\"\n      },\n      \"id\": \"unsupported_class\",\n      \"input\": {\n        \"class_index\": 9,\n        \"class_name\": \"UnusedReturn\",\n        \"contract_id\": \"synthetic-metadata-only-unsupported_class\",\n        \"historical_target\": 1,\n        \"primary_source\": \"dive\",\n        \"source_native_state\": \"UNSUPPORTED\"\n      },\n      \"observed\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"NOT_REVIEWED\",\n        \"policy_decision_id\": \"R4-D-002\",\n        \"reason_code\": \"SUPERVISION_DISABLED_PENDING_EVIDENCE\",\n        \"source_claim_state\": \"UNSUPPORTED\",\n        \"source_policy_loss_eligible\": false,\n        \"target_value\": null,\n        \"training_signal\": \"NONE\",\n        \"training_strength\": \"NONE\"\n      },\n      \"role\": \"TRAIN_STRONG\"\n    },\n    {\n      \"check\": \"PASS\",\n      \"expected\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"NOT_REVIEWED\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"target_value\": null,\n        \"training_strength\": \"NONE\"\n      },\n      \"id\": \"ambiguous_mapping\",\n      \"input\": {\n        \"class_index\": 7,\n        \"class_name\": \"Timestamp\",\n        \"contract_id\": \"synthetic-metadata-only-ambiguous_mapping\",\n        \"historical_target\": 1,\n        \"primary_source\": \"smartbugs_curated\",\n        \"source_native_state\": \"EXPLICIT_POSITIVE\"\n      },\n      \"observed\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"NOT_REVIEWED\",\n        \"policy_decision_id\": \"R4-D-002\",\n        \"reason_code\": \"SMARTBUGS_TIMESTAMP_NATIVE_CATEGORY_AMBIGUOUS\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"source_policy_loss_eligible\": false,\n        \"target_value\": null,\n        \"training_signal\": \"NONE\",\n        \"training_strength\": \"NONE\"\n      },\n      \"role\": \"TRAIN_STRONG\"\n    },\n    {\n      \"check\": \"PASS\",\n      \"expected\": {\n        \"effective_loss_mask\": true,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"NOT_REVIEWED\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"target_value\": 1,\n        \"training_strength\": \"WEAK\"\n      },\n      \"id\": \"weak_positive\",\n      \"input\": {\n        \"class_index\": 8,\n        \"class_name\": \"TransactionOrderDependence\",\n        \"contract_id\": \"synthetic-metadata-only-weak_positive\",\n        \"historical_target\": 1,\n        \"primary_source\": \"dive\",\n        \"source_native_state\": \"EXPLICIT_POSITIVE\"\n      },\n      \"observed\": {\n        \"effective_loss_mask\": true,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"NOT_REVIEWED\",\n        \"policy_decision_id\": \"R4-D-002\",\n        \"reason_code\": \"DIVE_TOD_WEAK_POSITIVE_ONLY\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"source_policy_loss_eligible\": true,\n        \"target_value\": 1,\n        \"training_signal\": \"POSITIVE\",\n        \"training_strength\": \"WEAK\"\n      },\n      \"role\": \"TRAIN_WEAK\"\n    },\n    {\n      \"check\": \"PASS\",\n      \"expected\": {\n        \"effective_loss_mask\": true,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"CONFIRMED_POSITIVE\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"target_value\": 1,\n        \"training_strength\": \"STRONG\"\n      },\n      \"id\": \"strong_positive_train\",\n      \"input\": {\n        \"class_index\": 6,\n        \"class_name\": \"Reentrancy\",\n        \"contract_id\": \"synthetic-metadata-only-strong_positive_train\",\n        \"historical_target\": 1,\n        \"primary_source\": \"solidifi\",\n        \"source_native_state\": \"EXPLICIT_POSITIVE\"\n      },\n      \"observed\": {\n        \"effective_loss_mask\": true,\n        \"outcome_metric_eligible\": false,\n        \"outcome_state\": \"CONFIRMED_POSITIVE\",\n        \"policy_decision_id\": \"R4-D-002\",\n        \"reason_code\": \"SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"source_policy_loss_eligible\": true,\n        \"target_value\": 1,\n        \"training_signal\": \"POSITIVE\",\n        \"training_strength\": \"STRONG\"\n      },\n      \"role\": \"TRAIN_STRONG\"\n    },\n    {\n      \"check\": \"PASS\",\n      \"expected\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": true,\n        \"outcome_state\": \"CONFIRMED_POSITIVE\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"target_value\": 1,\n        \"training_strength\": \"STRONG\"\n      },\n      \"id\": \"strong_positive_selection\",\n      \"input\": {\n        \"class_index\": 6,\n        \"class_name\": \"Reentrancy\",\n        \"contract_id\": \"synthetic-metadata-only-strong_positive_selection\",\n        \"historical_target\": 1,\n        \"primary_source\": \"solidifi\",\n        \"source_native_state\": \"EXPLICIT_POSITIVE\"\n      },\n      \"observed\": {\n        \"effective_loss_mask\": false,\n        \"outcome_metric_eligible\": true,\n        \"outcome_state\": \"CONFIRMED_POSITIVE\",\n        \"policy_decision_id\": \"R4-D-002\",\n        \"reason_code\": \"SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE\",\n        \"source_claim_state\": \"POSITIVE\",\n        \"source_policy_loss_eligible\": true,\n        \"target_value\": 1,\n        \"training_signal\": \"POSITIVE\",\n        \"training_strength\": \"STRONG\"\n      },\n      \"role\": \"MODEL_SELECTION\"\n    }\n  ],\n  \"not_run\": [\n    \"dataset population validation\",\n    \"training\",\n    \"live inference\",\n    \"Solidity compilation\",\n    \"analyzer or property campaign\",\n    \"live audit\",\n    \"proof generation\",\n    \"chain operations\"\n  ],\n  \"overall\": \"PASS\",\n  \"retained_evidence\": {\n    \"cases\": [\n      {\n        \"check\": \"PASS\",\n        \"disposition\": \"ACCEPTED_RETAINED_EVIDENCE\",\n        \"id\": \"positive_integrity\",\n        \"observed\": {\n          \"outcome\": \"MIXED_PROPERTY_RESULTS\",\n          \"properties\": [\n            {\n              \"contract\": \"Control.sol:Control\",\n              \"outcome\": \"FALSE_PROPERTY_OBSERVED\",\n              \"selector\": \"4d4279c5\",\n              \"signature\": \"echidna_always_false()\",\n              \"source_sha256\": \"d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2\"\n            },\n            {\n              \"contract\": \"Control.sol:Control\",\n              \"outcome\": \"PASS_BOUNDED\",\n              \"selector\": \"e1771232\",\n              \"signature\": \"echidna_always_true()\",\n              \"source_sha256\": \"d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2\"\n            }\n          ],\n          \"qualified\": true,\n          \"reported_fuzzing_count\": 44,\n          \"reported_limit\": 40,\n          \"reported_total_calls\": 44,\n          \"scope\": \"exact authored mixed campaign; no per-property evaluation count or general accounting\"\n        }\n      },\n      {\n        \"check\": \"PASS\",\n        \"disposition\": \"INCONCLUSIVE\",\n        \"id\": \"inconclusive_identity\",\n        \"observed\": {\n          \"outcome\": \"NOT_ESTABLISHED\",\n          \"properties\": [],\n          \"qualified\": false,\n          \"raw_tests\": [\n            {\n              \"contract\": \"\",\n              \"error\": null,\n              \"events\": [],\n              \"name\": \"name\",\n              \"status\": \"solved\",\n              \"transactions\": [],\n              \"type\": \"property\"\n            },\n            {\n              \"contract\": \"\",\n              \"error\": null,\n              \"events\": [],\n              \"name\": \"name\",\n              \"status\": \"fuzzing\",\n              \"transactions\": null,\n              \"type\": \"property\"\n            }\n          ],\n          \"reason\": \"json_named_binding_not_established\"\n        }\n      },\n      {\n        \"check\": \"PASS\",\n        \"disposition\": \"REJECTED_INTEGRITY\",\n        \"id\": \"tampered_artifact\",\n        \"observed\": \"file_digest_mismatch:2026-12-03_t3_multi_property/Control.sol\"\n      }\n    ],\n    \"execution_authenticated\": false,\n    \"file_count\": 9,\n    \"general_parser_accepted\": false,\n    \"manifest_sha256\": \"b2cc5e6f54aabf2b9386ea6be3cb4427da0b23fb6ab505867e38dc934d67ab3a\",\n    \"receipt_count\": 2,\n    \"reference_commit\": \"5888b91d23ba08822dcc05e23ea97c618f4eeede\"\n  },\n  \"schema\": \"sentinel-offline-reviewer-v1\",\n  \"scope\": \"research-only retained evidence and fabricated label metadata\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_reviewer.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_baseline (test_reviewer.ShowcaseTests.test_baseline) ... ok\ntest_graph_comment_cannot_supply_node (test_reviewer.ShowcaseTests.test_graph_comment_cannot_supply_node) ... ok\ntest_mcp_advertised_write_name_rejected (test_reviewer.ShowcaseTests.test_mcp_advertised_write_name_rejected) ... ok\ntest_mcp_failed_gate_not_affirmative (test_reviewer.ShowcaseTests.test_mcp_failed_gate_not_affirmative) ... ok\ntest_mcp_guard_comment_cannot_supply_gate (test_reviewer.ShowcaseTests.test_mcp_guard_comment_cannot_supply_gate) ... ok\ntest_proxy_conflicting_check_mode_rejected (test_reviewer.ShowcaseTests.test_proxy_conflicting_check_mode_rejected) ... ok\ntest_proxy_wrong_batch_shape_rejected (test_reviewer.ShowcaseTests.test_proxy_wrong_batch_shape_rejected) ... ok\ntest_r4_conflicting_negative_record_rejected (test_reviewer.ShowcaseTests.test_r4_conflicting_negative_record_rejected) ... ok\ntest_r4_conflicting_training_authority_rejected (test_reviewer.ShowcaseTests.test_r4_conflicting_training_authority_rejected) ... ok\ntest_r4_wrong_digest_rejected (test_reviewer.ShowcaseTests.test_r4_wrong_digest_rejected) ... ok\ntest_actual_retained_outcomes (test_reviewer.WalkthroughTests.test_actual_retained_outcomes) ... ok\ntest_deterministic_report (test_reviewer.WalkthroughTests.test_deterministic_report) ... ok\ntest_empty_fixture_fails_closed (test_reviewer.WalkthroughTests.test_empty_fixture_fails_closed) ... ok\ntest_expected_fields_missing_rejected (test_reviewer.WalkthroughTests.test_expected_fields_missing_rejected) ... ok\ntest_label_roles_and_unknown (test_reviewer.WalkthroughTests.test_label_roles_and_unknown) ... ok\ntest_wrong_class_identity_rejected (test_reviewer.WalkthroughTests.test_wrong_class_identity_rejected) ... ok\ntest_wrong_expected_target_is_failure (test_reviewer.WalkthroughTests.test_wrong_expected_target_is_failure) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.044s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "byte_identical_reports": {
+    "showcase.json": "e192db3340500efcee1e7b4da5a4d39290e90b4830d2ed2a598f0743ee45c985",
+    "walkthrough.json": "5dca5763019675791e48a6c097708ec08a1a1861356c56c7c2dd60a5d627cbf4"
+  },
+  "new_campaigns": 0,
+  "new_solidity_compilations": 0,
+  "scratch_removed": true
+}
