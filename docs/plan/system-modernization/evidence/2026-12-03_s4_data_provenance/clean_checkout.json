@@ -1,0 +1,479 @@
+{
+  "schema": "sentinel-data-provenance-clean-checkout-v1",
+  "candidate_commit": "c3b6e68af12228939b99ae5b1464832bf369b248",
+  "reference_commit": "11f371e354d44e92d55cd7df7783521304d58381",
+  "historical_candidate_commit": "4f7d3439b7ccb124431582f447717d127939f763",
+  "checkout": "fresh local shared-object detached sparse clone",
+  "network_isolated": true,
+  "network_namespace_probe": "net:[4026532254]",
+  "host_namespace": "net:[4026531833]",
+  "environment": {
+    "HOME": "<scratch>/home",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_LFS_SKIP_SMUDGE": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "clean_before": true,
+  "clean_after": true,
+  "materialized_files": 45,
+  "commands": [
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "readlink",
+        "/proc/self/ns/net"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "net:[4026532254]\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Python 3.12.3\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "git version 2.43.0\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "unshare",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "unshare from util-linux 2.39.3\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "uname",
+        "-sr"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Linux 6.18.58.1-microsoft-standard-WSL2\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "clone",
+        "--local",
+        "--shared",
+        "--no-checkout",
+        "/home/motafeq/projects/sentinel",
+        "<scratch>/checkout"
+      ],
+      "exit_code": 0,
+      "stderr": "Cloning into '<scratch>/checkout'...\ndone.\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/.github/workflows/data-synthetic-quality.yml",
+        "/data_module/sentinel_data/__init__.py",
+        "/data_module/sentinel_data/preprocessing/__init__.py",
+        "/data_module/sentinel_data/preprocessing/r4_completeness.py",
+        "/data_module/sentinel_data/preprocessing/r4_grouping_v3.py",
+        "/data_module/sentinel_data/preprocessing/r4_raw_verifier.py",
+        "/data_module/sentinel_data/preprocessing/r4_versions.py",
+        "/data_module/sentinel_data/vnext/__init__.py",
+        "/data_module/sentinel_data/vnext/builder.py",
+        "/data_module/sentinel_data/vnext/confirmed_negative_evaluation.py",
+        "/data_module/sentinel_data/vnext/dive_observations.py",
+        "/data_module/sentinel_data/vnext/loader.py",
+        "/data_module/sentinel_data/vnext/policy.py",
+        "/data_module/sentinel_data/vnext/publication.py",
+        "/data_module/sentinel_data/vnext/r4_builder.py",
+        "/data_module/sentinel_data/vnext/r4_logical_v3.py",
+        "/data_module/sentinel_data/vnext/r4_source_claims.py",
+        "/data_module/sentinel_data/vnext/r4_v3_versions.py",
+        "/data_module/sentinel_data/vnext/representations.py",
+        "/data_module/sentinel_data/vnext/review_reservations.py",
+        "/data_module/sentinel_data/vnext/validator.py",
+        "/docs/plan/ml-R4/specs/data_vnext_policy_v1.json",
+        "/docs/plan/system-modernization/CURRENT_STATUS.md",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/WORKING_RECORD.md",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/calibration.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/data_regression.txt",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/portable_verification.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/reference_manifest.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/replay_inventory.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/retained_only.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/verification.json",
+        "/docs/plan/system-modernization/evidence/2026-12-03_s4_data_synthetic_quality/quality_report.json",
+        "/docs/plan/system-modernization/module-audits/S4-03_LABEL_RECOVERY_PROGRAM.md",
+        "/tools/data_quality/README.md",
+        "/tools/data_quality/build_provenance_reference.py",
+        "/tools/data_quality/calibrate_provenance.py",
+        "/tools/data_quality/evaluate.py",
+        "/tools/data_quality/export_provenance_bundle.py",
+        "/tools/data_quality/fixtures.py",
+        "/tools/data_quality/provenance.py",
+        "/tools/data_quality/provenance_controls.json",
+        "/tools/data_quality/qa.py",
+        "/tools/data_quality/replay_capture.py",
+        "/tools/tests/test_data_provenance.py",
+        "/tools/tests/test_synthetic_data_quality.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "-c",
+        "advice.detachedHead=false",
+        "checkout",
+        "--detach",
+        "c3b6e68af12228939b99ae5b1464832bf369b248"
+      ],
+      "exit_code": 0,
+      "stderr": "HEAD is now at c3b6e68af Qualify-synthetic-DATA-provenance-and-portable-evidence-replay\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "c3b6e68af12228939b99ae5b1464832bf369b248\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "cat-file",
+        "-e",
+        "11f371e354d44e92d55cd7df7783521304d58381^{commit}"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "cat-file",
+        "-e",
+        "4f7d3439b7ccb124431582f447717d127939f763^{commit}"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "ls-files",
+        "-t"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "",
+      "materialized_files": [
+        ".github/workflows/data-synthetic-quality.yml",
+        "data_module/sentinel_data/__init__.py",
+        "data_module/sentinel_data/preprocessing/__init__.py",
+        "data_module/sentinel_data/preprocessing/r4_completeness.py",
+        "data_module/sentinel_data/preprocessing/r4_grouping_v3.py",
+        "data_module/sentinel_data/preprocessing/r4_raw_verifier.py",
+        "data_module/sentinel_data/preprocessing/r4_versions.py",
+        "data_module/sentinel_data/vnext/__init__.py",
+        "data_module/sentinel_data/vnext/builder.py",
+        "data_module/sentinel_data/vnext/confirmed_negative_evaluation.py",
+        "data_module/sentinel_data/vnext/dive_observations.py",
+        "data_module/sentinel_data/vnext/loader.py",
+        "data_module/sentinel_data/vnext/policy.py",
+        "data_module/sentinel_data/vnext/publication.py",
+        "data_module/sentinel_data/vnext/r4_builder.py",
+        "data_module/sentinel_data/vnext/r4_logical_v3.py",
+        "data_module/sentinel_data/vnext/r4_source_claims.py",
+        "data_module/sentinel_data/vnext/r4_v3_versions.py",
+        "data_module/sentinel_data/vnext/representations.py",
+        "data_module/sentinel_data/vnext/review_reservations.py",
+        "data_module/sentinel_data/vnext/validator.py",
+        "docs/plan/ml-R4/specs/data_vnext_policy_v1.json",
+        "docs/plan/system-modernization/CURRENT_STATUS.md",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/WORKING_RECORD.md",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/calibration.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/data_regression.txt",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/portable_verification.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/reference_manifest.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/replay_inventory.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/retained_only.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/verification.json",
+        "docs/plan/system-modernization/evidence/2026-12-03_s4_data_synthetic_quality/quality_report.json",
+        "docs/plan/system-modernization/module-audits/S4-03_LABEL_RECOVERY_PROGRAM.md",
+        "tools/data_quality/README.md",
+        "tools/data_quality/build_provenance_reference.py",
+        "tools/data_quality/calibrate_provenance.py",
+        "tools/data_quality/evaluate.py",
+        "tools/data_quality/export_provenance_bundle.py",
+        "tools/data_quality/fixtures.py",
+        "tools/data_quality/provenance.py",
+        "tools/data_quality/provenance_controls.json",
+        "tools/data_quality/qa.py",
+        "tools/data_quality/replay_capture.py",
+        "tools/tests/test_data_provenance.py",
+        "tools/tests/test_synthetic_data_quality.py"
+      ]
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/data_quality/provenance.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "8e421bee3ee3ad03b3d0ab094844a2d8fcbd1f5e477903ce4001b553296d89ac",
+      "stdout_bytes": 1516
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/data_quality/provenance.py",
+        "--retained-only"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "d65fd1b024fbe942ad71fb733dd25b52f3cf4ffbcbd88f78f7b9a7a4cbb532b1",
+      "stdout_bytes": 1524
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/data_quality/calibrate_provenance.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "a02c14dd3628bfdd35bdd4e821b97eff7962e87f35f45c606780c3a22bfa795e",
+      "stdout_bytes": 1937
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/data_quality/build_provenance_reference.py",
+        "--output-dir",
+        "<scratch>/reference"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "c95898e6a6c1e4ddfbaf530f442bd4fdf329b6e07873bd0a04efdc04edd0d3a7\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/data_quality/export_provenance_bundle.py",
+        "--output-dir",
+        "<scratch>/portable"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "EXPORTED 31 historical files plus verifier/reference/guide\n"
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-I",
+        "-B",
+        "-S",
+        "<scratch>/portable/reviewer/tools/data_quality/provenance.py",
+        "--bundle",
+        "<scratch>/portable/historical"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "8e421bee3ee3ad03b3d0ab094844a2d8fcbd1f5e477903ce4001b553296d89ac",
+      "stdout_bytes": 1516
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_data_provenance.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stderr": "test_authored_controls (test_data_provenance.BenignInventoryControls.test_authored_controls) ... ok\ntest_duplicate_json_key_withheld (test_data_provenance.BenignInventoryControls.test_duplicate_json_key_withheld) ... ok\ntest_exact_replay_and_retained_only_distinct (test_data_provenance.HistoricalContractTests.test_exact_replay_and_retained_only_distinct) ... ok\ntest_missing_and_modified_historical_artifacts (test_data_provenance.HistoricalContractTests.test_missing_and_modified_historical_artifacts) ... ok\ntest_portable_bundle_replays_without_git (test_data_provenance.HistoricalContractTests.test_portable_bundle_replays_without_git) ... ok\ntest_receipt_report_and_inventory_binding (test_data_provenance.HistoricalContractTests.test_receipt_report_and_inventory_binding) ... ok\ntest_replay_mismatch_withheld (test_data_provenance.HistoricalContractTests.test_replay_mismatch_withheld) ... ok\ntest_resealed_manifest_and_inventory_withheld (test_data_provenance.HistoricalContractTests.test_resealed_manifest_and_inventory_withheld) ... ok\ntest_semantic_schema_and_policy_mismatch (test_data_provenance.HistoricalContractTests.test_semantic_schema_and_policy_mismatch) ... ok\ntest_stale_report_policy_and_receipt (test_data_provenance.HistoricalContractTests.test_stale_report_policy_and_receipt) ... ok\ntest_unverified_bytes_never_replayed (test_data_provenance.HistoricalContractTests.test_unverified_bytes_never_replayed) ... ok\ntest_withheld_outcomes_cannot_be_promoted (test_data_provenance.HistoricalContractTests.test_withheld_outcomes_cannot_be_promoted) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.613s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/tests",
+        "-p",
+        "test_synthetic_data_quality.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stderr": "test_actual_reservation_and_assessment_guards (test_synthetic_data_quality.SyntheticDataQuality.test_actual_reservation_and_assessment_guards) ... ok\ntest_complete_research_qualification (test_synthetic_data_quality.SyntheticDataQuality.test_complete_research_qualification) ... ok\ntest_conflict_not_promoted_by_qualification (test_synthetic_data_quality.SyntheticDataQuality.test_conflict_not_promoted_by_qualification) ... ok\ntest_deterministic_fresh_scratch (test_synthetic_data_quality.SyntheticDataQuality.test_deterministic_fresh_scratch) ... ok\ntest_physical_gap_is_explicit (test_synthetic_data_quality.SyntheticDataQuality.test_physical_gap_is_explicit) ... ok\ntest_qa_claim_multiplicity_and_provenance (test_synthetic_data_quality.SyntheticDataQuality.test_qa_claim_multiplicity_and_provenance) ... ok\ntest_qa_declared_group_members_and_renamed_leakage (test_synthetic_data_quality.SyntheticDataQuality.test_qa_declared_group_members_and_renamed_leakage) ... ok\ntest_qa_evidence_ids_and_loss_cannot_be_substituted (test_synthetic_data_quality.SyntheticDataQuality.test_qa_evidence_ids_and_loss_cannot_be_substituted) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.068s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "python3",
+        "-B",
+        "-S",
+        "tools/data_quality/evaluate.py",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "656e97f955c06fec9a2c5a7b7cb82ee7f3156cf4998c263864fef49fab76e81a",
+      "stdout_bytes": 46790
+    },
+    {
+      "command": [
+        "unshare",
+        "-Urn",
+        "--",
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "byte_identical_outputs": {
+    "verification.json": "8e421bee3ee3ad03b3d0ab094844a2d8fcbd1f5e477903ce4001b553296d89ac",
+    "retained_only.json": "d65fd1b024fbe942ad71fb733dd25b52f3cf4ffbcbd88f78f7b9a7a4cbb532b1",
+    "calibration.json": "a02c14dd3628bfdd35bdd4e821b97eff7962e87f35f45c606780c3a22bfa795e",
+    "reference_manifest.json": "c95898e6a6c1e4ddfbaf530f442bd4fdf329b6e07873bd0a04efdc04edd0d3a7",
+    "replay_inventory.json": "58dc4ed12cf72ad3891e28d87dc47214e647ee8c47f6863f162644b5e2c8bd3b",
+    "portable_verification.json": "8e421bee3ee3ad03b3d0ab094844a2d8fcbd1f5e477903ce4001b553296d89ac",
+    "historical_quality_report.json": "656e97f955c06fec9a2c5a7b7cb82ee7f3156cf4998c263864fef49fab76e81a"
+  },
+  "portable_without_git_directory": true,
+  "new_campaigns": 0,
+  "new_solidity_compilations": 0,
+  "real_labels_admitted": 0,
+  "training_authorized": false,
+  "independent_review_established": false,
+  "scratch_removed": true
+}
