@@ -152,3 +152,7 @@ L-G0 PASS_WITH_LIMITATIONS: accepted logical label and source provenance invento
 ## Synthetic provenance reproducibility supplement (2026-12-03)
 
 [Evidence](../evidence/2026-12-03_s4_data_provenance/WORKING_RECORD.md): exact historical report/receipt and input-version binding, portable offline replay, separately authored calibration and research-only withholding. No extension of positive-only claim domain, independent review, real label/data admission, L-G1 or training authority.
+
+## Contradictory observation research supplement (2026-12-03)
+
+[Evidence](../evidence/2026-12-03_s4_data_claim_conflicts/WORKING_RECORD.md): generic fabricated observations, conservative provenance descriptions, explicit withholding and actual positive-only interface comparison. No accepted DATA semantics changed. A future contradictory-claim domain extension requires governed aggregation, provenance and genuine independent review; L-G1/R4 gates remain open.

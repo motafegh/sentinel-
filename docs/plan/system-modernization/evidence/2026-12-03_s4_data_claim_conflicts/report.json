@@ -1,0 +1,2707 @@
+{
+  "accepted_rows_written": 0,
+  "actual_seam_controls": [
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "CONFIRMED_POSITIVE",
+        1,
+        "STRONG",
+        1
+      ],
+      "full_record_order_invariant": true,
+      "id": "strong_only",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:a"
+        ],
+        "outcome": "CONFIRMED_POSITIVE",
+        "physical_available": false,
+        "retained_count": 1,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "strength": "STRONG",
+        "target": 1
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "NOT_REVIEWED",
+        1,
+        "WEAK",
+        1
+      ],
+      "full_record_order_invariant": true,
+      "id": "weak_only",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "NOT_REVIEWED",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-b",
+          "source_record_id": "fabricated:w",
+          "target_value": 1,
+          "training_strength": "WEAK"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:w"
+        ],
+        "outcome": "NOT_REVIEWED",
+        "physical_available": false,
+        "retained_count": 1,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "NOT_REVIEWED",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-b",
+            "source_record_id": "fabricated:w",
+            "target_value": 1,
+            "training_strength": "WEAK"
+          }
+        ],
+        "strength": "WEAK",
+        "target": 1
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "CONFIRMED_POSITIVE",
+        1,
+        "STRONG",
+        2
+      ],
+      "full_record_order_invariant": true,
+      "id": "strong_plus_unknown",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        },
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "UNKNOWN",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-b",
+          "source_record_id": "fabricated:u",
+          "target_value": null,
+          "training_strength": "NONE"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:a",
+          "source-record:fabricated:u"
+        ],
+        "outcome": "CONFIRMED_POSITIVE",
+        "physical_available": false,
+        "retained_count": 2,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          },
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "UNKNOWN",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-b",
+            "source_record_id": "fabricated:u",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "strength": "STRONG",
+        "target": 1
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "NOT_REVIEWED",
+        null,
+        "NONE",
+        1
+      ],
+      "full_record_order_invariant": true,
+      "id": "null_only",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "UNKNOWN",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-b",
+          "source_record_id": "fabricated:u",
+          "target_value": null,
+          "training_strength": "NONE"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:u"
+        ],
+        "outcome": "NOT_REVIEWED",
+        "physical_available": false,
+        "retained_count": 1,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "UNKNOWN",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-b",
+            "source_record_id": "fabricated:u",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "strength": "NONE",
+        "target": null
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "NOT_REVIEWED",
+        null,
+        "NONE",
+        1
+      ],
+      "full_record_order_invariant": true,
+      "id": "unsupported_negative_null_only",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_NEGATIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-b",
+          "source_record_id": "fabricated:b",
+          "target_value": null,
+          "training_strength": "NONE"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:b"
+        ],
+        "outcome": "NOT_REVIEWED",
+        "physical_available": false,
+        "retained_count": 1,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_NEGATIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-b",
+            "source_record_id": "fabricated:b",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "strength": "NONE",
+        "target": null
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "CONFIRMED_POSITIVE",
+        1,
+        "STRONG",
+        2
+      ],
+      "full_record_order_invariant": true,
+      "id": "unsupported_contradictory_null",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        },
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_NEGATIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-b",
+          "source_record_id": "fabricated:b",
+          "target_value": null,
+          "training_strength": "NONE"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:a",
+          "source-record:fabricated:b"
+        ],
+        "outcome": "CONFIRMED_POSITIVE",
+        "physical_available": false,
+        "retained_count": 2,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          },
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_NEGATIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-b",
+            "source_record_id": "fabricated:b",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "strength": "STRONG",
+        "target": 1
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "REJECTED",
+        null,
+        null,
+        null
+      ],
+      "full_record_order_invariant": true,
+      "id": "explicit_target_zero",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        },
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_NEGATIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-b",
+          "source_record_id": "fabricated:b",
+          "target_value": 0,
+          "training_strength": "NONE"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "outcome": "REJECTED",
+        "reason": "repaired source claim illegally contains target 0",
+        "retained_count": null,
+        "strength": null,
+        "target": null
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "CONFIRMED_POSITIVE",
+        1,
+        "STRONG",
+        2
+      ],
+      "full_record_order_invariant": true,
+      "id": "duplicate_source_record",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        },
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:a"
+        ],
+        "outcome": "CONFIRMED_POSITIVE",
+        "physical_available": false,
+        "retained_count": 2,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          },
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "strength": "STRONG",
+        "target": 1
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "CONFIRMED_POSITIVE",
+        1,
+        "STRONG",
+        2
+      ],
+      "full_record_order_invariant": true,
+      "id": "same_source_distinct_records",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        },
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:other",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:a",
+          "source-record:fabricated:other"
+        ],
+        "outcome": "CONFIRMED_POSITIVE",
+        "physical_available": false,
+        "retained_count": 2,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          },
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:other",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          }
+        ],
+        "strength": "STRONG",
+        "target": 1
+      },
+      "summary_order_invariant": true
+    },
+    {
+      "authority": "fabricated interface observation only; not accepted labels",
+      "claim_multiset_order_invariant": true,
+      "expected_summary": [
+        "CONFIRMED_POSITIVE",
+        1,
+        "STRONG",
+        2
+      ],
+      "full_record_order_invariant": false,
+      "id": "same_key_conflicting_rows",
+      "input_claims": [
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_POSITIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": 1,
+          "training_strength": "STRONG"
+        },
+        {
+          "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+          "mapped_class_name": "CallToUnknown",
+          "native_category": "generic-observation",
+          "outcome_state": "CONFIRMED_NEGATIVE",
+          "reason_code": "FABRICATED_INTERFACE_ONLY",
+          "source": "fabricated-source-a",
+          "source_record_id": "fabricated:a",
+          "target_value": null,
+          "training_strength": "NONE"
+        }
+      ],
+      "matched": true,
+      "observed": {
+        "evidence_ids": [
+          "source-record:fabricated:a"
+        ],
+        "outcome": "CONFIRMED_POSITIVE",
+        "physical_available": false,
+        "retained_count": 2,
+        "source_claims": [
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_POSITIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": 1,
+            "training_strength": "STRONG"
+          },
+          {
+            "artifact_id": "a43a0f39b18aeea00b82a2de9ad106cbc739dd672f621977e227e751c4e07be8",
+            "mapped_class_name": "CallToUnknown",
+            "native_category": "generic-observation",
+            "outcome_state": "CONFIRMED_NEGATIVE",
+            "reason_code": "FABRICATED_INTERFACE_ONLY",
+            "source": "fabricated-source-a",
+            "source_record_id": "fabricated:a",
+            "target_value": null,
+            "training_strength": "NONE"
+          }
+        ],
+        "strength": "STRONG",
+        "target": 1
+      },
+      "summary_order_invariant": true
+    }
+  ],
+  "independent_review_established": false,
+  "limitations": [
+    "Generic qualification and provenance relationships are declared inputs, not verified external facts.",
+    "No independent observation or review is authenticated; distinct origin declarations are not corroborated truth.",
+    "Existing positive-only seam comparison is interface-only, not a production admission or successor builder.",
+    "Existing unsupported contradictory null inputs retain strong outcome; same-key conflicting rows preserve input tie order.",
+    "Research evaluator intentionally withholds every decision; no integration or adoption."
+  ],
+  "matched": 38,
+  "observation_controls": [
+    {
+      "expected": "WITHHELD_INSUFFICIENT_EVIDENCE",
+      "id": "empty",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 0,
+          "qualified_directional_components": 0,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 0,
+          "unique_in_context_rows": 0,
+          "valid_in_context_rows": 0
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INSUFFICIENT_EVIDENCE",
+        "independent_review_established": false,
+        "input_multiset_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "preserved_rows": [],
+        "provenance_components": [],
+        "reasons": [
+          "NO_QUALIFIED_DIRECTIONAL_OBSERVATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INSUFFICIENT_EVIDENCE",
+      "id": "unknown_abstain_missing",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 3,
+          "qualified_directional_components": 0,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 0,
+          "unique_in_context_rows": 3,
+          "valid_in_context_rows": 3
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INSUFFICIENT_EVIDENCE",
+        "independent_review_established": false,
+        "input_multiset_sha256": "024af1e5b6157bbf51de4e3e3c51f897c6e115762e71ec3910de59d244ba8ea2",
+        "preserved_rows": [
+          {
+            "observation": "ABSTAIN",
+            "origin_id": "fabricated:x",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:x",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:x",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record x.",
+            "text_sha256": "b8fe9a55dad04bfc17db3c2964ffa150fc9543a17332c05aaea98cd9e6d819bb"
+          },
+          {
+            "observation": "NO_ASSESSMENT",
+            "origin_id": "fabricated:m",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:m",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:m",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record m.",
+            "text_sha256": "e69e802fc21a4b367e6a4803c8cb5cc0198502f35708e81717f551b99737a9d1"
+          },
+          {
+            "observation": "UNKNOWN",
+            "origin_id": "fabricated:u",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:u",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:u",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record u.",
+            "text_sha256": "fc36c2b5e3adf4d00feb81149200d04d49d8d085fccdaa168b90765e24a2e27d"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:m"
+          ],
+          [
+            "fabricated:u"
+          ],
+          [
+            "fabricated:x"
+          ]
+        ],
+        "reasons": [
+          "EXPLICIT_ABSTENTION",
+          "EXPLICIT_UNKNOWN",
+          "NO_ASSESSMENT_RECORDED",
+          "NO_QUALIFIED_DIRECTIONAL_OBSERVATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INSUFFICIENT_EVIDENCE",
+      "id": "unqualified_only",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 1,
+          "qualified_directional_components": 0,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 0,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INSUFFICIENT_EVIDENCE",
+        "independent_review_established": false,
+        "input_multiset_sha256": "45a753f1adccf3e45e967e7f8cc65d43911811b46c535635f880aafbb353b646",
+        "preserved_rows": [
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "UNQUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "NO_QUALIFIED_DIRECTIONAL_OBSERVATION",
+          "UNQUALIFIED_OBSERVATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+      "id": "support_only",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 1,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "8f7503fcda1c71163acf5fc204f0aa8de6eae6e1fef8e45bcbac1b5b2ab0cc88",
+        "preserved_rows": [
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "ONE_SIDED_OBSERVATIONS_NOT_TRUTH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+      "id": "oppose_only",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 1,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 0,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "d50aa054302626253a03dd2a1d9b806f705b48a5e5c4b3a934b1793b8e819c4a",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "ONE_SIDED_OBSERVATIONS_NOT_TRUTH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+      "id": "support_with_unknown",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 4,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 4,
+          "valid_in_context_rows": 4
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "090397eeb7cbd1b4325d20101787a7875476736d9049ca9bd14f07d398f37415",
+        "preserved_rows": [
+          {
+            "observation": "ABSTAIN",
+            "origin_id": "fabricated:x",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:x",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:x",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record x.",
+            "text_sha256": "b8fe9a55dad04bfc17db3c2964ffa150fc9543a17332c05aaea98cd9e6d819bb"
+          },
+          {
+            "observation": "NO_ASSESSMENT",
+            "origin_id": "fabricated:m",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:m",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:m",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record m.",
+            "text_sha256": "e69e802fc21a4b367e6a4803c8cb5cc0198502f35708e81717f551b99737a9d1"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          },
+          {
+            "observation": "UNKNOWN",
+            "origin_id": "fabricated:u",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:u",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:u",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record u.",
+            "text_sha256": "fc36c2b5e3adf4d00feb81149200d04d49d8d085fccdaa168b90765e24a2e27d"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:m"
+          ],
+          [
+            "fabricated:u"
+          ],
+          [
+            "fabricated:x"
+          ]
+        ],
+        "reasons": [
+          "EXPLICIT_ABSTENTION",
+          "EXPLICIT_UNKNOWN",
+          "NO_ASSESSMENT_RECORDED",
+          "ONE_SIDED_OBSERVATIONS_NOT_TRUTH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+      "id": "qualified_conflict_unknown_relationship",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 2,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "b2066f173f5cb4d8d3f898e993bf94a9d389011ebbff2ba3643194781862b9a4",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "OPPOSING_QUALIFIED_OBSERVATIONS"
+        ],
+        "relationship_status": "UNRESOLVED_ORIGIN_RELATIONSHIPS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+      "id": "qualified_conflict_declared_distinct",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 2,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "disposition": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "b2066f173f5cb4d8d3f898e993bf94a9d389011ebbff2ba3643194781862b9a4",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "OPPOSING_QUALIFIED_OBSERVATIONS"
+        ],
+        "relationship_status": "DECLARED_DISTINCT_ORIGINS_ONLY",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INSUFFICIENT_EVIDENCE",
+      "id": "unqualified_opposition",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INSUFFICIENT_EVIDENCE",
+        "independent_review_established": false,
+        "input_multiset_sha256": "fc56df4dc8ce3791ce49eaedd67e321b23681605c53dd0583db8a76796688f72",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "UNQUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "UNQUALIFIED_OBSERVATION",
+          "UNQUALIFIED_OPPOSITION_REQUIRES_REVIEW"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INSUFFICIENT_EVIDENCE",
+      "id": "both_unqualified",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 0,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 0,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INSUFFICIENT_EVIDENCE",
+        "independent_review_established": false,
+        "input_multiset_sha256": "9f8e0696e4442931a95140680cbeb39da80bfabe2612f87ec89efa9416dee127",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "UNQUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "UNQUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "UNQUALIFIED_OBSERVATION",
+          "UNQUALIFIED_OPPOSITION_REQUIRES_REVIEW"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+      "id": "same_source_conflict",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "8362e32ae01894dd8c8feff7f0733ee7aa83a4f0c9e887550e139befaba661e7",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "OPPOSING_QUALIFIED_OBSERVATIONS",
+          "RELATED_PROVENANCE_NOT_CORROBORATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+      "id": "same_origin_conflict",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "c2c8ff43492994494d491de71270c64c23c7586126a121a0b61b34f300c4f1cb",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "OPPOSING_QUALIFIED_OBSERVATIONS",
+          "RELATED_PROVENANCE_NOT_CORROBORATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+      "id": "related_family_conflict",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "b19d15cd24dc27df9157ade7dcef33975df91e92245d9e2bbae9aca176c79c12",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": "fabricated:shared",
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": "fabricated:shared",
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "OPPOSING_QUALIFIED_OBSERVATIONS",
+          "RELATED_PROVENANCE_NOT_CORROBORATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+      "id": "exact_duplicate",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 1,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "88b8a774176a0f48aa3d3b11a3d774c4bae58e55bb387a5489667e6940b803be",
+        "preserved_rows": [
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "EXACT_REPETITIONS_PRESERVED",
+          "ONE_SIDED_OBSERVATIONS_NOT_TRUTH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+      "id": "duplicate_plus_conflict",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 1,
+          "input_rows": 3,
+          "qualified_directional_components": 2,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 3
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "d5dd1905fd36ae93ac2085450bc78cbee6acac6e8f5d095d52bba1fa2936d08f",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "EXACT_REPETITIONS_PRESERVED",
+          "OPPOSING_QUALIFIED_OBSERVATIONS"
+        ],
+        "relationship_status": "UNRESOLVED_ORIGIN_RELATIONSHIPS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+      "id": "same_text_distinct_ids",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 2,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "5e1f6789ec8c942517a5b0fcd0bb31c53a7545a40eb4d8fb3739e9ecd29f3b8b",
+        "preserved_rows": [
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "ONE_SIDED_OBSERVATIONS_NOT_TRUTH",
+          "RELATED_PROVENANCE_NOT_CORROBORATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+      "id": "transitive_related",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 3,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 2,
+          "unique_in_context_rows": 3,
+          "valid_in_context_rows": 3
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_CONTRADICTORY_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "47e7a1e5da48b27acc5be2ae5ca6809719f318238e491707078cc5491791892f",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:c",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:c",
+            "related_family": "fabricated:shared",
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:c",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record c.",
+            "text_sha256": "c5dcd647da163d7ad28a9e08db1d85e582f79d272024928f05b1d6aa9f06934a"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": "fabricated:shared",
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a",
+            "fabricated:b",
+            "fabricated:c"
+          ]
+        ],
+        "reasons": [
+          "OPPOSING_QUALIFIED_OBSERVATIONS",
+          "RELATED_PROVENANCE_NOT_CORROBORATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+      "id": "two_distinct_supports",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 2,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 2,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "disposition": "WITHHELD_ONE_SIDED_OBSERVATIONS",
+        "independent_review_established": false,
+        "input_multiset_sha256": "e0b90ca4fa7c9140ed08ae3c4e2b3bc946b5dd4c9271daab2156a3696c49cf8d",
+        "preserved_rows": [
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "ONE_SIDED_OBSERVATIONS_NOT_TRUTH"
+        ],
+        "relationship_status": "DECLARED_DISTINCT_ORIGINS_ONLY",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "same_record_collision",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "7e48d8357d7b72e16ddb022925006cd27172e9305036d39adad585d63519348b",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a",
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "RECORD_ID_COLLISION",
+          "RELATED_PROVENANCE_NOT_CORROBORATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "scope_mismatch",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "a08e6fa343b562bc0603e841405e42d5c70da6a9b7bb291be6e63f5e1da9879e",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:rear-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "CONTEXT_MISMATCH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "revision_mismatch",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "4c5c9449922afb78f6a4e80b74503f93171ed61a81f4a27d65cc2448dbd9a5e0",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r2",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "CONTEXT_MISMATCH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "subject_mismatch",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "e35991990649e3406b2cf33b718e75a08b7b3e90718e169b27c2940ba008b270",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:other-panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "CONTEXT_MISMATCH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "question_mismatch",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "296978da9b876138e4837681e69686771f745e597f66d6cf2e7a08d7a29f98a7",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:other-question",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "CONTEXT_MISMATCH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "bad_text_hash",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "e3f01c40a1ff5c023d1206c8dbd08b97192d828fedc6c41119c0ab499a959af6",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "TEXT_IDENTITY_MISMATCH"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "invalid_relation",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 2,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "b2066f173f5cb4d8d3f898e993bf94a9d389011ebbff2ba3643194781862b9a4",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ],
+          [
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "INVALID_RELATION_DECLARATION"
+        ],
+        "relationship_status": "UNRESOLVED_ORIGIN_RELATIONSHIPS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "contradictory_relation",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 1,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 2,
+          "valid_in_context_rows": 2
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "8362e32ae01894dd8c8feff7f0733ee7aa83a4f0c9e887550e139befaba661e7",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a",
+            "fabricated:b"
+          ]
+        ],
+        "reasons": [
+          "CONTRADICTORY_RELATION_DECLARATION",
+          "RELATED_PROVENANCE_NOT_CORROBORATION"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "invalid_state",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "f0e6da2fadc5def4153b20c91bfd4bec33717827c2883fd969fb45933c1e3542",
+        "preserved_rows": [
+          {
+            "observation": "NO",
+            "origin_id": "fabricated:b",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "INVALID_OBSERVATION_STATE"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    },
+    {
+      "expected": "WITHHELD_INPUT_INTEGRITY",
+      "id": "missing_identity",
+      "matched": true,
+      "observed": {
+        "accepted_rows_written": 0,
+        "context": {
+          "question": "fabricated:indicator-present",
+          "revision": "fabricated:r1",
+          "scope": "fabricated:front-view",
+          "subject": "fabricated:panel"
+        },
+        "counts": {
+          "exact_repetitions": 0,
+          "input_rows": 2,
+          "qualified_directional_components": 1,
+          "qualified_oppose_rows": 0,
+          "qualified_support_rows": 1,
+          "unique_in_context_rows": 1,
+          "valid_in_context_rows": 1
+        },
+        "decision_withheld": true,
+        "declared_distinct_origin_pairs": [],
+        "disposition": "WITHHELD_INPUT_INTEGRITY",
+        "independent_review_established": false,
+        "input_multiset_sha256": "1b082a715583f810833e2bbba4b29468257a70b72ff165b02c6054d13e2bbf1c",
+        "preserved_rows": [
+          {
+            "observation": "OPPOSES",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:b",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:b",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record b.",
+            "text_sha256": "1dafa85f01b9f3118b50c59b46cb02c108029a3e4847dac7aee828b3f96cb9f3"
+          },
+          {
+            "observation": "SUPPORTS",
+            "origin_id": "fabricated:a",
+            "qualification": "QUALIFIED",
+            "question": "fabricated:indicator-present",
+            "record_id": "fabricated:a",
+            "related_family": null,
+            "revision": "fabricated:r1",
+            "scope": "fabricated:front-view",
+            "source_id": "fabricated:a",
+            "subject": "fabricated:panel",
+            "text": "Fabricated observation: generic panel record a.",
+            "text_sha256": "e01267c34d1d31d33a4a875525b01460691b2d27934761bce2377f88e3ee9977"
+          }
+        ],
+        "provenance_components": [
+          [
+            "fabricated:a"
+          ]
+        ],
+        "reasons": [
+          "INVALID_RECORD_SCHEMA"
+        ],
+        "relationship_status": "NO_MULTIPLE_QUALIFIED_COMPONENTS",
+        "schema": "synthetic-observation-conflict-v1",
+        "training_authorized": false,
+        "truth_established": false
+      },
+      "order_invariant": true
+    }
+  ],
+  "overall": "PASS_WITH_LIMITATIONS",
+  "real_label_truth_established": false,
+  "schema": "sentinel-claim-conflict-research-report-v1",
+  "scope": "fabricated generic observations only",
+  "seam_interface_class": "CallToUnknown",
+  "source_sha256": {
+    "data_module/sentinel_data/__init__.py": "1f4ecf47dfe4003c0173758e4bacedba8d30092dee7e984f4e0d53bc8a771147",
+    "data_module/sentinel_data/preprocessing/__init__.py": "fccc1317ec1021eeea4b80104cc560f638e29fc0ada35085256fedf6e73678ce",
+    "data_module/sentinel_data/preprocessing/r4_versions.py": "b9859f9997a1350e36359dea9568ee659a11a49a065a79cb09418516a5ac9e86",
+    "data_module/sentinel_data/vnext/__init__.py": "617357714d74e18a68390eaae4d225115dc4788e782a4826f31b1711271d9736",
+    "data_module/sentinel_data/vnext/builder.py": "e8c2206c11ad7478079d3155ba4bc03fd9eeab29f3de8d3493edfb2780fe5717",
+    "data_module/sentinel_data/vnext/loader.py": "92a0d359df42e9bef2033392441ec2ea34cac65179786e40c2913eda7d1acf51",
+    "data_module/sentinel_data/vnext/policy.py": "db8a3fb3d966756f8b905a16d113f543ce21a530c266adf0f10dcc497b6b49b8",
+    "data_module/sentinel_data/vnext/publication.py": "7a889e33453ed66d0ea234eab2d9f5778ae73b681980ffdef46e6db20c779c55",
+    "data_module/sentinel_data/vnext/r4_builder.py": "e2a0b71beea5c0275c3f09e955c7799bd5b0cb3ada0fb6ee41b16d76b59ec81d",
+    "data_module/sentinel_data/vnext/representations.py": "a15c63e6ecdecda31556718b22f34f367a1c7d515c817eb3c3871fd375f59422",
+    "data_module/sentinel_data/vnext/validator.py": "7675cea3abea7ca49808d605a49d5d8ad155bc16e3cfdb5da4dd41647ec93543",
+    "docs/plan/ml-R4/specs/data_vnext_policy_v1.json": "b1cfce9cf85c49e4eea533808005d466e0872e98737d366641e287e2a8cfe094",
+    "tools/claim_research/evaluate.py": "9e6500ef44e966acfe7196f499961a14ba9c7f9e2948b0e4f13e78988528facb",
+    "tools/claim_research/fixtures.py": "fa7f41ee773de5f1a28ad48362c24516d28057e3495b23a615e7f1d7a414c4cd",
+    "tools/claim_research/policy.py": "fc3a6f4f1a7200a27c0a9baba809860443173c1a4da7a05abe58faf852af7687"
+  },
+  "total": 38,
+  "training_authorized": false
+}

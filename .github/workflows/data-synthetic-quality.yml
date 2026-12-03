@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'tools/data_quality/**'
+      - 'tools/claim_research/**'
+      - 'tools/tests/test_claim_research.py'
+      - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/**'
       - 'tools/tests/test_synthetic_data_quality.py'
       - 'tools/tests/test_data_provenance.py'
       - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/**'
@@ -16,6 +19,9 @@ on:
       - main
     paths:
       - 'tools/data_quality/**'
+      - 'tools/claim_research/**'
+      - 'tools/tests/test_claim_research.py'
+      - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_claim_conflicts/**'
       - 'tools/tests/test_synthetic_data_quality.py'
       - 'tools/tests/test_data_provenance.py'
       - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/**'
@@ -49,3 +55,8 @@ jobs:
           python3 -B -S tools/data_quality/provenance.py
           python3 -B -S tools/data_quality/calibrate_provenance.py
           python3 -B -S -m unittest discover -s tools/tests -p 'test_data_provenance.py'
+
+      - name: Run standalone fabricated observation conflict research
+        run: |
+          python3 -B -S tools/claim_research/evaluate.py
+          python3 -B -S -m unittest discover -s tools/tests -p 'test_claim_research.py'
