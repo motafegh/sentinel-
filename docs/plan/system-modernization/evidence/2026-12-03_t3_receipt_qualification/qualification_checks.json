@@ -1,0 +1,24 @@
+{
+  "scope": "15 synthetic mutations and four actual unqualified receipts",
+  "checks": {
+    "wrong_name": true,
+    "placeholder_name": true,
+    "duplicate_summary": true,
+    "wrong_contract": true,
+    "wrong_seed": true,
+    "short_count": true,
+    "unobserved_count": true,
+    "wrong_source_digest": true,
+    "wrong_invocation": true,
+    "abi_selector_mismatch": true,
+    "timeout": true,
+    "nonzero_pass_exit": true,
+    "false_without_falsification": true,
+    "false_zero_exit": true,
+    "compiler_failure": true,
+    "passing_json_unqualified": true,
+    "false_property_json_unqualified": true,
+    "compilation_failure_json_unqualified": true,
+    "compilation_failure_text_unqualified": true
+  }
+}

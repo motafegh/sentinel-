@@ -1,0 +1,152 @@
+{
+  "baseline": "d83747545de053137169e80df53079802468247b",
+  "exact_ci_recorded_passed": 2,
+  "prior_closeout_ci_passed": 4,
+  "campaigns": 6,
+  "qualified_named_receipts": 2,
+  "unqualified_receipts": 4,
+  "qualification_checks": 19,
+  "identity": {
+    "echidna": {
+      "version": "Echidna 2.3.2",
+      "sha256": "3a337e4d99850367f64cbfc15c0894438baa986c6134b919075cd838a80e0cca"
+    },
+    "solc": {
+      "version": "solc, the solidity compiler commandline interface\nVersion: 0.8.22+commit.4fc1097e.Linux.g++",
+      "sha256": "8be0aeb74fc1b8213292a09a84cb524a403602526df87ecad5f5cd2a7ea7d089"
+    },
+    "crytic-compile": {
+      "version": "0.3.11",
+      "sha256": "87f622f2af64e3f315f14b067f14aff3af9473813d4902a67c75892e81c05168"
+    },
+    "slither": {
+      "version": "0.11.5",
+      "sha256": "5b9f7c72d331a79063595a01c77b3ba842ac2bcd5f2205e3b0cf7b820f191d0d"
+    }
+  },
+  "outcomes": [
+    {
+      "case": "passing",
+      "format": "json",
+      "result": {
+        "qualified": false,
+        "outcome": "NOT_ESTABLISHED",
+        "reason": "json_property_identity_unqualified",
+        "expected_binding": {
+          "contract": "Control.sol:Control",
+          "signature": "echidna_value_bounded()",
+          "selector": "6027c402",
+          "source_sha256": "55e8d2ab4c3d00b750b5d7a6a6e16290c1aba6384e56a0839c35d1ab3abf4adc"
+        },
+        "raw_test_records": [
+          {
+            "contract": "",
+            "error": null,
+            "events": [],
+            "name": "name",
+            "status": "fuzzing",
+            "transactions": null,
+            "type": "property"
+          }
+        ],
+        "raw_campaign_success": true
+      }
+    },
+    {
+      "case": "passing",
+      "format": "text",
+      "result": {
+        "qualified": true,
+        "outcome": "PASS_BOUNDED",
+        "binding": {
+          "contract": "Control.sol:Control",
+          "signature": "echidna_value_bounded()",
+          "selector": "6027c402",
+          "source_sha256": "55e8d2ab4c3d00b750b5d7a6a6e16290c1aba6384e56a0839c35d1ab3abf4adc"
+        },
+        "named_summary": "passing",
+        "reported_total_calls": 44,
+        "reported_fuzzing_count": 44,
+        "reported_limit": 40,
+        "scope": "exact authored fixture and captured configuration only"
+      }
+    },
+    {
+      "case": "false_property",
+      "format": "json",
+      "result": {
+        "qualified": false,
+        "outcome": "NOT_ESTABLISHED",
+        "reason": "json_property_identity_unqualified",
+        "expected_binding": {
+          "contract": "Control.sol:Control",
+          "signature": "echidna_value_bounded()",
+          "selector": "6027c402",
+          "source_sha256": "b73289e949c2a02baabe3592869e16adcf886d07e4930a077f854848ea74f7dd"
+        },
+        "raw_test_records": [
+          {
+            "contract": "",
+            "error": null,
+            "events": [],
+            "name": "name",
+            "status": "solved",
+            "transactions": [],
+            "type": "property"
+          }
+        ],
+        "raw_campaign_success": true
+      }
+    },
+    {
+      "case": "false_property",
+      "format": "text",
+      "result": {
+        "qualified": true,
+        "outcome": "FALSE_PROPERTY_OBSERVED",
+        "binding": {
+          "contract": "Control.sol:Control",
+          "signature": "echidna_value_bounded()",
+          "selector": "6027c402",
+          "source_sha256": "b73289e949c2a02baabe3592869e16adcf886d07e4930a077f854848ea74f7dd"
+        },
+        "named_summary": "failed with no transactions made \u2049\ufe0f ",
+        "reported_total_calls": 5,
+        "reported_fuzzing_count": 5,
+        "reported_limit": 40,
+        "scope": "exact authored fixture and captured configuration only"
+      }
+    },
+    {
+      "case": "compilation_failure",
+      "format": "json",
+      "result": {
+        "qualified": false,
+        "outcome": "NOT_ESTABLISHED",
+        "reason": "compiler_preflight_failed"
+      }
+    },
+    {
+      "case": "compilation_failure",
+      "format": "text",
+      "result": {
+        "qualified": false,
+        "outcome": "NOT_ESTABLISHED",
+        "reason": "compiler_preflight_failed"
+      }
+    }
+  ],
+  "accounting_scope": {
+    "workers": 1,
+    "seed": 123,
+    "test_limit": 40,
+    "sequence_length": 4,
+    "passing_reported_count": 44,
+    "false_reported_count": 5,
+    "general_accounting_rule_established": false
+  },
+  "original_manifest_lock_hashes_unchanged": true,
+  "production_default_changed": false,
+  "runtime_dependency_added": false,
+  "training_authorized": false
+}

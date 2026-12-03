@@ -1,0 +1,112 @@
+[
+  {
+    "case": "passing",
+    "format": "json",
+    "result": {
+      "qualified": false,
+      "outcome": "NOT_ESTABLISHED",
+      "reason": "json_property_identity_unqualified",
+      "expected_binding": {
+        "contract": "Control.sol:Control",
+        "signature": "echidna_value_bounded()",
+        "selector": "6027c402",
+        "source_sha256": "55e8d2ab4c3d00b750b5d7a6a6e16290c1aba6384e56a0839c35d1ab3abf4adc"
+      },
+      "raw_test_records": [
+        {
+          "contract": "",
+          "error": null,
+          "events": [],
+          "name": "name",
+          "status": "fuzzing",
+          "transactions": null,
+          "type": "property"
+        }
+      ],
+      "raw_campaign_success": true
+    }
+  },
+  {
+    "case": "passing",
+    "format": "text",
+    "result": {
+      "qualified": true,
+      "outcome": "PASS_BOUNDED",
+      "binding": {
+        "contract": "Control.sol:Control",
+        "signature": "echidna_value_bounded()",
+        "selector": "6027c402",
+        "source_sha256": "55e8d2ab4c3d00b750b5d7a6a6e16290c1aba6384e56a0839c35d1ab3abf4adc"
+      },
+      "named_summary": "passing",
+      "reported_total_calls": 44,
+      "reported_fuzzing_count": 44,
+      "reported_limit": 40,
+      "scope": "exact authored fixture and captured configuration only"
+    }
+  },
+  {
+    "case": "false_property",
+    "format": "json",
+    "result": {
+      "qualified": false,
+      "outcome": "NOT_ESTABLISHED",
+      "reason": "json_property_identity_unqualified",
+      "expected_binding": {
+        "contract": "Control.sol:Control",
+        "signature": "echidna_value_bounded()",
+        "selector": "6027c402",
+        "source_sha256": "b73289e949c2a02baabe3592869e16adcf886d07e4930a077f854848ea74f7dd"
+      },
+      "raw_test_records": [
+        {
+          "contract": "",
+          "error": null,
+          "events": [],
+          "name": "name",
+          "status": "solved",
+          "transactions": [],
+          "type": "property"
+        }
+      ],
+      "raw_campaign_success": true
+    }
+  },
+  {
+    "case": "false_property",
+    "format": "text",
+    "result": {
+      "qualified": true,
+      "outcome": "FALSE_PROPERTY_OBSERVED",
+      "binding": {
+        "contract": "Control.sol:Control",
+        "signature": "echidna_value_bounded()",
+        "selector": "6027c402",
+        "source_sha256": "b73289e949c2a02baabe3592869e16adcf886d07e4930a077f854848ea74f7dd"
+      },
+      "named_summary": "failed with no transactions made \u2049\ufe0f ",
+      "reported_total_calls": 5,
+      "reported_fuzzing_count": 5,
+      "reported_limit": 40,
+      "scope": "exact authored fixture and captured configuration only"
+    }
+  },
+  {
+    "case": "compilation_failure",
+    "format": "json",
+    "result": {
+      "qualified": false,
+      "outcome": "NOT_ESTABLISHED",
+      "reason": "compiler_preflight_failed"
+    }
+  },
+  {
+    "case": "compilation_failure",
+    "format": "text",
+    "result": {
+      "qualified": false,
+      "outcome": "NOT_ESTABLISHED",
+      "reason": "compiler_preflight_failed"
+    }
+  }
+]
