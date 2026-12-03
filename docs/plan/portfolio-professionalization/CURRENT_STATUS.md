@@ -108,3 +108,7 @@ Therefore:
 Portfolio professionalization is no longer the active implementation branch. Future work should begin from current `main` and choose the next responsibility explicitly.
 
 For DATA/ML R4, the next legitimate technical path remains the separately versioned R4-D-012 guarded-token physical candidate and its binding/acceptance evidence—not full training.
+
+## 2026-12-03 offline reviewer readiness increment
+
+The [offline reviewer walkthrough](../../REVIEWER_WALKTHROUGH.md) adds fabricated label-policy controls and closed T3 retained-evidence verification to the static showcase. See [working record](evidence/2026-12-03_offline_reviewer/WORKING_RECORD.md). Research-only, no new campaign, production or R4 authority.

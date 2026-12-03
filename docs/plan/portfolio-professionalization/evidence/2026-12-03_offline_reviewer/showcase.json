@@ -1,0 +1,63 @@
+{
+  "checked": [
+    {
+      "detail": "nodes=14 entry=ml_assessment exit=visualizer",
+      "evidence": "agents/src/orchestration/graph.py",
+      "name": "orchestration_topology",
+      "status": "PASS"
+    },
+    {
+      "detail": "declared_read_only_boundary=matched allowlist=['check_audit_exists', 'get_audit_history', 'get_latest_audit'] advertised=['get_latest_audit', 'get_audit_history', 'check_audit_exists'] rejection_gate=True",
+      "evidence": "agents/src/mcp/servers/audit/_readonly_handlers.py",
+      "name": "audit_mcp_surface",
+      "status": "PASS"
+    },
+    {
+      "detail": "proxy=128\u219264\u219232\u219210 public_signals=138 check_mode=UNSAFE",
+      "evidence": "zkml/src/distillation/proxy_model.py; zkml/ezkl/settings.json",
+      "name": "zkml_proxy_boundary",
+      "status": "PASS_WITH_LIMITATION"
+    },
+    {
+      "detail": "phase8=IN_PROGRESS d011_digest=d9f925588913\u2026 full_training_authorized=false confirmed_negatives=0",
+      "evidence": "docs/plan/ml-R4/PLAN_STATUS_MATRIX.md; docs/plan/ml-R4/evidence/2026-09-02_v10_v26_physical_acceptance/acceptance.json; docs/plan/ml-R4/evidence/2026-09-29_guarded_token_physical_acceptance/acceptance.json; docs/plan/ml-R4/evidence/2026-08-15_phase8_logical_v3/logical_v3_acceptance.json; docs/handbook/_meta/current_r4.json",
+      "name": "r4_authority",
+      "status": "PASS"
+    }
+  ],
+  "claim_boundary": "PASS means selected static source/config and recorded governance checks matched; no runtime behavior was exercised. It does not establish live-service availability, model quality, vulnerability correctness, proof generation, or transaction submission.",
+  "not_run": [
+    {
+      "detail": "Run12 checkpoint/service availability is local and not guaranteed in a fresh clone.",
+      "evidence": "ml runtime",
+      "name": "live_ml_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "detail": "Slither/Aderyn/Halmos-style live execution requires module/toolchain prerequisites.",
+      "evidence": "agents runtime",
+      "name": "external_analyzers_and_formal_tools",
+      "status": "NOT_RUN"
+    },
+    {
+      "detail": "The showcase inspects committed orchestration topology; it does not claim a live audit completed.",
+      "evidence": "agents runtime",
+      "name": "live_langgraph_audit",
+      "status": "NOT_RUN"
+    },
+    {
+      "detail": "Tracked proof metadata is inspected, but witness/proving prerequisites are not assumed.",
+      "evidence": "zkml runtime",
+      "name": "zk_proof_generation",
+      "status": "NOT_RUN"
+    },
+    {
+      "detail": "No production signer/broadcaster is claimed by the current analysis service.",
+      "evidence": "V3 transaction authority",
+      "name": "v3_signing_and_broadcast",
+      "status": "NOT_RUN"
+    }
+  ],
+  "overall": "PASS",
+  "showcase": "SENTINEL fresh-clone boundary showcase"
+}

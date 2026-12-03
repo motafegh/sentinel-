@@ -4,8 +4,8 @@ This is the shortest credible way to inspect SENTINEL without pretending that a 
 
 The default showcase is deliberately **boundary-focused**. It runs with the Python standard library only and inspects committed source/configuration for four high-value claims:
 
-1. the current audit orchestration is the 14-node LangGraph from `ml_assessment` to `visualizer`;
-2. the live audit MCP exposes only its three version-aware read operations;
+1. the graph builder declares 14 nodes from `ml_assessment` to `visualizer`;
+2. the audit MCP source declares its three version-aware read operations and rejection gate;
 3. the retained ZKML proxy remains `128→64→32→10` with 138 public signals and the known `check_mode="UNSAFE"` limitation;
 4. R4 Phase 8 is still `IN_PROGRESS`, R4-D-011 remains the accepted V10 V2.6 physical authority, confirmed negatives remain zero, and full repaired training is not authorized.
 
@@ -35,7 +35,7 @@ The exact formatting is stable enough for review, while paths/details may evolve
 SENTINEL fresh-clone boundary showcase
 ==========================================
 [PASS] orchestration_topology: nodes=14 entry=ml_assessment exit=visualizer
-[PASS] audit_mcp_surface: read_only=true tools=check_audit_exists,get_audit_history,get_latest_audit
+[PASS] audit_mcp_surface: declared_read_only_boundary=matched ...
 [PASS_WITH_LIMITATION] zkml_proxy_boundary: proxy=128→64→32→10 public_signals=138 check_mode=UNSAFE
 [PASS] r4_authority: phase8=IN_PROGRESS ... full_training_authorized=false confirmed_negatives=0
 
@@ -55,7 +55,7 @@ A non-zero process exit means one of the checked repository boundaries no longer
 
 The showcase is useful for a recruiter, reviewer, or engineer who wants a fast, reproducible answer to: **“Are the architecture and trust-boundary claims in this repository actually represented in current source/config?”**
 
-It checks real committed implementation/configuration rather than replaying screenshots or hard-coded marketing output. In particular, the read-only MCP result is derived from the live handler source, the graph topology is derived from the real graph builder, and the proxy/check-mode values come from the retained ZKML source/settings.
+It checks selected committed implementation syntax/configuration and recorded governance rather than replaying screenshots. The AST checks are not a full control-flow, runtime or security proof. The R4 check cross-references the exact D-011/D-013 digests and recorded authorization/negative-evidence state; it does not revalidate protected populations. In particular, the read-only MCP declaration check is derived from handler syntax, the graph declaration check is derived from the real graph builder, and the proxy/check-mode values come from the retained ZKML source/settings.
 
 ## What this does not demonstrate
 
@@ -72,6 +72,10 @@ It checks real committed implementation/configuration rather than replaying scre
 - SENTINEL is production-ready.
 
 Those boundaries are intentionally visible rather than hidden.
+
+## Offline evidence walkthrough
+
+Use [the reviewer walkthrough](docs/REVIEWER_WALKTHROUGH.md) and `python3 tools/reviewer_walkthrough.py --json` for provenance, label-quality policy controls and accepted/withheld/tampered retained evidence. This does not reopen T3 campaigns and is research-only.
 
 ## Optional deeper orchestration smoke
 

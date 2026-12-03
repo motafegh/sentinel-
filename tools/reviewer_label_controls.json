@@ -1,0 +1,145 @@
+{
+  "scope": "fabricated metadata only; not dataset rows or vulnerability truth",
+  "cases": [
+    {
+      "id": "historical_zero",
+      "row": {
+        "contract_id": "synthetic-metadata-only-historical_zero",
+        "primary_source": "solidifi",
+        "class_name": "Reentrancy",
+        "class_index": 6,
+        "historical_target": 0,
+        "source_native_state": "EXPLICIT_NEGATIVE"
+      },
+      "role": "TRAIN_UNLABELED",
+      "expected": {
+        "outcome_state": "UNKNOWN",
+        "target_value": null,
+        "training_strength": "NONE",
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "source_claim_state": "EXPLICIT_ZERO"
+      }
+    },
+    {
+      "id": "missing_assertion",
+      "row": {
+        "contract_id": "synthetic-metadata-only-missing_assertion",
+        "primary_source": "dive",
+        "class_name": "Reentrancy",
+        "class_index": 6,
+        "historical_target": null,
+        "source_native_state": "ABSENT"
+      },
+      "role": "TRAIN_UNLABELED",
+      "expected": {
+        "outcome_state": "UNKNOWN",
+        "target_value": null,
+        "training_strength": "NONE",
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "source_claim_state": "NO_ASSERTION"
+      }
+    },
+    {
+      "id": "unsupported_class",
+      "row": {
+        "contract_id": "synthetic-metadata-only-unsupported_class",
+        "primary_source": "dive",
+        "class_name": "UnusedReturn",
+        "class_index": 9,
+        "historical_target": 1,
+        "source_native_state": "UNSUPPORTED"
+      },
+      "role": "TRAIN_STRONG",
+      "expected": {
+        "outcome_state": "NOT_REVIEWED",
+        "target_value": null,
+        "training_strength": "NONE",
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "source_claim_state": "UNSUPPORTED"
+      }
+    },
+    {
+      "id": "ambiguous_mapping",
+      "row": {
+        "contract_id": "synthetic-metadata-only-ambiguous_mapping",
+        "primary_source": "smartbugs_curated",
+        "class_name": "Timestamp",
+        "class_index": 7,
+        "historical_target": 1,
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "role": "TRAIN_STRONG",
+      "expected": {
+        "outcome_state": "NOT_REVIEWED",
+        "target_value": null,
+        "training_strength": "NONE",
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "source_claim_state": "POSITIVE"
+      }
+    },
+    {
+      "id": "weak_positive",
+      "row": {
+        "contract_id": "synthetic-metadata-only-weak_positive",
+        "primary_source": "dive",
+        "class_name": "TransactionOrderDependence",
+        "class_index": 8,
+        "historical_target": 1,
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "role": "TRAIN_WEAK",
+      "expected": {
+        "outcome_state": "NOT_REVIEWED",
+        "target_value": 1,
+        "training_strength": "WEAK",
+        "effective_loss_mask": true,
+        "outcome_metric_eligible": false,
+        "source_claim_state": "POSITIVE"
+      }
+    },
+    {
+      "id": "strong_positive_train",
+      "row": {
+        "contract_id": "synthetic-metadata-only-strong_positive_train",
+        "primary_source": "solidifi",
+        "class_name": "Reentrancy",
+        "class_index": 6,
+        "historical_target": 1,
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "role": "TRAIN_STRONG",
+      "expected": {
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "target_value": 1,
+        "training_strength": "STRONG",
+        "effective_loss_mask": true,
+        "outcome_metric_eligible": false,
+        "source_claim_state": "POSITIVE"
+      }
+    },
+    {
+      "id": "strong_positive_selection",
+      "row": {
+        "contract_id": "synthetic-metadata-only-strong_positive_selection",
+        "primary_source": "solidifi",
+        "class_name": "Reentrancy",
+        "class_index": 6,
+        "historical_target": 1,
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "role": "MODEL_SELECTION",
+      "expected": {
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "target_value": 1,
+        "training_strength": "STRONG",
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": true,
+        "source_claim_state": "POSITIVE"
+      }
+    }
+  ]
+}

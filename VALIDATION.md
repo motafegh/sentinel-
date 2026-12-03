@@ -45,6 +45,7 @@ This separation prevents the old G7 compatibility contract from masquerading as 
 |---|---|---|---|
 | **Documentation / authority** | `python3 docs/handbook/tools/verify_handbook.py static` + `python3 docs/handbook/tools/verify_current_r4.py` | handbook inventory/lab preflight | canonical prose can still require human review when semantics evolve beyond encoded checks |
 | **Portfolio boundary** | `python3 tools/showcase_sentinel.py` | optional AGENTS LangGraph smoke after AGENTS install | default showcase intentionally does not run live services |
+| **Offline reviewer evidence** | `python3 tools/reviewer_walkthrough.py --json`; `python3 -m unittest discover -s tools/tests -p 'test_reviewer.py'` | [reviewer walkthrough](docs/REVIEWER_WALKTHROUGH.md) | fabricated policy controls and retained-file integrity only; no runtime, dataset population, training or campaign |
 | **DATA** | DATA unit tests in its own Poetry environment + lock reproducibility CI | ingestion/Slither/representation pipelines, protected/local R4 artifacts | heavy physical data is not guaranteed in a fresh clone |
 | **ML** | ML unit/focused tests in the ML environment | GPU/CUDA checks and explicitly authorized training/evaluation work | repaired full training remains unauthorized; Run12 is historical runtime |
 | **AGENTS** | `cd agents && poetry run pytest -q` | live MCP services, LM Studio/LLM, external analyzers/formal tools | live external dependencies can be unavailable/degraded and must report that state explicitly |

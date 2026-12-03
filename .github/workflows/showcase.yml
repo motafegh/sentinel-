@@ -35,3 +35,21 @@ jobs:
           assert report["overall"] == "PASS", report
           assert all(item["status"] == "NOT_RUN" for item in report["not_run"]), report
           PY
+
+      - name: Run offline reviewer walkthrough
+        run: |
+          python3 tools/reviewer_walkthrough.py
+          python3 tools/reviewer_walkthrough.py --json > /tmp/sentinel-reviewer.json
+          python3 - <<'PYTEST'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("/tmp/sentinel-reviewer.json").read_text())
+          assert r["overall"] == "PASS", r
+          assert [c["disposition"] for c in r["retained_evidence"]["cases"]] == [
+              "ACCEPTED_RETAINED_EVIDENCE", "INCONCLUSIVE", "REJECTED_INTEGRITY"]
+          assert r["retained_evidence"]["execution_authenticated"] is False
+          assert r["retained_evidence"]["general_parser_accepted"] is False
+          PYTEST
+
+      - name: Offline reviewer regression controls
+        run: python3 -m unittest discover -s tools/tests -p 'test_reviewer.py'

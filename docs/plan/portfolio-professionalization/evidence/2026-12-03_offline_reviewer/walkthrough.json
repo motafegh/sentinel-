@@ -1,0 +1,332 @@
+{
+  "claim_boundary": "No labels admitted; synthetic loss masks are policy outputs, not training authorization. No vulnerability reproduction, authenticated execution or general parser acceptance.",
+  "input_sha256": {
+    "data_module/sentinel_data/vnext/policy.py": "db8a3fb3d966756f8b905a16d113f543ce21a530c266adf0f10dcc497b6b49b8",
+    "docs/plan/ml-R4/specs/data_vnext_policy_v1.json": "b1cfce9cf85c49e4eea533808005d466e0872e98737d366641e287e2a8cfe094",
+    "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/integrity.py": "23e3e801a82b0d32fb432456c9b9e869ee70e893ddde0e4e3cbec2795b9ecdf8",
+    "docs/plan/system-modernization/evidence/2026-12-03_t3_retained_integrity/manifest.json": "b2cc5e6f54aabf2b9386ea6be3cb4427da0b23fb6ab505867e38dc934d67ab3a",
+    "tools/reviewer_label_controls.json": "a7b4dacd4cef9392b830f5d7c597eeb5dc3bbed3435528a40ffb2de3a4efcdc1"
+  },
+  "label_controls": [
+    {
+      "check": "PASS",
+      "expected": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "source_claim_state": "EXPLICIT_ZERO",
+        "target_value": null,
+        "training_strength": "NONE"
+      },
+      "id": "historical_zero",
+      "input": {
+        "class_index": 6,
+        "class_name": "Reentrancy",
+        "contract_id": "synthetic-metadata-only-historical_zero",
+        "historical_target": 0,
+        "primary_source": "solidifi",
+        "source_native_state": "EXPLICIT_NEGATIVE"
+      },
+      "observed": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "policy_decision_id": "R4-D-002",
+        "reason_code": "MASKED_OR_UNLABELED_NO_AUTHORIZED_TARGET",
+        "source_claim_state": "EXPLICIT_ZERO",
+        "source_policy_loss_eligible": false,
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "TRAIN_UNLABELED"
+    },
+    {
+      "check": "PASS",
+      "expected": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "source_claim_state": "NO_ASSERTION",
+        "target_value": null,
+        "training_strength": "NONE"
+      },
+      "id": "missing_assertion",
+      "input": {
+        "class_index": 6,
+        "class_name": "Reentrancy",
+        "contract_id": "synthetic-metadata-only-missing_assertion",
+        "historical_target": null,
+        "primary_source": "dive",
+        "source_native_state": "ABSENT"
+      },
+      "observed": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "UNKNOWN",
+        "policy_decision_id": "R4-D-002",
+        "reason_code": "MASKED_OR_UNLABELED_NO_AUTHORIZED_TARGET",
+        "source_claim_state": "NO_ASSERTION",
+        "source_policy_loss_eligible": false,
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "TRAIN_UNLABELED"
+    },
+    {
+      "check": "PASS",
+      "expected": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "source_claim_state": "UNSUPPORTED",
+        "target_value": null,
+        "training_strength": "NONE"
+      },
+      "id": "unsupported_class",
+      "input": {
+        "class_index": 9,
+        "class_name": "UnusedReturn",
+        "contract_id": "synthetic-metadata-only-unsupported_class",
+        "historical_target": 1,
+        "primary_source": "dive",
+        "source_native_state": "UNSUPPORTED"
+      },
+      "observed": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "policy_decision_id": "R4-D-002",
+        "reason_code": "SUPERVISION_DISABLED_PENDING_EVIDENCE",
+        "source_claim_state": "UNSUPPORTED",
+        "source_policy_loss_eligible": false,
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "TRAIN_STRONG"
+    },
+    {
+      "check": "PASS",
+      "expected": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "source_claim_state": "POSITIVE",
+        "target_value": null,
+        "training_strength": "NONE"
+      },
+      "id": "ambiguous_mapping",
+      "input": {
+        "class_index": 7,
+        "class_name": "Timestamp",
+        "contract_id": "synthetic-metadata-only-ambiguous_mapping",
+        "historical_target": 1,
+        "primary_source": "smartbugs_curated",
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "observed": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "policy_decision_id": "R4-D-002",
+        "reason_code": "SMARTBUGS_TIMESTAMP_NATIVE_CATEGORY_AMBIGUOUS",
+        "source_claim_state": "POSITIVE",
+        "source_policy_loss_eligible": false,
+        "target_value": null,
+        "training_signal": "NONE",
+        "training_strength": "NONE"
+      },
+      "role": "TRAIN_STRONG"
+    },
+    {
+      "check": "PASS",
+      "expected": {
+        "effective_loss_mask": true,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "source_claim_state": "POSITIVE",
+        "target_value": 1,
+        "training_strength": "WEAK"
+      },
+      "id": "weak_positive",
+      "input": {
+        "class_index": 8,
+        "class_name": "TransactionOrderDependence",
+        "contract_id": "synthetic-metadata-only-weak_positive",
+        "historical_target": 1,
+        "primary_source": "dive",
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "observed": {
+        "effective_loss_mask": true,
+        "outcome_metric_eligible": false,
+        "outcome_state": "NOT_REVIEWED",
+        "policy_decision_id": "R4-D-002",
+        "reason_code": "DIVE_TOD_WEAK_POSITIVE_ONLY",
+        "source_claim_state": "POSITIVE",
+        "source_policy_loss_eligible": true,
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "WEAK"
+      },
+      "role": "TRAIN_WEAK"
+    },
+    {
+      "check": "PASS",
+      "expected": {
+        "effective_loss_mask": true,
+        "outcome_metric_eligible": false,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "source_claim_state": "POSITIVE",
+        "target_value": 1,
+        "training_strength": "STRONG"
+      },
+      "id": "strong_positive_train",
+      "input": {
+        "class_index": 6,
+        "class_name": "Reentrancy",
+        "contract_id": "synthetic-metadata-only-strong_positive_train",
+        "historical_target": 1,
+        "primary_source": "solidifi",
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "observed": {
+        "effective_loss_mask": true,
+        "outcome_metric_eligible": false,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "policy_decision_id": "R4-D-002",
+        "reason_code": "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE",
+        "source_claim_state": "POSITIVE",
+        "source_policy_loss_eligible": true,
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "STRONG"
+      },
+      "role": "TRAIN_STRONG"
+    },
+    {
+      "check": "PASS",
+      "expected": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": true,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "source_claim_state": "POSITIVE",
+        "target_value": 1,
+        "training_strength": "STRONG"
+      },
+      "id": "strong_positive_selection",
+      "input": {
+        "class_index": 6,
+        "class_name": "Reentrancy",
+        "contract_id": "synthetic-metadata-only-strong_positive_selection",
+        "historical_target": 1,
+        "primary_source": "solidifi",
+        "source_native_state": "EXPLICIT_POSITIVE"
+      },
+      "observed": {
+        "effective_loss_mask": false,
+        "outcome_metric_eligible": true,
+        "outcome_state": "CONFIRMED_POSITIVE",
+        "policy_decision_id": "R4-D-002",
+        "reason_code": "SOLIDIFI_INJECTED_CLASS_STRONG_POSITIVE",
+        "source_claim_state": "POSITIVE",
+        "source_policy_loss_eligible": true,
+        "target_value": 1,
+        "training_signal": "POSITIVE",
+        "training_strength": "STRONG"
+      },
+      "role": "MODEL_SELECTION"
+    }
+  ],
+  "not_run": [
+    "dataset population validation",
+    "training",
+    "live inference",
+    "Solidity compilation",
+    "analyzer or property campaign",
+    "live audit",
+    "proof generation",
+    "chain operations"
+  ],
+  "overall": "PASS",
+  "retained_evidence": {
+    "cases": [
+      {
+        "check": "PASS",
+        "disposition": "ACCEPTED_RETAINED_EVIDENCE",
+        "id": "positive_integrity",
+        "observed": {
+          "outcome": "MIXED_PROPERTY_RESULTS",
+          "properties": [
+            {
+              "contract": "Control.sol:Control",
+              "outcome": "FALSE_PROPERTY_OBSERVED",
+              "selector": "4d4279c5",
+              "signature": "echidna_always_false()",
+              "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2"
+            },
+            {
+              "contract": "Control.sol:Control",
+              "outcome": "PASS_BOUNDED",
+              "selector": "e1771232",
+              "signature": "echidna_always_true()",
+              "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2"
+            }
+          ],
+          "qualified": true,
+          "reported_fuzzing_count": 44,
+          "reported_limit": 40,
+          "reported_total_calls": 44,
+          "scope": "exact authored mixed campaign; no per-property evaluation count or general accounting"
+        }
+      },
+      {
+        "check": "PASS",
+        "disposition": "INCONCLUSIVE",
+        "id": "inconclusive_identity",
+        "observed": {
+          "outcome": "NOT_ESTABLISHED",
+          "properties": [],
+          "qualified": false,
+          "raw_tests": [
+            {
+              "contract": "",
+              "error": null,
+              "events": [],
+              "name": "name",
+              "status": "solved",
+              "transactions": [],
+              "type": "property"
+            },
+            {
+              "contract": "",
+              "error": null,
+              "events": [],
+              "name": "name",
+              "status": "fuzzing",
+              "transactions": null,
+              "type": "property"
+            }
+          ],
+          "reason": "json_named_binding_not_established"
+        }
+      },
+      {
+        "check": "PASS",
+        "disposition": "REJECTED_INTEGRITY",
+        "id": "tampered_artifact",
+        "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/Control.sol"
+      }
+    ],
+    "execution_authenticated": false,
+    "file_count": 9,
+    "general_parser_accepted": false,
+    "manifest_sha256": "b2cc5e6f54aabf2b9386ea6be3cb4427da0b23fb6ab505867e38dc934d67ab3a",
+    "receipt_count": 2,
+    "reference_commit": "5888b91d23ba08822dcc05e23ea97c618f4eeede"
+  },
+  "schema": "sentinel-offline-reviewer-v1",
+  "scope": "research-only retained evidence and fabricated label metadata"
+}

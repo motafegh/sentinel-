@@ -88,9 +88,11 @@ The fastest reproducible project demonstration needs only Python and the committ
 python3 tools/showcase_sentinel.py
 ```
 
-It checks the real graph topology, live audit-MCP read-only surface, retained ZKML proxy/settings, and current R4 authority directly from source/config. Capabilities that are not actually exercised—such as live ML inference, external analyzers, proof generation, or V3 signing/broadcast—are reported as `NOT_RUN` instead of being treated as clean.
+It checks selected static graph declarations, audit-MCP declared read-only surface, retained ZKML proxy/settings, and recorded R4 authority from source/config and committed evidence. It does not execute those runtime components. Capabilities that are not actually exercised—such as live ML inference, external analyzers, proof generation, or V3 signing/broadcast—are reported as `NOT_RUN` instead of being treated as clean.
 
 See [SHOWCASE.md](SHOWCASE.md) for expected output, the exact claim boundary, JSON mode, and the optional deeper LangGraph smoke.
+
+For a reproducible offline engineering review, follow the [reviewer walkthrough](docs/REVIEWER_WALKTHROUGH.md) and run `python3 tools/reviewer_walkthrough.py`. It demonstrates provenance, fabricated label-policy controls, accepted retained evidence, inconclusive identity and tamper rejection without new campaigns or training.
 
 ## Selected engineering highlights
 
