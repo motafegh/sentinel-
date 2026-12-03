@@ -63,6 +63,24 @@ jobs:
           (cd "$RUNNER_TEMP/sentinel-full"; uv --no-config sync --locked --no-build --python "$(command -v python)")
           cp -a "$latest/optional-scheduler" "$RUNNER_TEMP/sentinel-lean"
           (cd "$RUNNER_TEMP/sentinel-lean"; uv --no-config sync --locked --no-build --python "$(command -v python)")
+      - name: Verify offline pytest session isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d "$RUNNER_TEMP/sentinel-test-isolation.XXXXXX")"
+          trap 'rm -rf -- "$scratch"' EXIT
+          mkdir "$scratch/home"
+          interpreter="$RUNNER_TEMP/sentinel-lean/.venv/bin/python"
+          cd "$scratch/home"
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
+            HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            AGENTS_DISABLE_LLM=0 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+            "$interpreter" -I -B -m pytest -q \
+            -c "$GITHUB_WORKSPACE/agents/pyproject.toml" -o addopts="" \
+            -p no:cacheprovider --confcutdir "$GITHUB_WORKSPACE/agents/tests" \
+            --basetemp "$scratch/pytest" \
+            "$GITHUB_WORKSPACE/agents/tests/test_session_isolation.py"
+
       - name: Verify installed population and run isolated regressions
         shell: bash
         run: |

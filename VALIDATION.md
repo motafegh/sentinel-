@@ -54,6 +54,12 @@ This separation prevents the old G7 compatibility contract from masquerading as 
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for exact environment setup and module commands.
 
+## Offline test selection and isolation
+
+Do not treat a whole-module pytest invocation as a guaranteed offline smoke. DATA integration/skeleton tests can inspect local corpus/legacy paths; ML conftest imports its inference application and API client tests can load a checkpoint; ZKML end-to-end tests require teacher/proving/GPU and source prerequisites; Foundry needs preinstalled locked dependencies/compiler. Select audited benign tests explicitly, use the owned interpreter, disable ambient pytest plugins, and use scratch HOME/temp with network isolation when supported. A skipped or unavailable path is not a pass.
+
+The AGENTS test session now forces `AGENTS_DISABLE_LLM=1` rather than inheriting a live-runtime setting, restoring the caller's prior value on pytest cleanup. A focused `agents/tests/test_session_isolation.py` uses real pytest and harmless text canaries only. Run it with the existing AGENTS interpreter and explicit module config; the [S4-08 test-isolation working record](docs/plan/system-modernization/evidence/2026-12-03_s4_08_test_isolation/WORKING_RECORD.md) contains exact commands, per-module inventory, baseline/candidate results and withheld paths. This test default is not a network sandbox; explicit mocked per-test overrides remain possible. No production policy or existing reviewer kit is changed.
+
 ## Evidence-state vocabulary
 
 Validation output should preserve these distinctions:

@@ -1,0 +1,112 @@
+{
+  "schema": "sentinel-s4-08-test-isolation-receipt-v1",
+  "upstream_baseline": "c90ba0552bad1a3ab185366c33b6f6837413cad3",
+  "baseline_conftest_git_blob": "902d0ed976814f1a6cd3ea59351acbb468a161d2",
+  "baseline_conftest_sha256": "6371f5823c60f2ad0229f51f0ef8aefa09ad94fbb383d04ac3236babd8e9ee71",
+  "candidate_blobs": {
+    "agents/tests/conftest.py": {
+      "git_blob": "15a8aae3601008072da092de04a63fc2f1c2117c",
+      "sha256": "6ab8b1ca76409abb5eedd2211c03c08c38767d032fb4426b14b91c57dc77eb40"
+    },
+    "agents/tests/test_session_isolation.py": {
+      "git_blob": "b1de0b632d9992540f521d80836fb84085089517",
+      "sha256": "33ed5e0832bec2e6f3f9eae2de2b95ec89d3df62990603d3f8e07883af047103"
+    },
+    "pytest.ini": {
+      "git_blob": "eea2c180278f7b2bc64449bc2dce8d07e3856af1",
+      "sha256": "8250d20f42b419af40706490ead78aabab9feba93eab09a3f626e3de5256e1f4",
+      "scope": "fabricated minimal checkout only; not added to Sentinel"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "pytest": "9.0.2",
+    "git": "git version 2.47.3",
+    "platform": "Linux 6.18.64",
+    "host_namespace": "net:[4026531833]",
+    "probe_namespace": "net:[4026532185]",
+    "network_namespace_isolated": true,
+    "env": {
+      "HOME": "<scratch>/home",
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "AGENTS_DISABLE_LLM": "0"
+    },
+    "cwd": "scratch outside checkout"
+  },
+  "command": [
+    "unshare",
+    "-Urn",
+    "--",
+    "/opt/pyvenv/bin/python3",
+    "-I",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-c",
+    "<projection>/pytest.ini",
+    "-p",
+    "no:cacheprovider",
+    "--confcutdir",
+    "<projection>",
+    "--basetemp",
+    "<scratch>/pytest",
+    "<projection>/agents/tests/test_session_isolation.py"
+  ],
+  "baseline": {
+    "exit_code": 1,
+    "failed": 10,
+    "passed": 2,
+    "stdout_last_line": "10 failed, 2 passed in 13.29s",
+    "normalized_stdout_sha256": "ab118cf86d75fcad211fb8630624ee85d5b79baca62077b81a7cb63c1aa90f3a",
+    "failed_inherited_values_both_modes": [
+      null,
+      "",
+      "0",
+      "false",
+      "yes"
+    ],
+    "passing_values_both_modes": [
+      "1"
+    ]
+  },
+  "candidate_initial": {
+    "exit_code": 0,
+    "passed": 12,
+    "stdout_last_line": "12 passed in 12.92s",
+    "normalized_stdout_sha256": "2ca4b58c794c5b2d30bd9f0f39c50c87b6bcdbbd5fd4ece20ccd4ea412aad491"
+  },
+  "clean_fixture_checkout": {
+    "exit_code": 0,
+    "passed": 12,
+    "stdout_last_line": "12 passed in 13.85s",
+    "tracked_files": [
+      "agents/tests/conftest.py",
+      "agents/tests/test_session_isolation.py",
+      "pytest.ini"
+    ],
+    "commands": [
+      "git init -q",
+      "git add -- agents/tests/conftest.py agents/tests/test_session_isolation.py pytest.ini",
+      "git commit -qm 'Minimal fixture-only candidate'",
+      "git clone --local --no-hardlinks <scratch>/fixture-repo <scratch>/checkout",
+      "git status --porcelain --untracked-files=all",
+      "git ls-files",
+      "selected pytest command above",
+      "git status --porcelain --untracked-files=all"
+    ],
+    "all_command_exit_codes_zero": true,
+    "clean_before": true,
+    "clean_after": true,
+    "scratch_removed": true
+  },
+  "scope": "fresh local fixture-only Git checkout, not a checkout of the complete upstream commit; no AGENTS runtime imports",
+  "wsl_unavailable": true,
+  "network_clone_unavailable": true,
+  "broader_module_tests": "NOT_RUN in available container; existing AGENTS CI is separate",
+  "real_assets_read": 0,
+  "production_runtime_executed": false,
+  "closed_research_replayed": false
+}

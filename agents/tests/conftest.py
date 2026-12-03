@@ -1,16 +1,24 @@
-"""
-Shared pytest configuration for the agents test suite.
+"""Shared pytest configuration for the AGENTS test suite.
 
-Phase A (2026-06-21): the LLM-calling nodes (cross_validator, synthesizer
-narrative, reflection) now consult `_llm_enabled()`. Historically the e2e
-smoke tests relied on the LM Studio URL being unreachable so the LLM calls
-failed fast into rule-based fallback. Now that the URL can point at a live
-LM Studio, disable LLM for the whole test session so tests stay fast and
-deterministic. Real runs (scripts/run_real_audit.py) do not set this flag.
+The default test session must not inherit an enabled LLM setting from a
+developer's live runtime environment. Tests of enabled behavior can still
+explicitly override the flag with monkeypatch while mocking external calls.
+Real runtime entry points do not use this pytest hook.
 """
 
 import os
 
 
-def pytest_configure(config):  # noqa: ARG001
-    os.environ.setdefault("AGENTS_DISABLE_LLM", "1")
+def pytest_configure(config):
+    flag = "AGENTS_DISABLE_LLM"
+    previous = os.environ.get(flag)
+
+    def restore():
+        if previous is None:
+            os.environ.pop(flag, None)
+        else:
+            os.environ[flag] = previous
+
+    # Restore even when pytest.main() is used in-process or collection fails.
+    config.add_cleanup(restore)
+    os.environ[flag] = "1"

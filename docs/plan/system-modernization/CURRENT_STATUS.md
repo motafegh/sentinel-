@@ -26,7 +26,7 @@ Reconnaissance source baseline: 61854a32a2badbcd84b98cef3f3976f070b1341e. The pr
 | S4-05 AGENTS/LLM/RAG | NOT_STARTED |
 | S4-06 ZKML/contracts | NOT_STARTED |
 | S4-07 Security/reliability | NOT_STARTED |
-| S4-08 Maintainability/governance | NOT_STARTED |
+| S4-08 Maintainability/governance | IN_PROGRESS — bounded test-isolation repair; integrated gate open |
 | S4-09 Experiments/decisions | NOT_STARTED |
 | S4-10 Implementation | NOT_STARTED |
 | S4-11 Integrated acceptance | NOT_STARTED |
@@ -181,6 +181,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 ## Synthetic contradictory-observation research (2026-12-03)
 
 [Evidence](evidence/2026-12-03_s4_data_claim_conflicts/WORKING_RECORD.md). Separate generic observation-only policy, 28 research and ten actual builder-interface controls; 11 regressions. All observations withheld from truth, explicit opposition distinct from unknown/abstention, duplicate/related and unresolved provenance not independent evidence. Existing contradictory-null domain limitation and same-key claim-order tie documented. Research-only; further work conditional on governed claim-domain extension. No production, scientific or T3 changes.
+
+## S4-08 bounded test isolation (2026-12-03)
+
+[Working record](evidence/2026-12-03_s4_08_test_isolation/WORKING_RECORD.md): audited existing module validation entry points; reproduced ambient AGENTS LLM-test flag/cleanup gap (10 failures, 2 passes); focused test-only repair passed 12 controls, including clean minimal fixture checkout. WSL/full checkout unavailable locally; exact broader CI separate. No production semantics or closed research/kit changes. S4-08 integrated gate remains open.
 
 ## Next bounded slices
 
