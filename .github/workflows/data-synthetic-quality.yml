@@ -5,6 +5,9 @@ on:
     paths:
       - 'tools/data_quality/**'
       - 'tools/tests/test_synthetic_data_quality.py'
+      - 'tools/tests/test_data_provenance.py'
+      - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/**'
+      - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_synthetic_quality/**'
       - 'data_module/sentinel_data/**'
       - 'docs/plan/ml-R4/specs/data_vnext_policy_v1.json'
       - '.github/workflows/data-synthetic-quality.yml'
@@ -14,6 +17,9 @@ on:
     paths:
       - 'tools/data_quality/**'
       - 'tools/tests/test_synthetic_data_quality.py'
+      - 'tools/tests/test_data_provenance.py'
+      - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_provenance/**'
+      - 'docs/plan/system-modernization/evidence/2026-12-03_s4_data_synthetic_quality/**'
       - 'data_module/sentinel_data/**'
       - 'docs/plan/ml-R4/specs/data_vnext_policy_v1.json'
       - '.github/workflows/data-synthetic-quality.yml'
@@ -33,3 +39,13 @@ jobs:
         run: |
           python3 -S tools/data_quality/evaluate.py
           python3 -S -m unittest discover -s tools/tests -p 'test_synthetic_data_quality.py'
+
+      - name: Acquire only fixed historical Git references for provenance review
+        run: |
+          git fetch --no-tags --depth=1 origin 11f371e354d44e92d55cd7df7783521304d58381 4f7d3439b7ccb124431582f447717d127939f763
+
+      - name: Verify retained synthetic evidence and provenance controls
+        run: |
+          python3 -B -S tools/data_quality/provenance.py
+          python3 -B -S tools/data_quality/calibrate_provenance.py
+          python3 -B -S -m unittest discover -s tools/tests -p 'test_data_provenance.py'

@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "expected": "ACCEPT",
+      "id": "identical",
+      "matched": true,
+      "observed": "ACCEPT"
+    },
+    {
+      "detail": "missing=['records/alpha.txt'] extra=[]",
+      "expected": "ARTIFACT_POPULATION_MISMATCH",
+      "id": "missing_artifact",
+      "matched": true,
+      "observed": "ARTIFACT_POPULATION_MISMATCH"
+    },
+    {
+      "detail": "missing=[] extra=['extra.txt']",
+      "expected": "ARTIFACT_POPULATION_MISMATCH",
+      "id": "extra_artifact",
+      "matched": true,
+      "observed": "ARTIFACT_POPULATION_MISMATCH"
+    },
+    {
+      "detail": "missing=['policies/quality.json'] extra=[]",
+      "expected": "MANIFEST_INCOMPLETE",
+      "id": "missing_manifest_entry",
+      "matched": true,
+      "observed": "MANIFEST_INCOMPLETE"
+    },
+    {
+      "detail": "missing=[] extra=['extra.txt']",
+      "expected": "MANIFEST_INCOMPLETE",
+      "id": "extra_manifest_entry",
+      "matched": true,
+      "observed": "MANIFEST_INCOMPLETE"
+    },
+    {
+      "detail": "records/alpha.txt",
+      "expected": "ARTIFACT_DIGEST_MISMATCH",
+      "id": "same_size_mismatch",
+      "matched": true,
+      "observed": "ARTIFACT_DIGEST_MISMATCH"
+    },
+    {
+      "detail": "policies/quality.json",
+      "expected": "ARTIFACT_DIGEST_MISMATCH",
+      "id": "stale_policy_same_size",
+      "matched": true,
+      "observed": "ARTIFACT_DIGEST_MISMATCH"
+    },
+    {
+      "detail": "records/alpha.txt",
+      "expected": "MALFORMED_MANIFEST",
+      "id": "malformed_digest",
+      "matched": true,
+      "observed": "MALFORMED_MANIFEST"
+    },
+    {
+      "detail": "unsafe path",
+      "expected": "MALFORMED_MANIFEST",
+      "id": "unsafe_manifest_path",
+      "matched": true,
+      "observed": "MALFORMED_MANIFEST"
+    }
+  ],
+  "passed": 9,
+  "schema": "sentinel-data-provenance-calibration-v1",
+  "scope": "separately authored harmless metadata/text controls",
+  "total": 9
+}

@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /home/motafeq/projects/sentinel/data_module
+configfile: pytest.ini
+collected 50 items
+
+data_module/tests/test_vnext/test_r4_source_claims.py .......            [ 14%]
+data_module/tests/test_vnext/test_r4_logical_v3.py .                     [ 16%]
+data_module/tests/test_vnext/test_dive_observations.py ..............    [ 44%]
+data_module/tests/test_vnext/test_review_reservations.py ............    [ 68%]
+data_module/tests/test_vnext/test_confirmed_negative_evaluation.py ..... [ 78%]
+.                                                                        [ 80%]
+data_module/tests/test_preprocessing/test_r4_grouping_v3.py .....        [ 90%]
+data_module/tests/test_preprocessing/test_r4_data_gates.py .....         [100%]
+
+============================== 50 passed in 0.06s ==============================

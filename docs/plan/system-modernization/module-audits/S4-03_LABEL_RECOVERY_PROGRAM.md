@@ -148,3 +148,7 @@ L-G0 PASS_WITH_LIMITATIONS: accepted logical label and source provenance invento
 ## Synthetic qualification supplement (2026-12-03)
 
 [Working record](../evidence/2026-12-03_s4_data_synthetic_quality/WORKING_RECORD.md): fabricated-row QA over current read-only/pure seams, 47/47 matched controls and eight regression tests. Distinct from label acquisition or admissible independent reviews. Out-of-domain contradictory claims require governed validation before extension of the positive-only builder; physical validation not exercised. No new admitted labels, training authority or change to L-G1.
+
+## Synthetic provenance reproducibility supplement (2026-12-03)
+
+[Evidence](../evidence/2026-12-03_s4_data_provenance/WORKING_RECORD.md): exact historical report/receipt and input-version binding, portable offline replay, separately authored calibration and research-only withholding. No extension of positive-only claim domain, independent review, real label/data admission, L-G1 or training authority.

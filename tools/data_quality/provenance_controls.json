@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "expected": "ACCEPT",
+      "id": "identical"
+    },
+    {
+      "expected": "ARTIFACT_POPULATION_MISMATCH",
+      "id": "missing_artifact"
+    },
+    {
+      "expected": "ARTIFACT_POPULATION_MISMATCH",
+      "id": "extra_artifact"
+    },
+    {
+      "expected": "MANIFEST_INCOMPLETE",
+      "id": "missing_manifest_entry"
+    },
+    {
+      "expected": "MANIFEST_INCOMPLETE",
+      "id": "extra_manifest_entry"
+    },
+    {
+      "expected": "ARTIFACT_DIGEST_MISMATCH",
+      "id": "same_size_mismatch"
+    },
+    {
+      "expected": "ARTIFACT_DIGEST_MISMATCH",
+      "id": "stale_policy_same_size"
+    },
+    {
+      "expected": "MALFORMED_MANIFEST",
+      "id": "malformed_digest"
+    },
+    {
+      "expected": "MALFORMED_MANIFEST",
+      "id": "unsafe_manifest_path"
+    }
+  ],
+  "current": {
+    "policies/quality.json": "{\"version\":\"toy-v2\",\"scope\":\"metadata only\"}\n",
+    "records/alpha.txt": "fabricated review alpha\n"
+  },
+  "manifest": {
+    "policies/quality.json": {
+      "sha256": "7b03afc3849cf264cf9ff832f42d55494621da5531541de35f87ed72542a5049",
+      "size": 45
+    },
+    "records/alpha.txt": {
+      "sha256": "518bec096231f0a1a9b06b673377ca66a3047ef293b7635b4ccdfb0a0811f6fe",
+      "size": 24
+    }
+  },
+  "required": [
+    "policies/quality.json",
+    "records/alpha.txt"
+  ],
+  "schema": "authored-benign-provenance-controls-v1",
+  "scope": "plain text and invented policy only",
+  "stale_policy": "{\"version\":\"toy-v1\",\"scope\":\"metadata only\"}\n"
+}

@@ -174,6 +174,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-12-03_s4_data_synthetic_quality/WORKING_RECORD.md). Separate offline research slice: 33 fabricated source records, 32 artifact identities, 30 groups, 320 cells; 47/47 control checks and eight regressions. Real raw/claim/grouping/reservation/adjudication seams; physical role freeze refuses missing representation, conditional role algorithm uses explicitly hypothetical availability. Positive-only builder accepts out-of-domain contradictory null-target claim; research QA withholds it. No full publication/binding, real label truth, dataset changes or training. T3 offline remains closed research-only; S4-03 and R4 independent review gates unchanged.
 
+## Synthetic DATA provenance and reproducibility (2026-12-03)
+
+[Evidence](evidence/2026-12-03_s4_data_provenance/WORKING_RECORD.md). Fixed historical reference and read-only verifier bind 31 files, exact policy/report versions and candidate receipt; new replay inventories 72 initial/75 final scratch files and 392 selected seam input fingerprints. Portable no-Git-directory replay matches; 9 calibration controls and 12 new regressions pass. Internal consistency only; no independent review, actual label truth, physical qualification or training. Existing synthetic report unchanged; T3 closed research-only; S4-03 and R4 review gates open.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

@@ -1,0 +1,40 @@
+{
+  "code_files_verified": 23,
+  "disposition": "VERIFIED_REPLAY",
+  "execution_authenticated": false,
+  "files_verified": 31,
+  "final_scratch_files": 75,
+  "historical_candidate_commit": "4f7d3439b7ccb124431582f447717d127939f763",
+  "historical_checkout_files": 30,
+  "historical_report_checks": 47,
+  "independent_review_established": false,
+  "initial_fixture_files": 72,
+  "policy_version": "data-vnext-policy-v1",
+  "real_label_truth_established": false,
+  "reference_commit": "11f371e354d44e92d55cd7df7783521304d58381",
+  "reference_manifest_sha256": "c95898e6a6c1e4ddfbaf530f442bd4fdf329b6e07873bd0a04efdc04edd0d3a7",
+  "replay_performed": true,
+  "report_schema": "sentinel-synthetic-data-quality-v1",
+  "report_sha256": "656e97f955c06fec9a2c5a7b7cb82ee7f3156cf4998c263864fef49fab76e81a",
+  "schema": "sentinel-data-provenance-verification-v1",
+  "selected_seam_calls": 392,
+  "training_authorized": false,
+  "withheld": [
+    {
+      "claim": "physical DATA eligibility",
+      "reason": "actual role freezer refused missing representation; role outputs hypothetical"
+    },
+    {
+      "claim": "contradictory outcome admission",
+      "reason": "positive-only builder domain gap; research QA withheld"
+    },
+    {
+      "claim": "confirmed negative truth",
+      "reason": "fabricated review fields only, no genuine independent evidence"
+    },
+    {
+      "claim": "historical execution authentication",
+      "reason": "trusted reference bytes and new replay do not attest past execution"
+    }
+  ]
+}
