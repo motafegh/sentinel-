@@ -1,0 +1,44 @@
+{
+  "abi_and_selectors_sha256": "2c3da55262c4b583b3cf2879b0b787152bee9b5ffeff97baf2987711d20a0840",
+  "campaign_format": "text",
+  "campaign_record_sha256": "18c1c9a73ed6f1b97de04b4ec84d21d75405071771713556ba402764c87c0f8f",
+  "campaign_row_sha256": "b0970714df9f49fa51cc9e70fda6cf18fb1c16214ac4adaa0c8b81de43cc9c12",
+  "campaign_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "campaign_stdout_sha256": "4d5fac3541be975afc154f1ac6528ff519e5b2bc063b1ad635f6430111fe63c3",
+  "capture_metadata_sha256": "379438a597587b0e0c69173a919f4069bb5d9ba052f589e169171221a1affdfc",
+  "compile_record_sha256": "47b98061359cac7f33071da420247fcb83415c069f7bbae9a1e650f9b130cc8c",
+  "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "compiler_stdout_sha256": "1780f2cc407b620cf7a21860df0e97281bada36e5890520fe7e8f43be8798fe6",
+  "qualification": {
+    "outcome": "MIXED_PROPERTY_RESULTS",
+    "properties": [
+      {
+        "contract": "Control.sol:Control",
+        "outcome": "FALSE_PROPERTY_OBSERVED",
+        "selector": "4d4279c5",
+        "signature": "echidna_always_false()",
+        "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2"
+      },
+      {
+        "contract": "Control.sol:Control",
+        "outcome": "PASS_BOUNDED",
+        "selector": "e1771232",
+        "signature": "echidna_always_true()",
+        "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2"
+      }
+    ],
+    "qualified": true,
+    "reported_fuzzing_count": 44,
+    "reported_limit": 40,
+    "reported_total_calls": 44,
+    "scope": "exact authored mixed campaign; no per-property evaluation count or general accounting"
+  },
+  "qualification_file_sha256": "a61f1e41d9176e1c585a7341c571654a8f2c13a367bbc078a2aad05774ce6fa8",
+  "qualification_record_sha256": "72c95c946a4c3401288437bcdebceba9ced6a82b83341ef826f84c62c36c903e",
+  "qualifier_code_sha256": "9d1d052a07330332e061d3ecadd16ce096501367d7e2c95ace6843b4ea9ad075",
+  "raw_results_file_sha256": "700098d5275f02e87e8934d4e340ba6ac832285c04837c5414b26dfb8759f6bd",
+  "recorded_invocation_sha256": "4828e322c679f001bd7bc76f9663e4775ee52d51153586cfbbbfe282584425b8",
+  "reference_commit": "5888b91d23ba08822dcc05e23ea97c618f4eeede",
+  "schema": "t3c-retained-receipt-binding-v1",
+  "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2"
+}

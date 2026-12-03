@@ -1,0 +1,19 @@
+{
+  "files": {
+    "2026-12-03_t3_multi_property/Control.sol": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2",
+    "2026-12-03_t3_multi_property/capture.py": "f6bd139b036f210a5569bb1f3fbac1371cf982658fcb9d44e3a19207191ef70d",
+    "2026-12-03_t3_multi_property/qualification.json": "a61f1e41d9176e1c585a7341c571654a8f2c13a367bbc078a2aad05774ce6fa8",
+    "2026-12-03_t3_multi_property/qualification_checks.json": "969b2f346628616014c29689761cca1d599f92b6e54775f1241f8b927cd496d0",
+    "2026-12-03_t3_multi_property/qualify.py": "9d1d052a07330332e061d3ecadd16ce096501367d7e2c95ace6843b4ea9ad075",
+    "2026-12-03_t3_multi_property/raw_results.json": "700098d5275f02e87e8934d4e340ba6ac832285c04837c5414b26dfb8759f6bd",
+    "2026-12-03_t3_multi_property/summary.json": "c744a0c8bcb6c78411edbc6405c90c16781fc644681451626cf9420ee8ff5f0b",
+    "2026-12-03_t3_property_control/probe.py": "dda429f9e5385c6fc53a9bd9e7b2a2fb4ac5eb3807a1bafbe260e994223f6a76",
+    "2026-12-03_t3_receipt_qualification/raw_results.json": "881ffd039d1cfbcf4b85d01da968b2b40323961f1612096921947e56428576fa"
+  },
+  "receipts": {
+    "json": "1649f6d12ae8781f84915f6f7583643fa12ace027e8af9f6ebe592c9f3c40406",
+    "text": "69d2278b63fc693b1efc000da02b0337800d4bc97159e98b8a0ebf2c1a9df522"
+  },
+  "reference_commit": "5888b91d23ba08822dcc05e23ea97c618f4eeede",
+  "schema": "t3c-retained-integrity-v1"
+}

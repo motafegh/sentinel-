@@ -1,0 +1,67 @@
+{
+  "execution_authenticated": false,
+  "file_count": 9,
+  "general_parser_accepted": false,
+  "integrity": "VERIFIED_RETAINED_FILES",
+  "manifest_sha256": "b2cc5e6f54aabf2b9386ea6be3cb4427da0b23fb6ab505867e38dc934d67ab3a",
+  "qualification_replay": [
+    {
+      "format": "json",
+      "result": {
+        "outcome": "NOT_ESTABLISHED",
+        "properties": [],
+        "qualified": false,
+        "raw_tests": [
+          {
+            "contract": "",
+            "error": null,
+            "events": [],
+            "name": "name",
+            "status": "solved",
+            "transactions": [],
+            "type": "property"
+          },
+          {
+            "contract": "",
+            "error": null,
+            "events": [],
+            "name": "name",
+            "status": "fuzzing",
+            "transactions": null,
+            "type": "property"
+          }
+        ],
+        "reason": "json_named_binding_not_established"
+      }
+    },
+    {
+      "format": "text",
+      "result": {
+        "outcome": "MIXED_PROPERTY_RESULTS",
+        "properties": [
+          {
+            "contract": "Control.sol:Control",
+            "outcome": "FALSE_PROPERTY_OBSERVED",
+            "selector": "4d4279c5",
+            "signature": "echidna_always_false()",
+            "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2"
+          },
+          {
+            "contract": "Control.sol:Control",
+            "outcome": "PASS_BOUNDED",
+            "selector": "e1771232",
+            "signature": "echidna_always_true()",
+            "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2"
+          }
+        ],
+        "qualified": true,
+        "reported_fuzzing_count": 44,
+        "reported_limit": 40,
+        "reported_total_calls": 44,
+        "scope": "exact authored mixed campaign; no per-property evaluation count or general accounting"
+      }
+    }
+  ],
+  "receipt_count": 2,
+  "reference_commit": "5888b91d23ba08822dcc05e23ea97c618f4eeede"
+}

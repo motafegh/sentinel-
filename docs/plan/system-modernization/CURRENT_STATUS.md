@@ -166,6 +166,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-12-03_t3_multi_property/WORKING_RECORD.md). Exact 2de009b11 CI 2/2 recorded green. Two isolated Echidna 2.3.2 campaigns on one authored constant true/false fixture. Named text results bound to distinct ABI selectors; JSON placeholders withheld. 23 checks including coordinated swap rejection using authored oracle and order invariance. Mixed campaign only; 44/40 observed configuration, no general accounting inference. No runtime or scientific changes. T3-C bounded increment complete.
 
+## T3-D retained-file integrity (2026-12-03)
+
+[Evidence](evidence/2026-12-03_t3_retained_integrity/WORKING_RECORD.md). Exact 5888b91d2 CI 2/2 recorded green. Offline fixed historical reference: nine exact files, two distinct campaign receipts, byte-identical reference/replay; 30/30 controls (28 rejection, two acceptance). JSON placeholders withheld, no new compilation or campaign. File integrity only relative to trusted manifest/verifier; no execution authentication or general parser acceptance. No runtime or scientific changes. T3-D complete.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

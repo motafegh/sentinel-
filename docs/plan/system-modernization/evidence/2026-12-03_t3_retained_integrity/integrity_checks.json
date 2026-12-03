@@ -1,0 +1,127 @@
+{
+  "checks": {
+    "both_receipts_swapped": {
+      "observed": "receipt_digest_mismatch:text",
+      "passed": true
+    },
+    "changed_abi": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "changed_exit_code": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_multi_property/Control.sol": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/Control.sol",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_multi_property/capture.py": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/capture.py",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_multi_property/qualification.json": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/qualification.json",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_multi_property/qualification_checks.json": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/qualification_checks.json",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_multi_property/qualify.py": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/qualify.py",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_multi_property/raw_results.json": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_multi_property/summary.json": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/summary.json",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_property_control/probe.py": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_property_control/probe.py",
+      "passed": true
+    },
+    "changed_file:2026-12-03_t3_receipt_qualification/raw_results.json": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_receipt_qualification/raw_results.json",
+      "passed": true
+    },
+    "changed_invocation": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "changed_manifest": {
+      "observed": "reference_manifest_mismatch",
+      "passed": true
+    },
+    "changed_receipt:json": {
+      "observed": "receipt_digest_mismatch:json",
+      "passed": true
+    },
+    "changed_receipt:text": {
+      "observed": "receipt_digest_mismatch:text",
+      "passed": true
+    },
+    "changed_source_binding": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "changed_stderr": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "changed_stdout": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "different_mapping_order_same_bytes": {
+      "observed": "VERIFIED_RETAINED_FILES",
+      "passed": true
+    },
+    "identical_bytes_replay": {
+      "observed": "VERIFIED_RETAINED_FILES",
+      "passed": true
+    },
+    "json_receipt_substituted_for_text": {
+      "observed": "receipt_digest_mismatch:text",
+      "passed": true
+    },
+    "missing_file": {
+      "observed": "file_population_mismatch",
+      "passed": true
+    },
+    "missing_receipt": {
+      "observed": "receipt_population_mismatch",
+      "passed": true
+    },
+    "recomputed_manifest_and_receipts": {
+      "observed": "reference_manifest_mismatch",
+      "passed": true
+    },
+    "substituted_other_campaign_record": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "swapped_campaign_records": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "swapped_full_rows": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/raw_results.json",
+      "passed": true
+    },
+    "swapped_qualification_records": {
+      "observed": "file_digest_mismatch:2026-12-03_t3_multi_property/qualification.json",
+      "passed": true
+    },
+    "text_receipt_substituted_for_json": {
+      "observed": "receipt_digest_mismatch:json",
+      "passed": true
+    }
+  },
+  "passed": 30,
+  "scope": "offline exact retained bytes and receipt substitution controls; no new campaigns",
+  "total": 30
+}

@@ -1,0 +1,70 @@
+{
+  "exact_t3c": {
+    "sha": "5888b91d23ba08822dcc05e23ea97c618f4eeede",
+    "runs": [
+      {
+        "name": "Portfolio showcase",
+        "head_sha": "5888b91d23ba08822dcc05e23ea97c618f4eeede",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47125935970,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47125935970",
+        "updated_at": "2026-12-03T14:23:12Z"
+      },
+      {
+        "name": "Security hygiene",
+        "head_sha": "5888b91d23ba08822dcc05e23ea97c618f4eeede",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47125935564,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47125935564",
+        "updated_at": "2026-12-03T14:25:34Z"
+      }
+    ]
+  },
+  "prior_t2_closeout": {
+    "label": "t2_closeout",
+    "runs": [
+      {
+        "name": "AGENTS isolated CPU research regression",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743095,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743095",
+        "updated_at": "2026-12-03T13:17:20Z"
+      },
+      {
+        "name": "Security hygiene",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743260,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743260",
+        "updated_at": "2026-12-03T13:18:12Z"
+      },
+      {
+        "name": "Portfolio showcase",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743112,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743112",
+        "updated_at": "2026-12-03T13:15:51Z"
+      },
+      {
+        "name": "Handbook",
+        "head_sha": "3e2a47f8bcabfe25dac5b8e19847fe12c6d56b54",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 47113743111,
+        "url": "https://github.com/motafegh/sentinel-/actions/runs/47113743111",
+        "updated_at": "2026-12-03T13:15:39Z"
+      }
+    ]
+  },
+  "not_observed_for_t3c": [
+    "AGENTS isolated CPU research regression",
+    "Handbook"
+  ]
+}
