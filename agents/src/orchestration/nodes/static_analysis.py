@@ -19,6 +19,8 @@ from src.orchestration.provenance import eligible_ml_result
 from src.orchestration.routing import CLASS_TO_DETECTORS
 from src.orchestration.state import AuditState
 from src.orchestration.static_scope import slither_scope
+from src.config.runtime import StaticProfile
+from src.orchestration.static_profile import selected_profile, profile_status, skipped_aderyn, require_full_roster
 
 
 async def static_analysis(state: AuditState) -> dict[str, Any]:
@@ -66,9 +68,14 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
         error           → set on Slither failure (non-fatal; returns empty list)
     """
     contract_code = state.get("contract_code", "")
+    profile = selected_profile(state)
+    marker = {"static_profile": profile_status(profile)}
+    deep_only = profile is StaticProfile.SLITHER_DEEP
+    if deep_only:
+        marker["aderyn"] = skipped_aderyn()
     if not contract_code or not contract_code.strip():
         logger.warning("static_analysis | contract_code empty — skipping")
-        return {"static_findings": [], "tool_status": {"slither": {"ran": False, "reason": "empty_contract_code", "deep_scope": slither_scope(contract_code, requested=[], registered=[], completed=False, reason="empty_contract_code")}}}
+        return {"static_findings": [], "tool_status": {**marker, "slither": {"ran": False, "reason": "empty_contract_code", "deep_scope": slither_scope(contract_code, requested=[], registered=[], completed=False, reason="empty_contract_code")}}}
 
     # Collect detector names relevant to classes above DEEP_THRESHOLDS.
     # Prefer probabilities dict (all 10 classes) over legacy vulnerabilities list.
@@ -85,6 +92,9 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
     scoped_detectors: set[str] = set()
     for cls in flagged_classes:
         scoped_detectors.update(CLASS_TO_DETECTORS.get(cls, []))
+
+    if deep_only:
+        scoped_detectors.clear()  # No ML-based narrowing for this baseline.
 
     logger.info(
         "static_analysis | running Slither | address={} | classes={} | detectors={}",
@@ -161,8 +171,17 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
                 )
 
         findings: list[dict] = []
-        for result in sl.run_detectors():
+        if deep_only:
+            from importlib.metadata import version
+            slither_version = version("slither-analyzer")
+            require_full_roster(slither_version, registered)
+        results = sl.run_detectors()
+        if deep_only and (len(results) != len(registered) or not all(isinstance(r, list) for r in results)):
+            raise ValueError("incomplete Slither detector results")
+        for index, result in enumerate(results):
             for finding in result:
+                if deep_only and finding.get("check") != registered[index]:
+                    raise ValueError("Slither detector observation identity mismatch")
                 elements = finding.get("elements", [])
                 lines: list[int] = []
                 fn_names: list[str] = []
@@ -188,6 +207,9 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
                 )
 
         slither_status = {"ran": True, "n_findings": len(findings), "deep_scope": scope(True)}
+        if deep_only:
+            slither_status.update({"reason": None, "attempted": True, "version": slither_version,
+                                   "executed_detectors": sorted(registered)})
 
         # Run Aderyn on the same source — adds findings with tool="aderyn".
         # Rule 5C (CLAUDE.md): this call may raise FileNotFoundError
@@ -198,37 +220,41 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
         # eval layer can distinguish "Aderyn ran clean" from "Aderyn was
         # absent or failed." An empty aderyn_findings list alone is no
         # longer sufficient.
-        try:
-            aderyn_findings = _run_aderyn_on_file(contract_code)
-        except FileNotFoundError as exc:
-            logger.warning(
-                "static_analysis | aderyn unavailable — falling back to Slither only | {}",
-                exc,
-            )
+        if deep_only:
             aderyn_findings = []
-            aderyn_status = {
-                "ran": False,
-                "reason": "binary_not_found",
-                "detail": str(exc),
-                "fallback": "slither-only",
-            }
-        except AderynRunError as exc:
-            logger.warning(
-                "static_analysis | aderyn run failed — falling back to Slither only | {}",
-                exc,
-            )
-            aderyn_findings = []
-            aderyn_status = {
-                "ran": False,
-                "reason": "run_error",
-                "detail": str(exc),
-                "fallback": "slither-only",
-            }
+            aderyn_status = skipped_aderyn()
         else:
-            aderyn_status = {
-                "ran": True,
-                "n_findings": len(aderyn_findings),
-            }
+            try:
+                aderyn_findings = _run_aderyn_on_file(contract_code)
+            except FileNotFoundError as exc:
+                logger.warning(
+                    "static_analysis | aderyn unavailable — falling back to Slither only | {}",
+                    exc,
+                )
+                aderyn_findings = []
+                aderyn_status = {
+                    "ran": False,
+                    "reason": "binary_not_found",
+                    "detail": str(exc),
+                    "fallback": "slither-only",
+                }
+            except AderynRunError as exc:
+                logger.warning(
+                    "static_analysis | aderyn run failed — falling back to Slither only | {}",
+                    exc,
+                )
+                aderyn_findings = []
+                aderyn_status = {
+                    "ran": False,
+                    "reason": "run_error",
+                    "detail": str(exc),
+                    "fallback": "slither-only",
+                }
+            else:
+                aderyn_status = {
+                    "ran": True,
+                    "n_findings": len(aderyn_findings),
+                }
         findings.extend(aderyn_findings)
 
         logger.info(
@@ -242,7 +268,7 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
         return {
             "static_findings": findings,
             "external_call_summary": external_calls,
-            "tool_status": {"slither": slither_status, "aderyn": aderyn_status},
+            "tool_status": {**marker, "slither": slither_status, "aderyn": aderyn_status},
         }
 
     except ImportError:
@@ -251,7 +277,7 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
         return {
             "static_findings": [],
             "external_call_summary": [],
-            "tool_status": {"slither": slither_status},
+            "tool_status": {**marker, "slither": slither_status},
         }
 
     except Exception as exc:
@@ -260,7 +286,7 @@ async def static_analysis(state: AuditState) -> dict[str, Any]:
         return {
             "static_findings": [],
             "external_call_summary": [],
-            "tool_status": {"slither": slither_status},
+            "tool_status": {**marker, "slither": slither_status},
             "error": f"static_analysis: {exc}",
         }
 

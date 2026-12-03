@@ -23,6 +23,7 @@ _RUNTIME_ENV_KEYS = frozenset(
     {
         "SENTINEL_RUNTIME_CONFIG",
         "SENTINEL_RUNTIME_PROFILE",
+        "SENTINEL_RUNTIME_STATIC_PROFILE",
         "SENTINEL_RUNTIME_DOTENV_MODE",
         "SENTINEL_RUNTIME_DOTENV_PATH",
         "SENTINEL_RUNTIME_MOCK_SERVICES",
@@ -37,6 +38,13 @@ class RuntimeProfile(str, Enum):
     TEST = "test"
     DEVELOPMENT = "development"
     PRODUCTION = "production"
+
+
+class StaticProfile(str, Enum):
+    """Deployment-owned static investigation policy, not a per-job selector."""
+
+    LEGACY = "legacy-dual-screen-v1"
+    SLITHER_DEEP = "slither-deep-v1"
 
 
 class DotenvMode(str, Enum):
@@ -67,12 +75,15 @@ class RuntimeConfig(BaseModel):
 
     schema_version: Literal["1"] = "1"
     profile: RuntimeProfile = RuntimeProfile.DEVELOPMENT
+    static_profile: StaticProfile = StaticProfile.LEGACY
     dotenv: DotenvConfig = Field(default_factory=DotenvConfig)
     mock_services: frozenset[str] = Field(default_factory=frozenset)
 
     @model_validator(mode="after")
     def enforce_production_boundary(self) -> "RuntimeConfig":
         if self.profile is RuntimeProfile.PRODUCTION:
+            if self.static_profile is not StaticProfile.LEGACY:
+                raise ValueError("production profile forbids unaccepted static research profile")
             if self.dotenv.mode is DotenvMode.OVERRIDE:
                 raise ValueError("production profile forbids dotenv override")
             if self.mock_services:
@@ -237,6 +248,9 @@ def _environment_overlay(env: Mapping[str, str]) -> dict[str, Any]:
     if profile := env.get("SENTINEL_RUNTIME_PROFILE"):
         overlay["profile"] = profile
 
+    if "SENTINEL_RUNTIME_STATIC_PROFILE" in env:
+        overlay["static_profile"] = env["SENTINEL_RUNTIME_STATIC_PROFILE"]
+
     dotenv: dict[str, Any] = {}
     if mode := env.get("SENTINEL_RUNTIME_DOTENV_MODE"):
         dotenv["mode"] = mode
@@ -278,6 +292,7 @@ __all__ = [
     "DotenvMode",
     "RuntimeConfig",
     "RuntimeProfile",
+    "StaticProfile",
     "apply_dotenv_policy",
     "bootstrap_environment",
     "get_runtime_config",

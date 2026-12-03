@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from src.orchestration.state import AuditState
 from src.orchestration.static_scope import slither_scope
+from src.config.runtime import StaticProfile
+from src.orchestration.static_profile import selected_profile, profile_status, skipped_aderyn
 from src.orchestration.nodes._helpers import AderynRunError, _run_aderyn_on_file
 
 
@@ -70,11 +72,22 @@ async def quick_screen(state: AuditState) -> dict[str, Any]:
         tool_status       → {"aderyn": {"ran": bool, "reason": str, ...}} — Rule 5C.
     """
     contract_code = state.get("contract_code", "")
+    profile = selected_profile(state)
+    marker = {"static_profile": profile_status(profile)}
+    if profile is StaticProfile.SLITHER_DEEP:
+        # A full deep scan is mandatory; do not pay for a redundant Tier-0 scan.
+        return {"quick_screen_hits": {"slither": [], "aderyn": []},
+                "tool_status": {**marker, "aderyn": skipped_aderyn(),
+                    "slither": {"ran": False, "reason": "screen_skipped_static_profile",
+                        "screen_scope": slither_scope(contract_code, requested=_SCREEN_SLITHER_DETECTORS,
+                            registered=[], completed=False, reason="screen_skipped_static_profile")}}}
+
     if not contract_code or not contract_code.strip():
         logger.warning("quick_screen | contract_code empty — skipping")
         return {
             "quick_screen_hits": {"slither": [], "aderyn": []},
             "tool_status": {
+                **marker,
                 "slither": {"ran": False, "reason": "empty_contract_code", "screen_scope": slither_scope(contract_code, requested=_SCREEN_SLITHER_DETECTORS, registered=[], completed=False, reason="empty_contract_code")},
                 "aderyn":  {"ran": False, "reason": "empty_contract_code"},
             },
@@ -215,5 +228,5 @@ async def quick_screen(state: AuditState) -> dict[str, Any]:
     )
     return {
         "quick_screen_hits": hits,
-        "tool_status": {"slither": slither_status, "aderyn": aderyn_status},
+        "tool_status": {**marker, "slither": slither_status, "aderyn": aderyn_status},
     }

@@ -110,3 +110,7 @@ F-0013: E-0013/14 reproduce and repair report SAFE default using S4-D-0002 evide
 ## T2-B2-A containment/project evidence and tool-risk disposition
 
 [Evidence](evidence/2026-11-30_tool_t2b2/WORKING_RECORD.md). Measured Landlock filesystem controls and resource limits, not hostile-code sandbox; exact project dependency closure matched upstream, all three tools executed. Wake high contextual observations and Slither new detector reachability concern require local behavioral/source review. Two wheels reproduce exact bytes; two patched dependency pins independently unsatisfiable. Fixed shadow screen never authorizes route. 497 bounded tests each. [Explicit closure sequence](evidence/2026-11-30_tool_t2b2/ACCEPTANCE_DISPOSITION.md).
+
+## T2 closeout — deployment-owned static profile
+
+[Evidence](evidence/2026-12-03_tool_closeout/WORKING_RECORD.md). Deep-only research profile removes retired-tool invocation without weakening fast clearance; strict roster and marker checks, explicit skips, default unchanged. Actual zero vs ten failing-stub invocations, eight graph cases/86 checks, 512 tests each. Production candidate forbidden; T3 next, S4-02-006 supported-runtime acceptance open.

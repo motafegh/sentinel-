@@ -1,5 +1,6 @@
 schema_version: "1"
 profile: development
+static_profile: legacy-dual-screen-v1
 dotenv:
   mode: disabled
   path: null

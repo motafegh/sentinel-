@@ -1,0 +1,24 @@
+{
+  "baseline": "ccdf2f15082dfc6ef903478f11c18fbf8da0a6b5",
+  "previous_remote_ci": 4,
+  "static_profile": "slither-deep-v1",
+  "default_profile": "legacy-dual-screen-v1",
+  "production_candidate_allowed": false,
+  "actual_graph_cases": 8,
+  "deep_profile_checks": 51,
+  "rollback_checks": 35,
+  "aderyn_invocation_sentinel_attempts": {
+    "deep": 0,
+    "legacy": 10
+  },
+  "full_roster_completed_cases": 3,
+  "compile_failure_cases": 1,
+  "regression_baseline_passed": 512,
+  "regression_candidate_passed": 512,
+  "additional_tests": 15,
+  "active_manifest_lock_hashes_unchanged": true,
+  "active_default_changed": false,
+  "supported_runtime_accepted": false,
+  "training_authorized": false,
+  "next": "T3 Echidna/Foundry"
+}

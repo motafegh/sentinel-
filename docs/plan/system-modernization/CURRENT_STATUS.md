@@ -150,6 +150,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Evidence](evidence/2026-11-30_tool_t2b2/WORKING_RECORD.md) and [closure sequence](evidence/2026-11-30_tool_t2b2/ACCEPTANCE_DISPOSITION.md). Landlock ABI7 controls pass; 25-source local project closure, 22 upstream source and two license matches; three actual analyzers complete, source triage retained. Two source wheels reproduce exact bytes twice; Wake patched dependency pins independently unsatisfiable, restricted research-only. Six actual shadow controls require deep, 497 tests in each Slither profile. No active runtime/policy promotion. Next explicit Slither-only deep candidate/Aderyn legacy disposition, supported setup/rollback, then T3.
 
+## T2 closeout — retired-tool-free research profile (2026-12-03)
+
+[Evidence](evidence/2026-12-03_tool_closeout/WORKING_RECORD.md) and [runbook](evidence/2026-12-03_tool_closeout/RUNBOOK.md). Explicit development/test slither-deep-v1 skips Tier-0 and Aderyn, requires full known Slither roster and deep route, no fast clearance. Default legacy unchanged, production rejects candidate. Actual four graph cases each profile, 51+35 checks, zero vs ten failing-stub Aderyn attempts, 512 tests each. T2 bounded closeout complete; T3 Echidna/Foundry next. Supported runtime and risk remain S4-02-006, live optional provenance S4-05/T5.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

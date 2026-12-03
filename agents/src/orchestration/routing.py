@@ -136,7 +136,15 @@ def choose_analysis_route(state: dict[str, Any]) -> tuple[str | list[str], str]:
     from src.orchestration.provenance import eligible_ml_result
 
     ml_result = eligible_ml_result(state, purpose="routing")
+    from src.config.runtime import StaticProfile
+    from src.orchestration.static_profile import selected_profile
+
+    profile = selected_profile(state)
     active = compute_active_tools(ml_result)
+    if profile is StaticProfile.SLITHER_DEEP:
+        return sorted(set(active + ["static_analysis", "graph_explain", "formal_verification"])), (
+            "deployment static profile requires full deep investigation; no fast clearance"
+        )
     hits = state.get("quick_screen_hits")
     statuses = state.get("tool_status")
     hits = hits if isinstance(hits, dict) else {}

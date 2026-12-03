@@ -11,6 +11,8 @@ from src.orchestration.routing import CLASS_TO_DETECTORS, compute_active_tools, 
 from src.orchestration.verdict.evidence import Evidence, Polarity
 from src.orchestration.verdict.fuse import fuse
 from src.orchestration.detector_semantics import POLICY as STATIC_SUPPORT_POLICY
+from src.config.runtime import StaticProfile
+from src.orchestration.static_profile import selected_profile
 
 POLICY = "evidence-adequacy-v1"
 
@@ -19,6 +21,7 @@ def project_assessment(
     state: dict[str, Any], *, ml_result: dict, ml_eligible: bool,
     evidence: list[Evidence], raw_verdicts: dict[str, str], classes: set[str],
 ) -> tuple[dict[str, str], str, dict[str, Any]]:
+    profile = selected_profile(state)
     statuses = state.get("tool_status") or {}
     hits = state.get("quick_screen_hits") or {}
     statuses = statuses if isinstance(statuses, dict) else {}
@@ -33,7 +36,8 @@ def project_assessment(
     direct = [
         e for e in evidence
         if (e.source == "ml" and ml_eligible)
-        or (e.source in ("slither", "aderyn") and ran(e.source))
+        or (e.source == "slither" and ran(e.source))
+        or (e.source == "aderyn" and profile is StaticProfile.LEGACY and ran(e.source))
     ]
     direct_fused = fuse(direct)
     supports = {e.vuln_class for e in direct if e.polarity == Polarity.SUPPORTS
@@ -57,6 +61,8 @@ def project_assessment(
                 for v in probs.values())
     )
     reasons = []
+    if profile is StaticProfile.SLITHER_DEEP:
+        reasons.append("static_profile_disallows_fast_clearance")
     if not ml_eligible:
         reasons.append("ml_evidence_unavailable_or_ineligible")
     if not vector_complete:
@@ -88,6 +94,7 @@ def project_assessment(
     return projected, overall, {
         "policy": POLICY,
         "static_class_support_policy": STATIC_SUPPORT_POLICY,
+        "static_profile": profile.value,
         "coverage": coverage,
         "coverage_reasons": reasons,
         "abstained": overall == "INCONCLUSIVE",

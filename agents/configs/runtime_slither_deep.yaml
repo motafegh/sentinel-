@@ -1,0 +1,7 @@
+schema_version: "1"
+profile: development
+static_profile: slither-deep-v1
+dotenv:
+  mode: disabled
+  path: null
+mock_services: []
