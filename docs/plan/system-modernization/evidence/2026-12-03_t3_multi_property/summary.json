@@ -1,0 +1,96 @@
+{
+  "baseline": "2de009b1120cc198898a982e4d28f7f8276c6dcd",
+  "exact_ci_recorded_passed": 2,
+  "actual_campaigns": 2,
+  "qualified_named_properties": 2,
+  "unqualified_json_records": 2,
+  "checks_passed": 23,
+  "tool_identity": {
+    "echidna": {
+      "version": "Echidna 2.3.2",
+      "sha256": "3a337e4d99850367f64cbfc15c0894438baa986c6134b919075cd838a80e0cca"
+    },
+    "solc": {
+      "version": "solc, the solidity compiler commandline interface\nVersion: 0.8.22+commit.4fc1097e.Linux.g++",
+      "sha256": "8be0aeb74fc1b8213292a09a84cb524a403602526df87ecad5f5cd2a7ea7d089"
+    },
+    "crytic-compile": {
+      "version": "0.3.11",
+      "sha256": "87f622f2af64e3f315f14b067f14aff3af9473813d4902a67c75892e81c05168"
+    },
+    "slither": {
+      "version": "0.11.5",
+      "sha256": "5b9f7c72d331a79063595a01c77b3ba842ac2bcd5f2205e3b0cf7b820f191d0d"
+    }
+  },
+  "outcomes": [
+    {
+      "format": "json",
+      "result": {
+        "qualified": false,
+        "outcome": "NOT_ESTABLISHED",
+        "reason": "json_named_binding_not_established",
+        "properties": [],
+        "raw_tests": [
+          {
+            "contract": "",
+            "error": null,
+            "events": [],
+            "name": "name",
+            "status": "solved",
+            "transactions": [],
+            "type": "property"
+          },
+          {
+            "contract": "",
+            "error": null,
+            "events": [],
+            "name": "name",
+            "status": "fuzzing",
+            "transactions": null,
+            "type": "property"
+          }
+        ]
+      }
+    },
+    {
+      "format": "text",
+      "result": {
+        "qualified": true,
+        "outcome": "MIXED_PROPERTY_RESULTS",
+        "properties": [
+          {
+            "contract": "Control.sol:Control",
+            "signature": "echidna_always_false()",
+            "selector": "4d4279c5",
+            "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2",
+            "outcome": "FALSE_PROPERTY_OBSERVED"
+          },
+          {
+            "contract": "Control.sol:Control",
+            "signature": "echidna_always_true()",
+            "selector": "e1771232",
+            "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2",
+            "outcome": "PASS_BOUNDED"
+          }
+        ],
+        "reported_fuzzing_count": 44,
+        "reported_limit": 40,
+        "reported_total_calls": 44,
+        "scope": "exact authored mixed campaign; no per-property evaluation count or general accounting"
+      }
+    }
+  ],
+  "accounting_scope": {
+    "workers": 1,
+    "seed": 123,
+    "test_limit": 40,
+    "sequence_length": 4,
+    "reported_count": 44,
+    "general_accounting_rule_established": false
+  },
+  "original_manifest_lock_hashes_unchanged": true,
+  "production_default_changed": false,
+  "runtime_dependency_added": false,
+  "training_authorized": false
+}

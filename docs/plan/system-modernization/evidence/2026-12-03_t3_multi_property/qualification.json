@@ -1,0 +1,58 @@
+[
+  {
+    "format": "json",
+    "result": {
+      "qualified": false,
+      "outcome": "NOT_ESTABLISHED",
+      "reason": "json_named_binding_not_established",
+      "properties": [],
+      "raw_tests": [
+        {
+          "contract": "",
+          "error": null,
+          "events": [],
+          "name": "name",
+          "status": "solved",
+          "transactions": [],
+          "type": "property"
+        },
+        {
+          "contract": "",
+          "error": null,
+          "events": [],
+          "name": "name",
+          "status": "fuzzing",
+          "transactions": null,
+          "type": "property"
+        }
+      ]
+    }
+  },
+  {
+    "format": "text",
+    "result": {
+      "qualified": true,
+      "outcome": "MIXED_PROPERTY_RESULTS",
+      "properties": [
+        {
+          "contract": "Control.sol:Control",
+          "signature": "echidna_always_false()",
+          "selector": "4d4279c5",
+          "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2",
+          "outcome": "FALSE_PROPERTY_OBSERVED"
+        },
+        {
+          "contract": "Control.sol:Control",
+          "signature": "echidna_always_true()",
+          "selector": "e1771232",
+          "source_sha256": "d7894aa20fec30b315c0c4639d1c5c78f3705a1ba0e23033ae49f9cde2b5b8a2",
+          "outcome": "PASS_BOUNDED"
+        }
+      ],
+      "reported_fuzzing_count": 44,
+      "reported_limit": 40,
+      "reported_total_calls": 44,
+      "scope": "exact authored mixed campaign; no per-property evaluation count or general accounting"
+    }
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "scope": "two actual receipts, 19 synthetic rejection checks, two order-invariance checks",
+  "checks": {
+    "actual_named_mixed": true,
+    "actual_json_unqualified": true,
+    "swapped_final_names": true,
+    "coordinated_name_event_swap": true,
+    "duplicate_name": true,
+    "missing_name": true,
+    "placeholder": true,
+    "unknown_name": true,
+    "wrong_event": true,
+    "missing_event": true,
+    "wrong_contract": true,
+    "wrong_source_digest": true,
+    "wrong_selector": true,
+    "swapped_selectors": true,
+    "duplicate_abi": true,
+    "wrong_exit": true,
+    "wrong_failed_count": true,
+    "different_count": true,
+    "timeout": true,
+    "compilation_failure": true,
+    "reordered_summaries_same_binding": true,
+    "reordered_abi_same_binding": true,
+    "wrong_tool_identity_rejected": true
+  }
+}
