@@ -253,6 +253,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Working record](evidence/2026-12-04_portable_aggregate_terminal/WORKING_RECORD.md): native baseline validation confirmed; Windows HTML publication remains refused. Explicit --terminal uses shared closed schema and display values, no output files or dependencies, fixed syntax refusal. Native Windows 32-bit CPython 3.13/3.14 and Linux CPython 3.12 terminal text parity, all three states, read-only/no-socket audit controls and refusal acceptance passed; existing POSIX writer unchanged. 279 focused tests passed. No Windows file-publication qualification, installation, dependency, CI policy or gate change.
 
+## Offline browser first look (2026-12-04)
+
+[Working record](evidence/2026-12-04_offline_first_look/WORKING_RECORD.md): single-file static reviewer journey generated from three deliberately restricted fabricated snapshot comparisons using the existing canonical summary CLI. One changed pair, unavailable population and one withheld scope-mismatch pair; fixed teaching prompts, keyboard-native anchors and explanations, no scripts/network or setup. README discovery link, deterministic regeneration/check, two focused tests and actual offline browser and previous-output parity verified. Existing renderer, evidence kit, dependencies, analysis, CI policy and gates unchanged.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

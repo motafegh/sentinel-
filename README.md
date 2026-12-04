@@ -82,6 +82,8 @@ The handbook’s [Current architecture](docs/handbook/01_architecture.md) owns t
 
 ## Offline reviewer kit
 
+For a browser-only first look, save the [offline coverage walkthrough HTML](docs/reviewer-first-look.html) (use the raw/download file option on GitHub) and open it locally. Three clearly fabricated examples explain comparable, unavailable and not-comparable recorded coverage; no Python, install or network is needed after obtaining the file.
+
 For a first review without datasets, Git history or installed project dependencies, use the [first-read reviewer kit](docs/REVIEWER_KIT.md). Download the fixed ZIP, verify its published hashes and replay the existing benign evidence. The kit is not a live audit or independent review.
 
 ## Try the fresh-clone showcase
