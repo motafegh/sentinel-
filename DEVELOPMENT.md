@@ -240,7 +240,7 @@ For vulnerability or accidental-secret reporting, follow [`SECURITY.md`](SECURIT
 
 Choose validation proportionately to the changed scope.
 
-Always for current-facing documentation/governance changes:
+For full current-facing documentation/governance review readiness, run the following checks within their supported scope and prerequisites:
 
 ```bash
 cd "$REPO_ROOT"
@@ -250,7 +250,9 @@ python3 docs/handbook/tools/verify_handbook.py inventory
 python3 -m unittest discover -s docs/handbook/tools/tests -p 'test_*.py'
 ```
 
-Then add the affected module suite:
+An explicitly bounded documentation-only increment may use a narrower allowlisted link/identity check when broader validators require excluded or unavailable material. Record exactly what ran, what was withheld and why, and the outstanding full review checks; do not call the narrower result a full handbook, domain or integrated gate pass. Do not fetch excluded prerequisites merely to turn NOT_RUN into PASS. The validation maintainer routes scope questions; the relevant program/module owner resolves authority conflicts.
+
+Then add the affected module suite when the change affects that module and its prerequisites and authorization permit execution:
 
 ```bash
 # ML

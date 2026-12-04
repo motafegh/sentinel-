@@ -1,6 +1,6 @@
 # S4 current execution status
 
-Date: 2026-11-30
+Initial status reconciliation: 2026-11-30. Latest bounded S4-08 documentation update: 2026-12-04; this does not refresh other stage evidence.
 
 Program: ACTIVE; governing documents established; S4-00 complete with limitations; S4-G00 PASS_WITH_LIMITATIONS.
 
@@ -11,6 +11,9 @@ Reconnaissance source baseline: 61854a32a2badbcd84b98cef3f3976f070b1341e. The pr
 - [Master program](00_MASTER_PROGRAM.md)
 - [Audit protocol](01_AUDIT_PROTOCOL.md)
 - [Execution roadmap and priorities](05_EXECUTION_ROADMAP.md)
+- [Bounded benign lifecycle and retention policy](06_REPOSITORY_LIFECYCLE_POLICY.md)
+
+This page records bounded S4 dispositions and routes to their evidence. It does not replace the master mandate, roadmap sequencing, domain authorities or exact tested revisions in receipts. Route S4 status/sequence discrepancies to the S4 program maintainer, validation-identity gaps to the owning validation maintainer, and unresolved cross-program conflicts to the project owner; role labels do not establish individual acceptance.
 - [Technical completion](../system-finalization/technical-completion/00_MASTER_TECHNICAL_COMPLETION_ROADMAP.md)
 - [R4 status](../ml-R4/PLAN_STATUS_MATRIX.md)
 
@@ -26,7 +29,7 @@ Reconnaissance source baseline: 61854a32a2badbcd84b98cef3f3976f070b1341e. The pr
 | S4-05 AGENTS/LLM/RAG | NOT_STARTED |
 | S4-06 ZKML/contracts | NOT_STARTED |
 | S4-07 Security/reliability | NOT_STARTED |
-| S4-08 Maintainability/governance | IN_PROGRESS — bounded test isolation, checkout-independent prerequisites and benign lifecycle policy; integrated gate open |
+| S4-08 Maintainability/governance | IN_PROGRESS — bounded test isolation, checkout-independent prerequisites, benign lifecycle policy and documentation authority routing; integrated gate open |
 | S4-09 Experiments/decisions | NOT_STARTED |
 | S4-10 Implementation | NOT_STARTED |
 | S4-11 Integrated acceptance | NOT_STARTED |
@@ -181,6 +184,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 ## Synthetic contradictory-observation research (2026-12-03)
 
 [Evidence](evidence/2026-12-03_s4_data_claim_conflicts/WORKING_RECORD.md). Separate generic observation-only policy, 28 research and ten actual builder-interface controls; 11 regressions. All observations withheld from truth, explicit opposition distinct from unknown/abstention, duplicate/related and unresolved provenance not independent evidence. Existing contradictory-null domain limitation and same-key claim-order tie documented. Research-only; further work conditional on governed claim-domain extension. No production, scientific or T3 changes.
+
+## S4-08 bounded documentation authority and ownership (2026-12-04)
+
+[Working record](evidence/2026-12-04_s4_08_documentation_authority/WORKING_RECORD.md): seven allowlisted governance documents, clarified README and master authority, explicit bounded validation/evidence routing, historical/current date labels, two maintainer-question traces with abstention. No individual owner acceptance, D2 reconciliation or integrated gate acceptance. Local reference checks bounded; exact push CI separate.
 
 ## S4-08 bounded lifecycle and retention (2026-12-04)
 

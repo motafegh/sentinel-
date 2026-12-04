@@ -141,7 +141,7 @@ SENTINEL is active research/engineering work. The concise current boundary is:
 | V3 transaction authority | protocol exists; no production signer/broadcaster is claimed |
 | License | **MIT for original project code/docs; third-party/generated/data/model/proof material remains subject to its own rights and notices** |
 
-For exact counts, digests, candidate-review state, and current execution authority, use [Current status and gap ledger](docs/handbook/16_current_status.md). That file—not this summary—is the canonical explanatory status surface.
+For exact counts, digests and candidate-review state, use [Current status and gap ledger](docs/handbook/16_current_status.md) as the canonical explanatory status surface, not as independent execution authorization. Governing domain decisions and exact evidence retain their authority. For S4 modernization stage state and sequencing, start with [S4 current status](docs/plan/system-modernization/CURRENT_STATUS.md) and its governing navigation.
 
 ## Explore the project
 
@@ -153,6 +153,7 @@ For exact counts, digests, candidate-review state, and current execution authori
 | **An engineering-decision review** | [Engineering case studies](docs/case-studies/README.md) |
 | **A development task** | [DEVELOPMENT.md](DEVELOPMENT.md) → target module README |
 | **A CI / evidence-gate review** | [VALIDATION.md](VALIDATION.md) |
+| **S4 maintenance or ownership** | [S4 current status](docs/plan/system-modernization/CURRENT_STATUS.md) → [master program](docs/plan/system-modernization/00_MASTER_PROGRAM.md) → [execution roadmap](docs/plan/system-modernization/05_EXECUTION_ROADMAP.md) → [bounded lifecycle policy](docs/plan/system-modernization/06_REPOSITORY_LIFECYCLE_POLICY.md) |
 | **A DATA/ML review** | [DATA pipeline](docs/handbook/03_data_pipeline.md) → [DATA artifacts / ML seam](docs/handbook/04_data_artifacts.md) → [R4 control plane](docs/plan/ml-R4/00_MASTER_PLAN.md) |
 | **A deep technical audit** | source/tests → current R4 machine-readable evidence/ADRs → handbook → historical records |
 
@@ -228,7 +229,7 @@ For current behavior and claims, use this order:
 4. ADRs/decision/register records;
 5. supplementary or historical documents.
 
-Historical plans, reports, learning artifacts, and case studies are intentionally retained for auditability/explanation but do not override current authority.
+Historical plans, reports, learning artifacts, and case studies are intentionally retained for auditability/explanation but do not override current authority. The order above distinguishes implemented behavior from governing semantics: a source/decision conflict must be resolved by the appropriate owner, not silently by choosing the higher-listed document. For S4, the master governs mandate and gates, current status records bounded stage dispositions, and the roadmap guides sequencing; none substitutes for exact run evidence. Route setup guidance to the affected module maintainer via [DEVELOPMENT.md](DEVELOPMENT.md), validation claims to the owning validation maintainer via [VALIDATION.md](VALIDATION.md), and benign retention decisions to the roles in the [lifecycle policy](docs/plan/system-modernization/06_REPOSITORY_LIFECYCLE_POLICY.md). These are routing roles, not confirmed individual assignments; unresolved cross-program conflicts go to the project owner.
 
 ## Security
 

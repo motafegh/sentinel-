@@ -1,6 +1,8 @@
 # SENTINEL S4 - Comprehensive System Audit, Modernization and Evolution Program
 
-**Status:** APPROVED FOR PROGRAM ESTABLISHMENT; S4-00 ready
+**Establishment decision (historical, 2026-11-26):** APPROVED FOR PROGRAM ESTABLISHMENT; S4-00 ready
+
+**Current execution status:** see [current status](CURRENT_STATUS.md) and [execution roadmap](05_EXECUTION_ROADMAP.md); this master defines mandate, scope and gates, not live stage readiness.
 
 **Established:** 2026-11-26
 

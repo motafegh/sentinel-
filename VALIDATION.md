@@ -74,6 +74,8 @@ Validation output should preserve these distinctions:
 
 `NOT_RUN`, `unavailable`, `unsupported`, and `unknown` must never be silently converted into a clean/negative outcome.
 
+For an offline result, use the exact tested source revision and the receipt for the actual executed selection (command, environment, status and omissions). A documentation revision that describes a result is not necessarily the tested source revision. A later green CI run does not authenticate an earlier local run or an unexecuted path; report exact-head CI separately. [S4 current status](docs/plan/system-modernization/CURRENT_STATUS.md) is a navigation/disposition summary, not a substitute for the linked receipt. If the receipt or tested identity is unavailable or outside the authorized review, state NOT_ESTABLISHED for the exact-result claim and route to the owning validation maintainer; do not infer a SHA or pass.
+
 Compact benign validation receipts must retain exact tested revision, run identity, status, scope and reproduction limits; an expired log or unavailable artifact is not a new pass. See the [S4-08 lifecycle policy](docs/plan/system-modernization/06_REPOSITORY_LIFECYCLE_POLICY.md) for KEEP/ARCHIVE/REBUILD/HOLD boundaries.
 
 ## DATA dependency-lock policy
