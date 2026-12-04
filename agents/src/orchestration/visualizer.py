@@ -19,6 +19,7 @@ data/reports/{address}_hotspot.html.
 
 from __future__ import annotations
 
+import base64
 import html
 import hashlib
 from collections import Counter
@@ -44,13 +45,15 @@ header .meta{font-size:12px;color:#888;margin-top:4px}
 .panel{width:380px;overflow:auto;background:#252526;padding:12px;scroll-padding-top:76px}
 .panel [id]{scroll-margin-top:76px}
 .report-nav{position:sticky;top:0;z-index:2;background:#252526;padding:8px 0;border-bottom:1px solid #555;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.report-nav a,.row-return,.section-return{color:#a9d2ff;text-decoration:underline;font-size:12px}
+.report-nav a,.row-return,.section-return,.handoff-save{color:#a9d2ff;text-decoration:underline;font-size:12px}
 .panel :focus-visible{outline:2px solid #a9d2ff;outline-offset:3px}
 .panel tr:focus{outline:2px solid #a9d2ff;outline-offset:-2px}
 .filter-controls{margin:8px 0}.filter-controls label{display:block;font-weight:600}
 .filter-controls select{max-width:100%;width:100%;margin:4px 0 8px}
 .filter-controls button,.filter-controls select{font:inherit;color:#eee;background:#333;border:1px solid #999;border-radius:4px;padding:5px}
 .filter-controls button{margin-right:5px}.filter-controls button:disabled{opacity:.6}
+.handoff-preview{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:180px;background:#1e1e1e;color:#eee;border:1px solid #999;border-radius:4px;padding:8px;font:12px/1.5 monospace}
+.handoff-save{display:inline-block;margin:8px 0}
 .evidence [hidden]{display:none!important}.row-return{display:inline-block;margin-top:3px}
 @media(max-width:700px){.wrap{display:block;height:auto}.code{max-height:35vh}.panel{width:auto;overflow:visible}.report-nav{top:0}}
 pre{margin:0;font-family:SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.5}
@@ -277,6 +280,69 @@ def _check_controls(counts: Counter[str], observed: int, review: int) -> str:
     )
 
 
+_HANDOFF_COVERAGE = {
+    "INCOMPLETE": "The recorded assessment reports incomplete coverage.",
+    "SCREEN_SCOPE_COMPLETED": "The recorded assessment reports completion of the screen scope only.",
+    "UNKNOWN": "Coverage is not established by a recognized recorded assessment label.",
+}
+_HANDOFF_LIMITS = (
+    "Recorded completion is a row status, not complete coverage or safety assurance.",
+    "Needs review and recorded completion may overlap; row counts are not a planned check roster.",
+    "Recorded metadata is not independently authenticated here.",
+    "This limited summary is not permission to share.",
+)
+
+
+def _handoff_text(coverage: str, counts: Counter[str], observed: int, review: int,
+                  *, expected_rows: int, population_known: bool) -> tuple[str, bool]:
+    """Project only fixed labels and reconciled counts from the existing view."""
+    title = "SENTINEL limited coverage handoff"
+    withheld = (title + "\nSummary: WITHHELD\n"
+                "A reliable check-row population is not established.\n"
+                "No aggregate counts provided.\n" + "\n".join(_HANDOFF_LIMITS) + "\n", False)
+    if not population_known or any(label not in _FILTER_STATES or type(n) is not int or n < 0
+                                   for label, n in counts.items()):
+        return withheld
+    total = sum(counts.values())
+    if (total <= 0 or total != expected_rows or type(observed) is not int or type(review) is not int
+            or observed != sum(counts[label] for label in _OBSERVED_STATES)
+            or not total - observed <= review <= total):
+        return withheld
+    # Do not echo arbitrary assessment strings, even if they look like labels.
+    label = coverage if coverage in _HANDOFF_COVERAGE else "UNKNOWN"
+    lines = [title, "Summary: LIMITED", f"Coverage: {label}", _HANDOFF_COVERAGE[label],
+             f"Check rows: {total}", f"Recorded completion rows: {observed}",
+             f"Needs review rows: {review}"]
+    lines.extend(f"{state}: {counts[state]}" for state in _FILTER_STATES)
+    return "\n".join([*lines, *_HANDOFF_LIMITS]) + "\n", True
+
+
+def _handoff_panel(coverage: str, counts: Counter[str], observed: int, review: int,
+                   *, expected_rows: int, population_known: bool) -> str:
+    preview, available = _handoff_text(coverage, counts, observed, review,
+                                       expected_rows=expected_rows, population_known=population_known)
+    # Native local download and manual text selection work even without JS.
+    # The URI contains only the exact preview bytes, never report HTML or JSON.
+    save = ""
+    if available:
+        payload = base64.b64encode(preview.encode("utf-8")).decode("ascii")
+        save = (f'<a class="handoff-save" download="sentinel-coverage-summary.txt" '
+                f'href="data:text/plain;charset=utf-8;base64,{payload}">Save summary text locally</a>')
+    return (
+        '<section aria-labelledby="coverage-handoff">'
+        '<h3 id="coverage-handoff" tabindex="-1">Limited coverage handoff</h3>'
+        '<p class="note">Preview only. This contains all displayed check rows, independent of filters. '
+        'It excludes check names and detailed report content. Review before copying or saving; '
+        'aggregate counts can still be sensitive. This is not permission to share.</p>'
+        '<label for="handoff-preview">Summary text (read only)</label>'
+        f'<textarea id="handoff-preview" class="handoff-preview" rows="12" readonly '
+        f'spellcheck="false">{html.escape(preview)}</textarea>'
+        + ('<p class="note">Focus the preview, select all and copy manually, or save only this text.</p>'
+           if available else '<p class="note">Summary withheld; local save is not available.</p>')
+        + save + '<p><a class="section-return" href="#report-overview">Back to overview</a></p></section>'
+    )
+
+
 def _coverage_panel(report: dict[str, Any]) -> str:
     assessment = report.get("assessment")
     assessment = assessment if isinstance(assessment, dict) else {}
@@ -297,6 +363,8 @@ def _coverage_panel(report: dict[str, Any]) -> str:
         reasons_html = "<p>Coverage reasons not recorded or unrecognized.</p>"
     statuses = report.get("tool_status")
     malformed = "tool_status" in report and not isinstance(statuses, dict)
+    population_known = (isinstance(statuses, dict) and all(isinstance(k, str) for k in statuses)
+                        and any(k != "static_profile" for k in statuses))
     statuses = statuses if isinstance(statuses, dict) else {}
     keys = [*_CORE_STATUS_KEYS, *sorted(k for k in statuses if isinstance(k, str)
             and k not in _CORE_STATUS_KEYS and k != "static_profile")]
@@ -340,7 +408,9 @@ def _coverage_panel(report: dict[str, Any]) -> str:
         '<table aria-labelledby="check-status"><thead><tr><th scope="col">Check</th><th scope="col">Recorded state</th></tr></thead>'
         '<tbody id="check-rows">' + "".join(rows) + '</tbody></table>'
         '<a class="section-return" href="#report-overview">Back to overview</a>'
-        '<p class="note">Read from the report snapshot only; no checks are executed by this view.</p></section>'
+        '<p class="note">Read from the report snapshot only; no checks are executed by this view.</p>'
+        + _handoff_panel(coverage, counts, observed, review, expected_rows=len(keys),
+                         population_known=population_known) + '</section>'
     )
 
 
@@ -413,7 +483,8 @@ def generate_hotspot_html(state: dict[str, Any]) -> str:
     panel_html = (
         '<nav class="report-nav" aria-label="Report sections">'
         '<a href="#report-overview">Overview</a><a href="#coverage-reasons">Coverage reasons</a>'
-        '<a href="#check-status">Checks</a><a href="#report-verdicts">Verdicts</a></nav>'
+        '<a href="#check-status">Checks</a><a href="#report-verdicts">Verdicts</a>'
+        '<a href="#coverage-handoff">Handoff</a></nav>'
         + _coverage_panel(report) +
         '<section aria-labelledby="report-verdicts"><h2 id="report-verdicts" tabindex="-1">Verdict cards</h2>'
         + panel_html + '<a class="section-return" href="#report-overview">Back to overview</a></section>'

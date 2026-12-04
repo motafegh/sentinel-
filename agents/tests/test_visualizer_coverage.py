@@ -207,3 +207,123 @@ def test_scope_review_is_navigation_not_state(scope, expected):
     assert _has_scope_gap(entry) is expected
     assert _status_display(entry)[0] == 'COMPLETED'
     assert not _has_scope_gap({'ran': True})
+
+
+def _handoff_preview_and_save(rendered):
+    from html.parser import HTMLParser
+    import base64
+
+    class Handoff(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.preview = ''
+            self.reading = False
+            self.links = []
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if tag == 'textarea' and attrs.get('id') == 'handoff-preview':
+                assert 'readonly' in attrs
+                self.reading = True
+            if tag == 'a' and attrs.get('class') == 'handoff-save':
+                self.links.append(attrs)
+
+        def handle_data(self, data):
+            if self.reading:
+                self.preview += data
+
+        def handle_endtag(self, tag):
+            if tag == 'textarea':
+                self.reading = False
+
+    result = Handoff(); result.feed(rendered)
+    assert result.preview
+    assert len(result.links) <= 1
+    if not result.links:
+        return result.preview, None
+    link = result.links[0]
+    assert link['download'] == 'sentinel-coverage-summary.txt'
+    prefix = 'data:text/plain;charset=utf-8;base64,'
+    assert link['href'].startswith(prefix)
+    return result.preview, base64.b64decode(link['href'][len(prefix):], validate=True).decode('utf-8')
+
+
+def test_limited_handoff_excludes_raw_fields_and_matches_unfiltered_counts():
+    report = {
+        'contract_address': 'PRIVATE_TARGET_SENTINEL', 'overall_verdict': 'PRIVATE_VERDICT_SENTINEL',
+        'top_vulnerability': 'PRIVATE_FINDING_SENTINEL',
+        'assessment': {'coverage': 'INCOMPLETE', 'coverage_reasons': ['PRIVATE_REASON_SENTINEL'],
+                       'static_profile': 'PRIVATE_PROFILE_SENTINEL', 'scope': 'PRIVATE_SCOPE_SENTINEL'},
+        'tool_status': {
+            'slither': {'ran': True, 'n_findings': 987654, 'screen_scope': {'completed': True,
+                       'missing_requested_detectors': ['PRIVATE_DETECTOR_SENTINEL'],
+                       'reason': 'PRIVATE_PHASE_SENTINEL'}},
+            'aderyn': {'ran': False, 'reason': 'binary_not_found', 'detail': 'PRIVATE_LOG_SENTINEL'},
+            'audit_registry': canonical('CLEAN', ran=True, attempted=True, detail='PRIVATE_PAYLOAD_SENTINEL'),
+            'PRIVATE_CHECK_SENTINEL': {'ran': False, 'reason': 'PRIVATE_REASON2_SENTINEL', 'path': 'PRIVATE_PATH_SENTINEL', 'id': 'PRIVATE_ID_SENTINEL'},
+            'mock_example': canonical('MOCK', ran=True, attempted=False, provenance='mock'),
+            'invalid_example': {'status': 'PRIVATE_STATUS_SENTINEL'},
+        },
+    }
+    state = {'final_report': report, 'contract_code': 'PRIVATE_CODE_SENTINEL'}
+    before = copy.deepcopy(state)
+    rendered = generate_hotspot_html(state)
+    preview, saved = _handoff_preview_and_save(rendered)
+    assert state == before
+    assert preview == saved
+    assert 'Summary: LIMITED' in preview and 'Coverage: INCOMPLETE' in preview
+    assert 'Check rows: 7\nRecorded completion rows: 2\nNeeds review rows: 6\n' in preview
+    assert 'CLEAN: 1\n' in preview and 'COMPLETED: 1\n' in preview
+    assert 'UNAVAILABLE: 1\n' in preview and 'MISSING: 1\n' in preview
+    assert 'NOT_COMPLETED: 1\n' in preview and 'MOCK: 1\n' in preview and 'UNKNOWN: 1\n' in preview
+    assert 'not complete coverage or safety assurance' in preview
+    assert 'not permission to share' in preview
+    assert 'PRIVATE_' not in preview and '987654' not in preview
+    assert all(value not in preview for value in ('binary_not_found', 'slither', 'aderyn', 'audit_registry', 'mock_example', 'invalid_example', 'a' * 64, 'b' * 64))
+    assert 'PRIVATE_CODE_SENTINEL' in rendered and 'PRIVATE_TARGET_SENTINEL' in rendered
+    assert 'PRIVATE_REASON_SENTINEL' in rendered and 'PRIVATE_CHECK_SENTINEL' in rendered
+    assert 'All checks (7)' in rendered and 'Needs review (6)' in rendered and 'Recorded completion (2)' in rendered
+    assert 'href="#coverage-handoff"' in rendered
+
+
+@pytest.mark.parametrize('assessment,expected', [
+    ({'coverage': 'SCREEN_SCOPE_COMPLETED'}, 'SCREEN_SCOPE_COMPLETED'),
+    ({'coverage': 'UNKNOWN'}, 'UNKNOWN'),
+    ({'coverage': 'PRIVATE_COVERAGE_SENTINEL'}, 'UNKNOWN'),
+    ({'coverage': ['PRIVATE_COVERAGE_SENTINEL']}, 'UNKNOWN'),
+    (None, 'UNKNOWN'),
+])
+def test_handoff_coverage_allowlist(assessment, expected):
+    text, saved = _handoff_preview_and_save(generate_hotspot_html({'final_report': {
+        'assessment': assessment, 'tool_status': {'ml': {'ran': True}}}}))
+    assert text == saved and f'Coverage: {expected}\n' in text
+    assert 'PRIVATE_' not in text
+    assert 'Recorded completion rows: 1' in text
+
+
+@pytest.mark.parametrize('report', [{}, {'tool_status': None}, {'tool_status': []}, {'tool_status': {}},
+                                   {'tool_status': {'static_profile': {'profile': 'PRIVATE_SENTINEL'}}},
+                                   {'tool_status': {1: {'ran': True}, 'ml': {'ran': True}}}])
+def test_handoff_withheld_without_reliable_population(report):
+    preview, saved = _handoff_preview_and_save(generate_hotspot_html({'final_report': report}))
+    assert 'Summary: WITHHELD' in preview and 'No aggregate counts provided.' in preview
+    assert 'Check rows:' not in preview and 'Coverage:' not in preview
+    assert 'PRIVATE_' not in preview and saved is None
+
+
+@pytest.mark.parametrize('counts,observed,review,expected_rows', [
+    ({'PRIVATE_LABEL_SENTINEL': 1}, 0, 1, 1),
+    ({'CLEAN': True}, 1, 0, 1),
+    ({'CLEAN': -1}, 0, 1, 1),
+    ({'CLEAN': 1}, 1, 0, 2),
+    ({'CLEAN': 1}, 0, 1, 1),
+    ({'MISSING': 1}, 0, 0, 1),
+    ({'CLEAN': 1}, 1, 2, 1),
+])
+def test_handoff_withheld_on_inconsistent_aggregate(counts, observed, review, expected_rows):
+    from collections import Counter
+    from src.orchestration.visualizer import _handoff_text
+    text, available = _handoff_text('INCOMPLETE', Counter(counts), observed, review,
+                                    expected_rows=expected_rows, population_known=True)
+    assert not available and 'Summary: WITHHELD' in text
+    assert 'PRIVATE_' not in text and 'Check rows:' not in text
