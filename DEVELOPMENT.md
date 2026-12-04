@@ -287,6 +287,28 @@ python3 tools/showcase_sentinel.py
 
 That showcase reports capabilities it does not execute as `NOT_RUN`; it is not a substitute for a live audit.
 
+### Read an existing report offline
+
+Newly generated `hotspot.html` includes **Evidence availability and coverage** above the existing verdict cards. It reads the saved report assessment and tool-status snapshot, including coverage reasons and any recorded screen/deep scope receipts. Missing, policy-skipped, unavailable, failed and not-run checks are distinct; a completed zero-finding check is not a safety assurance. The displayed row counts are not a planned-tool coverage percentage.
+
+To render a local saved `report.json` without running the audit graph, use the existing renderer from the repository root with an already provisioned AGENTS interpreter. Choose an input report and a new output file explicitly (the output must not already exist):
+
+```bash
+agents/.venv/bin/python -I -B - /path/to/report.json /path/to/new-hotspot.html <<'PY'
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd() / "agents"))
+from src.orchestration.visualizer import generate_hotspot_html
+with open(sys.argv[1], encoding="utf-8") as source:
+    report = json.load(source)
+with open(sys.argv[2], "x", encoding="utf-8") as output:
+    output.write(generate_hotspot_html({"final_report": report}))
+PY
+```
+
+Open the resulting HTML locally. The saved JSON is unchanged; source text is not loaded by this command. Canonical statuses use the existing execution-status parser when available, otherwise display UNKNOWN; parsing does not independently authenticate the recorded input/output payloads. Existing HTML files are not regenerated automatically. See the [fabricated demonstration and verification](docs/plan/system-modernization/evidence/2026-12-04_report_coverage_view/WORKING_RECORD.md).
+
 ## 14. Current reproducibility limitations
 
 The repository intentionally documents rather than hides the remaining gaps:

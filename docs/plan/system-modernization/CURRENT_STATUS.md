@@ -205,6 +205,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Working record](evidence/2026-12-03_s4_08_test_isolation/WORKING_RECORD.md): audited existing module validation entry points; reproduced ambient AGENTS LLM-test flag/cleanup gap (10 failures, 2 passes); focused test-only repair passed 12 controls, including clean minimal fixture checkout. WSL/full checkout unavailable locally; exact broader CI separate. No production semantics or closed research/kit changes. S4-08 integrated gate remains open.
 
+## Offline report-reading product increment (2026-12-04)
+
+[Working record](evidence/2026-12-04_report_coverage_view/WORKING_RECORD.md): existing hotspot HTML now exposes recorded evidence availability, coverage reasons and phase-specific scope metadata above verdict cards. Missing/unknown, policy skip, unavailable, failed and not-run remain distinct; no safety claim from zero findings. Identical fabricated inputs rendered before/after, 29 selected acceptance tests passed. Presentation only: existing assessment, report schema, analysis and trust policy unchanged. No live execution or domain/integrated gate acceptance.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

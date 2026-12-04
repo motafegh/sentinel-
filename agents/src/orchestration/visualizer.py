@@ -7,10 +7,11 @@ a per-class verdict panel on the right showing verdict, confidence, and the
 metric-attribution breakdown (ML / Slither / RAG). ML hotspots (function-level
 GNN attention) drive the line highlighting.
 
-Deliberately dependency-free: pure Python string building with inlined CSS and
+Dependency-light: pure Python string building with inlined CSS and
 a tiny vanilla-JS click handler. No D3/Graphviz/Jinja — so it renders in any
 browser, needs no build step, and is trivial to unit-test (string assertions,
-no headless browser).
+no headless browser). Canonical status validation uses the existing AGENTS
+execution schema when available; without it, structured status is unverified.
 
 The `visualizer` node calls `generate_hotspot_html(state)` and both stores the
 string in state["hotspot_visualization"] and writes it to
@@ -20,6 +21,7 @@ data/reports/{address}_hotspot.html.
 from __future__ import annotations
 
 import html
+from collections import Counter
 from typing import Any
 
 _VERDICT_COLORS = {
@@ -52,7 +54,13 @@ pre{margin:0;font-family:SFMono-Regular,Consolas,monospace;font-size:12.5px;line
 .bml{background:#3498db}.bsl{background:#9b59b6}.brag{background:#1abc9c}
 .legend{font-size:11px;color:#aaa;margin-top:4px}
 .conf{font-size:12px;color:#bbb;margin-top:4px}
-.empty{color:#777;font-style:italic;padding:20px}
+.empty{color:#aaa;font-style:italic;padding:12px}
+.evidence{background:#2d2d30;border-radius:6px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.5}
+.evidence h2{font-size:15px;margin:0 0 6px}.evidence h3{font-size:13px;margin:10px 0 4px}
+.evidence p{margin:4px 0}.evidence ul{padding-left:18px;margin:4px 0;overflow-wrap:anywhere}
+.evidence table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0}
+.evidence th,.evidence td{text-align:left;vertical-align:top;padding:6px 4px;border-bottom:1px solid #444;overflow-wrap:anywhere}
+.evidence th:first-child{width:34%}.evidence small{display:block;color:#bbb}.evidence .note{color:#bbb}
 """
 
 _JS = """
@@ -84,20 +92,168 @@ def _line_to_fn(hotspots: list[dict[str, Any]]) -> dict[int, str]:
     return mapping
 
 
+# Known report/screen references, not an asserted execution plan. Other recorded
+# entries are rendered too; absence from the report never implies a skip.
+_CORE_STATUS_KEYS = ("ml", "slither", "aderyn", "audit_registry")
+_LEGACY_NONCOMPLETION = {
+    "not_started": "NOT_RUN",
+    "not_run": "NOT_RUN",
+    "screen_skipped_static_profile": "SKIPPED_POLICY",
+    "skipped_static_profile": "SKIPPED_POLICY",
+    "not_installed": "UNAVAILABLE",
+    "binary_not_found": "UNAVAILABLE",
+    "empty_contract_code": "UNAVAILABLE",
+    "inspector_error": "UNAVAILABLE",
+    "mock_or_unknown_backend": "UNAVAILABLE",
+    "invalid_response": "UNAVAILABLE",
+    "slither_error": "FAILED",
+    "run_error": "FAILED",
+    "error": "FAILED",
+    "write_failure": "FAILED",
+}
+
+
+def _status_display(entry: Any) -> tuple[str, str]:
+    """Describe recorded metadata, without authenticating an execution payload."""
+    if not isinstance(entry, dict):
+        return "UNKNOWN", "Malformed status entry"
+    reason = entry.get("reason_code") or entry.get("reason")
+    reason_text = reason if isinstance(reason, str) else "No reason recorded"
+    # The static-profile skip marker predates the strict dependency schema.
+    legacy_skip = (entry.get("status") == "SKIPPED_POLICY"
+                   and entry.get("reason") == "skipped_static_profile"
+                   and entry.get("attempted") is False and entry.get("ran") is False
+                   and not any(k in entry for k in ("schema_version", "provenance", "input_digest", "output_digest")))
+    if legacy_skip:
+        return "SKIPPED_POLICY", reason_text
+    if any(k in entry for k in ("status", "schema_version", "provenance", "input_digest", "output_digest")):
+        try:
+            from src.contracts.execution import parse_status
+        except ImportError:
+            return "UNKNOWN", "Canonical status validator unavailable; recorded status not qualified"
+        try:
+            parsed = parse_status(entry)
+        except (TypeError, ValueError):
+            return "UNKNOWN", "Malformed or contradictory canonical status"
+        state = parsed.status.value
+        detail = parsed.reason_code
+        if state == "CLEAN":
+            detail += " · Recorded clean for this check only"
+        return state, detail
+    ran = entry.get("ran")
+    known_reason = _LEGACY_NONCOMPLETION.get(reason) if isinstance(reason, str) else None
+    if ran is True:
+        if known_reason or entry.get("attempted") is False:
+            return "UNKNOWN", "Contradictory legacy completion metadata"
+        count = entry.get("n_findings")
+        if type(count) is int and count >= 0:
+            return "COMPLETED", f"{count} recorded findings (reported count, not safety assurance)"
+        return "COMPLETED", "Finding count not established"
+    if ran is False:
+        if known_reason in {"SKIPPED_POLICY", "NOT_RUN"} and entry.get("attempted") is True:
+            return "UNKNOWN", "Contradictory legacy noncompletion metadata"
+        if known_reason:
+            return known_reason, reason_text
+        return "NOT_COMPLETED", reason_text + " · Cause not classified"
+    return "UNKNOWN", reason_text + " · Execution not established"
+
+
+def _scope_display(entry: Any) -> list[str]:
+    """Show existing phase receipts separately; do not merge coverage or counts."""
+    if not isinstance(entry, dict):
+        return []
+    parts = []
+    for key, label in (("screen_scope", "Screen"), ("deep_scope", "Deep")):
+        if key not in entry:
+            continue
+        scope = entry[key]
+        if not isinstance(scope, dict):
+            parts.append(f"{label} scope: unknown")
+            continue
+        completed = scope.get("completed")
+        state = "completed" if completed is True else "not completed" if completed is False else "unknown"
+        fields = [f"{label} scope: {state}"]
+        if scope.get("selection") in ("explicit", "all_registered"):
+            fields.append(scope["selection"])
+        for field, name in (("requested_detectors", "requested"), ("registered_detectors", "registered"),
+                            ("missing_requested_detectors", "missing requested")):
+            value = scope.get(field)
+            if isinstance(value, list) and all(isinstance(item, str) for item in value):
+                fields.append(f"{len(value)} {name}")
+        if isinstance(scope.get("reason"), str):
+            fields.append(scope["reason"])
+        parts.append(" · ".join(fields))
+    return parts
+
+
+def _coverage_panel(report: dict[str, Any]) -> str:
+    assessment = report.get("assessment")
+    assessment = assessment if isinstance(assessment, dict) else {}
+    coverage = assessment.get("coverage")
+    coverage = coverage if isinstance(coverage, str) and coverage else "UNKNOWN"
+    profile = assessment.get("static_profile")
+    profile_html = (f'<p>Recorded static profile: {html.escape(profile)}</p>'
+                    if isinstance(profile, str) else "")
+    scope_note = assessment.get("scope")
+    scope_html = (f'<p class="note">{html.escape(scope_note)}</p>'
+                  if isinstance(scope_note, str) else "")
+    reasons = assessment.get("coverage_reasons")
+    if isinstance(reasons, list) and reasons and all(isinstance(r, str) for r in reasons):
+        reasons_html = "<ul>" + "".join(f"<li>{html.escape(r)}</li>" for r in reasons) + "</ul>"
+    elif reasons == []:
+        reasons_html = "<p>No coverage limitations listed in the assessment.</p>"
+    else:
+        reasons_html = "<p>Coverage reasons not recorded or unrecognized.</p>"
+    statuses = report.get("tool_status")
+    malformed = "tool_status" in report and not isinstance(statuses, dict)
+    statuses = statuses if isinstance(statuses, dict) else {}
+    keys = [*_CORE_STATUS_KEYS, *sorted(k for k in statuses if isinstance(k, str)
+            and k not in _CORE_STATUS_KEYS and k != "static_profile")]
+    counts: Counter[str] = Counter()
+    rows = []
+    for key in keys:
+        entry = statuses.get(key)
+        if key not in statuses:
+            label, detail = (("UNKNOWN", "Status map malformed") if malformed else
+                             ("MISSING", "No status recorded; execution not established"))
+        else:
+            label, detail = _status_display(entry)
+        counts[label] += 1
+        scope = "".join(f"<small>{html.escape(item)}</small>" for item in _scope_display(entry))
+        rows.append(f'<tr><td>{html.escape(key)}</td><td><b>{html.escape(label)}</b>'
+                    f'<small>{html.escape(detail)}</small>{scope}</td></tr>')
+    summary = " · ".join(f"{label}: {count}" for label, count in sorted(counts.items()))
+    return (
+        '<section class="evidence" aria-label="Evidence availability and coverage">'
+        '<h2>Evidence availability and coverage</h2>'
+        f'<p>Coverage: <b>{html.escape(coverage)}</b>. No safety assurance established.</p>' + profile_html + scope_html +
+        '<h3>Recorded coverage reasons</h3>' + reasons_html +
+        '<h3>Check status</h3>'
+        f'<p>{html.escape(summary)}</p>'
+        '<p class="note">Counts describe displayed status rows, not coverage of a planned tool roster. '
+        'The four core report references are shown for navigation, not as required checks. '
+        'Missing is not skipped. Recorded status and counts are not independently authenticated here.</p>'
+        '<table><thead><tr><th scope="col">Check</th><th scope="col">Recorded state</th></tr></thead>'
+        '<tbody>' + "".join(rows) + '</tbody></table>'
+        '<p class="note">Read from the report snapshot only; no checks are executed by this view.</p></section>'
+    )
+
+
 def generate_hotspot_html(state: dict[str, Any]) -> str:
     """
     Build a self-contained HTML hotspot report from audit state.
 
     Reads: contract_code, contract_address, ml_hotspots, final_report
-    (vulnerability_verdicts, confidence_by_class, metric_attribution).
+    (vulnerability_verdicts, confidence_by_class, metric_attribution,
+    assessment and tool_status).
 
     Returns an HTML document string. Never raises on missing fields — absent
     data degrades gracefully to an "(no data)" placeholder.
     """
     code = state.get("contract_code", "") or ""
-    address = state.get("contract_address", "") or "unknown"
     hotspots = state.get("ml_hotspots", []) or []
     report = state.get("final_report", {}) or {}
+    address = state.get("contract_address") or report.get("contract_address") or "unknown"
     verdicts = report.get("vulnerability_verdicts", []) or []
     confidence = report.get("confidence_by_class", {}) or state.get("confidence_by_class", {}) or {}
     attribution = report.get("metric_attribution", {}) or state.get("metric_attribution", {}) or {}
@@ -145,14 +301,13 @@ def generate_hotspot_html(state: dict[str, Any]) -> str:
             f'<div class="legend">ML {ml_pct}% · Slither {sl_pct}% · RAG {rag_pct}%</div>'
             f"</div>"
         )
-    panel_html = "".join(cards) if cards else '<div class="empty">No flagged vulnerabilities.</div>'
+    panel_html = "".join(cards) if cards else (
+        '<div class="empty">No flagged vulnerabilities recorded in verdict cards. '
+        'Absence of cards is not a clean result.</div>'
+    )
+    panel_html = _coverage_panel(report) + panel_html
 
     overall = report.get("overall_verdict", "n/a")
-    assessment = report.get("assessment") or {}
-    if assessment:
-        coverage = html.escape(str(assessment.get("coverage", "UNKNOWN")))
-        panel_html = (f'<div class="empty">Coverage: {coverage}. '
-                      'No safety assurance established.</div>' + panel_html)
     top = report.get("top_vulnerability", "n/a")
 
     return (
