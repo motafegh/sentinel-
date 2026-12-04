@@ -29,7 +29,7 @@ This page records bounded S4 dispositions and routes to their evidence. It does 
 | S4-05 AGENTS/LLM/RAG | NOT_STARTED |
 | S4-06 ZKML/contracts | NOT_STARTED |
 | S4-07 Security/reliability | NOT_STARTED |
-| S4-08 Maintainability/governance | IN_PROGRESS — bounded test isolation, checkout-independent prerequisites, benign lifecycle policy and documentation authority routing; integrated gate open |
+| S4-08 Maintainability/governance | IN_PROGRESS — four bounded maintenance slices; acceptance-readiness assessed, S4-G08 NOT_ESTABLISHED / OPEN |
 | S4-09 Experiments/decisions | NOT_STARTED |
 | S4-10 Implementation | NOT_STARTED |
 | S4-11 Integrated acceptance | NOT_STARTED |
@@ -184,6 +184,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 ## Synthetic contradictory-observation research (2026-12-03)
 
 [Evidence](evidence/2026-12-03_s4_data_claim_conflicts/WORKING_RECORD.md). Separate generic observation-only policy, 28 research and ten actual builder-interface controls; 11 regressions. All observations withheld from truth, explicit opposition distinct from unknown/abstention, duplicate/related and unresolved provenance not independent evidence. Existing contradictory-null domain limitation and same-key claim-order tie documented. Research-only; further work conditional on governed claim-domain extension. No production, scientific or T3 changes.
+
+## S4-08 acceptance readiness and residual gaps (2026-12-04)
+
+[Working record](evidence/2026-12-04_s4_08_acceptance_readiness/WORKING_RECORD.md): four unchanged maintenance receipts, exact publication lineage, selected tested-input blob identities and 13 successful exact push runs across five revisions independently corroborated; 13 fabricated receipt-identity controls passed. Bounded friction, authority routing and history continuity supported, not integrated acceptance. Distinguish tested inputs from publication/summary commits and local from CI evidence. Actual integration and broad local validation NOT_RUN; earlier unavailable environment documented, no present outage inferred. Restricted materials OUTSIDE_APPROVED_SCOPE; individual custody UNCONFIRMED_OWNERSHIP. Resolve permitted exact receipt/ownership gaps, then separately scope broader maintainability/authority and lifecycle evidence; historical D2/later findings reconciliation and integrated debt disposition remain outstanding. No new gate, domain execution or cleanup authorization. S4-G08 NOT_ESTABLISHED / OPEN.
 
 ## S4-08 bounded documentation authority and ownership (2026-12-04)
 
