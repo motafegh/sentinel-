@@ -295,7 +295,54 @@ Use the sticky **Overview / Coverage reasons / Checks / Verdicts** navigation li
 
 Use **Handoff** in the report navigation to preview a deliberately limited coverage summary. It contains only fixed assessment/status labels, counts of all displayed check rows (independent of filters) and fixed limitations. It excludes names, raw reasons, findings, targets, paths, identifiers, logs, source and payloads. Review the read-only text, select all within the preview and copy manually, or activate **Save summary text locally** to save exactly that text as sentinel-coverage-summary.txt. Both actions work without JavaScript; nothing is automatically copied, saved or transmitted. Missing/empty/malformed status populations or inconsistent aggregates yield WITHHELD with no counts or save link. Unrecognized coverage is UNKNOWN, not inferred from completion counts. A malformed individual entry remains UNKNOWN when the row population is countable. Aggregate counts may still be sensitive; this is not permission to share, and the full HTML still contains report content.
 
-To render a saved `report.json` without running the audit graph, use the supported AGENTS command with the already provisioned AGENTS Python (3.11–3.14 and Pydantic v2). From the repository root:
+#### Optional lightweight reviewer environment (offline)
+
+For saved-report reading only, the full AGENTS analysis environment is not required. The existing renderer imports the canonical execution-status parser; its only direct third-party dependency is Pydantic, with four transitive dependencies. Use the existing renderer directly from an updated checkout, not a second renderer or package.
+
+The opt-in [reviewer requirements](agents/requirements-report-reviewer.txt) pin the five distributions and approved wheel hashes from the existing AGENTS lock. This bounded setup targets CPython 3.12, Linux x86_64 with manylinux_2_17-compatible glibc, and a trusted local POSIX filesystem supporting the publication operation described below. It does not install the project or change the default AGENTS environment. A reviewer needs a local wheelhouse containing these exact wheels:
+
+- `annotated_types-0.7.0-py3-none-any.whl`
+- `pydantic-2.12.5-py3-none-any.whl`
+- `pydantic_core-2.41.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl`
+- `typing_extensions-4.15.0-py3-none-any.whl`
+- `typing_inspection-0.4.2-py3-none-any.whl`
+
+Choose existing local checkout and wheelhouse directories, a **new** environment directory outside the checkout, and a new output file. Python 3.12 must already support venv/ensurepip. Substitute your own absolute paths:
+
+```bash
+SENTINEL_ROOT=/path/to/sentinel
+WHEELHOUSE=/path/to/local-wheelhouse
+REVIEWER_ENV=/path/to/new-reviewer-venv
+
+test ! -e "$REVIEWER_ENV" && test ! -L "$REVIEWER_ENV" || exit 1
+python3.12 -m venv "$REVIEWER_ENV" || exit 1
+PIP_CONFIG_FILE=/dev/null "$REVIEWER_ENV/bin/python" -I -B -m pip \
+  --isolated --disable-pip-version-check install \
+  --no-index --no-cache-dir --only-binary=:all: --require-hashes \
+  --find-links "$WHEELHOUSE" \
+  -r "$SENTINEL_ROOT/agents/requirements-report-reviewer.txt" || exit 1
+PIP_CONFIG_FILE=/dev/null "$REVIEWER_ENV/bin/python" -I -B -m pip \
+  --isolated --disable-pip-version-check check || exit 1
+"$REVIEWER_ENV/bin/python" -I -B "$SENTINEL_ROOT/agents/scripts/render_report.py" \
+  --demo --output /tmp/sentinel-reviewer-demo.html
+```
+
+The wheelhouse is an explicit local prerequisite; no acquisition is performed by this procedure. Keep only the approved local wheel files there, do not supply a URL or remote index, and use an isolated network namespace or disconnected environment where a hard offline boundary is required. Missing wheels or hash mismatches cause pip to refuse; do not fall back to a live index or bypass hashes. The setup was runtime-validated on WSL2/ext4 with the exact five versions in a fresh venv (three lock-verified cached wheels and two RECORD-verified copies of approved installed distributions because their original wheels were unavailable). Full five-wheel installation from a complete wheelhouse remains unqualified; see the [lightweight reviewer acceptance record](docs/plan/system-modernization/evidence/2026-12-04_lightweight_offline_reviewer/WORKING_RECORD.md). The installed-distribution copying was a disposable qualification method, not the supported installation procedure.
+
+From any working directory, use the same lightweight interpreter and absolute script path for explicitly selected saved metadata or the shipped fabricated pair. For example:
+
+```bash
+"$REVIEWER_ENV/bin/python" -I -B "$SENTINEL_ROOT/agents/scripts/render_report.py" \
+  --input "$SENTINEL_ROOT/agents/tests/fixtures/report_comparison/fabricated-new.json" \
+  --compare-old "$SENTINEL_ROOT/agents/tests/fixtures/report_comparison/fabricated-old.json" \
+  --aggregate-json /tmp/sentinel-reviewer-aggregate.json
+```
+
+The lightweight interpreter uses the same canonical status parser, input limits, comparison model and non-replacing writer as the AGENTS interpreter. The existing prerequisite error referring to provisioned AGENTS Python means a Python environment containing the renderer's required imports; the lightweight setup satisfies them. Do not use this environment to execute the audit graph, models, compilers or proofs.
+
+#### Render with an existing AGENTS environment
+
+Alternatively, to render a saved `report.json` without running the audit graph, use the supported AGENTS command with the already provisioned AGENTS Python (3.11–3.14 and Pydantic v2). From the repository root:
 
 ```bash
 agents/.venv/bin/python -I -B agents/scripts/render_report.py --input /path/to/report.json --output /path/to/new-hotspot.html
