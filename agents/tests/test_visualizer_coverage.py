@@ -130,3 +130,80 @@ def test_validator_absent_preserves_unknown(monkeypatch):
     assert "Canonical status validator unavailable" in rendered
     assert "<td>slither</td><td><b>COMPLETED</b>" in rendered
     assert "<b>CLEAN</b>" not in rendered
+
+
+def test_navigator_markup_preserves_states_and_counts():
+    import hashlib
+    from html.parser import HTMLParser
+
+    class Inspection(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids = {}
+            self.links = []
+            self.rows = []
+            self.options = []
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if 'id' in a:
+                assert a['id'] not in self.ids
+                self.ids[a['id']] = a
+            if tag == 'a' and a.get('href', '').startswith('#'):
+                self.links.append(a['href'][1:])
+            if tag == 'tr' and 'data-state' in a:
+                self.rows.append(a)
+            if tag == 'option':
+                self.options.append(a['value'])
+
+    report = {'assessment': {'coverage': 'INCOMPLETE', 'coverage_reasons': ['ordinary reason']},
+              'tool_status': {'slither': {'ran': True, 'n_findings': 0,
+                                          'screen_scope': {'completed': True, 'missing_requested_detectors': ['one']}},
+                              'aderyn': {'ran': False, 'reason': 'binary_not_found'},
+                              'audit_registry': canonical('CLEAN', ran=True, attempted=True),
+                              '<example>': {'ran': False, 'reason': 'not_started'}}}
+    state = {'final_report': report}
+    before = copy.deepcopy(state)
+    rendered = generate_hotspot_html(state)
+    parsed = Inspection(); parsed.feed(rendered)
+    assert state == before
+    assert set(parsed.links) <= parsed.ids.keys()
+    assert {'report-overview', 'coverage-reasons', 'check-status', 'report-verdicts'} <= parsed.ids.keys()
+    assert all(parsed.ids[key]['tabindex'] == '-1' for key in ('report-overview', 'coverage-reasons', 'check-status', 'report-verdicts'))
+    assert 'hidden' in parsed.ids['check-controls'] and 'hidden' in parsed.ids['check-empty']
+    assert parsed.ids['check-count']['role'] == 'status'
+    assert parsed.ids['check-count']['aria-live'] == 'polite'
+    assert len(parsed.rows) == 5
+    assert all('hidden' not in row and row['tabindex'] == '-1' for row in parsed.rows)
+    by_state = {row['data-state']: row for row in parsed.rows}
+    assert by_state['COMPLETED']['data-observed'] == by_state['COMPLETED']['data-review'] == 'yes'
+    assert by_state['CLEAN']['data-observed'] == 'yes' and by_state['CLEAN']['data-review'] == 'no'
+    for label in ('MISSING', 'UNAVAILABLE', 'NOT_RUN'):
+        assert by_state[label]['data-observed'] == 'no' and by_state[label]['data-review'] == 'yes'
+    assert 'All checks (5)' in rendered and 'Needs review (4)' in rendered and 'Recorded completion (2)' in rendered
+    assert 'state:FAILED' in parsed.options and 'FAILED (0)' in rendered
+    assert 'No check rows match this filter' in rendered
+    assert 'All check rows and section links remain available' in rendered
+    assert 'Coverage: <b>INCOMPLETE</b>' in rendered and '0 recorded findings' in rendered
+    expected = 'check-' + hashlib.sha256(b'<example>').hexdigest()
+    assert by_state['NOT_RUN']['id'] == expected
+    # Adding a lexically earlier row does not change existing anchors.
+    report['tool_status']['aaa'] = {'ran': True, 'n_findings': 0}
+    second = Inspection(); second.feed(generate_hotspot_html(state))
+    assert expected in second.ids
+
+
+@pytest.mark.parametrize('scope,expected', [
+    ({'completed': True, 'missing_requested_detectors': []}, False),
+    ({'completed': True, 'missing_requested_detectors': ['one']}, True),
+    ({'completed': True}, True),
+    ({'completed': False, 'missing_requested_detectors': []}, True),
+    ({'completed': 'true', 'missing_requested_detectors': []}, True),
+    (None, True),
+])
+def test_scope_review_is_navigation_not_state(scope, expected):
+    from src.orchestration.visualizer import _has_scope_gap
+    entry = {'ran': True, 'n_findings': 0, 'deep_scope': scope}
+    assert _has_scope_gap(entry) is expected
+    assert _status_display(entry)[0] == 'COMPLETED'
+    assert not _has_scope_gap({'ran': True})

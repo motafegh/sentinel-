@@ -8,9 +8,8 @@ metric-attribution breakdown (ML / Slither / RAG). ML hotspots (function-level
 GNN attention) drive the line highlighting.
 
 Dependency-light: pure Python string building with inlined CSS and
-a tiny vanilla-JS click handler. No D3/Graphviz/Jinja — so it renders in any
-browser, needs no build step, and is trivial to unit-test (string assertions,
-no headless browser). Canonical status validation uses the existing AGENTS
+inline vanilla-JS navigation and hotspot handlers. No D3/Graphviz/Jinja — so it renders in any
+browser, needs no build step, and supports offline markup and browser tests. Canonical status validation uses the existing AGENTS
 execution schema when available; without it, structured status is unverified.
 
 The `visualizer` node calls `generate_hotspot_html(state)` and both stores the
@@ -21,6 +20,7 @@ data/reports/{address}_hotspot.html.
 from __future__ import annotations
 
 import html
+import hashlib
 from collections import Counter
 from typing import Any
 
@@ -41,7 +41,18 @@ header h1{margin:0;font-size:18px;color:#fff}
 header .meta{font-size:12px;color:#888;margin-top:4px}
 .wrap{display:flex;gap:0;height:calc(100vh - 60px)}
 .code{flex:1;overflow:auto;background:#1e1e1e;border-right:1px solid #333}
-.panel{width:380px;overflow:auto;background:#252526;padding:12px}
+.panel{width:380px;overflow:auto;background:#252526;padding:12px;scroll-padding-top:76px}
+.panel [id]{scroll-margin-top:76px}
+.report-nav{position:sticky;top:0;z-index:2;background:#252526;padding:8px 0;border-bottom:1px solid #555;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.report-nav a,.row-return,.section-return{color:#a9d2ff;text-decoration:underline;font-size:12px}
+.panel :focus-visible{outline:2px solid #a9d2ff;outline-offset:3px}
+.panel tr:focus{outline:2px solid #a9d2ff;outline-offset:-2px}
+.filter-controls{margin:8px 0}.filter-controls label{display:block;font-weight:600}
+.filter-controls select{max-width:100%;width:100%;margin:4px 0 8px}
+.filter-controls button,.filter-controls select{font:inherit;color:#eee;background:#333;border:1px solid #999;border-radius:4px;padding:5px}
+.filter-controls button{margin-right:5px}.filter-controls button:disabled{opacity:.6}
+.evidence [hidden]{display:none!important}.row-return{display:inline-block;margin-top:3px}
+@media(max-width:700px){.wrap{display:block;height:auto}.code{max-height:35vh}.panel{width:auto;overflow:visible}.report-nav{top:0}}
 pre{margin:0;font-family:SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.5}
 .ln{display:block;padding:0 12px;white-space:pre-wrap}
 .ln .num{display:inline-block;width:38px;color:#555;user-select:none;text-align:right;margin-right:12px}
@@ -75,6 +86,44 @@ document.querySelectorAll('.card[data-fn]').forEach(function(c){
     });
   });
 });
+(function(){
+  var controls=document.getElementById('check-controls');
+  var filter=document.getElementById('check-filter');
+  var clear=document.getElementById('check-clear');
+  var first=document.getElementById('check-first');
+  var count=document.getElementById('check-count');
+  var empty=document.getElementById('check-empty');
+  var rows=Array.from(document.querySelectorAll('#check-rows > tr'));
+  if(!controls || !filter || !clear || !first || !count || !empty) return;
+  function update(){
+    var value=filter.value;
+    var visible=rows.filter(function(row){
+      var match=value==='all' || (value==='review' && row.dataset.review==='yes') ||
+        (value==='observed' && row.dataset.observed==='yes') || value==='state:'+row.dataset.state;
+      row.hidden=!match;
+      return match;
+    });
+    count.textContent='Showing '+visible.length+' of '+rows.length+' check rows.';
+    empty.hidden=visible.length!==0;
+    first.disabled=visible.length===0;
+    return visible;
+  }
+  filter.addEventListener('change',update);
+  clear.addEventListener('click',function(){filter.value='all';update();filter.focus();});
+  first.addEventListener('click',function(){
+    var row=rows.find(function(row){return !row.hidden;});
+    if(row){row.focus();row.scrollIntoView({block:'nearest'});}
+  });
+  // Native links still navigate when JS is disabled. Enhance focus for all
+  // known section targets; no selectors or IDs from untrusted report strings.
+  document.querySelectorAll('.report-nav a,.row-return,.section-return').forEach(function(link){
+    link.addEventListener('click',function(){
+      var target=document.getElementById(link.hash.slice(1));
+      if(target) target.focus({preventScroll:true});
+    });
+  });
+  filter.value='all';update();controls.hidden=false;
+})();
 </script>
 """
 
@@ -186,6 +235,48 @@ def _scope_display(entry: Any) -> list[str]:
     return parts
 
 
+_OBSERVED_STATES = frozenset({"CLEAN", "SUCCEEDED", "COMPLETED"})
+_FILTER_STATES = ("CLEAN", "SUCCEEDED", "COMPLETED", "DEGRADED", "MOCK", "FAILED",
+                  "UNAVAILABLE", "SKIPPED_POLICY", "NOT_RUN", "NOT_COMPLETED", "MISSING", "UNKNOWN")
+
+
+def _has_scope_gap(entry: Any) -> bool:
+    """Reading aid for explicitly present incomplete or unrecognized scope metadata."""
+    if not isinstance(entry, dict):
+        return False
+    for key in ("screen_scope", "deep_scope"):
+        if key not in entry:
+            continue
+        scope = entry[key]
+        if not isinstance(scope, dict) or scope.get("completed") is not True:
+            return True
+        missing = scope.get("missing_requested_detectors")
+        if not isinstance(missing, list) or missing:
+            return True
+    return False
+
+
+def _check_controls(counts: Counter[str], observed: int, review: int) -> str:
+    total = sum(counts.values())
+    options = [("all", f"All checks ({total})"), ("review", f"Needs review ({review})"),
+               ("observed", f"Recorded completion ({observed})")]
+    options += [("state:" + label, f"{label} ({counts[label]})") for label in _FILTER_STATES]
+    option_html = "".join(f'<option value="{value}">{html.escape(label)}</option>' for value, label in options)
+    return (
+        '<div id="check-controls" class="filter-controls" hidden>'
+        '<label for="check-filter">Filter check rows</label>'
+        f'<select id="check-filter">{option_html}</select>'
+        '<button type="button" id="check-clear">Clear filter</button>'
+        '<button type="button" id="check-first">First matching check</button>'
+        f'<p id="check-count" role="status" aria-live="polite" aria-atomic="true">Showing {total} of {total} check rows.</p>'
+        '</div><noscript><p>Filters require JavaScript. All check rows and section links remain available.</p></noscript>'
+        '<p id="check-empty" hidden>No check rows match this filter. Clear filter to show all checks.</p>'
+        '<p class="note">Needs review includes non-completion states and recorded scope gaps, '
+        'including incomplete or unrecognized phase metadata. Recorded completion can overlap with needs review. '
+        'These are navigation groups, not evidence eligibility or overall coverage decisions.</p>'
+    )
+
+
 def _coverage_panel(report: dict[str, Any]) -> str:
     assessment = report.get("assessment")
     assessment = assessment if isinstance(assessment, dict) else {}
@@ -210,6 +301,7 @@ def _coverage_panel(report: dict[str, Any]) -> str:
     keys = [*_CORE_STATUS_KEYS, *sorted(k for k in statuses if isinstance(k, str)
             and k not in _CORE_STATUS_KEYS and k != "static_profile")]
     counts: Counter[str] = Counter()
+    observed = review = 0
     rows = []
     for key in keys:
         entry = statuses.get(key)
@@ -219,22 +311,35 @@ def _coverage_panel(report: dict[str, Any]) -> str:
         else:
             label, detail = _status_display(entry)
         counts[label] += 1
+        is_observed = label in _OBSERVED_STATES
+        scope_gap = _has_scope_gap(entry)
+        needs_review = not is_observed or scope_gap
+        observed += int(is_observed)
+        review += int(needs_review)
+        # Stable across row order and filtering; no raw metadata in the ID.
+        row_id = "check-" + hashlib.sha256(key.encode("utf-8", errors="surrogatepass")).hexdigest()
         scope = "".join(f"<small>{html.escape(item)}</small>" for item in _scope_display(entry))
-        rows.append(f'<tr><td>{html.escape(key)}</td><td><b>{html.escape(label)}</b>'
-                    f'<small>{html.escape(detail)}</small>{scope}</td></tr>')
+        gap = "<small>Recorded scope needs review.</small>" if scope_gap else ""
+        rows.append(f'<tr id="{row_id}" tabindex="-1" data-state="{html.escape(label)}" '
+                    f'data-observed="{"yes" if is_observed else "no"}" data-review="{"yes" if needs_review else "no"}">'
+                    f'<td>{html.escape(key)}</td><td><b>{html.escape(label)}</b>'
+                    f'<small>{html.escape(detail)}</small>{scope}{gap}'
+                    '<a class="row-return" href="#report-overview">Back to overview</a></td></tr>')
     summary = " · ".join(f"{label}: {count}" for label, count in sorted(counts.items()))
     return (
-        '<section class="evidence" aria-label="Evidence availability and coverage">'
-        '<h2>Evidence availability and coverage</h2>'
+        '<section class="evidence" aria-labelledby="report-overview">'
+        '<h2 id="report-overview" tabindex="-1">Evidence availability and coverage</h2>'
         f'<p>Coverage: <b>{html.escape(coverage)}</b>. No safety assurance established.</p>' + profile_html + scope_html +
-        '<h3>Recorded coverage reasons</h3>' + reasons_html +
-        '<h3>Check status</h3>'
+        '<h3 id="coverage-reasons" tabindex="-1">Recorded coverage reasons</h3>' + reasons_html +
+        '<h3 id="check-status" tabindex="-1">Check status</h3>'
         f'<p>{html.escape(summary)}</p>'
         '<p class="note">Counts describe displayed status rows, not coverage of a planned tool roster. '
         'The four core report references are shown for navigation, not as required checks. '
         'Missing is not skipped. Recorded status and counts are not independently authenticated here.</p>'
-        '<table><thead><tr><th scope="col">Check</th><th scope="col">Recorded state</th></tr></thead>'
-        '<tbody>' + "".join(rows) + '</tbody></table>'
+        + _check_controls(counts, observed, review) +
+        '<table aria-labelledby="check-status"><thead><tr><th scope="col">Check</th><th scope="col">Recorded state</th></tr></thead>'
+        '<tbody id="check-rows">' + "".join(rows) + '</tbody></table>'
+        '<a class="section-return" href="#report-overview">Back to overview</a>'
         '<p class="note">Read from the report snapshot only; no checks are executed by this view.</p></section>'
     )
 
@@ -305,7 +410,14 @@ def generate_hotspot_html(state: dict[str, Any]) -> str:
         '<div class="empty">No flagged vulnerabilities recorded in verdict cards. '
         'Absence of cards is not a clean result.</div>'
     )
-    panel_html = _coverage_panel(report) + panel_html
+    panel_html = (
+        '<nav class="report-nav" aria-label="Report sections">'
+        '<a href="#report-overview">Overview</a><a href="#coverage-reasons">Coverage reasons</a>'
+        '<a href="#check-status">Checks</a><a href="#report-verdicts">Verdicts</a></nav>'
+        + _coverage_panel(report) +
+        '<section aria-labelledby="report-verdicts"><h2 id="report-verdicts" tabindex="-1">Verdict cards</h2>'
+        + panel_html + '<a class="section-return" href="#report-overview">Back to overview</a></section>'
+    )
 
     overall = report.get("overall_verdict", "n/a")
     top = report.get("top_vulnerability", "n/a")

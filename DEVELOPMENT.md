@@ -291,6 +291,8 @@ That showcase reports capabilities it does not execute as `NOT_RUN`; it is not a
 
 Newly generated `hotspot.html` includes **Evidence availability and coverage** above the existing verdict cards. It reads the saved report assessment and tool-status snapshot, including coverage reasons and any recorded screen/deep scope receipts. Missing, policy-skipped, unavailable, failed and not-run checks are distinct; a completed zero-finding check is not a safety assurance. The displayed row counts are not a planned-tool coverage percentage.
 
+Use the sticky **Overview / Coverage reasons / Checks / Verdicts** navigation links to jump within the report. With the keyboard, Tab to Checks and press Enter, Tab to the filter and use arrow keys to select **Needs review**, **Recorded completion**, or an exact recorded state. The visible-row count updates; **First matching check** moves focus directly to the first visible row, and its **Back to overview** link returns focus to the overview. **Clear filter** restores all rows and returns focus to the filter. Needs review includes non-completion states and explicitly present incomplete or unrecognized scope metadata; a recorded completion can also need review. Counts are row counts, not a coverage or evidence-eligibility decision. Without JavaScript, the native section links and all unfiltered rows remain readable; filter controls are hidden.
+
 To render a local saved `report.json` without running the audit graph, use the existing renderer from the repository root with an already provisioned AGENTS interpreter. Choose an input report and a new output file explicitly (the output must not already exist):
 
 ```bash
