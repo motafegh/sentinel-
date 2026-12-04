@@ -307,7 +307,51 @@ The opt-in [reviewer requirements](agents/requirements-report-reviewer.txt) pin 
 - `typing_extensions-4.15.0-py3-none-any.whl`
 - `typing_inspection-0.4.2-py3-none-any.whl`
 
-Choose existing local checkout and wheelhouse directories, a **new** environment directory outside the checkout, and a new output file. Python 3.12 must already support venv/ensurepip. Substitute your own absolute paths:
+##### Diagnose the selected environment before installing
+
+Create a new reviewer venv outside the checkout, then use its Python to run the read-only preflight. Substitute your own absolute paths:
+
+```bash
+SENTINEL_ROOT=/path/to/sentinel
+WHEELHOUSE=/path/to/local-wheelhouse
+REVIEWER_ENV=/path/to/new-reviewer-venv
+
+test ! -e "$REVIEWER_ENV" && test ! -L "$REVIEWER_ENV" || exit 1
+python3.12 -m venv "$REVIEWER_ENV" || exit 1
+"$REVIEWER_ENV/bin/python" -I -S -B \
+  "$SENTINEL_ROOT/agents/scripts/render_report.py" --preflight
+```
+
+The diagnostic intentionally uses **-S** as well as -I and -B: it does not initialize site-packages, process .pth startup files, import renderer dependencies or write bytecode. Supply --preflight as the first script argument. It checks the supported interpreter/platform, the selected venv's configuration and only matching installed distribution metadata under its site-packages directory. It does not search for other environments or authenticate installed code. Use a trusted selected Python and stable local directories; omitting -S can allow normal Python startup hooks to execute before any diagnostic checks. This is not a sandbox for untrusted interpreters.
+
+To diagnose original wheel availability independently, explicitly choose the local wheelhouse:
+
+```bash
+"$REVIEWER_ENV/bin/python" -I -S -B \
+  "$SENTINEL_ROOT/agents/scripts/render_report.py" --preflight \
+  --wheelhouse "$WHEELHOUSE"
+```
+
+Only the five exact lock-selected wheel basenames are read (regular files, bounded to 16 MiB each). The diagnostic compares SHA-256 to the existing lock-selected hashes; a matching filename alone proves nothing. It does not list unrelated wheelhouse files, unpack, import or install wheels. Keep the selected wheelhouse restricted to approved originals for subsequent installation. Installed metadata matching is distinct from original file hash matching, and neither authenticates execution or proves installation provenance.
+
+| Diagnostic result | Interpretation |
+|---|---|
+| UNSUPPORTED_INTERPRETER_OR_PLATFORM | Outside the CPython 3.12 Linux x86_64/glibc scope |
+| ISOLATED_ENVIRONMENT_REQUIRED | Select a new venv without system site-packages |
+| RUNTIME_BLOCKED | Required distribution metadata missing, mismatched or ambiguous |
+| RUNTIME_READY (metadata only) | All five required metadata identities/versions match; imports still untested |
+| NOT_CHECKED | No explicit wheelhouse selected |
+| WHEEL_SET_INCOMPLETE | One or more expected original files absent |
+| WHEEL_SET_MISMATCHED | At least one expected file has wrong bytes or unsupported file shape |
+| WHEEL_SET_MATCHED | All five expected original file hashes match the published lock |
+
+Preflight prints one next action, returns 2 on a refusal, and returns 0 only for metadata-ready runtime with no wheelhouse selected or all explicitly requested wheel checks matched. A runtime may be ready while a requested wheel set is incomplete or mismatched; that combined diagnostic still returns 2. A missing runtime with a hash-matched wheel set is a setup instruction, not a successful runtime check. The diagnostic never installs or creates outputs. Its fixed messages do not echo user-supplied paths or metadata values.
+
+After a metadata-ready diagnostic, deliberately run the fabricated first render using **-I -B without -S**, a new local HTML path, and the same selected interpreter. This exercises the actual imports that metadata inspection deliberately avoided. Existing renderer limits and no-clobber publication apply. The actual walkthrough and original-wheel limitations are in the [preflight acceptance record](docs/plan/system-modernization/evidence/2026-12-04_offline_reviewer_preflight/WORKING_RECORD.md).
+
+##### Provision from approved original wheels
+
+Choose existing local checkout and wheelhouse directories, a **new** environment directory outside the checkout, and a new output file. Python 3.12 must already support venv/ensurepip. Substitute your own absolute paths (the following is the complete setup for a new venv, not a command to modify the diagnostic environment above):
 
 ```bash
 SENTINEL_ROOT=/path/to/sentinel

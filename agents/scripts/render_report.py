@@ -261,7 +261,14 @@ def _write_new(path: Path, data: bytes) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "--preflight":
+        # A separate read-only branch before any renderer dependency imports.
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from reviewer_preflight import main as preflight
+        return preflight(argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     epilog="Read-only setup diagnosis: python -I -S -B render_report.py --preflight [--wheelhouse DIR]")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--input", type=Path, help="explicit saved UTF-8 report JSON file (max 4 MiB)")
     source.add_argument("--demo", action="store_true", help="use clearly labeled fabricated metadata; no input file")
