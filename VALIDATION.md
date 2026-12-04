@@ -60,6 +60,8 @@ Do not treat a whole-module pytest invocation as a guaranteed offline smoke. DAT
 
 The AGENTS test session now forces `AGENTS_DISABLE_LLM=1` rather than inheriting a live-runtime setting, restoring the caller's prior value on pytest cleanup. A focused `agents/tests/test_session_isolation.py` uses real pytest and harmless text canaries only. Run it with the existing AGENTS interpreter and explicit module config; the [S4-08 test-isolation working record](docs/plan/system-modernization/evidence/2026-12-03_s4_08_test_isolation/WORKING_RECORD.md) contains exact commands, per-module inventory, baseline/candidate results and withheld paths. This test default is not a network sandbox; explicit mocked per-test overrides remain possible. No production policy or existing reviewer kit is changed.
 
+The ZKML integration test resolves its existing file prerequisites and fixture references relative to its checkout rather than the invocation directory. The dependency-light `zkml/tests/test_smoke_prerequisites.py` exercises only extracted marker expressions with harmless temporary text markers, including unrelated-directory decoys and separate policy skips. Select this exact file; do not collect the integration module. A presence marker is not a valid artifact or a successful integration run. See the [S4-08 prerequisite working record](docs/plan/system-modernization/evidence/2026-12-04_s4_08_smoke_prerequisites/WORKING_RECORD.md) for exact commands, bounded evidence and withheld paths.
+
 ## Evidence-state vocabulary
 
 Validation output should preserve these distinctions:

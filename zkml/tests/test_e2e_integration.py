@@ -16,18 +16,21 @@ from pathlib import Path
 import pytest
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
 
 # ── Skip markers ─────────────────────────────────────────────────────────
 
 requires_teacher = pytest.mark.skipif(
-    not (Path("ml/checkpoints/GCB-P1-Run12-v3dospatched-20260613_FINAL.pt").exists()),
+    not (REPO_ROOT / "ml/checkpoints/GCB-P1-Run12-v3dospatched-20260613_FINAL.pt").exists(),
     reason="Teacher checkpoint not available (DVC pull needed)",
 )
 
 requires_ezkl_artifacts = pytest.mark.skipif(
-    not (Path("zkml/ezkl/model.compiled").exists()
-         and Path("zkml/ezkl/proving_key.pk").exists()),
+    not (
+        (REPO_ROOT / "zkml/ezkl/model.compiled").exists()
+        and (REPO_ROOT / "zkml/ezkl/proving_key.pk").exists()
+    ),
     reason="EZKL artifacts not generated (run setup_circuit.py)",
 )
 
@@ -43,7 +46,9 @@ requires_gpu = pytest.mark.skipif(
 def teacher():
     """Load the teacher predictor once per test module."""
     from ml.src.inference.predictor import Predictor
-    return Predictor(checkpoint="ml/checkpoints/GCB-P1-Run12-v3dospatched-20260613_FINAL.pt")
+    return Predictor(
+        checkpoint=str(REPO_ROOT / "ml/checkpoints/GCB-P1-Run12-v3dospatched-20260613_FINAL.pt")
+    )
 
 
 @pytest.fixture(scope="module")
@@ -51,7 +56,9 @@ def proxy():
     """Load the proxy model once per test module."""
     from zkml.src.distillation.proxy_model import ProxyModel
     p = ProxyModel()
-    state = torch.load("zkml/models/proxy_best.pt", map_location="cpu", weights_only=False)
+    state = torch.load(
+        str(REPO_ROOT / "zkml/models/proxy_best.pt"), map_location="cpu", weights_only=False
+    )
     if isinstance(state, dict) and "model" in state:
         state = state["model"]
     p.load_state_dict(state)
@@ -65,7 +72,7 @@ def proxy():
 @requires_gpu
 def test_teacher_loads_and_predicts(teacher):
     """Teacher loads and produces fusion embeddings."""
-    sol = Path("manual_hand_written_contracts/Reentrancy/01_cei_violation_erc721.sol")
+    sol = REPO_ROOT / "manual_hand_written_contracts/Reentrancy/01_cei_violation_erc721.sol"
     if not sol.exists():
         pytest.skip("test contract not found")
     source = sol.read_text()
@@ -81,7 +88,7 @@ def test_teacher_loads_and_predicts(teacher):
 @requires_gpu
 def test_proxy_on_teacher_fusion(teacher, proxy):
     """Proxy forward on a real teacher fusion embedding returns [1, 10]."""
-    sol = Path("manual_hand_written_contracts/Reentrancy/01_cei_violation_erc721.sol")
+    sol = REPO_ROOT / "manual_hand_written_contracts/Reentrancy/01_cei_violation_erc721.sol"
     if not sol.exists():
         pytest.skip("test contract not found")
     source = sol.read_text()
@@ -105,7 +112,7 @@ def test_full_pipeline_witness_generation(teacher, proxy):
     """Full pipeline: teacher fusion → proxy → EZKL witness → verify."""
     import ezkl
 
-    sol = Path("manual_hand_written_contracts/Reentrancy/01_cei_violation_erc721.sol")
+    sol = REPO_ROOT / "manual_hand_written_contracts/Reentrancy/01_cei_violation_erc721.sol"
     if not sol.exists():
         pytest.skip("test contract not found")
     source = sol.read_text()
@@ -131,7 +138,7 @@ def test_full_pipeline_witness_generation(teacher, proxy):
     try:
         witness = ezkl.gen_witness(
             data=str(proof_input_file),
-            model="zkml/ezkl/model.compiled",
+            model=str(REPO_ROOT / "zkml/ezkl/model.compiled"),
             output=str(witness_file),
         )
 
@@ -147,18 +154,18 @@ def test_full_pipeline_witness_generation(teacher, proxy):
         # 5. Prove
         ezkl.prove(
             witness=str(witness_file),
-            model="zkml/ezkl/model.compiled",
-            pk_path="zkml/ezkl/proving_key.pk",
+            model=str(REPO_ROOT / "zkml/ezkl/model.compiled"),
+            pk_path=str(REPO_ROOT / "zkml/ezkl/proving_key.pk"),
             proof_path=str(proof_file),
-            srs_path="zkml/ezkl/srs.params",
+            srs_path=str(REPO_ROOT / "zkml/ezkl/srs.params"),
         )
 
         # 6. Verify
         valid = ezkl.verify(
             proof_path=str(proof_file),
-            settings_path="zkml/ezkl/settings.json",
-            vk_path="zkml/ezkl/verification_key.vk",
-            srs_path="zkml/ezkl/srs.params",
+            settings_path=str(REPO_ROOT / "zkml/ezkl/settings.json"),
+            vk_path=str(REPO_ROOT / "zkml/ezkl/verification_key.vk"),
+            srs_path=str(REPO_ROOT / "zkml/ezkl/srs.params"),
         )
         assert valid, "Off-chain proof verification failed"
 

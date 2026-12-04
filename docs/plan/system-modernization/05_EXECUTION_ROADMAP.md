@@ -16,7 +16,7 @@ Primary product (S4-D-0001): evidence-first off-chain Solidity security investig
 | S4-05 | Stage not started; substantive existing graph/MCP/RAG/LLM, selected S4-01 and 02 fixes | Live bounded adapters, retrieval/provenance, evaluation, durable recovery, model/agent comparisons |
 | S4-06 | Stage not started; historical proxy proof and V3 code/tests retained | Scope, check mode, lineage, contract security/local acceptance; no real-chain action |
 | S4-07 | Stage not started; dependency findings cross-cut | Threat model, reachable exposure, deserialization, outages/recovery |
-| S4-08 | Bounded test-isolation repair and module smoke inventory ([record](evidence/2026-12-03_s4_08_test_isolation/WORKING_RECORD.md)); integrated stage in progress | Reconcile 84 historical unique D2 entries; repository lifecycle/retention and broader environment-specific validation |
+| S4-08 | Bounded test-isolation repair and module smoke inventory ([record](evidence/2026-12-03_s4_08_test_isolation/WORKING_RECORD.md)); checkout-independent prerequisite repair ([record](evidence/2026-12-04_s4_08_smoke_prerequisites/WORKING_RECORD.md)); integrated stage in progress | Reconcile 84 historical unique D2 entries; repository lifecycle/retention and broader environment-specific validation |
 | S4-09 | Stage not started as integrated gate; experiments in earlier slices | Compare consequential alternatives against no-change controls; record decisions |
 | S4-10 | Stage not started as integrated gate; implementation already incremental | Consolidate prioritized validated changes and explicit dispositions |
 | S4-11 | Not started | Integrated exact-identity acceptance, runbook and learning closeout |
