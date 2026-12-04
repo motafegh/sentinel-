@@ -205,8 +205,15 @@ _SUMMARY_STATES = {
 }
 
 
-def coverage_summary_html(aggregate: dict[str, Any]) -> str:
-    """Fixed vocabulary and bounded numeric projection of aggregate schema v1."""
+_SUMMARY_TITLE = "Coverage-only comparison summary"
+_SUMMARY_PRESENCE_NOTE = ("Old only and new only mean absence from one selected snapshot, not an execution outcome. "
+                          "Not established is not zero.")
+_SUMMARY_DISCLAIMER = ("This is not a findings report, assurance assessment or sharing approval. "
+                       "Counts may themselves be sensitive. No execution is authenticated here.")
+
+
+def _summary_values(aggregate: dict[str, Any]) -> tuple[str, tuple[tuple[str, str], ...]]:
+    """One closed-schema validation and fixed display projection for both views."""
     if (type(aggregate) is not dict
             or set(aggregate) != {"schema_version", "comparison_state", "scope_limitation", "counts"}
             or aggregate["schema_version"] != "1"
@@ -229,28 +236,39 @@ def coverage_summary_html(aggregate: dict[str, Any]) -> str:
                       and counts["changed"] + counts["unchanged"] > 0)
     if not consistent:
         raise ValueError("inconsistent coverage aggregate")
-    # Only fixed labels, allowlisted state and checked integers reach markup.
-    rows = "".join(f'<tr><th scope="row">{label}</th><td>'
-                   f'{counts[key] if counts[key] is not None else "Not established"}</td></tr>'
-                   for key, label in _SUMMARY_LABELS)
+    return state, tuple((label, str(counts[key]) if counts[key] is not None else "Not established")
+                        for key, label in _SUMMARY_LABELS)
+
+
+def coverage_summary_text(aggregate: dict[str, Any]) -> str:
+    """Restricted terminal view; no raw metadata or path strings."""
+    state, values = _summary_values(aggregate)
+    return "\n".join((_SUMMARY_TITLE, "Aggregate schema version: 1",
+                       f"Comparison state: {state}", _SUMMARY_STATES[state], "",
+                       *(f"{label}: {value}" for label, value in values), "",
+                       _SUMMARY_PRESENCE_NOTE, _AGGREGATE_SCOPE, _SUMMARY_DISCLAIMER)) + "\n"
+
+
+def coverage_summary_html(aggregate: dict[str, Any]) -> str:
+    """Fixed vocabulary and bounded numeric projection of aggregate schema v1."""
+    state, values = _summary_values(aggregate)
+    rows = "".join(f'<tr><th scope="row">{label}</th><td>{value}</td></tr>' for label, value in values)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-        '<title>Coverage-only comparison summary</title>'
+        f'<title>{_SUMMARY_TITLE}</title>'
         '<style>body{font:1rem/1.6 system-ui,sans-serif;color:#202124;background:#fff;margin:0;padding:1.5rem}'
         'main{max-width:42rem;margin:auto}h1{font-size:1.7rem;line-height:1.3}table{border-collapse:collapse;width:100%}'
         'th,td{text-align:left;padding:.65rem;border-bottom:1px solid #b6b6b6}thead th{background:#eee}'
         'td{font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:bold;margin-bottom:.5rem}'
-        '</style></head><body><main><h1>Coverage-only comparison summary</h1>'
+        f'</style></head><body><main><h1>{_SUMMARY_TITLE}</h1>'
         '<p>Aggregate schema version: 1</p>'
         f'<h2>Comparison state: {state}</h2><p>{_SUMMARY_STATES[state]}</p>'
         '<table><caption>Recorded-state comparison counts</caption><thead><tr>'
         '<th scope="col">Group</th><th scope="col">Count</th></tr></thead><tbody>'
         + rows + '</tbody></table>'
-        '<p>Old only and new only mean absence from one selected snapshot, not an execution outcome. '
-        'Not established is not zero.</p>'
+        f'<p>{_SUMMARY_PRESENCE_NOTE}</p>'
         f'<p>{_AGGREGATE_SCOPE}</p>'
-        '<p>This is not a findings report, assurance assessment or sharing approval. '
-        'Counts may themselves be sensitive. No execution is authenticated here.</p>'
+        f'<p>{_SUMMARY_DISCLAIMER}</p>'
         '</main></body></html>\n'
     )
 

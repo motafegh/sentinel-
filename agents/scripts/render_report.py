@@ -262,12 +262,20 @@ def _write_new(path: Path, data: bytes) -> None:
         _cleanup_stage(directory, payload)
 
 
+class _RecipientParser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        # Do not echo arbitrary arguments or paths, even for syntax errors.
+        self.exit(2, "ERROR: invalid recipient arguments; use --receive-aggregate --help\n")
+
+
 def _receive_aggregate(argv: list[str]) -> int:
-    """Validate one received aggregate; optionally publish the canonical view."""
-    parser = argparse.ArgumentParser(prog="render_report.py --receive-aggregate", allow_abbrev=False,
+    """Validate one received aggregate; optionally display or publish the canonical view."""
+    parser = _RecipientParser(prog="render_report.py --receive-aggregate", allow_abbrev=False,
                                      description="Inspect one restricted aggregate without report dependencies.")
     parser.add_argument("aggregate", type=Path, help="explicit aggregate JSON file (max 4 KiB)")
-    parser.add_argument("--output", type=Path, action="append", help="optional new .html destination")
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (POSIX only)")
+    destination.add_argument("--terminal", action="store_true", help="display restricted counts without creating a file")
     args = parser.parse_args(argv)
     if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
         print("ERROR: use selected Python with -I -S -B for aggregate receipt", file=sys.stderr)
@@ -290,7 +298,11 @@ def _receive_aggregate(argv: list[str]) -> int:
             raise RenderError("invalid or unreadable aggregate JSON (regular file, at most 4 KiB)") from exc
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         try:
-            from src.orchestration.coverage_comparison import coverage_summary_html
+            from src.orchestration.coverage_comparison import coverage_summary_html, coverage_summary_text
+            if args.terminal:
+                text = coverage_summary_text(aggregate)
+                print(text, end="")
+                return 0
             data = coverage_summary_html(aggregate).encode("utf-8")
         except ImportError as exc:
             raise RenderError("aggregate presenter unavailable; use an intact checkout") from exc
@@ -311,7 +323,10 @@ def _receive_aggregate(argv: list[str]) -> int:
         return 2
     print("Accepted aggregate schema only; no authenticity, findings, assurance or sharing approval established.")
     if output is None:
-        print("No output created. Select --output with a new .html path to inspect the restricted view.")
+        if os.name == "posix":
+            print("No output created. Select --terminal to inspect counts or --output with a new .html path.")
+        else:
+            print("No output created. Select --terminal to inspect counts; HTML publication is not supported on this platform.")
     else:
         print("Created requested coverage-only HTML summary. Counts may be sensitive.")
     return 0
@@ -328,7 +343,7 @@ def main(argv: list[str] | None = None) -> int:
         return preflight(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      epilog="Read-only setup diagnosis: python -I -S -B render_report.py --preflight [--wheelhouse DIR]. "
-                                            "Aggregate receipt: python -I -S -B render_report.py --receive-aggregate JSON [--output HTML].")
+                                            "Aggregate receipt: python -I -S -B render_report.py --receive-aggregate JSON [--terminal | --output HTML].")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--input", type=Path, help="explicit saved UTF-8 report JSON file (max 4 MiB)")
     source.add_argument("--demo", action="store_true", help="use clearly labeled fabricated metadata; no input file")
