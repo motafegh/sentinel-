@@ -70,7 +70,9 @@ python3 docs/handbook/tools/verify_handbook.py inventory
 
 The first validator preserves historical G6/G7/runtime compatibility checks; `verify_current_r4.py` separately checks the later logical-V3 / D-011 / D-012 authority chain against committed evidence and current-facing documentation.
 
-A conventional full clone remains valid when all historical blobs are required locally. Do not rewrite/shallow-republish project history merely to reduce portfolio clone size; historical commit identities are used by the R4 evidence/provenance chain. See [`docs/plan/portfolio-professionalization/2026-09-04_REPOSITORY_WEIGHT_AND_HISTORY_AUDIT.md`](docs/plan/portfolio-professionalization/2026-09-04_REPOSITORY_WEIGHT_AND_HISTORY_AUDIT.md).
+A conventional full clone remains valid when all historical blobs are required locally. Do not rewrite/shallow-republish project history merely to reduce portfolio clone size; historical commit identities are used by the R4 evidence/provenance chain. See [`docs/plan/portfolio-professionalization/2026-09-04_REPOSITORY_WEIGHT_AND_ARTIFACT_AUDIT.md`](docs/plan/portfolio-professionalization/2026-09-04_REPOSITORY_WEIGHT_AND_ARTIFACT_AUDIT.md).
+
+For benign repository materials, follow the [S4-08 lifecycle and retention policy](docs/plan/system-modernization/06_REPOSITORY_LIFECYCLE_POLICY.md). The ignored `/docs/archive/` directory is not a publication mechanism; existing tracked historical files remain preserved. Ignore status does not establish whether an output is disposable or reproducible.
 
 These checks validate tracked documentation/source/evidence relationships. They do not prove that heavy local artifacts or external services are present.
 

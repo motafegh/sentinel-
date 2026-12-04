@@ -74,6 +74,8 @@ Validation output should preserve these distinctions:
 
 `NOT_RUN`, `unavailable`, `unsupported`, and `unknown` must never be silently converted into a clean/negative outcome.
 
+Compact benign validation receipts must retain exact tested revision, run identity, status, scope and reproduction limits; an expired log or unavailable artifact is not a new pass. See the [S4-08 lifecycle policy](docs/plan/system-modernization/06_REPOSITORY_LIFECYCLE_POLICY.md) for KEEP/ARCHIVE/REBUILD/HOLD boundaries.
+
 ## DATA dependency-lock policy
 
 `data_module/` owns a separate Poetry environment. Its generated lockfile is now committed at `data_module/poetry.lock` and is part of the public reproducibility contract.
