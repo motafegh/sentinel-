@@ -216,3 +216,161 @@ def test_cli_refuses_existing_output_and_both_input_collisions(tmp_path):
         r = cli(tmp_path,'--input',new,'--compare-old',old,'--output',output)
         assert r.returncode == 2 and 'output already exists' in r.stderr
     assert old.read_text() == new.read_text() == '{}' and existing.read_text() == 'KEEP'
+
+
+# Structured aggregate consumes the same grouping authority as the HTML view.
+from src.orchestration.coverage_comparison import comparison_aggregate
+from src.orchestration.visualizer import _status_display
+
+
+def aggregate(old, new):
+    return comparison_aggregate(old, new, status_display=_status_display)
+
+
+AGGREGATE_KEYS = {'schema_version', 'comparison_state', 'scope_limitation', 'counts'}
+COUNT_KEYS = {'changed', 'unchanged', 'old_only', 'new_only', 'withheld'}
+EXPECTED_COUNTS = {'changed': 2, 'unchanged': 1, 'old_only': 1, 'new_only': 1, 'withheld': 7}
+
+
+def assert_aggregate_shape(result):
+    assert set(result) == AGGREGATE_KEYS
+    assert result['schema_version'] == '1'
+    assert result['comparison_state'] in {'COMPARABLE', 'NOT_COMPARABLE', 'UNAVAILABLE'}
+    assert result['scope_limitation'] == 'Recorded dependency input scope only; counts are not findings, assurance or permission to share.'
+    assert set(result['counts']) == COUNT_KEYS
+    assert all(n is None or (type(n) is int and 0 <= n <= 1024) for n in result['counts'].values())
+    assert sum(n for n in result['counts'].values() if n is not None) <= 1024
+
+
+def test_aggregate_exact_shape_and_html_equality():
+    old, new = load('old'), load('new')
+    before = copy.deepcopy((old, new))
+    result = aggregate(old, new)
+    assert_aggregate_shape(result)
+    assert result['comparison_state'] == 'COMPARABLE'
+    assert result['counts'] == EXPECTED_COUNTS
+    view = Comparison(render(old, new))
+    assert result['counts'] == {group.replace('-', '_'): len(rows) for group, rows in view.groups.items()}
+    assert (old, new) == before
+    for report in (old, new):
+        report['tool_status'] = dict(reversed(list(report['tool_status'].items())))
+    assert aggregate(old, new) == result
+
+
+@pytest.mark.parametrize('bad_map', [None, [], 'invalid'])
+def test_aggregate_unavailable_is_not_zero(bad_map):
+    new = load('new')
+    for old in ({'tool_status': bad_map}, {}):
+        result = aggregate(old, new)
+        assert_aggregate_shape(result)
+        assert result['comparison_state'] == 'UNAVAILABLE'
+        assert result['counts'] == dict.fromkeys(COUNT_KEYS)
+        assert 'Transition counts withheld' in render(old, new)
+        assert aggregate(new, old) == result
+
+
+def test_aggregate_no_comparable_pairs_distinguishes_presence_and_withheld():
+    old, new = load('old'), load('new')
+    new['contract_address'] = 'FABRICATED different context'
+    result = aggregate(old, new)
+    assert_aggregate_shape(result)
+    assert result['comparison_state'] == 'NOT_COMPARABLE'
+    assert result['counts'] == {'changed': None, 'unchanged': None, 'old_only': 1, 'new_only': 1, 'withheld': 10}
+    view = Comparison(render(old, new))
+    assert not view.rows('changed') and not view.rows('unchanged')
+    for key in ('old_only','new_only','withheld'):
+        assert result['counts'][key] == len(view.rows(key.replace('_','-')))
+    empty = aggregate({'tool_status': {}}, {'tool_status': {}})
+    assert_aggregate_shape(empty)
+    assert empty['comparison_state'] == 'NOT_COMPARABLE'
+    assert empty['counts'] == {'changed': None, 'unchanged': None, 'old_only': 0, 'new_only': 0, 'withheld': 0}
+
+
+def test_aggregate_bounded_union_and_true_zero_transitions():
+    old, new = load('old'), load('new')
+    old_entry = old['tool_status']['example_unchanged']
+    old['tool_status'] = {'one': old_entry}
+    new['tool_status'] = {'one': copy.deepcopy(old_entry)}
+    result = aggregate(old, new)
+    assert_aggregate_shape(result)
+    assert result['counts'] == {'changed': 0, 'unchanged': 1, 'old_only': 0, 'new_only': 0, 'withheld': 0}
+    old['tool_status'] = {f'old-{i}': {} for i in range(512)}
+    new['tool_status'] = {f'new-{i}': {} for i in range(512)}
+    result = aggregate(old, new)
+    assert_aggregate_shape(result)
+    assert result['counts'] == {'changed': None, 'unchanged': None, 'old_only': 512, 'new_only': 512, 'withheld': 0}
+    new['tool_status']['extra'] = {}
+    with pytest.raises(ValueError, match='aggregate row limit'):
+        aggregate(old, new)
+
+
+def test_aggregate_cli_no_leak_deterministic_and_no_html(tmp_path):
+    old, new = load('old'), load('new')
+    # Fabricated variants of shipped inputs: rename the same keys on both sides,
+    # alter inert metadata and inject conspicuous strings in report fields.
+    for report in (old, new):
+        report['contract_address'] = 'PRIVATE_TARGET_SENTINEL'
+        report['assessment']['coverage_reasons'] = ['PRIVATE_REASON_SENTINEL']
+        report['contract_code'] = 'PRIVATE_CODE_SENTINEL'
+        report['source_path'] = 'PRIVATE_PATH_SENTINEL'
+        report['overall_verdict'] = 'PRIVATE_VERDICT_SENTINEL'
+        report['top_vulnerability'] = 'PRIVATE_FINDING_SENTINEL'
+        report['tool_status'] = {'PRIVATE_KEY_SENTINEL_' + key: entry for key, entry in report['tool_status'].items()}
+        for entry in report['tool_status'].values():
+            if 'dependency' in entry:
+                entry['dependency'] = 'PRIVATE_DEP_SENTINEL_' + entry['dependency']
+                entry['detail'] = 'PRIVATE_LOG_SENTINEL'
+    old_path, new_path = tmp_path/'PRIVATE_OLD_FILENAME.json', tmp_path/'PRIVATE_NEW_FILENAME.json'
+    old_path.write_text(json.dumps(old)); new_path.write_text(json.dumps(new))
+    before = old_path.read_bytes(), new_path.read_bytes()
+    first, second = tmp_path/'aggregate.json', tmp_path/'repeat.json'
+    for path in (first, second):
+        r = cli(tmp_path, '--input', new_path.name, '--compare-old', old_path.name, '--aggregate-json', path.name)
+        assert r.returncode == 0, r.stderr
+        assert 'restricted comparison JSON only' in r.stdout
+    assert first.read_bytes() == second.read_bytes()
+    result = json.loads(first.read_bytes()); assert_aggregate_shape(result)
+    assert result['counts'] == EXPECTED_COUNTS
+    raw = first.read_text()
+    assert 'PRIVATE_' not in raw and '<' not in raw and 'example_' not in raw
+    for report in (old,new):
+        for entry in report['tool_status'].values():
+            for field in ('input_digest', 'output_digest'):
+                if entry.get(field):
+                    assert entry[field] not in raw
+    assert before == (old_path.read_bytes(), new_path.read_bytes())
+    assert {p.name for p in tmp_path.iterdir()} == {old_path.name,new_path.name,first.name,second.name}
+
+
+@pytest.mark.parametrize('kind,expected', [('single','requires --input and --compare-old'),
+    ('demo','requires --input and --compare-old'),('both','not allowed with argument'),
+    ('no_output','one of the arguments'),('suffix','.json suffix'),('parent','parent directory must already exist'),
+    ('existing','output already exists'),('alias','output already exists'),('dangling','output already exists'),
+    ('old_collision','output already exists'),('new_collision','output already exists'),
+    ('same','distinct files'),('duplicate','duplicate object keys'),('large','4 MiB limit'),
+    ('missing','cannot open/read selected input')])
+def test_aggregate_cli_refusal(tmp_path,kind,expected):
+    old, new = tmp_path/'old.json', tmp_path/'new.json'
+    old.write_text(json.dumps(load('old'))); new.write_text(json.dumps(load('new')))
+    output = tmp_path/'aggregate.json'
+    if kind == 'existing': output.write_text('KEEP_SENTINEL')
+    elif kind == 'alias': os.link(old,output)
+    elif kind == 'dangling': output.symlink_to(tmp_path/'absent.json')
+    elif kind == 'old_collision': output = old
+    elif kind == 'new_collision': output = new
+    elif kind == 'suffix': output = tmp_path/'aggregate.html'
+    elif kind == 'parent': output = tmp_path/'missing'/'aggregate.json'
+    elif kind == 'same': old = new
+    elif kind == 'duplicate': old.write_text('{"tool_status":{"example":{},"example":{}}}')
+    elif kind == 'large':
+        with old.open('wb') as f: f.truncate(4*1024*1024+1)
+    elif kind == 'missing': old = tmp_path/'absent-input.json'
+    args = ['--input',new,'--compare-old',old,'--aggregate-json',output]
+    if kind == 'single': args = ['--input',new,'--aggregate-json',output]
+    elif kind == 'demo': args = ['--demo','--aggregate-json',output]
+    elif kind == 'both': args += ['--output',tmp_path/'other.html']
+    elif kind == 'no_output': args = ['--input',new,'--compare-old',old]
+    before = {p.name: (os.readlink(p) if p.is_symlink() else p.read_bytes()) for p in tmp_path.iterdir()}
+    r = cli(tmp_path,*args)
+    assert r.returncode == 2 and expected in r.stderr and 'Traceback' not in r.stderr
+    assert before == {p.name: (os.readlink(p) if p.is_symlink() else p.read_bytes()) for p in tmp_path.iterdir()}

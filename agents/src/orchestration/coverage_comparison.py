@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import re
 from collections import Counter
+from dataclasses import dataclass
 from typing import Any, Callable
 
 # Only exact, recorded canonical input identities can establish a comparison
@@ -127,27 +128,86 @@ def _coverage(report: dict[str, Any], allowed: frozenset[str]) -> str:
     return value if isinstance(value, str) and value in allowed else "UNKNOWN"
 
 
-def comparison_panel(old_report: dict[str, Any], new_report: dict[str, Any], *,
-                     status_display: StatusDisplay, coverage_labels: frozenset[str]) -> str:
-    """Build a section in the existing standalone document; no state mutation."""
+@dataclass(frozen=True)
+class _ComparisonRow:
+    key: str
+    old_state: str
+    new_state: str
+    group: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class _ComparisonResult:
+    old_population: int | None
+    new_population: int | None
+    rows: tuple[_ComparisonRow, ...]
+
+    def counts(self) -> dict[str, int]:
+        totals = Counter(row.group for row in self.rows)
+        return {group: totals[group] for group, _ in _GROUPS}
+
+
+def _compare(old_report: dict[str, Any], new_report: dict[str, Any], *,
+             status_display: StatusDisplay) -> _ComparisonResult:
+    """One grouping authority for all offline comparison presentations."""
     old, new = _status_map(old_report), _status_map(new_report)
     old_counts, new_counts = _identity_counts(old), _identity_counts(new)
-    rows: dict[str, list[str]] = {group: [] for group, _ in _GROUPS}
+    rows = []
     for key in sorted(set(old or {}) | set(new or {})):
         before, after = _side_label(old, key, status_display), _side_label(new, key, status_display)
         group, reason = _pair_disposition(key, old, new, old_counts, new_counts, before, after,
                                           _recorded_context_conflict(old_report, new_report, key))
-        rows[group].append(
-            f'<tr><th scope="row">{html.escape(key)}</th><td>{html.escape(before)}</td>'
-            f'<td>{html.escape(after)}</td><td>{html.escape(reason)}</td></tr>'
+        rows.append(_ComparisonRow(key, before, after, group, reason))
+    return _ComparisonResult(None if old is None else len(old), None if new is None else len(new), tuple(rows))
+
+
+# Stable public vocabulary; no input strings are serialized by this projection.
+_AGGREGATE_SCOPE = "Recorded dependency input scope only; counts are not findings, assurance or permission to share."
+_AGGREGATE_MAX_ROWS = 1024  # union of the CLI's two bounded 512-entry maps
+
+
+def comparison_aggregate(old_report: dict[str, Any], new_report: dict[str, Any], *,
+                         status_display: StatusDisplay) -> dict[str, Any]:
+    """Versioned aggregate only; unavailable counts are null, never invented zeros."""
+    result = _compare(old_report, new_report, status_display=status_display)
+    counts = result.counts()
+    if len(result.rows) > _AGGREGATE_MAX_ROWS:
+        raise ValueError("comparison exceeds aggregate row limit")
+    available = result.old_population is not None and result.new_population is not None
+    comparable = available and bool(counts["changed"] + counts["unchanged"])
+    return {
+        "schema_version": "1",
+        "comparison_state": "COMPARABLE" if comparable else "NOT_COMPARABLE" if available else "UNAVAILABLE",
+        "scope_limitation": _AGGREGATE_SCOPE,
+        "counts": {
+            "changed": counts["changed"] if comparable else None,
+            "unchanged": counts["unchanged"] if comparable else None,
+            "old_only": counts["old-only"] if available else None,
+            "new_only": counts["new-only"] if available else None,
+            "withheld": counts["withheld"] if available else None,
+        },
+    }
+
+
+def comparison_panel(old_report: dict[str, Any], new_report: dict[str, Any], *,
+                     status_display: StatusDisplay, coverage_labels: frozenset[str]) -> str:
+    """Build a section in the existing standalone document; no state mutation."""
+    result = _compare(old_report, new_report, status_display=status_display)
+    rows: dict[str, list[str]] = {group: [] for group, _ in _GROUPS}
+    for row in result.rows:
+        rows[row.group].append(
+            f'<tr><th scope="row">{html.escape(row.key)}</th><td>{html.escape(row.old_state)}</td>'
+            f'<td>{html.escape(row.new_state)}</td><td>{html.escape(row.reason)}</td></tr>'
         )
-    changed, unchanged = len(rows["changed"]), len(rows["unchanged"])
+    counts = result.counts()
+    changed, unchanged = counts["changed"], counts["unchanged"]
     paired = changed + unchanged
     transition_summary = (
         f'<p id="comparison-count">Comparable pairs: {paired} · Changed: {changed} · Unchanged: {unchanged}</p>'
         if paired else '<p id="comparison-count">No comparable recorded state pairs. Transition counts withheld.</p>'
     )
-    links = ''.join(f'<a class="section-return" href="#compare-{group}">{label} ({len(rows[group])})</a>'
+    links = ''.join(f'<a class="section-return" href="#compare-{group}">{label} ({counts[group]})</a>'
                     for group, label in _GROUPS)
     sections = []
     for group, label in _GROUPS:
@@ -155,22 +215,22 @@ def comparison_panel(old_report: dict[str, Any], new_report: dict[str, Any], *,
                  '<th scope="col">New recorded state</th><th scope="col">Comparison basis / limitation</th></tr></thead>'
                  '<tbody>' + ''.join(rows[group]) + '</tbody></table>') if rows[group] else '<p>No rows in this group.</p>'
         sections.append(f'<section aria-labelledby="compare-{group}"><h3 id="compare-{group}" tabindex="-1">'
-                        f'{label} ({len(rows[group])})</h3>{table}'
+                        f'{label} ({counts[group]})</h3>{table}'
                         '<a class="section-return" href="#coverage-comparison">Back to comparison overview</a></section>')
-    def population(value: dict | None) -> str:
-        return "status map unavailable" if value is None else f"{len(value)} recorded check rows"
+    def population(value: int | None) -> str:
+        return "status map unavailable" if value is None else f"{value} recorded check rows"
     return (
         '<section class="evidence comparison" aria-labelledby="coverage-comparison">'
         '<h2 id="coverage-comparison" tabindex="-1">Coverage snapshot comparison</h2>'
-        f'<p>Old snapshot: {_coverage(old_report, coverage_labels)} · {population(old)}</p>'
-        f'<p>New snapshot: {_coverage(new_report, coverage_labels)} · {population(new)}</p>'
+        f'<p>Old snapshot: {_coverage(old_report, coverage_labels)} · {population(result.old_population)}</p>'
+        f'<p>New snapshot: {_coverage(new_report, coverage_labels)} · {population(result.new_population)}</p>'
         '<p class="note">Coverage labels are displayed separately, not compared as scores. Only the same exact check key '
         'with matching canonical dependency and input digest, no ambiguous aliases and no explicit recorded context disagreement can be paired. '
         'This establishes matching recorded input identity only, not authenticated execution or equivalent tool configuration. '
         'Legacy or unknown scopes are withheld. NOT_RECORDED is absence from a snapshot, not a skipped or clean check.</p>'
         + transition_summary +
-        f'<p>Unpaired or withheld rows (not transitions): old only {len(rows["old-only"])} · new only {len(rows["new-only"])} · '
-        f'withheld {len(rows["withheld"])}</p>'
+        f'<p>Unpaired or withheld rows (not transitions): old only {counts["old-only"]} · new only {counts["new-only"]} · '
+        f'withheld {counts["withheld"]}</p>'
         '<p class="note">No finding, score, assurance or gate conclusion. The existing report and limited handoff below '
         'describe the new snapshot only; they do not merge comparison results. Full HTML may contain sensitive metadata.</p>'
         f'<nav aria-label="Comparison groups">{links}</nav>' + ''.join(sections) +

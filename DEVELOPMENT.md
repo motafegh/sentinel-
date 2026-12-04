@@ -328,6 +328,41 @@ Open the HTML and use **Compare** to reach the comparison overview; Tab/Enter th
 
 A counted pair requires the same exact check key, explicit canonical schema v1, valid canonical state/provenance, matching recorded dependency and input digest and a unique identity in both snapshots. Ambiguous aliases (even malformed aliases with the same dependency/digest), missing scope, mismatched identities, unknowns, mock records and explicit recorded context disagreements are withheld. Known conflicting address, assessment policy/static profile, or ML model hash veto a pair; equality of these fields alone never establishes scope. This is a **recorded dependency input-scope comparison**, not authentication or proof of identical tool versions, environment, full analysis scope or evidence eligibility. Legacy rows remain visible but are not paired by names or phase prose. Counts are changed/unchanged recorded states among comparable pairs only; presence and withheld counts are separate. If no comparable pairs exist, transition counts are withheld. The existing report and limited handoff still describe the new snapshot alone, not a merged comparison. No findings, scores, security assurance, gate decision or authorization to share. See the [fabricated comparison and acceptance record](docs/plan/system-modernization/evidence/2026-12-04_offline_coverage_comparison/WORKING_RECORD.md).
 
+### Consume comparison aggregates without HTML
+
+For a local machine-readable handoff, select the same two snapshots but request a new JSON file instead of HTML:
+
+```bash
+agents/.venv/bin/python -I -B agents/scripts/render_report.py \
+  --input agents/tests/fixtures/report_comparison/fabricated-new.json \
+  --compare-old agents/tests/fixtures/report_comparison/fabricated-old.json \
+  --aggregate-json /tmp/sentinel-fabricated-aggregate.json
+```
+
+`--aggregate-json` and `--output` are mutually exclusive. Both snapshot paths are required, not `--demo`; select a new .json file in an existing directory. All existing input bounds, distinct-file and no-clobber checks apply. No HTML, sidecar or additional file is generated. The output has exactly four top-level fields: `schema_version` (string "1"), `comparison_state`, `scope_limitation` (fixed text) and `counts`. The five count keys are `changed`, `unchanged`, `old_only`, `new_only` and `withheld`. Integer counts are nonnegative, with a combined maximum of 1024 (two 512-entry maps). No raw report content or identifiers enter the aggregate.
+
+- `COMPARABLE`: at least one admitted pair, all five counts established; not a claim that every row is comparable.
+- `NOT_COMPARABLE`: both maps available but no admitted pair; changed/unchanged are JSON null, and old-only/new-only/withheld counts are established (including real zeroes).
+- `UNAVAILABLE`: one or both maps absent or malformed; all five counts are null. The HTML can still show available-side rows as withheld, but the aggregate does not certify their count as a complete two-snapshot population.
+
+The following standard-library consumer requires only the selected aggregate file, not the input snapshots or HTML:
+
+```bash
+python3 -I -B - /tmp/sentinel-fabricated-aggregate.json <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as source:
+    result = json.load(source)
+if result["schema_version"] != "1":
+    raise SystemExit("Unsupported comparison aggregate version")
+print(result["comparison_state"])
+for key in ("changed", "unchanged", "old_only", "new_only", "withheld"):
+    value = result["counts"][key]
+    print(f"{key}: {value if value is not None else 'not established'}")
+PY
+```
+
+For the shipped fabricated pair this prints COMPARABLE and counts 2, 1, 1, 1, 7. These are counts of recorded-state pairs/presence/withholding only. The aggregate does not authenticate execution or establish full-scope comparability; aggregate counts may themselves be sensitive. No automatic transfer or permission to share. See the [structured aggregate acceptance record](docs/plan/system-modernization/evidence/2026-12-04_coverage_comparison_aggregate/WORKING_RECORD.md).
+
 ## 14. Current reproducibility limitations
 
 The repository intentionally documents rather than hides the remaining gaps:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render explicitly selected saved report metadata to standalone HTML, offline."""
+"""Render selected saved report metadata to offline HTML or restricted comparison JSON."""
 
 from __future__ import annotations
 
@@ -173,7 +173,8 @@ def _demo_report() -> dict[str, Any]:
     }
 
 
-def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = None) -> bytes:
+def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = None,
+            aggregate_json: bool = False) -> bytes:
     if sys.version_info < (3, 11) or sys.version_info >= (3, 15):
         raise RenderError("use the supported AGENTS Python (3.11–3.14)")
     sys.dont_write_bytecode = True
@@ -186,7 +187,15 @@ def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = 
     except ImportError as exc:
         raise RenderError("AGENTS renderer prerequisites unavailable; use provisioned AGENTS Python with Pydantic v2") from exc
     try:
-        rendered = generate_hotspot_html({"final_report": report}, previous_report=previous_report).encode("utf-8")
+        if aggregate_json:
+            from src.orchestration.coverage_comparison import comparison_aggregate
+            from src.orchestration.visualizer import _status_display
+            if previous_report is None:
+                raise RenderError("aggregate requires two explicitly selected snapshots")
+            aggregate = comparison_aggregate(previous_report, report, status_display=_status_display)
+            rendered = (json.dumps(aggregate, indent=2, ensure_ascii=True) + "\n").encode("utf-8")
+        else:
+            rendered = generate_hotspot_html({"final_report": report}, previous_report=previous_report).encode("utf-8")
     except (TypeError, ValueError, AttributeError, OverflowError, RecursionError) as exc:
         raise RenderError("report contains unsupported presentation metadata") from exc
     if len(rendered) > MAX_OUTPUT_BYTES:
@@ -200,7 +209,7 @@ def _write_new(path: Path, data: bytes) -> None:
     try:
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
     except FileExistsError as exc:
-        raise RenderError("output already exists; choose a new HTML path") from exc
+        raise RenderError("output already exists; choose a new output path") from exc
     except OSError as exc:
         raise RenderError(f"cannot create requested output ({exc.strerror or type(exc).__name__})") from exc
     try:
@@ -216,16 +225,23 @@ def main(argv: list[str] | None = None) -> int:
     source.add_argument("--input", type=Path, help="explicit saved UTF-8 report JSON file (max 4 MiB)")
     source.add_argument("--demo", action="store_true", help="use clearly labeled fabricated metadata; no input file")
     parser.add_argument("--compare-old", type=Path, help="explicit older saved report JSON; --input is the new snapshot")
-    parser.add_argument("--output", type=Path, required=True, help="new .html file in an existing directory")
+    destination = parser.add_mutually_exclusive_group(required=True)
+    destination.add_argument("--output", type=Path, help="new .html file in an existing directory")
+    destination.add_argument("--aggregate-json", type=Path, help="new .json file; restricted comparison counts only")
     args = parser.parse_args(argv)
     try:
         if args.demo and args.compare_old is not None:
             raise RenderError("--compare-old requires an explicitly selected --input, not --demo")
-        if os.path.lexists(args.output):
-            raise RenderError("output already exists; choose a new HTML path")
-        if args.output.suffix.lower() != ".html":
-            raise RenderError("output must have an .html suffix")
-        if not args.output.parent.is_dir():
+        aggregate_json = args.aggregate_json is not None
+        if aggregate_json and (args.demo or args.compare_old is None):
+            raise RenderError("--aggregate-json requires --input and --compare-old")
+        output = args.aggregate_json if aggregate_json else args.output
+        if os.path.lexists(output):
+            raise RenderError("output already exists; choose a new output path")
+        suffix = ".json" if aggregate_json else ".html"
+        if output.suffix.lower() != suffix:
+            raise RenderError("output must have a .json suffix" if aggregate_json else "output must have an .html suffix")
+        if not output.parent.is_dir():
             raise RenderError("output parent directory must already exist")
         report = _demo_report() if args.demo else _load_report(args.input)
         _validate_presentation(report)
@@ -235,11 +251,14 @@ def main(argv: list[str] | None = None) -> int:
             if args.input.samefile(args.compare_old):
                 raise RenderError("old and new inputs must be distinct files")
             _validate_presentation(previous_report)
-        data = _render(report, previous_report=previous_report)
-        _write_new(args.output, data)
+        data = _render(report, previous_report=previous_report, aggregate_json=aggregate_json)
+        _write_new(output, data)
     except (RenderError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
+    if aggregate_json:
+        print("Created requested restricted comparison JSON only. Counts may be sensitive; not permission to share.")
+        return 0
     print("Rendered fabricated demo metadata." if args.demo else "Rendered selected report metadata.")
     if args.compare_old is not None:
         print("Included separate old/new recorded coverage comparison; no audit outcome comparison.")

@@ -225,6 +225,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Working record](evidence/2026-12-04_offline_coverage_comparison/WORKING_RECORD.md): existing offline render command accepts a separately chosen older JSON and displays a keyboard-navigable old/new coverage section. Counted transitions require matching unique canonical recorded dependency/input scope; legacy, conflicting, ambiguous, unknown and one-sided rows withheld from transition counts. Two shipped fabricated metadata snapshots demonstrate 3 comparable pairs (2 changed, 1 unchanged), 2 one-sided and 7 withheld rows; 106 selected tests and actual Chromium keyboard checks passed. Default renderer byte-identical; new-side handoff unchanged. No domain execution or gate acceptance.
 
+## Structured offline coverage comparison handoff (2026-12-04)
+
+[Working record](evidence/2026-12-04_coverage_comparison_aggregate/WORKING_RECORD.md): explicit --aggregate-json alternative output in the existing report command uses the same canonical comparison grouping as HTML. Fixed schema v1, five bounded nullable counts and comparable/not-comparable/unavailable distinction; no identifiers or report content. Fabricated JSON-only consumer reproduced all five HTML counts; deterministic bytes, sentinel exclusions, refusal checks and byte-identical baseline HTML verified. 128 focused tests passed. No new dependency, execution, CI policy or gate change.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
