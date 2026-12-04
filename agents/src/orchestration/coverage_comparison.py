@@ -190,6 +190,71 @@ def comparison_aggregate(old_report: dict[str, Any], new_report: dict[str, Any],
     }
 
 
+# Standalone summary accepts the restricted aggregate only, never raw snapshots.
+_SUMMARY_LABELS = (
+    ("changed", "Changed recorded state"),
+    ("unchanged", "Unchanged recorded state"),
+    ("old_only", "Old only"),
+    ("new_only", "New only"),
+    ("withheld", "Comparison withheld"),
+)
+_SUMMARY_STATES = {
+    "COMPARABLE": "At least one recorded-state pair is comparable; other rows may be withheld.",
+    "NOT_COMPARABLE": "Both status maps are available, but no recorded-state pair is comparable.",
+    "UNAVAILABLE": "One or both status maps are unavailable; counts are not established.",
+}
+
+
+def coverage_summary_html(aggregate: dict[str, Any]) -> str:
+    """Fixed vocabulary and bounded numeric projection of aggregate schema v1."""
+    if (type(aggregate) is not dict
+            or set(aggregate) != {"schema_version", "comparison_state", "scope_limitation", "counts"}
+            or aggregate["schema_version"] != "1"
+            or aggregate["scope_limitation"] != _AGGREGATE_SCOPE):
+        raise ValueError("unsupported coverage aggregate")
+    state, counts = aggregate["comparison_state"], aggregate["counts"]
+    if (type(state) is not str or state not in _SUMMARY_STATES
+            or type(counts) is not dict or set(counts) != {key for key, _ in _SUMMARY_LABELS}
+            or any(value is not None and (type(value) is not int or not 0 <= value <= _AGGREGATE_MAX_ROWS)
+                   for value in counts.values())
+            or sum(value for value in counts.values() if value is not None) > _AGGREGATE_MAX_ROWS):
+        raise ValueError("invalid coverage aggregate")
+    if state == "UNAVAILABLE":
+        consistent = all(value is None for value in counts.values())
+    elif state == "NOT_COMPARABLE":
+        consistent = (counts["changed"] is None and counts["unchanged"] is None
+                      and all(counts[key] is not None for key in ("old_only", "new_only", "withheld")))
+    else:
+        consistent = (all(value is not None for value in counts.values())
+                      and counts["changed"] + counts["unchanged"] > 0)
+    if not consistent:
+        raise ValueError("inconsistent coverage aggregate")
+    # Only fixed labels, allowlisted state and checked integers reach markup.
+    rows = "".join(f'<tr><th scope="row">{label}</th><td>'
+                   f'{counts[key] if counts[key] is not None else "Not established"}</td></tr>'
+                   for key, label in _SUMMARY_LABELS)
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<title>Coverage-only comparison summary</title>'
+        '<style>body{font:1rem/1.6 system-ui,sans-serif;color:#202124;background:#fff;margin:0;padding:1.5rem}'
+        'main{max-width:42rem;margin:auto}h1{font-size:1.7rem;line-height:1.3}table{border-collapse:collapse;width:100%}'
+        'th,td{text-align:left;padding:.65rem;border-bottom:1px solid #b6b6b6}thead th{background:#eee}'
+        'td{font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:bold;margin-bottom:.5rem}'
+        '</style></head><body><main><h1>Coverage-only comparison summary</h1>'
+        '<p>Aggregate schema version: 1</p>'
+        f'<h2>Comparison state: {state}</h2><p>{_SUMMARY_STATES[state]}</p>'
+        '<table><caption>Recorded-state comparison counts</caption><thead><tr>'
+        '<th scope="col">Group</th><th scope="col">Count</th></tr></thead><tbody>'
+        + rows + '</tbody></table>'
+        '<p>Old only and new only mean absence from one selected snapshot, not an execution outcome. '
+        'Not established is not zero.</p>'
+        f'<p>{_AGGREGATE_SCOPE}</p>'
+        '<p>This is not a findings report, assurance assessment or sharing approval. '
+        'Counts may themselves be sensitive. No execution is authenticated here.</p>'
+        '</main></body></html>\n'
+    )
+
+
 def comparison_panel(old_report: dict[str, Any], new_report: dict[str, Any], *,
                      status_display: StatusDisplay, coverage_labels: frozenset[str]) -> str:
     """Build a section in the existing standalone document; no state mutation."""

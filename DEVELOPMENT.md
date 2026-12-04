@@ -386,7 +386,7 @@ agents/.venv/bin/python -I -B agents/scripts/render_report.py \
   --aggregate-json /tmp/sentinel-fabricated-aggregate.json
 ```
 
-`--aggregate-json` and `--output` are mutually exclusive. Both snapshot paths are required, not `--demo`; select a new .json file in an existing directory. All existing input bounds, distinct-file and no-clobber checks apply. No HTML, sidecar or additional file is generated. The output has exactly four top-level fields: `schema_version` (string "1"), `comparison_state`, `scope_limitation` (fixed text) and `counts`. The five count keys are `changed`, `unchanged`, `old_only`, `new_only` and `withheld`. Integer counts are nonnegative, with a combined maximum of 1024 (two 512-entry maps). No raw report content or identifiers enter the aggregate.
+`--aggregate-json`, `--coverage-summary` and `--output` are mutually exclusive. Both snapshot paths are required, not `--demo`; select a new .json file in an existing directory. All existing input bounds, distinct-file and no-clobber checks apply. No HTML, sidecar or additional file is generated. The output has exactly four top-level fields: `schema_version` (string "1"), `comparison_state`, `scope_limitation` (fixed text) and `counts`. The five count keys are `changed`, `unchanged`, `old_only`, `new_only` and `withheld`. Integer counts are nonnegative, with a combined maximum of 1024 (two 512-entry maps). No raw report content or identifiers enter the aggregate.
 
 - `COMPARABLE`: at least one admitted pair, all five counts established; not a claim that every row is comparable.
 - `NOT_COMPARABLE`: both maps available but no admitted pair; changed/unchanged are JSON null, and old-only/new-only/withheld counts are established (including real zeroes).
@@ -409,6 +409,21 @@ PY
 ```
 
 For the shipped fabricated pair this prints COMPARABLE and counts 2, 1, 1, 1, 7. These are counts of recorded-state pairs/presence/withholding only. The aggregate does not authenticate execution or establish full-scope comparability; aggregate counts may themselves be sensitive. No automatic transfer or permission to share. See the [structured aggregate acceptance record](docs/plan/system-modernization/evidence/2026-12-04_coverage_comparison_aggregate/WORKING_RECORD.md).
+
+### Read a standalone coverage-only comparison summary
+
+For a reviewer-facing document without the detailed report or machine-readable JSON, explicitly request the coverage-only HTML destination. Use the same lightweight interpreter and two selected snapshots:
+
+```bash
+"$REVIEWER_ENV/bin/python" -I -B "$SENTINEL_ROOT/agents/scripts/render_report.py" \
+  --input "$SENTINEL_ROOT/agents/tests/fixtures/report_comparison/fabricated-new.json" \
+  --compare-old "$SENTINEL_ROOT/agents/tests/fixtures/report_comparison/fabricated-old.json" \
+  --coverage-summary /tmp/sentinel-reviewer-summary.html
+```
+
+Alternatively use the already provisioned AGENTS interpreter and the same script. Choose a new .html file in an existing local directory. Both distinct snapshot files are required; single-snapshot and demo-only modes are not accepted for this output. No sidecar or full report is generated. The same validated inputs, canonical aggregate and complete non-replacing writer apply; the existing outputs are unchanged.
+
+Open the new HTML locally. It contains aggregate schema version 1, the allowlisted comparison state, five neutral count rows and fixed scope explanations. JSON null is displayed as **Not established**, not zero. Unknown individual states are withheld by the canonical comparison model; unavailable maps leave all counts not established, whereas available maps with no comparable pair can establish presence/withheld counts. The summary contains no report names, keys, paths, digests, raw status text, source, detailed findings, report metadata payload, links or scripts; styles are local and fixed. No browser networking or JavaScript is needed. This is not a findings report, assurance assessment or sharing approval; aggregate counts may themselves be sensitive. See the [standalone summary acceptance record](docs/plan/system-modernization/evidence/2026-12-04_offline_coverage_summary/WORKING_RECORD.md).
 
 ## 14. Current reproducibility limitations
 

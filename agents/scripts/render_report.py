@@ -175,7 +175,7 @@ def _demo_report() -> dict[str, Any]:
 
 
 def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = None,
-            aggregate_json: bool = False) -> bytes:
+            aggregate_json: bool = False, coverage_summary: bool = False) -> bytes:
     if sys.version_info < (3, 11) or sys.version_info >= (3, 15):
         raise RenderError("use the supported AGENTS Python (3.11–3.14)")
     sys.dont_write_bytecode = True
@@ -188,13 +188,16 @@ def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = 
     except ImportError as exc:
         raise RenderError("AGENTS renderer prerequisites unavailable; use provisioned AGENTS Python with Pydantic v2") from exc
     try:
-        if aggregate_json:
-            from src.orchestration.coverage_comparison import comparison_aggregate
+        if aggregate_json or coverage_summary:
+            from src.orchestration.coverage_comparison import comparison_aggregate, coverage_summary_html
             from src.orchestration.visualizer import _status_display
             if previous_report is None:
                 raise RenderError("aggregate requires two explicitly selected snapshots")
             aggregate = comparison_aggregate(previous_report, report, status_display=_status_display)
-            rendered = (json.dumps(aggregate, indent=2, ensure_ascii=True) + "\n").encode("utf-8")
+            if coverage_summary:
+                rendered = coverage_summary_html(aggregate).encode("utf-8")
+            else:
+                rendered = (json.dumps(aggregate, indent=2, ensure_ascii=True) + "\n").encode("utf-8")
         else:
             rendered = generate_hotspot_html({"final_report": report}, previous_report=previous_report).encode("utf-8")
     except (TypeError, ValueError, AttributeError, OverflowError, RecursionError) as exc:
@@ -266,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
     destination = parser.add_mutually_exclusive_group(required=True)
     destination.add_argument("--output", type=Path, help="new .html file in an existing directory")
     destination.add_argument("--aggregate-json", type=Path, help="new .json file; restricted comparison counts only")
+    destination.add_argument("--coverage-summary", type=Path, help="new .html file; restricted comparison summary only")
     args = parser.parse_args(argv)
     try:
         if args.demo and args.compare_old is not None:
@@ -273,7 +277,10 @@ def main(argv: list[str] | None = None) -> int:
         aggregate_json = args.aggregate_json is not None
         if aggregate_json and (args.demo or args.compare_old is None):
             raise RenderError("--aggregate-json requires --input and --compare-old")
-        output = args.aggregate_json if aggregate_json else args.output
+        coverage_summary = args.coverage_summary is not None
+        if coverage_summary and (args.demo or args.compare_old is None):
+            raise RenderError("--coverage-summary requires --input and --compare-old")
+        output = args.aggregate_json if aggregate_json else args.coverage_summary if coverage_summary else args.output
         if os.path.lexists(output):
             raise RenderError("output already exists; choose a new output path")
         suffix = ".json" if aggregate_json else ".html"
@@ -289,7 +296,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.input.samefile(args.compare_old):
                 raise RenderError("old and new inputs must be distinct files")
             _validate_presentation(previous_report)
-        data = _render(report, previous_report=previous_report, aggregate_json=aggregate_json)
+        data = _render(report, previous_report=previous_report, aggregate_json=aggregate_json,
+                       coverage_summary=coverage_summary)
         _write_new(output, data)
     except KeyboardInterrupt:
         print("ERROR: interrupted; destination may be absent or fully published; inspect before retrying", file=sys.stderr)
@@ -297,6 +305,9 @@ def main(argv: list[str] | None = None) -> int:
     except (RenderError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
+    if coverage_summary:
+        print("Created requested coverage-only HTML summary. Counts may be sensitive; not permission to share.")
+        return 0
     if aggregate_json:
         print("Created requested restricted comparison JSON only. Counts may be sensitive; not permission to share.")
         return 0

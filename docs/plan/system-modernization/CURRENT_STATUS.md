@@ -237,6 +237,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Working record](evidence/2026-12-04_lightweight_offline_reviewer/WORKING_RECORD.md): optional lock-derived five-dependency requirements and explicit local wheelhouse setup, reusing the existing saved-report command. Fresh isolated CPython 3.12 WSL2 venv with exact five packages, no analysis imports, and all four fabricated output variants byte-identical to prior receipts. Three exact wheels installed offline; two original Pydantic wheels unavailable, so their approved installed distributions were RECORD-verified and copied only into disposable qualification environment. Full wheelhouse installation remains unqualified. No default dependency, renderer, analysis or CI changes.
 
+## Standalone offline coverage-only summary (2026-12-04)
+
+[Working record](evidence/2026-12-04_offline_coverage_summary/WORKING_RECORD.md): explicit --coverage-summary alternative HTML output presents only the canonical comparison aggregate schema v1, fixed labels, neutral counts and scope limitations. Unavailable versus not-comparable distinguished; no detailed report or embedded report metadata, links or scripts. Actual lightweight CLI and offline Chromium (JS disabled) verified all three comparison states and JSON parity; existing four outputs byte-identical; sentinel exclusions and refusal controls passed. 192 focused tests passed. No dependency, execution, CI policy or gate change.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
