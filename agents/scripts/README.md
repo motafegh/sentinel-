@@ -8,6 +8,43 @@ For the public fresh-clone portfolio entry point, start with the root
 module/runtime exercises and may require the AGENTS environment, local tools, or
 live services.
 
+## Offline restricted-reporting developer starter
+
+For contributors working on saved-report output consumers, use the existing
+fabricated comparison pair without running any checks or copying the pair out
+of the checkout. From the checkout root on Linux/WSL, use a provisioned Python
+3.11–3.14 with Pydantic v2 (the existing optional
+[`requirements-report-reviewer.txt`](../requirements-report-reviewer.txt)
+documents the pinned Linux CPython 3.12 renderer setup). No services, credentials,
+network or other AGENTS dependencies are needed after setup.
+
+```bash
+scratch="$(mktemp -d)"
+python -I -B agents/scripts/prepare_reporting_starter.py \
+  --scenario fabricated-coverage-comparison --output-dir "$scratch/starter"
+```
+
+Set `WORKSPACE="$scratch/starter"` and read `$WORKSPACE/MANIFEST.md` first. It maps the canonical commands
+to the input (`aggregate.json`) and expected output (`summary.txt`), including
+how to regenerate the aggregate from the two existing fixtures and replay the
+recipient without AGENTS dependencies. Both files contain only restricted
+counts and fixed vocabulary; all three files are deterministic. No original
+reports, source, identifiers or archives are copied. These deliberately
+fabricated records are not findings, authentication, assurance or sharing approval.
+
+The directory must be absent, outside the checkout, under an existing local
+parent owned by you and not writable by other users. Use an absolute path
+without symlink components or parent traversal. Do not run in a directory
+being modified by another process. Existing files, directories and links are
+refused, never merged or replaced. Publication is POSIX-only: an interrupted
+or failed write can leave an incomplete **new** directory. Do not reuse it;
+inspect it and choose a fresh name. Only use the starter after exit status 0.
+The manifest is written last. The command does not delete directories.
+
+Focused regression in a disposable Linux environment (after setup):
+`python -I -B agents/tests/test_reporting_starter.py -v`.
+The hosted AGENTS CPU job runs this in its existing network-isolated test step.
+
 ## Files
 
 | File | Purpose |

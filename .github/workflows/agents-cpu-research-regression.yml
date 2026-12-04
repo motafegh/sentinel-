@@ -80,6 +80,9 @@ jobs:
             -p no:cacheprovider --confcutdir "$GITHUB_WORKSPACE/agents/tests" \
             --basetemp "$scratch/pytest" \
             "$GITHUB_WORKSPACE/agents/tests/test_session_isolation.py"
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
+            HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            "$interpreter" -I -B "$GITHUB_WORKSPACE/agents/tests/test_reporting_starter.py" -v
 
       - name: Verify installed population and run isolated regressions
         shell: bash

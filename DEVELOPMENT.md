@@ -76,6 +76,11 @@ For benign repository materials, follow the [S4-08 lifecycle and retention polic
 
 These checks validate tracked documentation/source/evidence relationships. They do not prove that heavy local artifacts or external services are present.
 
+For an offline contributor task limited to restricted reporting outputs, start
+with the [fabricated developer starter](agents/scripts/README.md#offline-restricted-reporting-developer-starter).
+It prepares an explicitly selected disposable directory without running the
+analysis pipeline or needing a full AGENTS installation.
+
 ## 4. ML environment
 
 Use `ml/` for teacher architecture, historical Run12 inference compatibility, Phase-8 training mechanics, ML tests, and ZKML Python validation.
