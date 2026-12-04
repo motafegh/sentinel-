@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 MAX_INPUT_BYTES = 4 * 1024 * 1024
+MAX_AGGREGATE_INPUT_BYTES = 4 * 1024
 MAX_OUTPUT_BYTES = 16 * 1024 * 1024
 MAX_DEPTH = 32
 MAX_NODES = 100_000
@@ -66,7 +67,8 @@ def _check_structure(report: Any) -> dict[str, Any]:
     return report
 
 
-def _load_report(path: Path) -> dict[str, Any]:
+def _load_report(path: Path, *, max_bytes: int = MAX_INPUT_BYTES) -> dict[str, Any]:
+    limit_error = "input exceeds the 4 MiB limit" if max_bytes == MAX_INPUT_BYTES else "input exceeds the aggregate size limit"
     # Reject symlinks and special files before opening; on POSIX also protect
     # the final component at open time and prevent FIFO blocking on a race.
     try:
@@ -77,13 +79,13 @@ def _load_report(path: Path) -> dict[str, Any]:
             info = os.fstat(source.fileno())
             if not stat.S_ISREG(info.st_mode):
                 raise RenderError("input must be a regular JSON file")
-            if info.st_size > MAX_INPUT_BYTES:
-                raise RenderError("input exceeds the 4 MiB limit")
-            raw = source.read(MAX_INPUT_BYTES + 1)
+            if info.st_size > max_bytes:
+                raise RenderError(limit_error)
+            raw = source.read(max_bytes + 1)
     except OSError as exc:
         raise RenderError(f"cannot open/read selected input ({exc.strerror or type(exc).__name__})") from exc
-    if len(raw) > MAX_INPUT_BYTES:
-        raise RenderError("input exceeds the 4 MiB limit")
+    if len(raw) > max_bytes:
+        raise RenderError(limit_error)
     try:
         report = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
                             parse_constant=_reject_constant)
@@ -260,15 +262,73 @@ def _write_new(path: Path, data: bytes) -> None:
         _cleanup_stage(directory, payload)
 
 
+def _receive_aggregate(argv: list[str]) -> int:
+    """Validate one received aggregate; optionally publish the canonical view."""
+    parser = argparse.ArgumentParser(prog="render_report.py --receive-aggregate", allow_abbrev=False,
+                                     description="Inspect one restricted aggregate without report dependencies.")
+    parser.add_argument("aggregate", type=Path, help="explicit aggregate JSON file (max 4 KiB)")
+    parser.add_argument("--output", type=Path, action="append", help="optional new .html destination")
+    args = parser.parse_args(argv)
+    if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
+        print("ERROR: use selected Python with -I -S -B for aggregate receipt", file=sys.stderr)
+        return 2
+    if args.output is not None and len(args.output) != 1:
+        print("ERROR: select at most one output destination", file=sys.stderr)
+        return 2
+    output = args.output[0] if args.output else None
+    try:
+        if output is not None:
+            if os.path.lexists(output):
+                raise RenderError("output already exists; choose a new output path")
+            if output.suffix.lower() != ".html":
+                raise RenderError("output must have an .html suffix")
+            if not output.parent.is_dir():
+                raise RenderError("output parent directory must already exist")
+        try:
+            aggregate = _load_report(args.aggregate, max_bytes=MAX_AGGREGATE_INPUT_BYTES)
+        except (ValueError, OSError, RecursionError) as exc:
+            raise RenderError("invalid or unreadable aggregate JSON (regular file, at most 4 KiB)") from exc
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        try:
+            from src.orchestration.coverage_comparison import coverage_summary_html
+            data = coverage_summary_html(aggregate).encode("utf-8")
+        except ImportError as exc:
+            raise RenderError("aggregate presenter unavailable; use an intact checkout") from exc
+        except (ValueError, TypeError, AttributeError, OverflowError, RecursionError) as exc:
+            raise RenderError("unsupported or inconsistent coverage aggregate schema") from exc
+        if len(data) > MAX_OUTPUT_BYTES:
+            raise RenderError("rendered summary exceeds output limit")
+        if output is not None:
+            _write_new(output, data)
+    except KeyboardInterrupt:
+        print("ERROR: interrupted; destination may be absent or fully published; inspect before retrying", file=sys.stderr)
+        return 130
+    except RenderError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    except OSError:
+        print("ERROR: local aggregate inspection or publication failed", file=sys.stderr)
+        return 2
+    print("Accepted aggregate schema only; no authenticity, findings, assurance or sharing approval established.")
+    if output is None:
+        print("No output created. Select --output with a new .html path to inspect the restricted view.")
+    else:
+        print("Created requested coverage-only HTML summary. Counts may be sensitive.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "--receive-aggregate":
+        return _receive_aggregate(argv[1:])
     if argv and argv[0] == "--preflight":
         # A separate read-only branch before any renderer dependency imports.
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from reviewer_preflight import main as preflight
         return preflight(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
-                                     epilog="Read-only setup diagnosis: python -I -S -B render_report.py --preflight [--wheelhouse DIR]")
+                                     epilog="Read-only setup diagnosis: python -I -S -B render_report.py --preflight [--wheelhouse DIR]. "
+                                            "Aggregate receipt: python -I -S -B render_report.py --receive-aggregate JSON [--output HTML].")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--input", type=Path, help="explicit saved UTF-8 report JSON file (max 4 MiB)")
     source.add_argument("--demo", action="store_true", help="use clearly labeled fabricated metadata; no input file")

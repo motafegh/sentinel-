@@ -245,6 +245,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Working record](evidence/2026-12-04_offline_reviewer_preflight/WORKING_RECORD.md): explicit stdlib-only --preflight branch in existing render command, with -I -S -B selected isolated reviewer interpreter. Distinguishes unsupported scope, missing/mismatched installed metadata, separately selected original wheel hash checks, and metadata-ready runtime with fixed next action. Actual empty/incomplete/fabricated wrong-wheel/mismatched/ready sequence and first render in disposable venv; no package imports during diagnosis, all five output variants byte-identical, 213 focused tests passed. Complete original wheelhouse installation remains unqualified; no dependency, analysis, CI policy or gate change.
 
+## Offline aggregate recipient (2026-12-04)
+
+[Working record](evidence/2026-12-04_offline_aggregate_recipient/WORKING_RECORD.md): explicit --receive-aggregate route accepts one bounded versioned aggregate JSON with no renderer dependencies, validates closed schema via existing restricted presenter, optionally publishes identical HTML using existing non-replacing writer. Actual disposable two-party transfer of only fabricated aggregate data, empty recipient venv, exact sender/recipient view parity and no-analysis/file-open trace; five prior outputs byte-identical, refusal/no-leak controls passed, 259 focused tests passed. No authenticity, sharing or assurance claim; no dependency, analysis, CI policy or gate change.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.
