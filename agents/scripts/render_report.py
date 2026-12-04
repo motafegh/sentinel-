@@ -9,6 +9,7 @@ import math
 import os
 import stat
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -203,20 +204,57 @@ def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = 
     return rendered
 
 
+def _write_staged(path: Path, data: bytes) -> None:
+    """Complete the private file before any final-name operation."""
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    try:
+        remaining = memoryview(data)
+        while remaining:
+            written = os.write(fd, remaining)
+            if written <= 0:
+                raise OSError("staged write made no progress")
+            remaining = remaining[written:]
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _cleanup_stage(directory: Path, payload: Path) -> None:
+    # Never recursively remove a directory or unlink the published name.
+    # A cleanup failure must not mask a publication result.
+    try:
+        payload.unlink(missing_ok=True)
+        directory.rmdir()
+    except OSError:
+        print(f"WARNING: private output staging cleanup incomplete: {directory}", file=sys.stderr)
+
+
 def _write_new(path: Path, data: bytes) -> None:
-    # Exclusive creation is the actual no-clobber guarantee, including races,
-    # existing hardlinks and dangling symlinks. No temporary output elsewhere.
+    """Publish completed bytes by an exclusive hard link; no clobber fallback."""
+    if os.name != "posix" or not hasattr(os, "link"):
+        raise RenderError("complete output publication requires POSIX hard-link support")
     try:
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
-    except FileExistsError as exc:
-        raise RenderError("output already exists; choose a new output path") from exc
+        parent = path.parent.resolve(strict=True)
+        destination = parent / path.name
+        directory = Path(tempfile.mkdtemp(prefix=".sentinel-render-", dir=parent))
     except OSError as exc:
-        raise RenderError(f"cannot create requested output ({exc.strerror or type(exc).__name__})") from exc
+        raise RenderError("cannot create private output staging directory") from exc
+    payload = directory / "payload"
     try:
-        with os.fdopen(fd, "wb") as output:
-            output.write(data)
-    except OSError as exc:
-        raise RenderError("output write failed; requested new file may be incomplete; no retry or overwrite") from exc
+        try:
+            _write_staged(payload, data)
+        except OSError as exc:
+            raise RenderError("output write failed before publication; no destination created by this command") from exc
+        try:
+            # POSIX link creates the final name atomically if absent; an existing
+            # file, directory, hardlink or dangling symlink is never replaced.
+            os.link(payload, destination, follow_symlinks=False)
+        except FileExistsError as exc:
+            raise RenderError("output already exists; choose a new output path") from exc
+        except (OSError, NotImplementedError) as exc:
+            raise RenderError("complete output publication failed; local hard-link support required; no overwrite") from exc
+    finally:
+        _cleanup_stage(directory, payload)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -253,6 +291,9 @@ def main(argv: list[str] | None = None) -> int:
             _validate_presentation(previous_report)
         data = _render(report, previous_report=previous_report, aggregate_json=aggregate_json)
         _write_new(output, data)
+    except KeyboardInterrupt:
+        print("ERROR: interrupted; destination may be absent or fully published; inspect before retrying", file=sys.stderr)
+        return 130
     except (RenderError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
