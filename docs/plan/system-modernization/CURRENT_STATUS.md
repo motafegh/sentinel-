@@ -217,6 +217,10 @@ Inspected 908814328cf65105f6b708143ac0a0304189d97c. [Evidence](evidence/2026-11-
 
 [Working record](evidence/2026-12-04_report_coverage_handoff/WORKING_RECORD.md): existing hotspot HTML now offers a read-only aggregate preview and deliberate local text save, using the existing unfiltered status counts. Fixed labels/limitations only; unknown and incomplete coverage distinct from recorded completion; invalid population or inconsistent counts withheld. Fabricated exclusions and exact browser save verified with and without JavaScript; 55 selected presentation regressions passed. No automatic transfer, sharing authorization, domain execution or gate acceptance.
 
+## Supported offline report-render command (2026-12-04)
+
+[Working record](evidence/2026-12-04_offline_report_render_command/WORKING_RECORD.md): AGENTS script replaces the manual DEVELOPMENT inline renderer snippet with explicit input/demo and new output arguments. Existing renderer, evidence and verdict semantics unchanged; fabricated demo exercises navigator and handoff, bounded JSON/presentation validation and exclusive creation prevent silent clobber. Root/outside invocation and failure controls passed in disposable offline WSL; 86 focused regressions passed. No live execution, dependencies, gate or production change.
+
 ## Next bounded slices
 
 [Execution roadmap](05_EXECUTION_ROADMAP.md) coordinates next actions. S4-01-003B deterministic baseline complete; next implementation priority is controlled live-boundary/optional contribution comparison, starting with Aderyn retirement/alternate-screen feasibility and graph-explain status; see tool selection. In parallel, L1C/L3B0C independent reviews and R4-GAP-007 require genuinely isolated reviewers; L3B1/B2/B3 rights/source/run follow-ups and L3C eligible. S4-02-006 bounded residual advisory/optional scheduler/AGENTS acceptance and DATA/ML lineage follow, without blocking independent work. No training/promotion.

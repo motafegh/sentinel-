@@ -295,23 +295,21 @@ Use the sticky **Overview / Coverage reasons / Checks / Verdicts** navigation li
 
 Use **Handoff** in the report navigation to preview a deliberately limited coverage summary. It contains only fixed assessment/status labels, counts of all displayed check rows (independent of filters) and fixed limitations. It excludes names, raw reasons, findings, targets, paths, identifiers, logs, source and payloads. Review the read-only text, select all within the preview and copy manually, or activate **Save summary text locally** to save exactly that text as sentinel-coverage-summary.txt. Both actions work without JavaScript; nothing is automatically copied, saved or transmitted. Missing/empty/malformed status populations or inconsistent aggregates yield WITHHELD with no counts or save link. Unrecognized coverage is UNKNOWN, not inferred from completion counts. A malformed individual entry remains UNKNOWN when the row population is countable. Aggregate counts may still be sensitive; this is not permission to share, and the full HTML still contains report content.
 
-To render a local saved `report.json` without running the audit graph, use the existing renderer from the repository root with an already provisioned AGENTS interpreter. Choose an input report and a new output file explicitly (the output must not already exist):
+To render a saved `report.json` without running the audit graph, use the supported AGENTS command with the already provisioned AGENTS Python (3.11–3.14 and Pydantic v2). From the repository root:
 
 ```bash
-agents/.venv/bin/python -I -B - /path/to/report.json /path/to/new-hotspot.html <<'PY'
-import json
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path.cwd() / "agents"))
-from src.orchestration.visualizer import generate_hotspot_html
-with open(sys.argv[1], encoding="utf-8") as source:
-    report = json.load(source)
-with open(sys.argv[2], "x", encoding="utf-8") as output:
-    output.write(generate_hotspot_html({"final_report": report}))
-PY
+agents/.venv/bin/python -I -B agents/scripts/render_report.py --input /path/to/report.json --output /path/to/new-hotspot.html
 ```
 
-Open the resulting HTML locally. The saved JSON is unchanged; source text is not loaded by this command. Canonical statuses use the existing execution-status parser when available, otherwise display UNKNOWN; parsing does not independently authenticate the recorded input/output payloads. Existing HTML files are not regenerated automatically. See the [fabricated demonstration and verification](docs/plan/system-modernization/evidence/2026-12-04_report_coverage_view/WORKING_RECORD.md).
+For a clearly labeled fabricated demonstration, with no report input and no execution:
+
+```bash
+agents/.venv/bin/python -I -B agents/scripts/render_report.py --demo --output /path/to/demo-hotspot.html
+```
+
+From another working directory use absolute paths to the same provisioned Python and script; input and output arguments may be relative to your current directory. Run `--help` for options. There is no default report, output or discovery. Exactly one of `--input` and `--demo` is required. Choose a new `.html` output in an existing directory. Existing files, hardlinks and dangling output symlinks are refused; no implicit directory creation or overwrite. Input must be a regular UTF-8 JSON object (no final-component symlinks or special files), at most 4 MiB, with bounded nesting/items and at most 512 verdict/status entries each. Invalid JSON, duplicate keys, nonfinite numbers, invalid presentation fields and rendered HTML over 16 MiB are refused. Missing/malformed coverage and individual statuses retain the renderer's existing unknown/withheld behavior. Missing AGENTS prerequisites produce a clear error; no automatic installation or fallback to an unrelated environment. An I/O failure during exclusive output writing may leave an incomplete new file; inspect it locally and choose a new output path.
+
+Open the resulting HTML locally; try **Checks** and **Handoff** in the fabricated demo. The saved JSON is unchanged; source fields and referenced paths are not loaded, execution is not performed or authenticated, and the full HTML may still contain sensitive metadata. Only the limited handoff text is restricted in content. Existing HTML is not regenerated automatically. See the [command and fabricated acceptance record](docs/plan/system-modernization/evidence/2026-12-04_offline_report_render_command/WORKING_RECORD.md).
 
 ## 14. Current reproducibility limitations
 

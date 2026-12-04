@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Render explicitly selected saved report metadata to standalone HTML, offline."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import stat
+import sys
+from pathlib import Path
+from typing import Any
+
+MAX_INPUT_BYTES = 4 * 1024 * 1024
+MAX_OUTPUT_BYTES = 16 * 1024 * 1024
+MAX_DEPTH = 32
+MAX_NODES = 100_000
+MAX_ROWS = 512
+
+
+class RenderError(ValueError):
+    """An input or local output cannot be safely rendered."""
+
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise RenderError("JSON contains duplicate object keys")
+        result[key] = value
+    return result
+
+
+def _reject_constant(_value: str) -> None:
+    raise RenderError("JSON contains a non-finite number")
+
+
+def _check_structure(report: Any) -> dict[str, Any]:
+    if not isinstance(report, dict):
+        raise RenderError("expected a saved report JSON object, not an array or scalar")
+    pending = [(report, 1)]
+    seen = 0
+    while pending:
+        value, depth = pending.pop()
+        seen += 1
+        if depth > MAX_DEPTH or seen > MAX_NODES:
+            raise RenderError("JSON exceeds the supported nesting or item limit")
+        if isinstance(value, (dict, list)):
+            child_count = len(value) * (2 if isinstance(value, dict) else 1)
+            if seen + len(pending) + child_count > MAX_NODES:
+                raise RenderError("JSON exceeds the supported nesting or item limit")
+            if isinstance(value, dict):
+                pending.extend((child, depth + 1) for child in value.values())
+                pending.extend((key, depth + 1) for key in value)
+            else:
+                pending.extend((child, depth + 1) for child in value)
+        elif isinstance(value, str):
+            try:
+                value.encode("utf-8")
+            except UnicodeEncodeError as exc:
+                raise RenderError("JSON contains invalid Unicode") from exc
+        elif isinstance(value, float) and not math.isfinite(value):
+            raise RenderError("JSON contains a non-finite number")
+    return report
+
+
+def _load_report(path: Path) -> dict[str, Any]:
+    # Reject symlinks and special files before opening; on POSIX also protect
+    # the final component at open time and prevent FIFO blocking on a race.
+    try:
+        if not stat.S_ISREG(path.lstat().st_mode):
+            raise RenderError("input must be a regular JSON file, not a symlink or special file")
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+        with os.fdopen(os.open(path, flags), "rb") as source:
+            info = os.fstat(source.fileno())
+            if not stat.S_ISREG(info.st_mode):
+                raise RenderError("input must be a regular JSON file")
+            if info.st_size > MAX_INPUT_BYTES:
+                raise RenderError("input exceeds the 4 MiB limit")
+            raw = source.read(MAX_INPUT_BYTES + 1)
+    except OSError as exc:
+        raise RenderError(f"cannot open/read selected input ({exc.strerror or type(exc).__name__})") from exc
+    if len(raw) > MAX_INPUT_BYTES:
+        raise RenderError("input exceeds the 4 MiB limit")
+    try:
+        report = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object,
+                            parse_constant=_reject_constant)
+    except RenderError:
+        raise
+    except (ValueError, RecursionError) as exc:
+        raise RenderError("invalid UTF-8 JSON or excessive nesting/number size") from exc
+    return _check_structure(report)
+
+
+def _number(value: Any, field: str) -> None:
+    # The existing renderer interpolates attribution widths in CSS and formats
+    # probabilities. Only numeric finite values may reach those fields.
+    if type(value) not in (int, float):
+        raise RenderError(f"{field} must be a finite number")
+    try:
+        valid = math.isfinite(value)
+    except OverflowError:
+        valid = False
+    if not valid:
+        raise RenderError(f"{field} must be a finite number")
+
+
+def _validate_presentation(report: dict[str, Any]) -> None:
+    """Validate renderer input shape, not evidence eligibility or findings."""
+    address = report.get("contract_address")
+    if address is not None and not isinstance(address, str):
+        raise RenderError("contract_address must be text when present")
+    verdicts = report.get("vulnerability_verdicts")
+    if verdicts is None:
+        verdicts = []
+    if not isinstance(verdicts, list) or len(verdicts) > MAX_ROWS:
+        raise RenderError("vulnerability_verdicts must be a list of at most 512 rows")
+    for row in verdicts:
+        if not isinstance(row, dict):
+            raise RenderError("each verdict row must be an object")
+        for field in ("vulnerability_class", "verdict"):
+            if field in row and not isinstance(row[field], str):
+                raise RenderError(f"verdict {field} must be text")
+        if "probability" in row and row.get("ml_probability_available") is not False:
+            _number(row["probability"], "verdict probability")
+    confidence = report.get("confidence_by_class")
+    if confidence is not None:
+        if not isinstance(confidence, dict):
+            raise RenderError("confidence_by_class must be an object")
+        for value in confidence.values():
+            if value is not None:
+                _number(value, "confidence")
+    attribution = report.get("metric_attribution")
+    if attribution is not None:
+        if not isinstance(attribution, dict):
+            raise RenderError("metric_attribution must be an object")
+        for row in attribution.values():
+            if not isinstance(row, dict):
+                raise RenderError("each metric_attribution entry must be an object")
+            for field in ("ml_pct", "slither_pct", "rag_pct"):
+                if field in row:
+                    _number(row[field], f"metric_attribution {field}")
+    statuses = report.get("tool_status")
+    if isinstance(statuses, dict) and len(statuses) > MAX_ROWS:
+        raise RenderError("tool_status exceeds the 512 entry limit")
+    # Missing/malformed coverage and individual statuses are intentionally left
+    # to the existing renderer's UNKNOWN/MISSING/WITHHELD behavior.
+
+
+def _demo_report() -> dict[str, Any]:
+    """Invented metadata only; no executed checks or source code."""
+    return {
+        "contract_address": "FABRICATED DEMO — no target or execution",
+        "overall_verdict": "INCONCLUSIVE",
+        "assessment": {
+            "coverage": "INCOMPLETE",
+            "coverage_reasons": ["Fabricated example: missing recorded evidence and incomplete scope."],
+            "scope": "Demonstration metadata only; no checks were performed.",
+        },
+        "tool_status": {
+            "slither": {"ran": True, "n_findings": 0, "screen_scope": {
+                "completed": True, "selection": "explicit", "requested_detectors": ["example-one", "example-two"],
+                "registered_detectors": ["example-one"], "missing_requested_detectors": ["example-two"],
+            }},
+            "aderyn": {"ran": False, "reason": "not_installed"},
+            "example_failed": {"ran": False, "reason": "run_error"},
+            "example_skipped": {"ran": False, "reason": "skipped_static_profile"},
+            "example_not_run": {"ran": False, "reason": "not_started"},
+            "example_unknown": {"ran": "unrecognized"},
+            "example_completed": {"ran": True, "n_findings": 0},
+        },
+    }
+
+
+def _render(report: dict[str, Any]) -> bytes:
+    if sys.version_info < (3, 11) or sys.version_info >= (3, 15):
+        raise RenderError("use the supported AGENTS Python (3.11–3.14)")
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    try:
+        # Explicit prerequisite: do not silently degrade canonical statuses
+        # merely because the caller selected an unprovisioned interpreter.
+        from src.contracts.execution import parse_status  # noqa: F401
+        from src.orchestration.visualizer import generate_hotspot_html
+    except ImportError as exc:
+        raise RenderError("AGENTS renderer prerequisites unavailable; use provisioned AGENTS Python with Pydantic v2") from exc
+    try:
+        rendered = generate_hotspot_html({"final_report": report}).encode("utf-8")
+    except (TypeError, ValueError, AttributeError, OverflowError, RecursionError) as exc:
+        raise RenderError("report contains unsupported presentation metadata") from exc
+    if len(rendered) > MAX_OUTPUT_BYTES:
+        raise RenderError("rendered HTML exceeds the 16 MiB limit")
+    return rendered
+
+
+def _write_new(path: Path, data: bytes) -> None:
+    # Exclusive creation is the actual no-clobber guarantee, including races,
+    # existing hardlinks and dangling symlinks. No temporary output elsewhere.
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+    except FileExistsError as exc:
+        raise RenderError("output already exists; choose a new HTML path") from exc
+    except OSError as exc:
+        raise RenderError(f"cannot create requested output ({exc.strerror or type(exc).__name__})") from exc
+    try:
+        with os.fdopen(fd, "wb") as output:
+            output.write(data)
+    except OSError as exc:
+        raise RenderError("output write failed; requested new file may be incomplete; no retry or overwrite") from exc
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--input", type=Path, help="explicit saved UTF-8 report JSON file (max 4 MiB)")
+    source.add_argument("--demo", action="store_true", help="use clearly labeled fabricated metadata; no input file")
+    parser.add_argument("--output", type=Path, required=True, help="new .html file in an existing directory")
+    args = parser.parse_args(argv)
+    try:
+        if os.path.lexists(args.output):
+            raise RenderError("output already exists; choose a new HTML path")
+        if args.output.suffix.lower() != ".html":
+            raise RenderError("output must have an .html suffix")
+        if not args.output.parent.is_dir():
+            raise RenderError("output parent directory must already exist")
+        report = _demo_report() if args.demo else _load_report(args.input)
+        _validate_presentation(report)
+        data = _render(report)
+        _write_new(args.output, data)
+    except (RenderError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    print("Rendered fabricated demo metadata." if args.demo else "Rendered selected report metadata.")
+    print("Created requested HTML only. No source loaded or checks executed/authenticated; full HTML may be sensitive.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
