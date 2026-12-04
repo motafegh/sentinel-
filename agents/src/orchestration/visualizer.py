@@ -414,7 +414,7 @@ def _coverage_panel(report: dict[str, Any]) -> str:
     )
 
 
-def generate_hotspot_html(state: dict[str, Any]) -> str:
+def generate_hotspot_html(state: dict[str, Any], *, previous_report: dict[str, Any] | None = None) -> str:
     """
     Build a self-contained HTML hotspot report from audit state.
 
@@ -480,12 +480,20 @@ def generate_hotspot_html(state: dict[str, Any]) -> str:
         '<div class="empty">No flagged vulnerabilities recorded in verdict cards. '
         'Absence of cards is not a clean result.</div>'
     )
+    comparison_html = comparison_link = comparison_css = panel_class = ""
+    if previous_report is not None:
+        from src.orchestration.coverage_comparison import COMPARISON_CSS, comparison_panel
+        comparison_html = comparison_panel(previous_report, report, status_display=_status_display,
+                                           coverage_labels=frozenset(_HANDOFF_COVERAGE))
+        comparison_link = '<a href="#coverage-comparison">Compare</a>'
+        comparison_css = COMPARISON_CSS
+        panel_class = " compare-panel"
     panel_html = (
         '<nav class="report-nav" aria-label="Report sections">'
         '<a href="#report-overview">Overview</a><a href="#coverage-reasons">Coverage reasons</a>'
         '<a href="#check-status">Checks</a><a href="#report-verdicts">Verdicts</a>'
-        '<a href="#coverage-handoff">Handoff</a></nav>'
-        + _coverage_panel(report) +
+        '<a href="#coverage-handoff">Handoff</a>' + comparison_link + '</nav>'
+        + comparison_html + _coverage_panel(report) +
         '<section aria-labelledby="report-verdicts"><h2 id="report-verdicts" tabindex="-1">Verdict cards</h2>'
         + panel_html + '<a class="section-return" href="#report-overview">Back to overview</a></section>'
     )
@@ -496,13 +504,13 @@ def generate_hotspot_html(state: dict[str, Any]) -> str:
     return (
         "<!DOCTYPE html><html><head><meta charset='utf-8'>"
         f"<title>SENTINEL Hotspots — {html.escape(address)}</title>"
-        f"<style>{_CSS}</style></head><body>"
+        f"<style>{_CSS}{comparison_css}</style></head><body>"
         f"<header><h1>SENTINEL Audit Hotspots</h1>"
         f"<div class='meta'>Contract: {html.escape(address)} · "
         f"Overall: <b>{html.escape(str(overall))}</b> · "
         f"Top: {html.escape(str(top))} · "
         f"Click a verdict card to highlight its code.</div></header>"
         f"<div class='wrap'><div class='code'>{code_html}</div>"
-        f"<div class='panel'>{panel_html}</div></div>"
+        f"<div class='panel{panel_class}'>{panel_html}</div></div>"
         f"{_JS}</body></html>"
     )

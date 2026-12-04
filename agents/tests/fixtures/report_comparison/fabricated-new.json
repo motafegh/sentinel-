@@ -1,0 +1,146 @@
+{
+  "contract_address": "FABRICATED COMPARISON DEMO — no target or execution",
+  "overall_verdict": "INCONCLUSIVE",
+  "assessment": {
+    "coverage": "INCOMPLETE",
+    "coverage_reasons": [
+      "Fabricated new snapshot; no checks were performed."
+    ],
+    "scope": "Invented status metadata only."
+  },
+  "tool_status": {
+    "example_changed": {
+      "schema_version": "1",
+      "status": "SUCCEEDED",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-change",
+      "provenance": "live",
+      "input_digest": "fb784b3a7d2c6bf8cb450313f7fbc9fae74214cefbfeecd8b076d440be520b7e",
+      "output_digest": "e7a093ccfcdda3539b6a91d837f10c4386221f7f5977860049c2bf87932cd619",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_unchanged": {
+      "schema_version": "1",
+      "status": "CLEAN",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-unchanged",
+      "provenance": "live",
+      "input_digest": "91c84692e9d1a311ecda0749788ef21f73082644b02d60fb49cb97dbe9c90e41",
+      "output_digest": "d46810afca8eb738b6544f815e3bf2b9d7cb4202354d195c9adb5e7648f492d7",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_appeared": {
+      "schema_version": "1",
+      "status": "SUCCEEDED",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-appeared",
+      "provenance": "live",
+      "input_digest": "2cdd628cf61a7f6d44c12515d1f6ba2ec7b2813e871d7d76993030767690422a",
+      "output_digest": "a9ed82278f3b52a172b00f48e3d848b5a4c2e09085253fa1cc7a46b4cd965412",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_scope_mismatch": {
+      "schema_version": "1",
+      "status": "SUCCEEDED",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-scope",
+      "provenance": "live",
+      "input_digest": "a459c231bc5f9a59b38fd41344dc630fba6e388b6193cc8d8f66ea7088223816",
+      "output_digest": "46f2d49417404c28684e49913a5cdf612e9b1eabeebc696e53d5b5cfc72040ad",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_missing_scope": {
+      "schema_version": "1",
+      "status": "UNAVAILABLE",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-missing",
+      "provenance": "live",
+      "input_digest": null,
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_legacy": {
+      "ran": false,
+      "reason": "not_started"
+    },
+    "example_unknown": {
+      "status": "CLEAN"
+    },
+    "example_alias_a": {
+      "schema_version": "1",
+      "status": "SUCCEEDED",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-alias",
+      "provenance": "live",
+      "input_digest": "5508db9f2a6598e719c68ff05f1f50a96b070cfef5ec11c572a5bd0c878d0dea",
+      "output_digest": "6313e1709b26fd9939c9b3cba4f5186d1caefcdd974c66a746aaa7c96a2a3a63",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_alias_b": {
+      "schema_version": "1",
+      "status": "SUCCEEDED",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-alias",
+      "provenance": "live",
+      "input_digest": "5508db9f2a6598e719c68ff05f1f50a96b070cfef5ec11c572a5bd0c878d0dea",
+      "output_digest": "6313e1709b26fd9939c9b3cba4f5186d1caefcdd974c66a746aaa7c96a2a3a63",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_mock": {
+      "schema_version": "1",
+      "status": "CLEAN",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-mock",
+      "provenance": "live",
+      "input_digest": "a7adbe691164bfd05d92a0181dc05ed327d7013f867035614b7127b87f452251",
+      "output_digest": "215e445ae035ba1333503fde341d407c0e0af511a17175c35a706323761f62b7",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_policy": {
+      "schema_version": "1",
+      "status": "FAILED",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-policy",
+      "provenance": "live",
+      "input_digest": "898a97b8f6e4f03e62d573a2c42dbc7a3b9e73efd530aef78786d319d8eef551",
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    }
+  }
+}

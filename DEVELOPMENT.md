@@ -311,6 +311,23 @@ From another working directory use absolute paths to the same provisioned Python
 
 Open the resulting HTML locally; try **Checks** and **Handoff** in the fabricated demo. The saved JSON is unchanged; source fields and referenced paths are not loaded, execution is not performed or authenticated, and the full HTML may still contain sensitive metadata. Only the limited handoff text is restricted in content. Existing HTML is not regenerated automatically. See the [command and fabricated acceptance record](docs/plan/system-modernization/evidence/2026-12-04_offline_report_render_command/WORKING_RECORD.md).
 
+### Compare two recorded coverage snapshots offline
+
+Use the same report-render command with explicit **new** and **old** JSON paths. Try the shipped, clearly fabricated metadata (no target or executed checks):
+
+```bash
+agents/.venv/bin/python -I -B agents/scripts/render_report.py \
+  --input agents/tests/fixtures/report_comparison/fabricated-new.json \
+  --compare-old agents/tests/fixtures/report_comparison/fabricated-old.json \
+  --output /tmp/sentinel-fabricated-comparison.html
+```
+
+Choose a new output file in an existing directory. The same absolute script/interpreter paths work outside the repository. No input is selected automatically; the existing single-report and `--demo` modes remain unchanged, and comparison requires `--input` rather than `--demo`. Both inputs use the same local JSON and size/shape guards; identical physical input files and duplicate JSON object keys are refused. No output overwrite, input modification or referenced source read.
+
+Open the HTML and use **Compare** to reach the comparison overview; Tab/Enter through **Changed**, **Unchanged**, **Old only**, **New only** and **Comparison withheld** group links, then return to the comparison or new report overview. All rows remain readable with JavaScript disabled. The two sides retain their recorded states and coverage labels. Old/new-only means the row is absent from the other supplied status map, not that a check was skipped or removed from the actual execution plan. An unavailable map is unknown, not an empty observed map.
+
+A counted pair requires the same exact check key, explicit canonical schema v1, valid canonical state/provenance, matching recorded dependency and input digest and a unique identity in both snapshots. Ambiguous aliases (even malformed aliases with the same dependency/digest), missing scope, mismatched identities, unknowns, mock records and explicit recorded context disagreements are withheld. Known conflicting address, assessment policy/static profile, or ML model hash veto a pair; equality of these fields alone never establishes scope. This is a **recorded dependency input-scope comparison**, not authentication or proof of identical tool versions, environment, full analysis scope or evidence eligibility. Legacy rows remain visible but are not paired by names or phase prose. Counts are changed/unchanged recorded states among comparable pairs only; presence and withheld counts are separate. If no comparable pairs exist, transition counts are withheld. The existing report and limited handoff still describe the new snapshot alone, not a merged comparison. No findings, scores, security assurance, gate decision or authorization to share. See the [fabricated comparison and acceptance record](docs/plan/system-modernization/evidence/2026-12-04_offline_coverage_comparison/WORKING_RECORD.md).
+
 ## 14. Current reproducibility limitations
 
 The repository intentionally documents rather than hides the remaining gaps:

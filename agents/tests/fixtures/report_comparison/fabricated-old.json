@@ -1,0 +1,146 @@
+{
+  "contract_address": "FABRICATED COMPARISON DEMO — no target or execution",
+  "overall_verdict": "INCONCLUSIVE",
+  "assessment": {
+    "coverage": "INCOMPLETE",
+    "coverage_reasons": [
+      "Fabricated old snapshot; no checks were performed."
+    ],
+    "scope": "Invented status metadata only."
+  },
+  "tool_status": {
+    "example_changed": {
+      "schema_version": "1",
+      "status": "FAILED",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-change",
+      "provenance": "live",
+      "input_digest": "fb784b3a7d2c6bf8cb450313f7fbc9fae74214cefbfeecd8b076d440be520b7e",
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_unchanged": {
+      "schema_version": "1",
+      "status": "CLEAN",
+      "attempted": true,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-unchanged",
+      "provenance": "live",
+      "input_digest": "91c84692e9d1a311ecda0749788ef21f73082644b02d60fb49cb97dbe9c90e41",
+      "output_digest": "d46810afca8eb738b6544f815e3bf2b9d7cb4202354d195c9adb5e7648f492d7",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_disappeared": {
+      "schema_version": "1",
+      "status": "FAILED",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-disappeared",
+      "provenance": "live",
+      "input_digest": "d92ca7fcf3437bb6b0cd2f547a3d17e5b3b15e0d6db936c905e9d610f68f6eba",
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_scope_mismatch": {
+      "schema_version": "1",
+      "status": "FAILED",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-scope",
+      "provenance": "live",
+      "input_digest": "165b0155a22b8c6e0e847b6d2f34e81d394d2f20ea03c532c06404c6f77621a1",
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_missing_scope": {
+      "schema_version": "1",
+      "status": "UNAVAILABLE",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-missing",
+      "provenance": "live",
+      "input_digest": null,
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_legacy": {
+      "ran": true,
+      "n_findings": 0
+    },
+    "example_unknown": {
+      "status": "unrecognized"
+    },
+    "example_alias_a": {
+      "schema_version": "1",
+      "status": "FAILED",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-alias",
+      "provenance": "live",
+      "input_digest": "5508db9f2a6598e719c68ff05f1f50a96b070cfef5ec11c572a5bd0c878d0dea",
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_alias_b": {
+      "schema_version": "1",
+      "status": "UNAVAILABLE",
+      "attempted": true,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-alias",
+      "provenance": "live",
+      "input_digest": "5508db9f2a6598e719c68ff05f1f50a96b070cfef5ec11c572a5bd0c878d0dea",
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_mock": {
+      "schema_version": "1",
+      "status": "MOCK",
+      "attempted": false,
+      "ran": true,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-mock",
+      "provenance": "mock",
+      "input_digest": "a7adbe691164bfd05d92a0181dc05ed327d7013f867035614b7127b87f452251",
+      "output_digest": "215e445ae035ba1333503fde341d407c0e0af511a17175c35a706323761f62b7",
+      "duration_ms": 0,
+      "attempt": 1
+    },
+    "example_policy": {
+      "schema_version": "1",
+      "status": "SKIPPED_POLICY",
+      "attempted": false,
+      "ran": false,
+      "reason_code": "fabricated_example",
+      "detail": "Invented metadata; no checks performed.",
+      "dependency": "fabricated-policy",
+      "provenance": "policy",
+      "input_digest": "898a97b8f6e4f03e62d573a2c42dbc7a3b9e73efd530aef78786d319d8eef551",
+      "output_digest": null,
+      "duration_ms": 0,
+      "attempt": 1
+    }
+  }
+}

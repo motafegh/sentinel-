@@ -173,7 +173,7 @@ def _demo_report() -> dict[str, Any]:
     }
 
 
-def _render(report: dict[str, Any]) -> bytes:
+def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = None) -> bytes:
     if sys.version_info < (3, 11) or sys.version_info >= (3, 15):
         raise RenderError("use the supported AGENTS Python (3.11–3.14)")
     sys.dont_write_bytecode = True
@@ -186,7 +186,7 @@ def _render(report: dict[str, Any]) -> bytes:
     except ImportError as exc:
         raise RenderError("AGENTS renderer prerequisites unavailable; use provisioned AGENTS Python with Pydantic v2") from exc
     try:
-        rendered = generate_hotspot_html({"final_report": report}).encode("utf-8")
+        rendered = generate_hotspot_html({"final_report": report}, previous_report=previous_report).encode("utf-8")
     except (TypeError, ValueError, AttributeError, OverflowError, RecursionError) as exc:
         raise RenderError("report contains unsupported presentation metadata") from exc
     if len(rendered) > MAX_OUTPUT_BYTES:
@@ -215,9 +215,12 @@ def main(argv: list[str] | None = None) -> int:
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--input", type=Path, help="explicit saved UTF-8 report JSON file (max 4 MiB)")
     source.add_argument("--demo", action="store_true", help="use clearly labeled fabricated metadata; no input file")
+    parser.add_argument("--compare-old", type=Path, help="explicit older saved report JSON; --input is the new snapshot")
     parser.add_argument("--output", type=Path, required=True, help="new .html file in an existing directory")
     args = parser.parse_args(argv)
     try:
+        if args.demo and args.compare_old is not None:
+            raise RenderError("--compare-old requires an explicitly selected --input, not --demo")
         if os.path.lexists(args.output):
             raise RenderError("output already exists; choose a new HTML path")
         if args.output.suffix.lower() != ".html":
@@ -226,12 +229,20 @@ def main(argv: list[str] | None = None) -> int:
             raise RenderError("output parent directory must already exist")
         report = _demo_report() if args.demo else _load_report(args.input)
         _validate_presentation(report)
-        data = _render(report)
+        previous_report = None
+        if args.compare_old is not None:
+            previous_report = _load_report(args.compare_old)
+            if args.input.samefile(args.compare_old):
+                raise RenderError("old and new inputs must be distinct files")
+            _validate_presentation(previous_report)
+        data = _render(report, previous_report=previous_report)
         _write_new(args.output, data)
     except (RenderError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     print("Rendered fabricated demo metadata." if args.demo else "Rendered selected report metadata.")
+    if args.compare_old is not None:
+        print("Included separate old/new recorded coverage comparison; no audit outcome comparison.")
     print("Created requested HTML only. No source loaded or checks executed/authenticated; full HTML may be sensitive.")
     return 0
 
