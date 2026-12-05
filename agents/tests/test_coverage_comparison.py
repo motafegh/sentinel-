@@ -15,6 +15,8 @@ FIXTURES = ROOT / 'agents/tests/fixtures/report_comparison'
 SCRIPT = ROOT / 'agents/scripts/render_report.py'
 sys.path.insert(0, str(ROOT / 'agents'))
 from src.orchestration.visualizer import generate_hotspot_html
+sys.path.insert(0, str(ROOT / 'agents/scripts'))
+from review_fixture_expectations import EXPECTED
 
 
 def load(side):
@@ -81,18 +83,16 @@ def test_fabricated_comparison_and_unchanged_new_report_handoff():
     assert set(view.links) <= view.ids
     assert 'Comparable pairs: 3 · Changed: 2 · Unchanged: 1' in html
     assert 'old only 1 · new only 1 · withheld 7' in html
-    assert view.rows('changed')['example_changed'][:2] == ('FAILED', 'SUCCEEDED')
-    assert view.rows('changed')['example_policy'][:2] == ('SKIPPED_POLICY', 'FAILED')
-    assert view.rows('unchanged')['example_unchanged'][:2] == ('CLEAN', 'CLEAN')
-    assert view.rows('old-only')['example_disappeared'][:2] == ('FAILED', 'NOT_RECORDED')
-    assert view.rows('new-only')['example_appeared'][:2] == ('NOT_RECORDED', 'SUCCEEDED')
+    for group in ("changed", "unchanged", "old-only", "new-only", "withheld"):
+        assert set(view.rows(group)) == {key for key, expected in EXPECTED.items() if expected[0] == group}
+    for key, (group, old_state, new_state) in EXPECTED.items():
+        for index, state in enumerate((old_state, new_state)):
+            if state is not None:
+                assert view.rows(group)[key][index] == state
     withheld = view.rows('withheld')
-    assert set(withheld) == {'example_scope_mismatch', 'example_missing_scope', 'example_legacy',
-                              'example_unknown', 'example_alias_a', 'example_alias_b', 'example_mock'}
     assert 'duplicate' in withheld['example_alias_a'][2]
     assert 'scope differs' in withheld['example_scope_mismatch'][2]
     assert 'scope not established' in withheld['example_legacy'][2]
-    assert withheld['example_unknown'][:2] == ('UNKNOWN', 'UNKNOWN')
     assert 'No finding, score, assurance or gate conclusion' in html
     assert 'Old snapshot: INCOMPLETE' in html and 'New snapshot: INCOMPLETE' in html
     # The new-side evidence panel and handoff are identical to default output.

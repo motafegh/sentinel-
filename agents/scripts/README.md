@@ -82,6 +82,9 @@ External developers integrating the versioned aggregate without Sentinel
 runtime can use the [offline v1 structural contract and independent example](../schemas/README.md).
 It does not replace canonical semantic validation.
 
+To maintain the built-in fabricated comparison labels, follow the
+[offline fixture expectation review](FIXTURE_EXPECTATION_REVIEW.md).
+
 ## Files
 
 | File | Purpose |

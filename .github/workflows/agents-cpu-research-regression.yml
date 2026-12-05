@@ -6,6 +6,7 @@ on:
     paths:
       - 'agents/src/**'
       - 'agents/tests/**'
+      - 'agents/scripts/review_fixture_expectations.py'
       - 'agents/examples/reporting-starter/**'
       - 'agents/configs/**'
       - 'agents/pyproject.toml'
@@ -84,6 +85,18 @@ jobs:
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
             HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
             "$interpreter" -I -B "$GITHUB_WORKSPACE/agents/tests/test_reporting_starter.py" -v
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
+            HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            "$interpreter" -I -B "$GITHUB_WORKSPACE/agents/tests/test_fixture_expectation_review.py" -v
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
+            HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            AGENTS_DISABLE_LLM=0 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+            "$interpreter" -I -B -m pytest -q \
+            -c "$GITHUB_WORKSPACE/agents/pyproject.toml" -o addopts="" \
+            -p no:cacheprovider --confcutdir "$GITHUB_WORKSPACE/agents/tests" \
+            --basetemp "$scratch/fixture-pytest" \
+            "$GITHUB_WORKSPACE/agents/tests/test_coverage_comparison.py" \
+            -k test_fabricated_comparison_and_unchanged_new_report_handoff
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
             HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
             "$interpreter" -I -S -B "$GITHUB_WORKSPACE/agents/tests/test_reporting_starter_samples.py" -v
