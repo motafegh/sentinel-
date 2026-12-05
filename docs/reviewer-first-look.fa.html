@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سنتینل | مرور اولیهٔ آفلاین برای ارزیاب</title>
+<style>
+:root{color-scheme:light;--ink:#202124;--muted:#4e5864;--line:#c5cbd2;--link:#164d83}
+*{box-sizing:border-box}body{margin:0;padding:1.5rem;background:#fff;color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:48rem;margin:auto}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}h2{font-size:1.45rem;line-height:1.3}h3{font-size:1.1rem}h4{font-size:1rem}
+p{margin:.65rem 0}a{color:var(--link);text-underline-offset:.18em}a:focus-visible,summary:focus-visible,[tabindex]:focus{outline:3px solid #164d83;outline-offset:4px}
+nav{border-block:1px solid var(--line);padding:.6rem 0}nav ol{padding-left:1.6rem;margin:.5rem 0}nav li{margin:.3rem 0}
+section{padding:1.4rem 0;border-bottom:1px solid var(--line)}.eyebrow{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--muted)}
+.question{font-weight:600}.example{padding:1rem;border:1px solid var(--line);border-radius:.5rem}.example h3{margin-top:0}.example p{font-size:.95rem}
+table{border-collapse:collapse;width:100%;margin:.7rem 0}caption{text-align:left;font-weight:bold;margin-bottom:.3rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}thead th{background:#eee}td{font-variant-numeric:tabular-nums}
+details{margin:1rem 0;padding:.6rem 0}summary{cursor:pointer;color:var(--link);font-weight:600}summary:hover{text-decoration:underline}details p{padding-left:1rem;border-left:3px solid var(--line)}
+.next{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}h2[tabindex],h1[tabindex]{scroll-margin-top:1rem}footer{color:var(--muted);font-size:.9rem;padding:1rem 0}
+@media(max-width:480px){body{padding:.85rem}.example{padding:.65rem}th,td{padding:.4rem}}
+
+body{font-family:Tahoma,"Noto Sans Arabic","Segoe UI",Arial,system-ui,sans-serif;line-height:1.8}
+h1,h2{line-height:1.5}.eyebrow{letter-spacing:normal}
+nav ol{padding-left:0;padding-inline-start:1.6rem}
+details p{padding-left:0;border-left:0;padding-inline-start:1rem;border-inline-start:3px solid var(--line)}
+.example[lang="en"]{font-family:system-ui,sans-serif;text-align:left;line-height:1.6}
+bdi[lang="en"]{font-family:system-ui,sans-serif;overflow-wrap:anywhere}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.4rem 1rem;padding:0;list-style:none}
+.terms li{min-width:0;padding:.3rem 0;border-bottom:1px solid var(--line)}
+.terms bdi{display:block;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body><main>
+<a href="#journey">رفتن مستقیم به سه مثال و راهنمای خواندن جدول</a>
+<header><p class="eyebrow">سنتینل / مثال‌های آموزشی ساختگی</p>
+<h1 id="top" tabindex="-1">مقایسهٔ پوشش بررسی‌ها چه چیزی به ما می‌گوید؟</h1>
+<p>در حدود سه دقیقه، سه مقایسهٔ ساختگی را بررسی کنید. برای ساختن این مثال‌ها هیچ ممیزی یا بررسی اجرایی انجام نشده است. کافی است فایل را در مرورگر باز کنید؛ به پایتون، نصب نرم‌افزار، حساب کاربری، اطلاعات ورود یا اینترنت نیاز نیست.</p>
+<p>ابتدا وضعیت و تعدادها را بخوانید، سپس توضیح فارسی هر مثال را باز کنید. جدول‌ها همان خلاصه‌های محدود موجود در سنتینل هستند، نه گزارش‌های خام. اصطلاحات انگلیسی و اعداد اصلی بدون تغییر از چپ به راست نمایش داده می‌شوند.</p></header>
+<nav aria-label="مراحل مرور"><ol>
+<li><a href="#change">یک وضعیت ثبت‌شده تغییر کرده است</a></li>
+<li><a href="#unavailable">مقایسه در دسترس نیست</a></li>
+<li><a href="#not-comparable">جفت قابل مقایسه نیست</a></li>
+<li><a href="#takeaway">خودآزمایی</a></li>
+</ol></nav>
+<h2 id="journey" tabindex="-1">سه مثال و راهنمای خواندن جدول</h2>
+<p>در هر جدول، <bdi lang="en" dir="ltr">Comparison state</bdi> وضعیت مقایسه، <bdi lang="en" dir="ltr">Group</bdi> گروه و <bdi lang="en" dir="ltr">Count</bdi> تعداد را نشان می‌دهد. نسخهٔ ساختار خلاصه نیز با عنوان <bdi lang="en" dir="ltr">Aggregate schema version</bdi> مشخص شده است.</p>
+<ul class="terms" aria-label="معنی اصطلاحات جدول">
+<li><bdi lang="en" dir="ltr">Changed recorded state</bdi>جفت‌هایی که وضعیت ثبت‌شدهٔ آن‌ها تغییر کرده است</li>
+<li><bdi lang="en" dir="ltr">Unchanged recorded state</bdi>جفت‌هایی که وضعیت ثبت‌شدهٔ آن‌ها تغییر نکرده است</li>
+<li><bdi lang="en" dir="ltr">Old only</bdi>مواردی که فقط در ثبت قبلی وجود دارند</li>
+<li><bdi lang="en" dir="ltr">New only</bdi>مواردی که فقط در ثبت جدید وجود دارند</li>
+<li><bdi lang="en" dir="ltr">Comparison withheld</bdi>جفت‌هایی که از مقایسه کنار گذاشته شده‌اند</li>
+<li><bdi lang="en" dir="ltr">Not established</bdi>تعداد تعیین نشده است؛ با صفر فرق دارد</li>
+</ul>
+<p>صفر یعنی تعداد در این گروه تعیین شده و برابر صفر است. تعیین نشدن تعداد یعنی اطلاعات لازم برای تعیین آن وجود ندارد. وجود یا نبود یک ثبت، به تنهایی نتیجهٔ اجرای بررسی را نشان نمی‌دهد.</p>
+<section aria-labelledby="change">
+<h2 id="change" tabindex="-1">۱. یک وضعیت ثبت‌شده تغییر کرده است — <bdi lang="en" dir="ltr">COMPARABLE</bdi></h2>
+<p class="question">وضعیت مقایسه و ردیف تعداد تغییر وضعیت را پیدا کنید. دقیقاً چه چیزی تغییر کرده است؟</p>
+<div class="example" lang="en" dir="ltr"><h3>Coverage-only comparison summary</h3><p>Aggregate schema version: 1</p><h4>Comparison state: COMPARABLE</h4><p>At least one recorded-state pair is comparable; other rows may be withheld.</p><table><caption>Recorded-state comparison counts</caption><thead><tr><th scope="col">Group</th><th scope="col">Count</th></tr></thead><tbody><tr><th scope="row">Changed recorded state</th><td>1</td></tr><tr><th scope="row">Unchanged recorded state</th><td>0</td></tr><tr><th scope="row">Old only</th><td>0</td></tr><tr><th scope="row">New only</th><td>0</td></tr><tr><th scope="row">Comparison withheld</th><td>0</td></tr></tbody></table><p>Old only and new only mean absence from one selected snapshot, not an execution outcome. Not established is not zero.</p><p>Recorded dependency input scope only; counts are not findings, assurance or permission to share.</p><p>This is not a findings report, assurance assessment or sharing approval. Counts may themselves be sensitive. No execution is authenticated here.</p></div>
+<details><summary>نمایش توضیح مثال ۱</summary><p>در دامنهٔ ورودی پذیرفته‌شده برای مقایسه، وضعیت ثبت‌شدهٔ یک جفت تغییر کرده است (<bdi lang="en" dir="ltr">1</bdi>). تعداد جفت‌های بدون تغییر و سه ردیف دیگر <bdi lang="en" dir="ltr">0</bdi> است؛ این صفرها تعیین‌شده‌اند. این اعداد ظهور یا رفع آسیب‌پذیری و اصالت اجرای بررسی را نشان نمی‌دهند.</p></details>
+<p class="next"><a href="#unavailable">رفتن به مرحلهٔ بعد</a><a href="#top">بازگشت به ابتدا</a></p>
+</section>
+<section aria-labelledby="unavailable">
+<h2 id="unavailable" tabindex="-1">۲. مقایسه در دسترس نیست — <bdi lang="en" dir="ltr">UNAVAILABLE</bdi></h2>
+<p class="question">اگر یکی از دو مجموعهٔ وضعیت‌ها در دسترس نباشد، آیا می‌توان تعداد تغییر وضعیت را تعیین کرد؟</p>
+<div class="example" lang="en" dir="ltr"><h3>Coverage-only comparison summary</h3><p>Aggregate schema version: 1</p><h4>Comparison state: UNAVAILABLE</h4><p>One or both status maps are unavailable; counts are not established.</p><table><caption>Recorded-state comparison counts</caption><thead><tr><th scope="col">Group</th><th scope="col">Count</th></tr></thead><tbody><tr><th scope="row">Changed recorded state</th><td>Not established</td></tr><tr><th scope="row">Unchanged recorded state</th><td>Not established</td></tr><tr><th scope="row">Old only</th><td>Not established</td></tr><tr><th scope="row">New only</th><td>Not established</td></tr><tr><th scope="row">Comparison withheld</th><td>Not established</td></tr></tbody></table><p>Old only and new only mean absence from one selected snapshot, not an execution outcome. Not established is not zero.</p><p>Recorded dependency input scope only; counts are not findings, assurance or permission to share.</p><p>This is not a findings report, assurance assessment or sharing approval. Counts may themselves be sensitive. No execution is authenticated here.</p></div>
+<details><summary>نمایش توضیح مثال ۲</summary><p>خیر. چون وضعیت‌های ثبت‌شدهٔ یکی از دو مقطع در دسترس نیست، تعداد هیچ‌یک از پنج گروه قابل تعیین نیست (<bdi lang="en" dir="ltr">Not established</bdi>). این عبارت به معنای صفر نیست؛ اطلاعات کافی برای تعیین تعداد وجود ندارد.</p></details>
+<p class="next"><a href="#not-comparable">رفتن به مرحلهٔ بعد</a><a href="#top">بازگشت به ابتدا</a></p>
+</section>
+<section aria-labelledby="not-comparable">
+<h2 id="not-comparable" tabindex="-1">۳. جفت قابل مقایسه نیست — <bdi lang="en" dir="ltr">NOT_COMPARABLE</bdi></h2>
+<p class="question">ردیف جفت‌های کنارگذاشته‌شده از مقایسه را پیدا کنید. چرا با حالت در دسترس نبودن فرق دارد؟</p>
+<div class="example" lang="en" dir="ltr"><h3>Coverage-only comparison summary</h3><p>Aggregate schema version: 1</p><h4>Comparison state: NOT_COMPARABLE</h4><p>Both status maps are available, but no recorded-state pair is comparable.</p><table><caption>Recorded-state comparison counts</caption><thead><tr><th scope="col">Group</th><th scope="col">Count</th></tr></thead><tbody><tr><th scope="row">Changed recorded state</th><td>Not established</td></tr><tr><th scope="row">Unchanged recorded state</th><td>Not established</td></tr><tr><th scope="row">Old only</th><td>0</td></tr><tr><th scope="row">New only</th><td>0</td></tr><tr><th scope="row">Comparison withheld</th><td>1</td></tr></tbody></table><p>Old only and new only mean absence from one selected snapshot, not an execution outcome. Not established is not zero.</p><p>Recorded dependency input scope only; counts are not findings, assurance or permission to share.</p><p>This is not a findings report, assurance assessment or sharing approval. Counts may themselves be sensitive. No execution is authenticated here.</p></div>
+<details><summary>نمایش توضیح مثال ۳</summary><p>هر دو مجموعهٔ ساختگی در دسترس‌اند، اما دامنهٔ ورودی ثبت‌شدهٔ وابستگی در آن‌ها یکسان نیست. یک جفت از مقایسه کنار گذاشته شده است (<bdi lang="en" dir="ltr">1</bdi>). تعداد تغییر وضعیت و بدون تغییر قابل تعیین نیست؛ با این حال، تعداد مواردی که فقط در ثبت قبلی یا فقط در ثبت جدید وجود دارند، هر دو <bdi lang="en" dir="ltr">0</bdi> است.</p></details>
+<p class="next"><a href="#takeaway">رفتن به مرحلهٔ بعد</a><a href="#top">بازگشت به ابتدا</a></p>
+</section>
+<section aria-labelledby="takeaway">
+<h2 id="takeaway" tabindex="-1">خودآزمایی: تفاوت‌ها را توضیح دهید</h2>
+<p class="question">در کدام مثال تعداد تغییر وضعیت تعیین شده است؟ در کدام دو مثال این تعداد قابل تعیین نیست و تفاوت آن دو چیست؟</p>
+<details><summary>نمایش پاسخ و تفاوت سه حالت</summary><p>فقط در حالت قابل مقایسه (<bdi lang="en" dir="ltr">COMPARABLE</bdi>) تعداد جفت‌های تغییرکرده و بدون تغییر معلوم است. در حالت در دسترس نبودن (<bdi lang="en" dir="ltr">UNAVAILABLE</bdi>) هیچ تعداد تعیین نشده است. در حالت غیرقابل مقایسه (<bdi lang="en" dir="ltr">NOT_COMPARABLE</bdi>) هر دو مجموعه در دسترس‌اند، اما جفت از مقایسه کنار گذاشته شده است؛ تعداد مواردی که فقط در یک ثبت وجود دارند یا از مقایسه کنار گذاشته شده‌اند، می‌تواند معلوم باشد. نامعلوم بودن یا کنارگذاشتن از مقایسه به معنای صفر یا ایمن بودن نیست.</p></details>
+<p>این اعداد ساختگی فقط دربارهٔ وضعیت‌های ثبت‌شده و دامنهٔ ورودی ثبت‌شدهٔ وابستگی هستند. نه یافته‌های امنیتی‌اند، نه ارزیابی اطمینان‌بخشی، نه احراز اصالت اجرا و نه مجوز به‌اشتراک‌گذاری. حتی تعدادها ممکن است حساس باشند. برای خواندن این مثال‌ها به گزارش‌های اصلی نیازی نیست.</p>
+<p><a href="#top">بازگشت به ابتدای مرور</a></p>
+</section><footer>مرور اولیهٔ آفلاین / فقط فرادادهٔ ساختگی</footer>
+</main></body></html>
