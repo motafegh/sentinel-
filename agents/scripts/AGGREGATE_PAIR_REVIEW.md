@@ -1,13 +1,15 @@
 # Offline recipient: compare two restricted aggregate summaries
 
 This is a count comparison between two existing v1 aggregates, not a
-comparison of original recorded rows. The standalone HTML is local,
-script-free, and requires no report dependencies, network or account.
+comparison of original recorded rows. The terminal view works with native
+Windows or POSIX Python 3.11–3.14 and only the standard library. It prints to
+stdout; it creates no files. Neither view needs report dependencies, network
+or an account. The optional standalone HTML is local and script-free.
 Generate it using POSIX Python 3.11–3.14 with only the standard library;
 the existing complete-file, no-replace publication boundary stays POSIX-only.
 A recipient with a generated HTML file can open it on any ordinary browser,
-including Windows, without Python. The existing single-aggregate terminal
-route remains available on Windows; this feature does not add a writer there.
+including Windows, without Python. The single-aggregate terminal route remains
+unchanged; two-aggregate terminal receipt does not add a Windows writer.
 
 ## Fabricated reviewer journey
 
@@ -20,6 +22,45 @@ the existing scope-mismatch pair. The latter two illustrate distinct states.
 The labels "before" and "after" here describe a teaching exercise, not
 authenticated chronology. No underlying source, report or row identity is
 included in any recipient artifact.
+
+### Native Windows or POSIX: terminal receipt
+
+From a plain Windows checkout in PowerShell, with already installed native
+Python and the committed samples (no sender or generation step):
+
+```powershell
+Set-Location -LiteralPath 'C:\path with spaces\sentinel-'
+$samples = 'agents/examples/reporting-starter'
+py -3 -I -S -B 'agents/scripts/render_report.py' --receive-aggregate "$samples/before.json" --compare-with "$samples/aggregate.json" --terminal
+py -3 -I -S -B 'agents/scripts/render_report.py' --receive-aggregate "$samples/before.json" --compare-with "$samples/unavailable.json" --terminal
+py -3 -I -S -B 'agents/scripts/render_report.py' --receive-aggregate "$samples/before.json" --compare-with "$samples/not-comparable.json" --terminal
+```
+
+If the launcher is absent, use the installed native `python.exe`. On POSIX
+use `python -I -S -B` with the same relative paths and options. No WSL,
+browser, original report or output file is needed.
+
+The compact text uses the same validated count rows and difference rule as
+HTML. For example, `Changed recorded state: 0 | 2 | +2` means first count,
+second count, and difference (second minus first). A valid unavailable
+summary displays `Not established`; a valid not-comparable summary retains
+established zero presence counts, but withholds every difference. You can
+read or select the text in the terminal without redirecting stdout.
+Native Windows text streams use CRLF; the content matches POSIX LF output.
+
+A missing selected file is refused (exit 2, empty stdout), not treated as
+an unavailable summary:
+
+```powershell
+py -3 -I -S -B 'agents/scripts/render_report.py' --receive-aggregate "$samples/before.json" --compare-with "$samples/absent.json" --terminal
+```
+
+Malformed or unsupported aggregate inputs are likewise refused without
+echoing raw contents, and two references to the same file are refused.
+Use only explicitly selected local files. Do not request both `--terminal`
+and `--output`.
+
+### Optional POSIX HTML receipt
 
 From the checkout root on POSIX, select a fresh disposable output directory:
 
@@ -78,12 +119,27 @@ python -I -S -B agents/scripts/render_report.py \
 An unsupported version or malformed artifact is also refused, without
 printing its contents. Both files must be distinct explicitly selected
 regular JSON files (at most 4 KiB each), valid under the same closed canonical
-v1 contract. Exactly one new HTML output is required. No file is created on
-validation refusal; the existing writer never replaces an existing name.
+v1 contract. Select either `--terminal` for stdout only or exactly one new
+HTML output (POSIX only). No file is created on validation refusal; the
+existing writer never replaces an existing name.
 Use only trusted local paths. Counts may themselves be sensitive.
 No authenticity, findings, assurance or sharing approval is established.
 
 ## Maintainer checks
+
+For a native standard-library check, run:
+
+```powershell
+py -3 -I -S -B 'agents/tests/test_reporting_starter_samples.py' -v
+```
+
+On POSIX use `python -I -S -B`. The pair tests check exact content across
+platforms (after native newline encoding), all three states, reversed and
+equal counts, missing/malformed/unsupported/oversized inputs, duplicate
+selection, and no side effects; subprocess audit hooks deny writes and
+socket operations. The same tests run in the existing Windows and Linux CI
+jobs. Windows HTML creation remains refused.
+
 
 With the provisioned reporting interpreter (Pydantic v2) on POSIX, the
 following regenerates expected bytes in memory from the fixed fixture pair,

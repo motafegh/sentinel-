@@ -1,6 +1,7 @@
 """Fabricated aggregate pair: canonical sender and isolated stdlib recipient."""
 
 import copy
+import hashlib
 import json
 import subprocess
 import sys
@@ -140,6 +141,19 @@ class Pair(unittest.TestCase):
                 expected.extend((str(a), "Not established" if b is None else str(b),
                                  (f"{b-a:+d}" if b != a else "0") if second == "aggregate.json" else "Not established"))
             self.assertEqual(view.cells, expected)
+            terminal = self.cli("before.json", "--compare-with", second, "--terminal")
+            self.assertEqual(terminal.returncode, 0, terminal.stderr)
+            text_rows = [line.split(": ", 1)[1].split(" | ")
+                         for line in terminal.stdout.decode("ascii").splitlines() if " | " in line
+                         and not line.startswith("Group:")]
+            self.assertEqual([cell for row in text_rows for cell in row], view.cells)
+            legacy_hashes = {
+                "aggregate.json": "8f164a55e29b8b6f8374157d1858b9b1969ff238050535471c9690d44c0bc78a",
+                "unavailable.json": "39ff73b5db92b2f8ecb78071eb250423da0c4c7a345a7f74941929d073283a84",
+                "not-comparable.json": "aebfdfdc69857046ddbe08cd03b8b543e5618522591f1ad4ec021513bdcb1038",
+            }
+            self.assertEqual(hashlib.sha256((self.folder / output).read_bytes()).hexdigest(),
+                             legacy_hashes[second])
             self.assertNotIn("example_", html)
             self.assertNotIn("input_digest", html)
             self.assertNotIn(str(self.folder), html)
@@ -190,7 +204,7 @@ class Pair(unittest.TestCase):
             ("before.json", "--compare-with", "before.json", "--output", "new.html"),
             ("before.json", "--compare-with", "aggregate.json", "--output", "existing.html"),
             ("before.json", "--compare-with", "aggregate.json"),
-            ("before.json", "--compare-with", "aggregate.json", "--terminal"),
+            ("before.json", "--compare-with", "aggregate.json", "--terminal", "--output", "new.html"),
             ("before.json", "--compare-with", "aggregate.json", "--compare-with", "unavailable.json", "--output", "new.html"),
         ):
             result = self.cli(*args)

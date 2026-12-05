@@ -273,8 +273,18 @@ def coverage_summary_html(aggregate: dict[str, Any]) -> str:
     )
 
 
-def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any]) -> str:
-    """Compare two restricted v1 count displays, never their underlying rows."""
+_PAIR_TITLE = "Restricted aggregate count comparison"
+_PAIR_SELECTION = "Aggregate schema version: 1. First and second are selected summaries, not authenticated times or sources."
+_PAIR_LIMITATION = ("Aggregate summaries contain no row identities or population equivalence evidence. "
+                    "A count difference is not a per-item transition; zero difference is not proof of the same items. "
+                    "COMPARABLE describes each internal comparison, not comparability between these summaries.")
+_PAIR_POPULATION = "Population equivalence and per-item transitions cannot be established from these counts."
+
+
+def _summary_pair_values(first: dict[str, Any], second: dict[str, Any]) -> tuple[
+    str, str, str, tuple[tuple[str, str, str, str], ...]
+]:
+    """One validated comparison projection for both recipient presentations."""
     left_state, left = _summary_values(first)
     right_state, right = _summary_values(second)
     differences = left_state == right_state == "COMPARABLE"
@@ -285,18 +295,38 @@ def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any]) ->
             difference = f"{delta:+d}" if delta else "0"
         else:
             difference = "Not established"
-        rows.append(f'<tr><th scope="row">{label}</th><td>{before}</td>'
-                    f'<td>{after}</td><td>{difference}</td></tr>')
+        rows.append((label, before, after, difference))
     note = (
         "Both summaries are COMPARABLE internally. Differences are arithmetic only (second minus first)."
         if differences else
         "Count differences are withheld because at least one summary is UNAVAILABLE or NOT_COMPARABLE."
     )
+    return left_state, right_state, note, tuple(rows)
+
+
+def coverage_summary_pair_text(first: dict[str, Any], second: dict[str, Any]) -> str:
+    """Copyable ASCII-only summary of the same restricted count comparison."""
+    left_state, right_state, note, rows = _summary_pair_values(first, second)
+    return "\n".join((_PAIR_TITLE, _PAIR_SELECTION,
+                      f"First comparison state: {left_state}", _SUMMARY_STATES[left_state],
+                      f"Second comparison state: {right_state}", _SUMMARY_STATES[right_state],
+                      "", note, "Group: First | Second | Difference (second minus first)",
+                      *(f"{label}: {before} | {after} | {delta}" for label, before, after, delta in rows),
+                      "", _PAIR_LIMITATION, _SUMMARY_PRESENCE_NOTE, _PAIR_POPULATION,
+                      _AGGREGATE_SCOPE, _SUMMARY_DISCLAIMER)) + "\n"
+
+
+def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any]) -> str:
+    """Compare two restricted v1 count displays, never their underlying rows."""
+    left_state, right_state, note, values = _summary_pair_values(first, second)
+    rows = "".join(f'<tr><th scope="row">{label}</th><td>{before}</td>'
+                   f'<td>{after}</td><td>{difference}</td></tr>'
+                   for label, before, after, difference in values)
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">"""
-        '<title>Restricted aggregate count comparison</title>'
+        f'<title>{_PAIR_TITLE}</title>'
         '<style>body{font:1rem/1.6 system-ui,sans-serif;color:#202124;background:#fff;margin:0;padding:1rem}'
         'main{max-width:52rem;margin:auto}h1{font-size:1.7rem;line-height:1.3}h2{font-size:1.25rem}'
         'a{color:#164d83}a:focus-visible,summary:focus-visible,[tabindex]:focus{outline:3px solid #164d83;outline-offset:3px}'
@@ -305,8 +335,8 @@ def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any]) ->
         'td{font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:bold;margin-bottom:.5rem}'
         '@media(max-width:480px){body{padding:.65rem}th,td{padding:.3rem;font-size:.9rem}}'
         '</style></head><body><main><a href="#counts">Skip to count comparison</a>'
-        '<h1 id="top" tabindex="-1">Restricted aggregate count comparison</h1>'
-        '<p>Aggregate schema version: 1. First and second are selected summaries, not authenticated times or sources.</p>'
+        f'<h1 id="top" tabindex="-1">{_PAIR_TITLE}</h1>'
+        f'<p>{_PAIR_SELECTION}</p>'
         f'<h2>First comparison state: {left_state}</h2><p>{_SUMMARY_STATES[left_state]}</p>'
         f'<h2>Second comparison state: {right_state}</h2><p>{_SUMMARY_STATES[right_state]}</p>'
         '<h2 id="counts" tabindex="-1">Side-by-side counts</h2>'
@@ -314,13 +344,11 @@ def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any]) ->
         '<table><caption>Recorded-state comparison counts in each selected summary</caption><thead><tr>'
         '<th scope="col">Group</th><th scope="col">First</th><th scope="col">Second</th>'
         '<th scope="col">Count difference (second − first)</th></tr></thead><tbody>'
-        + "".join(rows) + '</tbody></table>'
+        + rows + '</tbody></table>'
         '<details><summary>What these differences do not establish</summary>'
-        '<p>Aggregate summaries contain no row identities or population equivalence evidence. '
-        'A count difference is not a per-item transition; zero difference is not proof of the same items. '
-        'COMPARABLE describes each internal comparison, not comparability between these summaries.</p>'
+        f'<p>{_PAIR_LIMITATION}</p>'
         f'<p>{_SUMMARY_PRESENCE_NOTE}</p></details>'
-        '<p>Population equivalence and per-item transitions cannot be established from these counts.</p>'
+        f'<p>{_PAIR_POPULATION}</p>'
         f'<p>{_AGGREGATE_SCOPE}</p><p>{_SUMMARY_DISCLAIMER}</p>'
         '<p><a href="#top">Return to beginning</a></p></main></body></html>\n'
     )

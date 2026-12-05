@@ -176,6 +176,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           py -3 -I -S -B 'agents/scripts/render_report.py' --receive-aggregate 'agents/examples/reporting-starter/aggregate.json' --terminal
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3 -I -S -B 'agents/scripts/render_report.py' --receive-aggregate 'agents/examples/reporting-starter/before.json' --compare-with 'agents/examples/reporting-starter/aggregate.json' --terminal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           py -3 -I -S -B 'agents/tests/test_reporting_starter_samples.py' -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git diff --exit-code

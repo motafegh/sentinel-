@@ -269,11 +269,11 @@ class _RecipientParser(argparse.ArgumentParser):
 
 
 def _receive_aggregate(argv: list[str]) -> int:
-    """Validate one received aggregate, or explicitly publish a two-aggregate view."""
+    """Validate one received aggregate, or explicitly display a two-aggregate view."""
     parser = _RecipientParser(prog="render_report.py --receive-aggregate", allow_abbrev=False,
                                      description="Inspect restricted aggregates without report dependencies.")
     parser.add_argument("aggregate", type=Path, help="explicit aggregate JSON file (max 4 KiB)")
-    parser.add_argument("--compare-with", type=Path, action="append", help="explicit second restricted aggregate JSON (requires --output)")
+    parser.add_argument("--compare-with", type=Path, action="append", help="explicit second restricted aggregate JSON (requires --terminal or --output)")
     destination = parser.add_mutually_exclusive_group()
     destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (POSIX only)")
     destination.add_argument("--terminal", action="store_true", help="display restricted counts without creating a file")
@@ -285,8 +285,8 @@ def _receive_aggregate(argv: list[str]) -> int:
         print("ERROR: select at most one output destination", file=sys.stderr)
         return 2
     output = args.output[0] if args.output else None
-    if args.compare_with is not None and (len(args.compare_with) != 1 or output is None):
-        print("ERROR: select exactly one second aggregate and a new HTML output", file=sys.stderr)
+    if args.compare_with is not None and (len(args.compare_with) != 1 or (output is None and not args.terminal)):
+        print("ERROR: select exactly one second aggregate and --terminal or a new HTML output", file=sys.stderr)
         return 2
     try:
         if output is not None:
@@ -311,9 +311,10 @@ def _receive_aggregate(argv: list[str]) -> int:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         try:
             from src.orchestration.coverage_comparison import (coverage_summary_html, coverage_summary_text,
-                                                               coverage_summary_pair_html)
+                                                               coverage_summary_pair_html, coverage_summary_pair_text)
             if args.terminal:
-                text = coverage_summary_text(aggregate)
+                text = (coverage_summary_pair_text(aggregate, second) if second is not None
+                        else coverage_summary_text(aggregate))
                 print(text, end="")
                 return 0
             data = (coverage_summary_pair_html(aggregate, second) if second is not None

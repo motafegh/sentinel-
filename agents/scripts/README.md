@@ -83,7 +83,9 @@ runtime can use the [offline v1 structural contract and independent example](../
 It does not replace canonical semantic validation.
 
 Recipients comparing two received v1 summaries can use the
-[offline aggregate count comparison](AGGREGATE_PAIR_REVIEW.md) without original reports.
+[offline aggregate count comparison](AGGREGATE_PAIR_REVIEW.md) in a native
+Windows or POSIX terminal, or optionally generate HTML on POSIX, without
+original reports.
 
 To maintain the built-in fabricated comparison labels, follow the
 [offline fixture expectation review](FIXTURE_EXPECTATION_REVIEW.md).
