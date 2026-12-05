@@ -110,9 +110,13 @@ jobs:
         run: |
           node tools/tests/check_aggregate_pair_browser.cjs "$(command -v google-chrome)" docs/reviewer-independent-exercise.html --exercise
           scratch="$(mktemp -d)"
-          trap 'rm -f -- "$scratch/candidate.html"; rmdir -- "$scratch"' EXIT
+          trap 'rm -f -- "$scratch/candidate.html" "$scratch/review.html" "$scratch/explanation.html" "$scratch/mismatch.html"; rmdir -- "$scratch"' EXIT
           python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --candidate-html "$scratch/candidate.html"
           node tools/tests/check_aggregate_pair_browser.cjs "$(command -v google-chrome)" "$scratch/candidate.html" --candidate
+          python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --review-html "$scratch/review.html"
+          python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --explanation-html "$scratch/explanation.html"
+          python -I -S -B tools/preview_reviewer_case.py --first aggregate --second unavailable --expected-state UNAVAILABLE --expected-differences withheld --explanation-state UNAVAILABLE --explanation-html "$scratch/mismatch.html"
+          node tools/tests/check_aggregate_pair_browser.cjs "$(command -v google-chrome)" "$scratch/review.html" --handoff "$scratch/explanation.html" "$scratch/mismatch.html"
       - name: Keyboard-only browser review (native Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -123,12 +127,25 @@ jobs:
           $scratch = Join-Path $env:RUNNER_TEMP ('Sentinel candidate ' + [Guid]::NewGuid().ToString('N'))
           New-Item -ItemType Directory -Path $scratch | Out-Null
           $candidate = Join-Path $scratch 'candidate.html'
+          $review = Join-Path $scratch 'review.html'
+          $explanation = Join-Path $scratch 'explanation.html'
+          $mismatch = Join-Path $scratch 'mismatch.html'
           try {
             python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --candidate-html "$candidate"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             node tools/tests/check_aggregate_pair_browser.cjs "$chrome" "$candidate" --candidate
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --review-html "$review"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --explanation-html "$explanation"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            python -I -S -B tools/preview_reviewer_case.py --first aggregate --second unavailable --expected-state UNAVAILABLE --expected-differences withheld --explanation-state UNAVAILABLE --explanation-html "$mismatch"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            node tools/tests/check_aggregate_pair_browser.cjs "$chrome" "$review" --handoff "$explanation" "$mismatch"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           } finally {
-            if ([IO.File]::Exists($candidate)) { [IO.File]::Delete($candidate) }
+            foreach ($file in @($candidate, $review, $explanation, $mismatch)) {
+              if ([IO.File]::Exists($file)) { [IO.File]::Delete($file) }
+            }
             [IO.Directory]::Delete($scratch, $false)
           }

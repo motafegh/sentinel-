@@ -300,6 +300,79 @@ class DraftTests(unittest.TestCase):
             self.assertEqual(self.snapshot(), before)
         self.assertEqual(set(self.cwd.iterdir()), {dest, self.cwd / "decoy.json"})
 
+    def test_separate_handoff_and_pair_refusal(self):
+        before = self.snapshot()
+        keys = []
+        for second, state, mode in (("before", "COMPARABLE", "arithmetic"),
+                                    ("not-comparable", "NOT_COMPARABLE", "withheld"),
+                                    ("unavailable", "UNAVAILABLE", "withheld")):
+            args = self.args(second, state, mode)
+            pages = []
+            for option in ("--review-html", "--explanation-html"):
+                dest = self.cwd / (option[2:] + ".html")
+                result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", CANDIDATE_AUDIT,
+                                         str(self.script), json.dumps([*args, option, str(dest)]),
+                                         str(self.cwd), json.dumps([str(self.mini / SAMPLES / f"{n}.json")
+                                                                  for n in ("aggregate", second)])],
+                                        cwd=self.cwd, capture_output=True, timeout=20)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                data = dest.read_bytes()
+                dest.unlink()
+                replay = subprocess.run([sys.executable, "-I", "-S", "-B", str(self.script), *args, option, str(dest)],
+                                        cwd=self.cwd, capture_output=True, timeout=20)
+                self.assertEqual(replay.returncode, 0, replay.stderr)
+                self.assertEqual(dest.read_bytes(), data)
+                dest.unlink()
+                pages.append(data)
+            review, answer = pages
+            if second == "not-comparable":
+                self.assertEqual(hashlib.sha256(review).hexdigest(),
+                                 "a7b9a9d66530fef2b8139128e3dd2b89f3856cc3fcd90f0a69a68c00884bc06b")
+                self.assertEqual(hashlib.sha256(answer).hexdigest(),
+                                 "4c7e0d53d9337ea87c9c32b5a9c6de89afe9375e0c8d4ee46f08f87d2c0e1265")
+            code = lambda page: re.search(rb'id="handoff-code">([0-9A-F-]+)</strong>', page).group(1).decode()
+            keys.append(code(review))
+            self.assertEqual(code(review), code(answer))
+            self.assertIn(b"<textarea", review)
+            self.assertIn(b"<table>", review)
+            for hidden in (b"<details", b"Draft claim:", b"Authored explanation excerpt",
+                           b"AGGREGATE_PAIR_REVIEW.md", b"Source: fabricated",
+                           b"Both selected summaries are internally COMPARABLE.",
+                           b"UNAVAILABLE has no established counts."):
+                self.assertNotIn(hidden, review)
+            self.assertIn(b"<details>", answer)
+            self.assertIn(b"Draft claim: " + state.encode(), answer)
+            self.assertNotIn(b"<table>", answer)
+            self.assertNotIn(b"<textarea", answer)
+            for page in pages:
+                self.assertIn(b"do not use the explanation", page)
+                self.assertIn(b"do not authenticate either file", page)
+                self.assertNotIn(b"<script", page)
+                self.assertNotIn(b'href="http', page)
+                self.assertNotIn(b"src=", page)
+        self.assertEqual(len(set(keys)), 3)
+        for supplied, expected in (([keys[0], keys[0]], 0), ([keys[0], keys[1]], 1),
+                                   ([keys[0], "FABRICATED_INVALID"], 2)):
+            result = self.run_draft(["--match-handoff", *supplied], [])
+            self.assertEqual(result.returncode, expected, result.stderr)
+            if expected:
+                self.assertEqual(result.stdout, b"")
+                self.assertNotIn(b"FABRICATED_INVALID", result.stderr)
+            if expected == 1:
+                self.assertIn(b"do not use the explanation", result.stderr)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_separate_handoff_invalid_and_existing_refused(self):
+        args = self.args("not-comparable", "NOT_COMPARABLE", "withheld")
+        dest = self.cwd / "existing.html"
+        dest.write_bytes(b"FABRICATED_EXISTING")
+        absent = self.cwd / "absent.html"
+        for option in ("--review-html", "--explanation-html"):
+            self.assertEqual(self.run_draft([*args, option, str(dest)], ["aggregate", "not-comparable"]).returncode, 2)
+            self.assertEqual(self.run_draft([*self.args("not-comparable", "COMPARABLE", "arithmetic"),
+                                           option, str(absent)], ["aggregate", "not-comparable"]).returncode, 1)
+        self.assertEqual(self.run_draft([*args, "--review-html", str(absent), "--explanation-html", str(dest)], []).returncode, 2)
+
     def test_candidate_complete_file_boundary(self):
         dest = self.cwd / "candidate.html"
         before = self.snapshot()

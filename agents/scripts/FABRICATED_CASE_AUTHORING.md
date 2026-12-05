@@ -119,6 +119,49 @@ to continue and use Space to reveal the contributor claims and authored
 explanation. Tab/Enter returns to the retained note. No responses are
 submitted, collected, saved or scored by the page.
 
+### Separate the authored answer from the reviewer file
+
+For a staged human handoff, use the same validated selection with the two
+alternative output modes. Run each separately from the scratch directory;
+on native Windows substitute `py -3` for `python`. Do not pass both modes in
+one invocation. Each validates the draft and creates only its explicitly
+selected absent file.
+
+```sh
+python -I -S -B "$repo/tools/preview_reviewer_case.py" --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --review-html review.html
+python -I -S -B "$repo/tools/preview_reviewer_case.py" --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --explanation-html explanation.html
+```
+
+1. Give the reviewer **only** `review.html` initially. It contains the
+   canonical pair and an empty note, but no authored claims or answer
+   (not even hidden in its source). Tab/Enter to the observation, Tab
+   to the note, and type an interpretation. Keep the tab open.
+2. When the reviewer is ready, provide `explanation.html` separately.
+   Open it in another local browser tab, Tab/Enter to its code and compare
+   all four groups against the code in the review page. Stop if absent or
+   different; do not open the explanation. On a match, Tab to the
+   disclosure and press Space, then return to the original tab and note.
+   Neither page needs the other file, Python, network or JavaScript.
+3. For a deliberate wrong-pair exercise, generate a separate explanation
+   for the unavailable selection (see previous section). Its code differs;
+   leave its disclosure closed. If desired, the contributor can check two
+   copied codes in the terminal with
+   `python -I -S -B "$repo/tools/preview_reviewer_case.py" --match-handoff CODE1 CODE2`
+   (replace both placeholders with complete displayed codes). Exit 0 means
+   equal codes, exit 1 refuses a mismatch, and exit 2 refuses invalid
+   syntax. It reads no artifact and creates no file.
+
+The four-group code is a deterministic, 128-bit truncated SHA-256 of the
+existing complete fabricated candidate rendering, domain-separated for
+this handoff. It changes when that rendering (including the selected
+claims or authored excerpt) changes. It is a pairing aid, not a signature,
+file integrity check, access control, or proof of independence: codes can
+be copied, and the published fabricated examples are already known. The
+reviewer makes the decision to stop; static HTML does not enforce it.
+Generate both pages from the same intact checkout and inspect the codes
+before handing off. If either command fails, retain any earlier file
+untouched; do not deliver an incomplete pair or silently overwrite it.
+
 An already existing destination (including a directory or link), an
 inconsistent draft, missing parent or path inside the checkout is refused.
 Choose a private, trusted, existing local scratch parent, not a shared

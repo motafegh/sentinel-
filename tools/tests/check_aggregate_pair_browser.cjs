@@ -9,11 +9,12 @@ const { pathToFileURL } = require("node:url");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
-  const [browser, file, mode] = process.argv.slice(2);
-  assert(mode === undefined || mode === "--exercise" || mode === "--candidate");
+  const [browser, file, mode, explanation, mismatch] = process.argv.slice(2);
+  assert(mode === undefined || mode === "--exercise" || mode === "--candidate" || mode === "--handoff");
   const exercise = mode === "--exercise";
   const candidate = mode === "--candidate";
-  const title = candidate ? "Sentinel | Candidate offline review" : exercise ? "Sentinel | Independent offline review" : "Restricted aggregate count comparison";
+  const handoff = mode === "--handoff";
+  const title = handoff ? "Sentinel | Review-only candidate" : candidate ? "Sentinel | Candidate offline review" : exercise ? "Sentinel | Independent offline review" : "Restricted aggregate count comparison";
   assert(browser && file);
   const profile = await mkdtemp(join(tmpdir(), "sentinel-pair-browser-"));
   const child = spawn(browser, ["--headless", "--disable-background-networking",
@@ -77,6 +78,79 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     }
     assert.equal(await evaluate("document.title"), title);
     assert.equal(await evaluate("document.readyState"), "complete");
+    if (handoff) {
+      assert(explanation && mismatch);
+      const reviewSession = sessionId;
+      const reviewKey = await evaluate("document.querySelector('#handoff-code').textContent");
+      assert.match(reviewKey, /^[0-9A-F]{8}(?:-[0-9A-F]{8}){3}$/);
+      assert.equal(await evaluate("document.querySelectorAll('details').length"), 0);
+      assert.equal(await evaluate("document.querySelectorAll('tbody tr').length"), 5);
+      assert.deepEqual(await evaluate("[...document.querySelector('tbody tr').children].map(e=>e.textContent)"),
+        ["Changed recorded state", "2", "Not established", "Not established"]);
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#observe");
+      await key("Enter", "Enter", 13);
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.id"), "note-a");
+      assert(await evaluate("document.activeElement.matches(':focus-visible')"));
+      const note = "Zero presence counts, one withheld; no difference.";
+      await send("Input.insertText", { text: note });
+      for (const type of ["rawKeyDown", "keyUp"])
+        await send("Input.dispatchKeyEvent", { type, key: "a", code: "KeyA", windowsVirtualKeyCode: 65, modifiers: 2 });
+      assert(await evaluate("document.activeElement.selectionStart===0 && document.activeElement.selectionEnd===document.activeElement.value.length"));
+      async function reflow() {
+        for (const width of [320, 375, 768]) {
+          await send("Emulation.setDeviceMetricsOverride", { width, height: 720, deviceScaleFactor: 1, mobile: false });
+          assert(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth && [...document.querySelectorAll('table,textarea')].every(e=>e.scrollWidth<=e.clientWidth)"));
+        }
+      }
+      await reflow();
+      const allowed = [url];
+      // Open the separately supplied files only after the note was entered.
+      for (const [path, matches] of [[mismatch, false], [explanation, true]]) {
+        const { targetId: answerTarget } = await send("Target.createTarget", { url: "about:blank" }, null);
+        ({ sessionId } = await send("Target.attachToTarget", { targetId: answerTarget, flatten: true }, null));
+        await send("Page.enable");
+        await send("Network.enable");
+        await send("Network.emulateNetworkConditions", { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
+        await send("Emulation.setScriptExecutionDisabled", { value: true });
+        const answerUrl = pathToFileURL(resolve(path)).href;
+        allowed.push(answerUrl);
+        await send("Page.navigate", { url: answerUrl });
+        for (let i = 0; i < 60; i++) {
+          if (await evaluate("document.title") === "Sentinel | Separate candidate explanation" &&
+              await evaluate("document.readyState") === "complete") break;
+          await sleep(100);
+        }
+        assert.equal(await evaluate("document.title"), "Sentinel | Separate candidate explanation");
+        assert.equal(await evaluate("document.readyState"), "complete");
+        await reflow();
+        await key("Tab", "Tab", 9);
+        assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#observe");
+        await key("Enter", "Enter", 13);
+        assert.equal(await evaluate("document.activeElement.id"), "observe");
+        const answerKey = await evaluate("document.querySelector('#handoff-code').textContent");
+        assert.equal(answerKey === reviewKey, matches);
+        assert.equal(await evaluate("document.querySelector('details').open"), false);
+        assert(await evaluate("document.body.textContent.includes('do not use the explanation')"));
+        if (matches) {
+          await key("Tab", "Tab", 9);
+          assert.equal(await evaluate("document.activeElement.tagName"), "SUMMARY");
+          await key(" ", "Space", 32);
+          assert.equal(await evaluate("document.querySelector('details').open"), true);
+          assert(await evaluate("document.querySelector('details').innerText.includes('Draft claim: NOT_COMPARABLE')"));
+        }
+        // Wrong pair: leave disclosure closed and close the local tab.
+        await send("Target.closeTarget", { targetId: answerTarget }, null);
+      }
+      sessionId = reviewSession;
+      await send("Target.activateTarget", { targetId }, null);
+      assert.equal(await evaluate("document.querySelector('textarea').value"), note);
+      assert(requests.every(request => allowed.includes(request)), "unexpected network or subresource request");
+      console.log("PASS: separate review note before answer, mismatched code refused without reveal, matching code keyboard reveal, retained note, 320/375/768 px reflow, no page network/subresource requests.");
+      await send("Browser.close", {}, null).catch(() => {});
+      return;
+    }
     if (exercise || candidate) {
       assert.equal(await evaluate("document.querySelectorAll('tbody tr').length"), candidate ? 5 : 15);
       if (candidate) {

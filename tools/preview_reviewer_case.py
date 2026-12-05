@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents/scripts"))
 sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
-from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragraph, candidate_html
+from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragraph, candidate_html, handoff_html
 from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text
 from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
 from review_fixture_expectations import EXPECTED
@@ -182,9 +182,10 @@ def _write_candidate(path: Path, data: bytes) -> None:
 
 
 def create_candidate(path: Path, first: str, second: str, expected_state: str,
-                     expected_differences: str, explanation_state: str) -> None:
+                     expected_differences: str, explanation_state: str, *, handoff=None) -> None:
     left, right, explanation = _validate_draft(first, second, expected_state, expected_differences, explanation_state)
-    data = candidate_html(left, right, first, second, expected_state, expected_differences, explanation_state, explanation)
+    fields = (left, right, first, second, expected_state, expected_differences, explanation_state, explanation)
+    data = candidate_html(*fields) if handoff is None else handoff_html(*fields, answer=handoff == "explanation")
     _write_candidate(path, data)
 
 
@@ -194,25 +195,43 @@ class Parser(argparse.ArgumentParser):
 
 
 def main(argv=None) -> int:
+    arguments = sys.argv[1:] if argv is None else argv
+    if arguments and arguments[0] == "--match-handoff":
+        # Compare transcribed codes only. No file paths or content are read.
+        if len(arguments) != 3 or any(not re.fullmatch(r"[0-9A-F]{8}(?:-[0-9A-F]{8}){3}", key)
+                                       for key in arguments[1:]):
+            print("ERROR: supply exactly two complete handoff codes.", file=sys.stderr)
+            return 2
+        if arguments[1] != arguments[2]:
+            print("REVIEW REQUIRED: handoff codes differ; do not use the explanation.", file=sys.stderr)
+            return 1
+        print("Handoff codes match; this does not authenticate either file or establish blind independence.")
+        return 0
     parser = Parser(description=__doc__, allow_abbrev=False)
     for option, choices in (("first", BASELINES), ("second", SAMPLE_NAMES),
                             ("expected-state", tuple(_SUMMARY_STATES)),
                             ("expected-differences", ("arithmetic", "withheld")),
                             ("explanation-state", tuple(_SUMMARY_STATES))):
         parser.add_argument("--" + option, choices=choices, required=True, action="append")
-    parser.add_argument("--candidate-html", type=Path, action="append", help="explicit new HTML destination in trusted scratch outside checkout")
+    outputs = parser.add_mutually_exclusive_group()
+    outputs.add_argument("--candidate-html", type=Path, action="append", help="explicit new HTML destination in trusted scratch outside checkout")
+    outputs.add_argument("--review-html", type=Path, action="append", help="new review-only handoff HTML")
+    outputs.add_argument("--explanation-html", type=Path, action="append", help="new separate explanation HTML")
     args = parser.parse_args(argv)
     if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode) or any(
         len(values) != 1 for values in vars(args).values() if values is not None
     ):
         print("ERROR: use Python -I -S -B and select exactly one value per field.", file=sys.stderr)
         return 2
+    output = args.candidate_html or args.review_html or args.explanation_html
     try:
         fields = (args.first[0], args.second[0], args.expected_state[0],
                   args.expected_differences[0], args.explanation_state[0])
-        if args.candidate_html is not None:
-            create_candidate(args.candidate_html[0], *fields)
-            result = "Created requested fabricated candidate preview; not published or accepted.\n"
+        if output is not None:
+            handoff = "review" if args.review_html else "explanation" if args.explanation_html else None
+            create_candidate(output[0], *fields, handoff=handoff)
+            result = ("Created requested fabricated candidate preview; not published or accepted.\n" if handoff is None
+                      else "Created requested fabricated handoff page; not published or accepted.\n")
         else:
             result = preview(*fields)
     except DraftConflict as exc:
@@ -220,7 +239,7 @@ def main(argv=None) -> int:
         print(f"REVIEW REQUIRED: {exc}", file=sys.stderr)
         return 1
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, ImportError):
-        if args.candidate_html is not None:
+        if output is not None:
             print("ERROR: candidate preview refused; check draft inputs and select an absent HTML file in trusted local scratch.", file=sys.stderr)
         else:
             print("ERROR: fabricated case draft refused; verify selections and intact teaching inputs.", file=sys.stderr)

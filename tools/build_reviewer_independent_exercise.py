@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 from html import escape
+from hashlib import sha256
 import json
 import re
 import sys
@@ -33,7 +34,16 @@ def _paragraph(source: str, start: str) -> str:
     return " ".join(matches[0].splitlines())
 
 
-def _header(title, eyebrow, heading, intro, scope):
+def _header(title, eyebrow, heading, intro, scope, *, separate=None):
+    skip = "Skip introduction to the handoff code" if separate == "answer" else "Skip introduction to the exercise"
+    step = "Check handoff code" if separate == "answer" else "Observe and record"
+    instructions = (
+        "Use Tab and Enter to navigate, and Space to open the explanation only after confirming the code."
+        if separate == "answer" else
+        "Use Tab and Enter to navigate, and type in the labeled notes. To copy a note, focus it and use Ctrl+A then Ctrl+C (or your platform's equivalent)."
+    )
+    reveal_link = '' if separate else '<li><a href="#explain">Compare with explanations</a></li>'
+    code_style = '#handoff-code{overflow-wrap:anywhere}\n' if separate else ''
     return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,15 +55,15 @@ textarea{display:block;width:100%;font:inherit;padding:.6rem;border:1px solid va
 textarea:focus-visible{outline:3px solid #164d83;outline-offset:4px}
 label{display:block;font-weight:600;margin-top:1rem}
 @media(max-width:480px){th,td{font-size:.9rem;padding:.3rem}}
-</style></head><body><main>
-<a href="#observe">Skip introduction to the exercise</a>
+''' + code_style + '''</style></head><body><main>
+<a href="#observe">''' + skip + '''</a>
 <header><p class="eyebrow">''' + escape(eyebrow) + '''</p>
 <h1 id="top" tabindex="-1">''' + escape(heading) + '''</h1>
 <p>''' + escape(intro) + '''</p>
-<p>Open this file locally in an existing browser. No installation, account, network or JavaScript is needed. Use Tab and Enter to navigate, and type in the labeled notes. To copy a note, focus it and use Ctrl+A then Ctrl+C (or your platform's equivalent). The page does not submit, save, collect or score responses; your browser may retain text in its session. Use only fabricated observations.</p>
-<nav aria-label="Review steps"><ol><li><a href="#observe">Observe and record</a></li><li><a href="#explain">Compare with explanations</a></li></ol></nav>
+<p>Open this file locally in an existing browser. No installation, account, network or JavaScript is needed. ''' + instructions + ''' The page does not submit, save, collect or score responses; your browser may retain text in its session. Use only fabricated observations.</p>
+<nav aria-label="Review steps"><ol><li><a href="#observe">''' + step + '''</a></li>''' + reveal_link + '''</ol></nav>
 </header>
-<h2 id="observe" tabindex="-1">Step 1 — Observe and record</h2>
+<h2 id="observe" tabindex="-1">Step 1 — ''' + step + '''</h2>
 <p>''' + escape(scope) + '''</p>
 '''
 
@@ -127,6 +137,14 @@ def generate() -> bytes:
 
 
 
+def _candidate_claims(first, second, state, differences, explanation_state, explanation):
+    return f'''<p>Source: fabricated {escape(first)}.json and {escape(second)}.json.</p>
+<p>Draft claim: {escape(state)}; differences {escape(differences)}; explanation {escape(explanation_state)}.</p>
+<p>Authored explanation excerpt (AGGREGATE_PAIR_REVIEW.md): {escape(explanation)}</p>
+<p>Claims agree with the canonical projection and applicable authored group expectations. Review the excerpt in context; this candidate has not been accepted or published.</p>
+'''
+
+
 def candidate_html(left, right, first, second, state, differences, explanation_state, explanation):
     """Compose one already validated draft using the same static exercise components."""
     return (
@@ -141,14 +159,55 @@ def candidate_html(left, right, first, second, state, differences, explanation_s
                         "Which counts and arithmetic differences are established or withheld? What cannot be inferred from this pair?")
         + REVEAL_START
         + f'''<details><summary>Reveal candidate claims and authored explanation</summary>
-<p>Source: fabricated {escape(first)}.json and {escape(second)}.json.</p>
-<p>Draft claim: {escape(state)}; differences {escape(differences)}; explanation {escape(explanation_state)}.</p>
-<p>Authored explanation excerpt (AGGREGATE_PAIR_REVIEW.md): {escape(explanation)}</p>
-<p>Claims agree with the canonical projection and applicable authored group expectations. Review the excerpt in context; this candidate has not been accepted or published.</p>
-<p><a href="#note-a">Return to your candidate notes</a></p></details>
+{_candidate_claims(first, second, state, differences, explanation_state, explanation)}<p><a href="#note-a">Return to your candidate notes</a></p></details>
 '''
         + _footer("Candidate offline review / fabricated metadata only / not published")
     ).encode("utf-8")
+
+def handoff_html(left, right, first, second, state, differences, explanation_state, explanation, *, answer):
+    """Split the existing candidate; the matching code is not an authenticity check."""
+    candidate = candidate_html(left, right, first, second, state, differences, explanation_state, explanation)
+    digest = sha256(b"sentinel-fabricated-handoff-v1\0" + candidate).hexdigest()[:32].upper()
+    key = "-".join(digest[i:i + 8] for i in range(0, 32, 8))
+    match = (
+        f'<p>Handoff code: <strong id="handoff-code">{key}</strong></p>\n'
+        '<p>Compare all four groups with the code on the other page. If either code is missing or differs, stop: do not use the explanation. '
+        'Matching codes identify the intended generated draft only; they do not authenticate either file or establish blind independence.</p>\n'
+    )
+    if answer:
+        # Same shared static shell and authored claims; no notes or duplicated table.
+        document = _header(
+            "Sentinel | Separate candidate explanation",
+            "Sentinel / Draft candidate / Fabricated metadata only",
+            "Separate explanation — open only after recording your interpretation",
+            "Keep the review-only page open. Compare the handoff codes before reading the claims below.",
+            "Confirm the code before opening the disclosure.", separate="answer",
+        ) + match + '''<section aria-labelledby="explain">
+<h2 id="explain" tabindex="-1">Check the code, then reveal</h2>
+<details><summary>Reveal candidate claims and authored explanation only if codes match</summary>
+''' + _candidate_claims(first, second, state, differences, explanation_state, explanation) + "</details>\n" + _footer(
+            "Separate candidate explanation / fabricated metadata only / not published")
+    else:
+        document = _header(
+            "Sentinel | Review-only candidate",
+            "Sentinel / Draft candidate / Fabricated metadata only",
+            "Review-only candidate — not published or accepted",
+            "Inspect this single fabricated teaching pair and record your interpretation. The contributor's claims and authored explanation are not in this file. No original reports or research software are required.",
+            "A difference is second minus first, where established. The labels do not establish chronology or equal populations.",
+            separate="review",
+        ) + match + _case_section(
+            1, "a", left, right,
+            "Which counts and arithmetic differences are established or withheld? What cannot be inferred from this pair?",
+        ) + '''<section aria-labelledby="next">
+<h2 id="next" tabindex="-1">Step 2 — Request the separate explanation</h2>
+<p>Keep this page and your note open. When ready, ask the contributor for the separate explanation file. Open it locally in another tab and compare the entire handoff code before revealing its contents. A known public fabricated example is not a blind review.</p>
+<p>These are fabricated recorded-state counts, not findings, authentication, assurance or permission to share. No item-level transitions, equal population, or execution can be inferred from differences between summaries.</p>
+<p><a href="#note-a">Return to your candidate notes</a> · <a href="#top">Return to beginning</a></p>
+</section><footer>Review-only candidate / fabricated metadata only / not published</footer>
+</main></body></html>
+'''
+    return document.encode("utf-8")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
