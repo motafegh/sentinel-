@@ -9,7 +9,10 @@ const { pathToFileURL } = require("node:url");
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
-  const [browser, file] = process.argv.slice(2);
+  const [browser, file, mode] = process.argv.slice(2);
+  assert(mode === undefined || mode === "--exercise");
+  const exercise = mode === "--exercise";
+  const title = exercise ? "Sentinel | Independent offline review" : "Restricted aggregate count comparison";
   assert(browser && file);
   const profile = await mkdtemp(join(tmpdir(), "sentinel-pair-browser-"));
   const child = spawn(browser, ["--headless", "--disable-background-networking",
@@ -68,10 +71,59 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const url = pathToFileURL(resolve(file)).href;
     await send("Page.navigate", { url });
     for (let i = 0; i < 60; i++) {
-      if (await evaluate("document.title") === "Restricted aggregate count comparison") break;
+      if (await evaluate("document.title") === title) break;
       await sleep(100);
     }
-    assert.equal(await evaluate("document.title"), "Restricted aggregate count comparison");
+    assert.equal(await evaluate("document.title"), title);
+    if (exercise) {
+      assert.equal(await evaluate("document.querySelectorAll('tbody tr').length"), 15);
+      assert.equal(await evaluate("document.querySelectorAll('details[open]').length"), 0);
+      for (const width of [320, 375, 768]) {
+        await send("Emulation.setDeviceMetricsOverride", { width, height: 720, deviceScaleFactor: 1, mobile: false });
+        assert(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth && [...document.querySelectorAll('table,textarea')].every(e=>e.scrollWidth<=e.clientWidth)"));
+      }
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#observe");
+      await key("Enter", "Enter", 13);
+      assert.equal(await evaluate("document.activeElement.id"), "observe");
+      const notes = ["+2 count difference, not item transitions.", "No established counts or differences.", "Zero presence counts, one withheld; no difference."];
+      for (const [index, id] of ["note-a", "note-b", "note-c"].entries()) {
+        await key("Tab", "Tab", 9);
+        assert.equal(await evaluate("document.activeElement.id"), id);
+        assert(await evaluate("document.activeElement.matches(':focus-visible')"));
+        await send("Input.insertText", { text: notes[index] });
+        assert.equal(await evaluate("document.activeElement.value"), notes[index]);
+        assert.equal(await evaluate("document.querySelectorAll('details[open]').length"), 0);
+      }
+      // Keyboard selection for manual copy, without touching the system clipboard.
+      for (const type of ["rawKeyDown", "keyUp"])
+        await send("Input.dispatchKeyEvent", { type, key: "a", code: "KeyA", windowsVirtualKeyCode: 65, modifiers: 2 });
+      assert(await evaluate("document.activeElement.selectionStart===0 && document.activeElement.selectionEnd===document.activeElement.value.length"));
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#explain");
+      await key("Enter", "Enter", 13);
+      assert.equal(await evaluate("document.activeElement.id"), "explain");
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.tagName"), "SUMMARY");
+      await key(" ", "Space", 32);
+      assert.equal(await evaluate("document.querySelectorAll('details[open]').length"), 1);
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#note-a");
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.tagName"), "SUMMARY");
+      await key(" ", "Space", 32);
+      assert.equal(await evaluate("document.querySelectorAll('details[open]').length"), 2);
+      await key("Tab", "Tab", 9);
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#note-c");
+      await key("Enter", "Enter", 13);
+      assert.equal(await evaluate("document.activeElement.id"), "note-c");
+      assert.deepEqual(await evaluate("[...document.querySelectorAll('textarea')].map(e=>e.value)"), notes);
+      assert(requests.every(request => request === url), "unexpected network or subresource request");
+      console.log("PASS: three notes before reveal, keyboard selection, retained notes, 320/375/768 px reflow, no page network/subresource requests.");
+      await send("Browser.close", {}, null).catch(() => {});
+      return;
+    }
     assert.equal(await evaluate("document.querySelectorAll('tbody tr').length"), 5);
     assert.deepEqual(await evaluate("[...document.querySelector('tbody tr').children].map(e=>e.textContent)"),
       ["Changed recorded state", "0", "2", "+2"]);

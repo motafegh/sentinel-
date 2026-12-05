@@ -59,3 +59,52 @@ jobs:
 
       - name: Verify fixed reviewer delivery and portable replay
         run: python3 -B -S -m unittest discover -s tools/tests -p 'test_reviewer_delivery.py'
+
+  independent-offline-review:
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: sentinel review
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out fabricated review inputs and owned presentation tools
+        uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: "false"
+        with:
+          path: sentinel review
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/reviewer-independent-exercise.html
+            /tools/build_reviewer_independent_exercise.py
+            /tools/build_reviewer_first_look.py
+            /tools/tests/test_reviewer_independent_exercise.py
+            /tools/tests/check_aggregate_pair_browser.cjs
+            /agents/examples/reporting-starter/
+            /agents/scripts/AGGREGATE_PAIR_REVIEW.md
+            /agents/src/orchestration/coverage_comparison.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check deterministic offline exercise and canonical table parity
+        run: |
+          python -I -S -B tools/build_reviewer_independent_exercise.py --check
+          python -I -S -B tools/tests/test_reviewer_independent_exercise.py -v
+      - name: Keyboard-only browser review (POSIX)
+        if: runner.os == 'Linux'
+        run: node tools/tests/check_aggregate_pair_browser.cjs "$(command -v google-chrome)" docs/reviewer-independent-exercise.html --exercise
+      - name: Keyboard-only browser review (native Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $chrome = Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+          node tools/tests/check_aggregate_pair_browser.cjs "$chrome" docs/reviewer-independent-exercise.html --exercise
