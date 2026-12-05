@@ -90,6 +90,9 @@ original reports.
 To maintain the built-in fabricated comparison labels, follow the
 [offline fixture expectation review](FIXTURE_EXPECTATION_REVIEW.md).
 
+To author a new teaching pair without changing the published samples, follow
+the [fabricated case draft preview](FABRICATED_CASE_AUTHORING.md).
+
 ## Files
 
 | File | Purpose |
