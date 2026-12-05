@@ -269,10 +269,11 @@ class _RecipientParser(argparse.ArgumentParser):
 
 
 def _receive_aggregate(argv: list[str]) -> int:
-    """Validate one received aggregate; optionally display or publish the canonical view."""
+    """Validate one received aggregate, or explicitly publish a two-aggregate view."""
     parser = _RecipientParser(prog="render_report.py --receive-aggregate", allow_abbrev=False,
-                                     description="Inspect one restricted aggregate without report dependencies.")
+                                     description="Inspect restricted aggregates without report dependencies.")
     parser.add_argument("aggregate", type=Path, help="explicit aggregate JSON file (max 4 KiB)")
+    parser.add_argument("--compare-with", type=Path, action="append", help="explicit second restricted aggregate JSON (requires --output)")
     destination = parser.add_mutually_exclusive_group()
     destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (POSIX only)")
     destination.add_argument("--terminal", action="store_true", help="display restricted counts without creating a file")
@@ -284,6 +285,9 @@ def _receive_aggregate(argv: list[str]) -> int:
         print("ERROR: select at most one output destination", file=sys.stderr)
         return 2
     output = args.output[0] if args.output else None
+    if args.compare_with is not None and (len(args.compare_with) != 1 or output is None):
+        print("ERROR: select exactly one second aggregate and a new HTML output", file=sys.stderr)
+        return 2
     try:
         if output is not None:
             if os.path.lexists(output):
@@ -296,14 +300,24 @@ def _receive_aggregate(argv: list[str]) -> int:
             aggregate = _load_report(args.aggregate, max_bytes=MAX_AGGREGATE_INPUT_BYTES)
         except (ValueError, OSError, RecursionError) as exc:
             raise RenderError("invalid or unreadable aggregate JSON (regular file, at most 4 KiB)") from exc
+        second = None
+        if args.compare_with:
+            try:
+                second = _load_report(args.compare_with[0], max_bytes=MAX_AGGREGATE_INPUT_BYTES)
+                if args.aggregate.samefile(args.compare_with[0]):
+                    raise RenderError("select distinct aggregate files")
+            except (ValueError, OSError, RecursionError) as exc:
+                raise RenderError("invalid or unreadable second aggregate JSON (distinct regular file, at most 4 KiB)") from exc
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         try:
-            from src.orchestration.coverage_comparison import coverage_summary_html, coverage_summary_text
+            from src.orchestration.coverage_comparison import (coverage_summary_html, coverage_summary_text,
+                                                               coverage_summary_pair_html)
             if args.terminal:
                 text = coverage_summary_text(aggregate)
                 print(text, end="")
                 return 0
-            data = coverage_summary_html(aggregate).encode("utf-8")
+            data = (coverage_summary_pair_html(aggregate, second) if second is not None
+                    else coverage_summary_html(aggregate)).encode("utf-8")
         except ImportError as exc:
             raise RenderError("aggregate presenter unavailable; use an intact checkout") from exc
         except (ValueError, TypeError, AttributeError, OverflowError, RecursionError) as exc:
@@ -328,7 +342,8 @@ def _receive_aggregate(argv: list[str]) -> int:
         else:
             print("No output created. Select --terminal to inspect counts; HTML publication is not supported on this platform.")
     else:
-        print("Created requested coverage-only HTML summary. Counts may be sensitive.")
+        print("Created requested aggregate count comparison. Counts may be sensitive." if args.compare_with
+              else "Created requested coverage-only HTML summary. Counts may be sensitive.")
     return 0
 
 

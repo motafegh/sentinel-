@@ -1,2 +1,5 @@
 aggregate.json text eol=lf
 summary.txt text eol=lf
+before.json text eol=lf
+unavailable.json text eol=lf
+not-comparable.json text eol=lf
