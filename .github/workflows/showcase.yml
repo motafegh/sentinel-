@@ -133,11 +133,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $scratch = Join-Path $env:RUNNER_TEMP ('Sentinel candidate ' + [Guid]::NewGuid().ToString('N'))
           New-Item -ItemType Directory -Path $scratch | Out-Null
+          $triage = Join-Path $scratch 'triage page.html'
           $candidate = Join-Path $scratch 'candidate.html'
           $review = Join-Path $scratch 'review.html'
           $explanation = Join-Path $scratch 'explanation.html'
           $mismatch = Join-Path $scratch 'mismatch.html'
           try {
+            python -I -S -B tools/preview_reviewer_case.py --triage-html --first before --second aggregate --output "$triage"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $hash = (Get-FileHash -LiteralPath $triage -Algorithm SHA256).Hash
+            if ($hash -ne 'a778a36c842020f70c42fa46d6be7568cd71b21a6593042643fdd90fdec84049') { throw 'Triage byte parity failed' }
+            python -I -S -B tools/preview_reviewer_case.py --triage-html --first before --second aggregate --output "$triage"
+            if ($LASTEXITCODE -ne 2 -or (Get-FileHash -LiteralPath $triage -Algorithm SHA256).Hash -ne $hash) { throw 'Existing destination refusal failed' }
+            node tools/tests/check_aggregate_pair_browser.cjs "$chrome" "$triage" --triage
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --candidate-html "$candidate"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             node tools/tests/check_aggregate_pair_browser.cjs "$chrome" "$candidate" --candidate
@@ -151,7 +160,7 @@ jobs:
             node tools/tests/check_aggregate_pair_browser.cjs "$chrome" "$review" --handoff "$explanation" "$mismatch"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           } finally {
-            foreach ($file in @($candidate, $review, $explanation, $mismatch)) {
+            foreach ($file in @($candidate, $review, $explanation, $mismatch, $triage)) {
               if ([IO.File]::Exists($file)) { [IO.File]::Delete($file) }
             }
             [IO.Directory]::Delete($scratch, $false)

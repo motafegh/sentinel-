@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents/scripts"))
 sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
 from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragraph, candidate_html, handoff_html
-from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text
+from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text, coverage_summary_pair_html
 from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
 from review_fixture_expectations import EXPECTED
 from reviewer_note import HANDOFF_CODE
@@ -195,8 +195,32 @@ class Parser(argparse.ArgumentParser):
         self.exit(2, "ERROR: select exactly one value for each built-in draft field; no input paths are supported.\n")
 
 
+def _triage_main(arguments: list[str]) -> int:
+    """Explicitly selected built-in comparison; reuse candidate publication."""
+    parser = Parser(description="Publish a fabricated-only triage page.", allow_abbrev=False)
+    parser.add_argument("--first", choices=BASELINES, required=True, action="append")
+    parser.add_argument("--second", choices=SAMPLE_NAMES, required=True, action="append")
+    parser.add_argument("--output", type=Path, required=True, action="append")
+    args = parser.parse_args(arguments)
+    try:
+        if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
+            raise ValueError("isolated Python required")
+        if any(len(values) != 1 for values in vars(args).values()) or args.first == args.second:
+            raise ValueError("select distinct built-in operands")
+        left, right = _sample(args.first[0]), _sample(args.second[0])
+        data = coverage_summary_pair_html(left, right, triage=True).encode("utf-8")
+        _write_candidate(args.output[0], data)
+    except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, ImportError, RecursionError):
+        print("ERROR: fabricated triage refused; select distinct built-in operands and an absent HTML in trusted local scratch.", file=sys.stderr)
+        return 2
+    print("Created requested fabricated triage page; no authenticity or acceptance established.")
+    return 0
+
+
 def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
+    if arguments and arguments[0] == "--triage-html":
+        return _triage_main(arguments[1:])
     if arguments and arguments[0] == "--match-handoff":
         # Compare transcribed codes only. No file paths or content are read.
         if len(arguments) != 3 or any(not HANDOFF_CODE.fullmatch(key)

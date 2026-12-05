@@ -127,6 +127,24 @@ differences are explicitly Not established. Empty sections say no groups
 match rather than asserting zero. `--triage` is only for explicit paired
 HTML output; it neither replaces the default page nor changes `--rows`.
 
+#### Native Windows: built-in fabricated triage only
+
+From an intact checkout, use installed native Python and a new trusted local
+fixed-drive scratch directory outside the checkout:
+
+```powershell
+$scratch = Join-Path $env:TEMP ('Sentinel triage ' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $scratch | Out-Null
+$dest = Join-Path $scratch 'triage page.html'
+py -3 -I -S -B tools/preview_reviewer_case.py --triage-html --first before --second aggregate --output "$dest"
+```
+
+The named operands are built-in fabricated samples only; no input paths
+are accepted. This uses the existing candidate staged no-replace writer
+and produces identical bytes to the POSIX triage command above. Repeating
+the command at the same destination refuses without replacing it. The
+general aggregate recipient HTML writer remains POSIX-only.
+
 ### Optional POSIX HTML receipt
 
 From the checkout root on POSIX, select a fresh disposable output directory:

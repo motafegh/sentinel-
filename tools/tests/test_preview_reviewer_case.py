@@ -225,6 +225,27 @@ class DraftTests(unittest.TestCase):
                                str(self.cwd), json.dumps([str(self.mini / SAMPLES / f"{n}.json") for n in reads])],
                               cwd=self.cwd, capture_output=True, timeout=20)
 
+    def test_fabricated_triage_publication(self):
+        dest = self.cwd / "triage page.html"
+        args = ["--triage-html", "--first", "before", "--second", "aggregate", "--output", str(dest)]
+        before = self.snapshot()
+        reads = [str(self.mini / SAMPLES / f"{name}.json") for name in ("before", "aggregate")]
+        def run(arguments, expected_reads):
+            return subprocess.run([sys.executable, "-I", "-S", "-B", "-c", CANDIDATE_AUDIT,
+                                   str(self.script), json.dumps(arguments), str(self.cwd),
+                                   json.dumps(expected_reads)], cwd=self.cwd, capture_output=True, timeout=20)
+        result = run(args, reads)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = dest.read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "a778a36c842020f70c42fa46d6be7568cd71b21a6593042643fdd90fdec84049")
+        self.assertEqual(self.snapshot(), before | {str(dest): data})
+        self.assertEqual(run(args, reads).returncode, 2)
+        self.assertEqual(run([*args, "--second", "before"], []).returncode, 2)
+        self.assertEqual(run([*args[:4], "decoy.json", *args[5:]], []).returncode, 2)
+        self.assertEqual(self.snapshot(), before | {str(dest): data})
+        self.assertEqual(set(self.cwd.iterdir()), {dest, self.cwd / "decoy.json"})
+
     def test_candidate_success_and_determinism(self):
         from html.parser import HTMLParser
         class View(HTMLParser):
