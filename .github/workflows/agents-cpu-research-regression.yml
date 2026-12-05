@@ -6,6 +6,7 @@ on:
     paths:
       - 'agents/src/**'
       - 'agents/tests/**'
+      - 'agents/examples/reporting-starter/**'
       - 'agents/configs/**'
       - 'agents/pyproject.toml'
       - 'ml/src/inference/execution_status.py'
@@ -85,6 +86,9 @@ jobs:
             "$interpreter" -I -B "$GITHUB_WORKSPACE/agents/tests/test_reporting_starter.py" -v
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
             HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            "$interpreter" -I -S -B "$GITHUB_WORKSPACE/agents/tests/test_reporting_starter_samples.py" -v
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
+            HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
             "$interpreter" -I -B "$GITHUB_WORKSPACE/agents/tests/test_coverage_aggregate_schema.py" -v
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
             HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
@@ -121,3 +125,32 @@ jobs:
             ${{ runner.temp }}/regression-*.json
             ${{ runner.temp }}/seams-*.json
           if-no-files-found: warn
+
+  windows-starter-receipt:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: sentinel starter
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /agents/scripts/render_report.py
+            /agents/scripts/prepare_reporting_starter.py
+            /agents/src/orchestration/__init__.py
+            /agents/src/orchestration/coverage_comparison.py
+            /agents/examples/reporting-starter/
+            /agents/tests/test_reporting_starter_samples.py
+      - name: Replay committed fabricated sample with native standard-library Python
+        shell: pwsh
+        working-directory: sentinel starter
+        run: |
+          py -3 -I -S -B -c "import os; assert os.name == 'nt'"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3 -I -S -B 'agents/scripts/render_report.py' --receive-aggregate 'agents/examples/reporting-starter/aggregate.json' --terminal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          py -3 -I -S -B 'agents/tests/test_reporting_starter_samples.py' -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,14 @@
+Coverage-only comparison summary
+Aggregate schema version: 1
+Comparison state: COMPARABLE
+At least one recorded-state pair is comparable; other rows may be withheld.
+
+Changed recorded state: 2
+Unchanged recorded state: 1
+Old only: 1
+New only: 1
+Comparison withheld: 7
+
+Old only and new only mean absence from one selected snapshot, not an execution outcome. Not established is not zero.
+Recorded dependency input scope only; counts are not findings, assurance or permission to share.
+This is not a findings report, assurance assessment or sharing approval. Counts may themselves be sensitive. No execution is authenticated here.

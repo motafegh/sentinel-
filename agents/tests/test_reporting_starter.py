@@ -49,6 +49,11 @@ class ReportingStarter(unittest.TestCase):
             self.assertNotIn(str(self.parent).encode(), file.read_bytes())
             self.assertNotIn(str(ROOT).encode(), file.read_bytes())
 
+        # Native contributors receive exactly the existing canonical bytes.
+        samples = ROOT / "agents/examples/reporting-starter"
+        for name in ("aggregate.json", "summary.txt"):
+            self.assertEqual((samples / name).read_bytes(), (first / name).read_bytes())
+
         # Follow the manifest with an independent canonical sender and
         # dependency-free receiver, not a second comparison implementation.
         aggregate = self.parent / "replayed.json"

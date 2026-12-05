@@ -1,0 +1,12 @@
+{
+  "schema_version": "1",
+  "comparison_state": "COMPARABLE",
+  "scope_limitation": "Recorded dependency input scope only; counts are not findings, assurance or permission to share.",
+  "counts": {
+    "changed": 2,
+    "unchanged": 1,
+    "old_only": 1,
+    "new_only": 1,
+    "withheld": 7
+  }
+}
