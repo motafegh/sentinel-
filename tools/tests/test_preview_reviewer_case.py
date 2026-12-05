@@ -30,14 +30,14 @@ def audit(event, args):
     if event == "open":
         assert not args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND), "unexpected write"
         if isinstance(args[0], str) and args[0].endswith(".json"):
-            reads.append(os.path.normcase(os.path.abspath(args[0])))
+            reads.append(os.path.normcase(os.path.realpath(args[0])))
 sys.addaudithook(audit)
 sys.argv = [script, *json.loads(arguments)]
 try:
     runpy.run_path(script, run_name="__main__")
 except SystemExit as exc:
     code = exc.code
-assert reads == [os.path.normcase(os.path.abspath(p)) for p in json.loads(expected_reads)]
+assert reads == [os.path.normcase(os.path.realpath(p)) for p in json.loads(expected_reads)]
 assert not any(n.split(".")[0] in {"pydantic", "pydantic_core", "torch", "langgraph"} for n in sys.modules)
 raise SystemExit(code)
 """

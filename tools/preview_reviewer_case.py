@@ -12,7 +12,10 @@ from collections import Counter
 from pathlib import Path
 import stat
 
-ROOT = Path(__file__).absolute().parents[1]
+# Match the existing exercise builder's resolved checkout root. On Windows
+# a trusted temporary directory can be spelled with an 8.3 alias by the OS.
+# The fixed files and directory components inside this root are checked below.
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents/scripts"))
 sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
