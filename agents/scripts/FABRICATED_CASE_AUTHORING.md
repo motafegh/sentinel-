@@ -133,9 +133,15 @@ python -I -S -B "$repo/tools/preview_reviewer_case.py" --first aggregate --secon
 ```
 
 1. Give the reviewer **only** `review.html` initially. It contains the
-   canonical pair and an empty note, but no authored claims or answer
-   (not even hidden in its source). Tab/Enter to the observation, Tab
-   to the note, and type an interpretation. Keep the tab open.
+   canonical pair and a copyable note template with its handoff code,
+   but no authored claims or answer (not even hidden in its source).
+   Tab/Enter to the observation, Tab to the note, Ctrl+End (or move to
+   the end), and type an interpretation below the heading. Keep the
+   first three lines intact. Before requesting the explanation, Ctrl+A,
+   Ctrl+C and paste the whole note into a local plain-text editor. Save
+   As a new UTF-8 `.txt` file (at most 8 KiB) in trusted scratch; never
+   overwrite an existing file. The page does not save or collect notes.
+   Keep the tab open and hand over the note only if you deliberately choose.
 2. When the reviewer is ready, provide `explanation.html` separately.
    Open it in another local browser tab, Tab/Enter to its code and compare
    all four groups against the code in the review page. Stop if absent or
@@ -150,6 +156,32 @@ python -I -S -B "$repo/tools/preview_reviewer_case.py" --first aggregate --secon
    (replace both placeholders with complete displayed codes). Exit 0 means
    equal codes, exit 1 refuses a mismatch, and exit 2 refuses invalid
    syntax. It reads no artifact and creates no file.
+
+#### Check a saved note without an answer
+
+The contributor selects the intended code from the **review-only page**
+and a single manually saved fabricated note. For the worked draft above:
+
+```sh
+python -I -S -B "$repo/tools/reviewer_note.py" --check "reviewer note.txt" --handoff-code 20BA6163-03B4B29D-20ED4CFB-335E1AE4
+```
+
+This standard-library checker can also be copied alone into a trusted
+scratch directory; it needs no Sentinel fixtures, guide, HTML or answer
+file. It reads one explicitly selected local regular `.txt` (no linked
+paths, discovery or writes). UTF-8 with optional BOM and LF or CRLF is
+supported. The three fixed header lines must be intact, followed by a
+nonempty free-text judgment; remaining text is not scored or interpreted.
+No code, filename or judgment is printed. Exit 0 means the note's code
+matches the selected code, exit 1 means **do not associate the note with
+that case**, and exit 2 means malformed input or invalid selection. For
+the deliberate mismatch, use the unavailable case's code
+`DB4C5D62-130CA47D-6581C3CC-807EDE39` with the same note; exit 1.
+Do not edit the code to make a note pass. This comparison checks pairing
+only, not correctness, when the note was written, identity, integrity or
+independence. The reviewer must choose to save before revealing; that
+ordering cannot be enforced or certified. The file is not automatically
+submitted, collected, logged, or uploaded.
 
 The four-group code is a deterministic, 128-bit truncated SHA-256 of the
 existing complete fabricated candidate rendering, domain-separated for
@@ -185,6 +217,7 @@ directory (no original reports or research stack):
 
 ```sh
 python -I -S -B tools/tests/test_preview_reviewer_case.py -v
+python -I -S -B tools/tests/test_reviewer_note.py -v
 ```
 
 The test exercises success, invalid and contradictory drafts, altered

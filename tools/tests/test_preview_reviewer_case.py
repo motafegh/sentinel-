@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SAMPLES = Path("agents/examples/reporting-starter")
 FILES = (
     "tools/preview_reviewer_case.py",
+    "tools/reviewer_note.py",
     "tools/build_reviewer_independent_exercise.py",
     "tools/build_reviewer_first_look.py",
     "agents/scripts/render_report.py",
@@ -327,13 +328,17 @@ class DraftTests(unittest.TestCase):
             review, answer = pages
             if second == "not-comparable":
                 self.assertEqual(hashlib.sha256(review).hexdigest(),
-                                 "a7b9a9d66530fef2b8139128e3dd2b89f3856cc3fcd90f0a69a68c00884bc06b")
+                                 "390cb193b60a61bf2869a50e0a64b89e7ef58503ff926dab8a5275721f469fc6")
                 self.assertEqual(hashlib.sha256(answer).hexdigest(),
                                  "4c7e0d53d9337ea87c9c32b5a9c6de89afe9375e0c8d4ee46f08f87d2c0e1265")
             code = lambda page: re.search(rb'id="handoff-code">([0-9A-F-]+)</strong>', page).group(1).decode()
             keys.append(code(review))
             self.assertEqual(code(review), code(answer))
+            if second == "not-comparable":
+                self.assertEqual(code(review), "20BA6163-03B4B29D-20ED4CFB-335E1AE4")
             self.assertIn(b"<textarea", review)
+            self.assertIn(("Sentinel fabricated reviewer note v1\nHandoff code: " + code(review) +
+                           "\nPre-reveal judgment:\n</textarea>").encode(), review)
             self.assertIn(b"<table>", review)
             for hidden in (b"<details", b"Draft claim:", b"Authored explanation excerpt",
                            b"AGGREGATE_PAIR_REVIEW.md", b"Source: fabricated",

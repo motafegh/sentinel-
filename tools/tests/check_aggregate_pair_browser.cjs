@@ -1,8 +1,8 @@
 // Optional proof with existing Chromium/Chrome and Node >=22 (built-in WebSocket).
 // Run against the owned fabricated pair only. CDP traffic stays on loopback.
 const assert = require("node:assert/strict");
-const { spawn } = require("node:child_process");
-const { mkdtemp, readFile, rm } = require("node:fs/promises");
+const { spawn, spawnSync } = require("node:child_process");
+const { mkdtemp, readFile, writeFile, rm } = require("node:fs/promises");
 const { tmpdir } = require("node:os");
 const { join, resolve } = require("node:path");
 const { pathToFileURL } = require("node:url");
@@ -93,11 +93,32 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await key("Tab", "Tab", 9);
       assert.equal(await evaluate("document.activeElement.id"), "note-a");
       assert(await evaluate("document.activeElement.matches(':focus-visible')"));
-      const note = "Zero presence counts, one withheld; no difference.";
-      await send("Input.insertText", { text: note });
+      const template = "Sentinel fabricated reviewer note v1\nHandoff code: " + reviewKey + "\nPre-reveal judgment:\n";
+      assert.equal(await evaluate("document.activeElement.value"), template);
+      for (const type of ["rawKeyDown", "keyUp"])
+        await send("Input.dispatchKeyEvent", { type, key: "End", code: "End", windowsVirtualKeyCode: 35, modifiers: 2 });
+      assert(await evaluate("document.activeElement.selectionStart===document.activeElement.value.length && document.activeElement.selectionEnd===document.activeElement.value.length"));
+      const judgment = "Zero presence counts, one withheld; no difference.";
+      const note = template + judgment;
+      await send("Input.insertText", { text: judgment });
       for (const type of ["rawKeyDown", "keyUp"])
         await send("Input.dispatchKeyEvent", { type, key: "a", code: "KeyA", windowsVirtualKeyCode: 65, modifiers: 2 });
       assert(await evaluate("document.activeElement.selectionStart===0 && document.activeElement.selectionEnd===document.activeElement.value.length"));
+      const selectedNote = await evaluate("document.activeElement.value.slice(document.activeElement.selectionStart, document.activeElement.selectionEnd)");
+      assert.equal(selectedNote, note);
+      // Simulate the documented clipboard-to-local-editor Save As with the
+      // exact keyboard-selected text; never touch the system clipboard.
+      const noteFile = join(profile, "fabricated reviewer note.txt");
+      await writeFile(noteFile, selectedNote, { encoding: "utf8", flag: "wx" });
+      const wrongKey = "DB4C5D62-130CA47D-6581C3CC-807EDE39";
+      for (const [key, expected] of [[reviewKey, 0], [wrongKey, 1]]) {
+        const checked = spawnSync("python", ["-I", "-S", "-B", join(__dirname, "..", "reviewer_note.py"),
+          "--check", noteFile, "--handoff-code", key], { encoding: "utf8", timeout: 15000 });
+        assert.equal(checked.status, expected, checked.stderr);
+        assert(!((checked.stdout || "") + (checked.stderr || "")).includes(judgment));
+        if (expected) assert.equal(checked.stdout, "");
+      }
+      assert.equal(await readFile(noteFile, "utf8"), note);
       async function reflow() {
         for (const width of [320, 375, 768]) {
           await send("Emulation.setDeviceMetricsOverride", { width, height: 720, deviceScaleFactor: 1, mobile: false });
@@ -131,6 +152,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         assert.equal(await evaluate("document.activeElement.id"), "observe");
         const answerKey = await evaluate("document.querySelector('#handoff-code').textContent");
         assert.equal(answerKey === reviewKey, matches);
+        if (!matches) assert.equal(answerKey, wrongKey);
         assert.equal(await evaluate("document.querySelector('details').open"), false);
         assert(await evaluate("document.body.textContent.includes('do not use the explanation')"));
         if (matches) {
@@ -146,8 +168,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       sessionId = reviewSession;
       await send("Target.activateTarget", { targetId }, null);
       assert.equal(await evaluate("document.querySelector('textarea').value"), note);
+      assert.equal(await readFile(noteFile, "utf8"), note);
       assert(requests.every(request => allowed.includes(request)), "unexpected network or subresource request");
-      console.log("PASS: separate review note before answer, mismatched code refused without reveal, matching code keyboard reveal, retained note, 320/375/768 px reflow, no page network/subresource requests.");
+      console.log("PASS: keyboard-selected pre-reveal note saved locally in test, matching/mismatched note checks before answer, mismatched code refused without reveal, matching code keyboard reveal, retained note, 320/375/768 px reflow, no page network/subresource requests.");
       await send("Browser.close", {}, null).catch(() => {});
       return;
     }

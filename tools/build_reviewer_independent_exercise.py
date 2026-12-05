@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
 from build_reviewer_first_look import STYLE
+from reviewer_note import note_template
 from coverage_comparison import coverage_summary_pair_html
 
 SAMPLES = ROOT / "agents/examples/reporting-starter"
@@ -68,7 +69,7 @@ label{display:block;font-weight:600;margin-top:1rem}
 '''
 
 
-def _case_section(index, anchor, first, second, prompt):
+def _case_section(index, anchor, first, second, prompt, *, template=""):
     document = coverage_summary_pair_html(first, second)
     # Retain the canonical state headings and entire table, without the
     # explanatory prose: the reviewer interprets these before the reveal.
@@ -81,7 +82,7 @@ def _case_section(index, anchor, first, second, prompt):
 <h2 id="{anchor}" tabindex="-1">Case {index}</h2>
 <div class="example">{content}</div>
 <label for="note-{anchor}">{escape(prompt)}</label>
-<textarea id="note-{anchor}" rows="4" autocomplete="off" spellcheck="false"></textarea>
+<textarea id="note-{anchor}" rows="{7 if template else 4}" autocomplete="off" spellcheck="false">{escape(template)}</textarea>
 </section>
 '''
 
@@ -197,9 +198,12 @@ def handoff_html(left, right, first, second, state, differences, explanation_sta
             separate="review",
         ) + match + _case_section(
             1, "a", left, right,
-            "Which counts and arithmetic differences are established or withheld? What cannot be inferred from this pair?",
+            "Which counts and arithmetic differences are established or withheld? What cannot be inferred from this pair? Keep the first three lines; press Ctrl+End (or move to the end) and type your judgment below the heading.",
+            template=note_template(key),
         ) + '''<section aria-labelledby="next">
-<h2 id="next" tabindex="-1">Step 2 — Request the separate explanation</h2>
+<h2 id="next" tabindex="-1">Step 2 — Save your note before requesting the explanation</h2>
+<p>Focus the note, select all and copy it (Ctrl+A then Ctrl+C, or your platform's equivalent). Paste the complete text into a local plain-text editor and save as a new UTF-8 .txt file (at most 8 KiB). Keep the header, code and judgment together. Do this before opening any explanation; do not replace an existing file. The page does not save the file for you.</p>
+<p>Only hand over the fabricated note deliberately. The contributor can check its pairing code without an explanation; this does not verify your judgment, timing, authorship or independence.</p>
 <p>Keep this page and your note open. When ready, ask the contributor for the separate explanation file. Open it locally in another tab and compare the entire handoff code before revealing its contents. A known public fabricated example is not a blind review.</p>
 <p>These are fabricated recorded-state counts, not findings, authentication, assurance or permission to share. No item-level transitions, equal population, or execution can be inferred from differences between summaries.</p>
 <p><a href="#note-a">Return to your candidate notes</a> · <a href="#top">Return to beginning</a></p>

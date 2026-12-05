@@ -84,6 +84,8 @@ jobs:
             /docs/reviewer-independent-exercise.html
             /tools/build_reviewer_independent_exercise.py
             /tools/preview_reviewer_case.py
+            /tools/reviewer_note.py
+            /tools/tests/test_reviewer_note.py
             /tools/tests/test_preview_reviewer_case.py
             /tools/build_reviewer_first_look.py
             /tools/tests/test_reviewer_independent_exercise.py
@@ -104,7 +106,9 @@ jobs:
           python -I -S -B tools/build_reviewer_independent_exercise.py --check
           python -I -S -B tools/tests/test_reviewer_independent_exercise.py -v
       - name: Validate fabricated contributor case drafts
-        run: python -I -S -B tools/tests/test_preview_reviewer_case.py -v
+        run: |
+          python -I -S -B tools/tests/test_preview_reviewer_case.py -v
+          python -I -S -B tools/tests/test_reviewer_note.py -v
       - name: Keyboard-only browser review (POSIX)
         if: runner.os == 'Linux'
         run: |

@@ -25,6 +25,7 @@ from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragrap
 from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text
 from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
 from review_fixture_expectations import EXPECTED
+from reviewer_note import HANDOFF_CODE
 
 # Explicitly reuse the exercise's selected teaching operands, plus its baseline.
 SAMPLE_NAMES = ("before", *(sample for _, sample, _ in CASES))
@@ -198,7 +199,7 @@ def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     if arguments and arguments[0] == "--match-handoff":
         # Compare transcribed codes only. No file paths or content are read.
-        if len(arguments) != 3 or any(not re.fullmatch(r"[0-9A-F]{8}(?:-[0-9A-F]{8}){3}", key)
+        if len(arguments) != 3 or any(not HANDOFF_CODE.fullmatch(key)
                                        for key in arguments[1:]):
             print("ERROR: supply exactly two complete handoff codes.", file=sys.stderr)
             return 2
