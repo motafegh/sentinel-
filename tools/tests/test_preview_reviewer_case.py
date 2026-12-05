@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -39,6 +40,68 @@ except SystemExit as exc:
     code = exc.code
 assert reads == [os.path.normcase(os.path.realpath(p)) for p in json.loads(expected_reads)]
 assert not any(n.split(".")[0] in {"pydantic", "pydantic_core", "torch", "langgraph"} for n in sys.modules)
+raise SystemExit(code)
+"""
+
+
+CANDIDATE_AUDIT = r"""
+import json, os, runpy, sys
+from pathlib import Path
+script, arguments, scratch, expected_reads = sys.argv[1:]
+scratch = Path(scratch).resolve()
+reads, publications = [], []
+def within_stage(value):
+    path = Path(value).absolute()
+    return path.parent.parent.resolve() == scratch and path.parent.name.startswith(".sentinel-render-")
+def audit(event, args):
+    assert not event.startswith("socket."), "unexpected network operation"
+    assert event not in {"subprocess.Popen", "os.symlink"}, "unexpected side effect"
+    if event == "open":
+        if args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+            assert within_stage(args[0]), "direct or external write"
+        if isinstance(args[0], str) and args[0].endswith(".json"):
+            reads.append(os.path.normcase(os.path.realpath(args[0])))
+    if event in {"os.link", "os.rename"}:
+        assert within_stage(args[0]) and Path(args[1]).parent.resolve() == scratch
+        assert Path(args[0]).read_bytes().endswith(b"</main></body></html>\n"), "incomplete publication"
+        publications.append(event)
+    if event in {"os.mkdir", "os.rmdir"}:
+        assert Path(args[0]).parent.resolve() == scratch and Path(args[0]).name.startswith(".sentinel-render-")
+    if event == "os.remove":
+        assert within_stage(args[0])
+sys.addaudithook(audit)
+sys.argv = [script, *json.loads(arguments)]
+try:
+    runpy.run_path(script, run_name="__main__")
+except SystemExit as exc:
+    code = exc.code
+assert reads == [os.path.normcase(os.path.realpath(p)) for p in json.loads(expected_reads)]
+assert publications == (["os.rename" if os.name == "nt" else "os.link"] if code == 0 else [])
+assert not any(n.split(".")[0] in {"pydantic", "pydantic_core", "torch", "langgraph"} for n in sys.modules)
+raise SystemExit(code)
+"""
+
+BOUNDARY = r"""
+import sys
+from pathlib import Path
+script, destination, fault = sys.argv[1:]
+sys.path.insert(0, str(Path(script).parent))
+import preview_reviewer_case as preview
+import render_report as renderer
+dest = Path(destination)
+original = renderer._write_staged
+def staged(path, data):
+    if fault == "interrupted":
+        original(path, data[:20])
+        raise OSError("fabricated interruption")
+    original(path, data)
+    assert path.read_bytes() == data
+    with dest.open("xb") as f:
+        f.write(b"FABRICATED_CONFLICT")
+renderer._write_staged = staged
+code = preview.main(["--first", "aggregate", "--second", "not-comparable",
+                    "--expected-state", "NOT_COMPARABLE", "--expected-differences", "withheld",
+                    "--explanation-state", "NOT_COMPARABLE", "--candidate-html", destination])
 raise SystemExit(code)
 """
 
@@ -153,6 +216,104 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(result.stdout, b"")
         self.assertIn(b"Authored full-pair group totals", result.stderr)
+
+
+    def run_candidate(self, args, dest, reads):
+        return subprocess.run([sys.executable, "-I", "-S", "-B", "-c", CANDIDATE_AUDIT,
+                               str(self.script), json.dumps([*args, "--candidate-html", str(dest)]),
+                               str(self.cwd), json.dumps([str(self.mini / SAMPLES / f"{n}.json") for n in reads])],
+                              cwd=self.cwd, capture_output=True, timeout=20)
+
+    def test_candidate_success_and_determinism(self):
+        from html.parser import HTMLParser
+        class View(HTMLParser):
+            def __init__(self, data):
+                super().__init__()
+                self.tags = []
+                self.feed(data)
+            def handle_starttag(self, tag, attrs):
+                self.tags.append((tag, dict(attrs)))
+        before = self.snapshot()
+        for second, state, mode in (("before", "COMPARABLE", "arithmetic"),
+                                    ("not-comparable", "NOT_COMPARABLE", "withheld"),
+                                    ("unavailable", "UNAVAILABLE", "withheld")):
+            with self.subTest(second=second):
+                dest = self.cwd / ("candidate " + second + ".html")
+                args = self.args(second, state, mode)
+                result = self.run_candidate(args, dest, ["aggregate", second])
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stderr, b"")
+                data = dest.read_bytes()
+                direct = self.cwd / "candidate replay.html"
+                replay = self.run_candidate(args, direct, ["aggregate", second])
+                self.assertEqual(replay.returncode, 0, replay.stderr)
+                self.assertEqual(data, direct.read_bytes())
+                html = data.decode("utf-8")
+                self.assertIn("Candidate preview — not published or accepted", html)
+                self.assertIn("Second comparison state: " + state, html)
+                self.assertEqual(html.count("<table>"), 1)
+                self.assertEqual(html.count("<tbody>"), 1)
+                self.assertEqual(html.count("<details>"), 1)
+                self.assertLess(html.index('id="note-a"'), html.index("<details>"))
+                self.assertGreater(html.index("Draft claim:"), html.index("<details>"))
+                self.assertNotIn("example_", html)
+                self.assertNotIn("input_digest", html)
+                self.assertNotIn(str(self.cwd), html)
+                self.assertNotIn("url(", html.lower())
+                for tag, attrs in View(html).tags:
+                    self.assertNotIn(tag, {"script", "form", "iframe", "img", "link", "object", "embed"})
+                    self.assertFalse(any(k.startswith("on") or k in {"src", "action"} for k in attrs))
+                    if "href" in attrs:
+                        self.assertIn(attrs["href"], {"#observe", "#explain", "#note-a", "#top"})
+                if second == "not-comparable":
+                    self.assertEqual(hashlib.sha256(data).hexdigest(),
+                                     "ee8526827174aa2268c18d87ec2d6e61a63da17e5838170b00ae5da9e1496923")
+                # Compare exact table with the existing canonical pair projection.
+                sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
+                from coverage_comparison import coverage_summary_pair_html
+                pair = coverage_summary_pair_html(
+                    json.loads((ROOT / SAMPLES / "aggregate.json").read_bytes()),
+                    json.loads((ROOT / SAMPLES / f"{second}.json").read_bytes()))
+                self.assertEqual(re.search(r"<table>.*?</table>", html, re.S).group(),
+                                 re.search(r"<table>.*?</table>", pair, re.S).group())
+                dest.unlink()
+                direct.unlink()
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(list(self.cwd.iterdir()), [self.cwd / "decoy.json"])
+
+    def test_candidate_conflicts_and_destination_refusals(self):
+        dest = self.cwd / "candidate.html"
+        args = self.args("not-comparable", "NOT_COMPARABLE", "withheld")
+        before = self.snapshot()
+        stale = self.run_candidate(self.args("not-comparable", "NOT_COMPARABLE", "withheld", "UNAVAILABLE"),
+                                   dest, ["aggregate", "not-comparable"])
+        self.assertEqual(stale.returncode, 1, stale.stderr)
+        self.assertEqual(stale.stdout, b"")
+        self.assertEqual(self.snapshot(), before)
+        dest.write_bytes(b"FABRICATED_EXISTING")
+        before = self.snapshot()
+        for path in (dest, self.mini / "forbidden.html", self.cwd / "missing" / "candidate.html",
+                     self.cwd / "wrong.txt"):
+            result = self.run_candidate(args, path, ["aggregate", "not-comparable"])
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+            self.assertEqual(self.snapshot(), before)
+        self.assertEqual(set(self.cwd.iterdir()), {dest, self.cwd / "decoy.json"})
+
+    def test_candidate_complete_file_boundary(self):
+        dest = self.cwd / "candidate.html"
+        before = self.snapshot()
+        for fault in ("interrupted", "conflict"):
+            result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", BOUNDARY,
+                                     str(self.script), str(dest), fault], cwd=self.cwd,
+                                    capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+            if fault == "conflict":
+                self.assertEqual(dest.read_bytes(), b"FABRICATED_CONFLICT")
+                dest.unlink()
+            self.assertEqual(self.snapshot(), before)
+            self.assertEqual(list(self.cwd.iterdir()), [self.cwd / "decoy.json"])
 
 
 if __name__ == "__main__":

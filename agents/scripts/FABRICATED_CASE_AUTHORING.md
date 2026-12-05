@@ -89,8 +89,52 @@ Exit 0 means the selected draft claims agree with the canonical view and
 applicable authored expectations, **not** accepted ground truth. Exit 1 is
 a contradiction requiring review, and exit 2 is an invalid/unreadable
 selection or invocation. Refusals emit no preview and do not echo raw
-values. Neither successful nor refused invocations create a report, update
-the guide, collect responses or publish anything.
+values. Terminal-only invocations create no files. Neither terminal nor candidate
+invocations create a report, update the guide, collect responses or publish
+the exercise.
+
+## Hand off one validated candidate to a second reviewer
+
+Use the repaired worked draft from the previous section, in the same fresh,
+trusted scratch directory **outside** the checkout. Add the explicit new
+HTML destination; this validates all three claims again before staging
+anything. POSIX (from the scratch directory):
+
+```sh
+python -I -S -B "$repo/tools/preview_reviewer_case.py" --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --candidate-html candidate.html
+```
+
+Native Windows PowerShell (from the scratch directory):
+
+```powershell
+py -3 -I -S -B "$repo/tools/preview_reviewer_case.py" --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --candidate-html candidate.html
+```
+
+Only after exit 0, give the second person the single explicitly created
+`candidate.html`. No checkout, Python, reports or network are needed to
+open it. It is marked **draft candidate, not published or accepted**. It
+contains one pair, one empty note and one initially closed explanation.
+Tab/Enter through the skip link, type an independent interpretation, Tab
+to continue and use Space to reveal the contributor claims and authored
+explanation. Tab/Enter returns to the retained note. No responses are
+submitted, collected, saved or scored by the page.
+
+An already existing destination (including a directory or link), an
+inconsistent draft, missing parent or path inside the checkout is refused.
+Choose a private, trusted, existing local scratch parent, not a shared
+or concurrently modified directory. POSIX uses the existing complete-file
+hard-link publication. Native Windows uses the same private staged write
+and cleanup with same-volume no-replace rename on a fixed local drive;
+network paths, linked/reparse directory components and device names are
+refused. This is candidate-only: the ordinary aggregate HTML writer and
+starter creation remain POSIX-only. There is no direct or replacing
+write fallback. An interrupted process can leave a private staging
+directory; inspect it yourself, never merge/retry into it automatically.
+
+A candidate with agreeing claims is not acceptance, and generating one
+does not update the published exercise. A second person's interpretation
+is not authenticated evidence or a new fixture expectation. This route
+does not validate arbitrary prose or underlying raw snapshot semantics.
 
 From the checkout root, the focused check uses only the owned restricted
 samples and a minimal copied checkout in a freshly created temporary
@@ -101,5 +145,5 @@ python -I -S -B tools/tests/test_preview_reviewer_case.py -v
 ```
 
 The test exercises success, invalid and contradictory drafts, altered
-fabricated copies, no file or socket effects, and complete portable stdout
-parity. Hosted Portfolio showcase runs it on native Windows and POSIX.
+fabricated copies, read-only terminal behavior, no socket effects, complete
+portable stdout parity, and candidate complete-file publication and refusal. Hosted Portfolio showcase runs it on native Windows and POSIX.

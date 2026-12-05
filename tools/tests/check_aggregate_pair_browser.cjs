@@ -10,9 +10,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
   const [browser, file, mode] = process.argv.slice(2);
-  assert(mode === undefined || mode === "--exercise");
+  assert(mode === undefined || mode === "--exercise" || mode === "--candidate");
   const exercise = mode === "--exercise";
-  const title = exercise ? "Sentinel | Independent offline review" : "Restricted aggregate count comparison";
+  const candidate = mode === "--candidate";
+  const title = candidate ? "Sentinel | Candidate offline review" : exercise ? "Sentinel | Independent offline review" : "Restricted aggregate count comparison";
   assert(browser && file);
   const profile = await mkdtemp(join(tmpdir(), "sentinel-pair-browser-"));
   const child = spawn(browser, ["--headless", "--disable-background-networking",
@@ -75,8 +76,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       await sleep(100);
     }
     assert.equal(await evaluate("document.title"), title);
-    if (exercise) {
-      assert.equal(await evaluate("document.querySelectorAll('tbody tr').length"), 15);
+    if (exercise || candidate) {
+      assert.equal(await evaluate("document.querySelectorAll('tbody tr').length"), candidate ? 5 : 15);
+      if (candidate) {
+        assert.deepEqual(await evaluate("[...document.querySelector('tbody tr').children].map(e=>e.textContent)"),
+          ["Changed recorded state", "2", "Not established", "Not established"]);
+        assert.equal(await evaluate("document.querySelectorAll('details').length"), 1);
+        assert.equal(await evaluate("document.querySelectorAll('textarea').length"), 1);
+      }
       assert.equal(await evaluate("document.querySelectorAll('details[open]').length"), 0);
       for (const width of [320, 375, 768]) {
         await send("Emulation.setDeviceMetricsOverride", { width, height: 720, deviceScaleFactor: 1, mobile: false });
@@ -86,8 +93,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#observe");
       await key("Enter", "Enter", 13);
       assert.equal(await evaluate("document.activeElement.id"), "observe");
-      const notes = ["+2 count difference, not item transitions.", "No established counts or differences.", "Zero presence counts, one withheld; no difference."];
-      for (const [index, id] of ["note-a", "note-b", "note-c"].entries()) {
+      const notes = candidate ? ["Zero presence counts, one withheld; no difference."] : ["+2 count difference, not item transitions.", "No established counts or differences.", "Zero presence counts, one withheld; no difference."];
+      for (const [index, id] of (candidate ? ["note-a"] : ["note-a", "note-b", "note-c"]).entries()) {
         await key("Tab", "Tab", 9);
         assert.equal(await evaluate("document.activeElement.id"), id);
         assert(await evaluate("document.activeElement.matches(':focus-visible')"));
@@ -109,6 +116,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       assert.equal(await evaluate("document.querySelectorAll('details[open]').length"), 1);
       await key("Tab", "Tab", 9);
       assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#note-a");
+      if (candidate) {
+        await key("Enter", "Enter", 13);
+        assert.equal(await evaluate("document.activeElement.id"), "note-a");
+        assert.deepEqual(await evaluate("[...document.querySelectorAll('textarea')].map(e=>e.value)"), notes);
+        assert(requests.every(request => request === url), "unexpected network or subresource request");
+        console.log("PASS: candidate note before reveal, keyboard return and retained note, 320/375/768 px reflow, no page network/subresource requests.");
+        await send("Browser.close", {}, null).catch(() => {});
+        return;
+      }
       await key("Tab", "Tab", 9);
       assert.equal(await evaluate("document.activeElement.tagName"), "SUMMARY");
       await key(" ", "Space", 32);

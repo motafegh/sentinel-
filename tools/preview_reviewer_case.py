@@ -8,6 +8,8 @@ if __name__ == "__main__" and not (sys.flags.isolated and sys.flags.no_site and 
     raise SystemExit(2)
 
 import argparse
+import os
+import re
 from collections import Counter
 from pathlib import Path
 import stat
@@ -19,9 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents/scripts"))
 sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
-from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragraph
+from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragraph, candidate_html
 from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text
-from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report
+from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
 from review_fixture_expectations import EXPECTED
 
 # Explicitly reuse the exercise's selected teaching operands, plus its baseline.
@@ -80,8 +82,8 @@ def _check_authored_case(name: str, aggregate: dict, expected: dict) -> None:
     # Do not invent independent row expectations for those operands.
 
 
-def preview(first: str, second: str, expected_state: str, expected_differences: str,
-            explanation_state: str) -> str:
+def _validate_draft(first: str, second: str, expected_state: str, expected_differences: str,
+                    explanation_state: str):
     if first not in BASELINES or second not in SAMPLE_NAMES or first == second:
         raise ValueError("select distinct built-in teaching operands")
     left, right = _sample(first), _sample(second)
@@ -111,6 +113,12 @@ def preview(first: str, second: str, expected_state: str, expected_differences: 
             raise DraftConflict("Authored arithmetic explanation requires review.")
     else:
         explanation = _paragraph(guide, "UNAVAILABLE has no established counts.")
+    return left, right, explanation
+
+
+def preview(first: str, second: str, expected_state: str, expected_differences: str,
+            explanation_state: str) -> str:
+    left, right, explanation = _validate_draft(first, second, expected_state, expected_differences, explanation_state)
     return (
         "Fabricated case draft only; not published or accepted ground truth.\n"
         f"Selected teaching operands: {first}.json -> {second}.json\n"
@@ -122,6 +130,62 @@ def preview(first: str, second: str, expected_state: str, expected_differences: 
         + "Draft claims agree with the canonical projection and applicable authored group expectations.\n"
         + "Review the excerpt in context before proposing a static exercise change; no files or labels changed.\n"
     )
+
+
+def _candidate_destination(path: Path) -> Path:
+    """Only explicit absent HTML in an existing trusted local scratch parent."""
+    if path.suffix.lower() != ".html" or ".." in path.parts or not path.name:
+        raise ValueError("select a new HTML destination")
+    if os.name == "nt":
+        if path.anchor and not path.is_absolute():
+            raise ValueError("select an ordinary local path")
+        def reserved(part):
+            check = getattr(os.path, "isreserved", None)
+            return check(part) if check else Path(part).is_reserved()
+        if any(reserved(part) or any(c in '<>:"|?*' or ord(c) < 32 for c in part)
+               or part.endswith((" ", ".")) for part in path.parts[1 if path.anchor else 0:]):
+            raise ValueError("select an ordinary local path")
+    path = path.absolute()
+    if os.name == "nt":
+        if not re.fullmatch(r"[A-Za-z]:", path.drive) or path.anchor != path.drive + "\\":
+            raise ValueError("select a local fixed drive")
+        # GetDriveTypeW: DRIVE_FIXED, not mapped network/remote/removable media.
+        import ctypes
+        if ctypes.windll.kernel32.GetDriveTypeW(ctypes.c_wchar_p(path.anchor)) != 3:
+            raise ValueError("select a local fixed drive")
+    for component in (*reversed(path.parent.parents), path.parent):
+        info = component.lstat()
+        if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
+                or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise ValueError("select an existing unlinked scratch parent")
+    parent = path.parent.resolve(strict=True)
+    destination = parent / path.name
+    if destination.is_relative_to(ROOT) or os.path.lexists(destination):
+        raise ValueError("select an absent destination outside the checkout")
+    if os.name == "posix":
+        info = parent.stat()
+        if info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            raise ValueError("select a trusted scratch parent")
+    return destination
+
+
+def _write_candidate(path: Path, data: bytes) -> None:
+    destination = _candidate_destination(path)
+    if os.name == "posix":
+        _write_new(destination, data)
+    elif os.name == "nt":
+        # Windows rename fails if the destination exists. Staging is inside
+        # the selected parent, on the same fixed volume; never use replace.
+        _publish_staged(destination, data, os.rename)
+    else:
+        raise ValueError("candidate publication unsupported")
+
+
+def create_candidate(path: Path, first: str, second: str, expected_state: str,
+                     expected_differences: str, explanation_state: str) -> None:
+    left, right, explanation = _validate_draft(first, second, expected_state, expected_differences, explanation_state)
+    data = candidate_html(left, right, first, second, expected_state, expected_differences, explanation_state, explanation)
+    _write_candidate(path, data)
 
 
 class Parser(argparse.ArgumentParser):
@@ -136,21 +200,30 @@ def main(argv=None) -> int:
                             ("expected-differences", ("arithmetic", "withheld")),
                             ("explanation-state", tuple(_SUMMARY_STATES))):
         parser.add_argument("--" + option, choices=choices, required=True, action="append")
+    parser.add_argument("--candidate-html", type=Path, action="append", help="explicit new HTML destination in trusted scratch outside checkout")
     args = parser.parse_args(argv)
     if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode) or any(
-        len(values) != 1 for values in vars(args).values()
+        len(values) != 1 for values in vars(args).values() if values is not None
     ):
         print("ERROR: use Python -I -S -B and select exactly one value per field.", file=sys.stderr)
         return 2
     try:
-        result = preview(args.first[0], args.second[0], args.expected_state[0],
-                         args.expected_differences[0], args.explanation_state[0])
+        fields = (args.first[0], args.second[0], args.expected_state[0],
+                  args.expected_differences[0], args.explanation_state[0])
+        if args.candidate_html is not None:
+            create_candidate(args.candidate_html[0], *fields)
+            result = "Created requested fabricated candidate preview; not published or accepted.\n"
+        else:
+            result = preview(*fields)
     except DraftConflict as exc:
         # Only fixed, authored diagnostics above; never echo input data.
         print(f"REVIEW REQUIRED: {exc}", file=sys.stderr)
         return 1
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, ImportError):
-        print("ERROR: fabricated case draft refused; verify selections and intact teaching inputs.", file=sys.stderr)
+        if args.candidate_html is not None:
+            print("ERROR: candidate preview refused; check draft inputs and select an absent HTML file in trusted local scratch.", file=sys.stderr)
+        else:
+            print("ERROR: fabricated case draft refused; verify selections and intact teaching inputs.", file=sys.stderr)
         return 2
     print(result, end="")
     return 0

@@ -33,19 +33,12 @@ def _paragraph(source: str, start: str) -> str:
     return " ".join(matches[0].splitlines())
 
 
-def generate() -> bytes:
-    guide = GUIDE.read_text(encoding="utf-8")
-    explanations = (
-        _paragraph(guide, "Both selected summaries are internally COMPARABLE."),
-        _paragraph(guide, "UNAVAILABLE has no established counts."),
-        _paragraph(guide, "A missing file is different from a valid UNAVAILABLE aggregate."),
-    )
-    first = json.loads((SAMPLES / "before.json").read_bytes())
-    parts = ['''<!doctype html>
+def _header(title, eyebrow, heading, intro, scope):
+    return '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Sentinel | Independent offline review</title>
+<title>''' + escape(title) + '''</title>
 <style>''' + STYLE + '''
 table{table-layout:fixed}th,td{vertical-align:top}
 textarea{display:block;width:100%;font:inherit;padding:.6rem;border:1px solid var(--muted);border-radius:.25rem;resize:vertical}
@@ -54,38 +47,72 @@ label{display:block;font-weight:600;margin-top:1rem}
 @media(max-width:480px){th,td{font-size:.9rem;padding:.3rem}}
 </style></head><body><main>
 <a href="#observe">Skip introduction to the exercise</a>
-<header><p class="eyebrow">Sentinel / Fabricated learning examples</p>
-<h1 id="top" tabindex="-1">Independent review: three restricted summary pairs</h1>
-<p>Inspect the three pairs and write your own interpretations before revealing any explanation. All four inputs are the committed fabricated starter aggregates, schema v1. No original reports or research software are required.</p>
+<header><p class="eyebrow">''' + escape(eyebrow) + '''</p>
+<h1 id="top" tabindex="-1">''' + escape(heading) + '''</h1>
+<p>''' + escape(intro) + '''</p>
 <p>Open this file locally in an existing browser. No installation, account, network or JavaScript is needed. Use Tab and Enter to navigate, and type in the labeled notes. To copy a note, focus it and use Ctrl+A then Ctrl+C (or your platform's equivalent). The page does not submit, save, collect or score responses; your browser may retain text in its session. Use only fabricated observations.</p>
 <nav aria-label="Review steps"><ol><li><a href="#observe">Observe and record</a></li><li><a href="#explain">Compare with explanations</a></li></ol></nav>
 </header>
 <h2 id="observe" tabindex="-1">Step 1 — Observe and record</h2>
-<p>In each pair, First is the same fabricated baseline. Second is a different shipped summary. A difference is second minus first, where established. The labels do not establish chronology or equal populations.</p>
-''']
-    for index, (anchor, sample, prompt) in enumerate(CASES, 1):
-        document = coverage_summary_pair_html(first, json.loads((SAMPLES / f"{sample}.json").read_bytes()))
-        # Retain the canonical state headings and entire table, without the
-        # explanatory prose: the reviewer interprets these before the reveal.
-        states = re.findall(r"<h2>(?:First|Second) comparison state: [A-Z_]+</h2>", document)
-        tables = re.findall(r"<table>.*?</table>", document, re.DOTALL)
-        if len(states) != 2 or len(tables) != 1:
-            raise ValueError("unsupported canonical pair wrapper")
-        content = "".join(states).replace("<h2>", "<h3>").replace("</h2>", "</h3>") + tables[0]
-        parts.append(f'''<section aria-labelledby="{anchor}">
+<p>''' + escape(scope) + '''</p>
+'''
+
+
+def _case_section(index, anchor, first, second, prompt):
+    document = coverage_summary_pair_html(first, second)
+    # Retain the canonical state headings and entire table, without the
+    # explanatory prose: the reviewer interprets these before the reveal.
+    states = re.findall(r"<h2>(?:First|Second) comparison state: [A-Z_]+</h2>", document)
+    tables = re.findall(r"<table>.*?</table>", document, re.DOTALL)
+    if len(states) != 2 or len(tables) != 1:
+        raise ValueError("unsupported canonical pair wrapper")
+    content = "".join(states).replace("<h2>", "<h3>").replace("</h2>", "</h3>") + tables[0]
+    return f'''<section aria-labelledby="{anchor}">
 <h2 id="{anchor}" tabindex="-1">Case {index}</h2>
 <div class="example">{content}</div>
 <label for="note-{anchor}">{escape(prompt)}</label>
 <textarea id="note-{anchor}" rows="4" autocomplete="off" spellcheck="false"></textarea>
 </section>
-''')
-    # The two withheld cases share an existing authored explanation; give the
-    # reviewer the missing-file distinction and both states without relabeling.
-    parts.append('''<p class="next"><a href="#explain">I have recorded my interpretation — continue to explanations</a></p>
+'''
+
+
+REVEAL_START = '''<p class="next"><a href="#explain">I have recorded my interpretation — continue to explanations</a></p>
 <section aria-labelledby="explain">
 <h2 id="explain" tabindex="-1">Step 2 — Compare with explanations</h2>
 <p>Keep your notes above. Open each disclosure with Enter or Space only when ready. These are explanations of the authored teaching cases, not accepted ground truth about any real system.</p>
-''')
+'''
+
+
+def _footer(label):
+    return '''<p>Compare your own wording with these explanations. Could a reader distinguish an established zero, an unavailable count, and a withheld comparison? Revise your note if you wish; there is no submission or score.</p>
+<p>These are fabricated recorded-state counts, not findings, authentication, assurance or permission to share. No item-level transitions, equal population, or execution can be inferred from differences between summaries.</p>
+<p><a href="#top">Return to beginning</a></p>
+</section><footer>''' + escape(label) + '''</footer>
+</main></body></html>
+'''
+
+
+def generate() -> bytes:
+    guide = GUIDE.read_text(encoding="utf-8")
+    explanations = (
+        _paragraph(guide, "Both selected summaries are internally COMPARABLE."),
+        _paragraph(guide, "UNAVAILABLE has no established counts."),
+        _paragraph(guide, "A missing file is different from a valid UNAVAILABLE aggregate."),
+    )
+    first = json.loads((SAMPLES / "before.json").read_bytes())
+    parts = [_header(
+        "Sentinel | Independent offline review",
+        "Sentinel / Fabricated learning examples",
+        "Independent review: three restricted summary pairs",
+        "Inspect the three pairs and write your own interpretations before revealing any explanation. All four inputs are the committed fabricated starter aggregates, schema v1. No original reports or research software are required.",
+        "In each pair, First is the same fabricated baseline. Second is a different shipped summary. A difference is second minus first, where established. The labels do not establish chronology or equal populations.",
+    )]
+    for index, (anchor, sample, prompt) in enumerate(CASES, 1):
+        parts.append(_case_section(index, anchor, first,
+                                   json.loads((SAMPLES / f"{sample}.json").read_bytes()), prompt))
+    # The two withheld cases share an existing authored explanation; give the
+    # reviewer the missing-file distinction and both states without relabeling.
+    parts.append(REVEAL_START)
     parts.append(f'''<details><summary>Reveal case 1 — arithmetic change</summary>
 <p>Source: fabricated before.json and aggregate.json (old-to-old and old-to-new teaching summaries).</p>
 <p>{escape(explanations[0])}</p>
@@ -95,14 +122,33 @@ label{display:block;font-weight:600;margin-top:1rem}
 <p>{escape(explanations[1])}</p>
 <p>{escape(explanations[2].splitlines()[0].partition(". ")[0] + ".")} A missing file is refused; this exercise uses a valid unavailable summary.</p>
 <p><a href="#note-b">Return to case 2 notes</a> · <a href="#note-c">Return to case 3 notes</a></p></details>
-<p>Compare your own wording with these explanations. Could a reader distinguish an established zero, an unavailable count, and a withheld comparison? Revise your note if you wish; there is no submission or score.</p>
-<p>These are fabricated recorded-state counts, not findings, authentication, assurance or permission to share. No item-level transitions, equal population, or execution can be inferred from differences between summaries.</p>
-<p><a href="#top">Return to beginning</a></p>
-</section><footer>Independent offline review / fabricated metadata only</footer>
-</main></body></html>
-''')
+''' + _footer("Independent offline review / fabricated metadata only"))
     return "".join(parts).encode("utf-8")
 
+
+
+def candidate_html(left, right, first, second, state, differences, explanation_state, explanation):
+    """Compose one already validated draft using the same static exercise components."""
+    return (
+        _header(
+            "Sentinel | Candidate offline review",
+            "Sentinel / Draft candidate / Fabricated metadata only",
+            "Candidate preview — not published or accepted",
+            "Inspect this single fabricated teaching pair and record your interpretation before revealing the contributor's validated draft claims and authored explanation. No original reports or research software are required.",
+            "A difference is second minus first, where established. The labels do not establish chronology or equal populations.",
+        )
+        + _case_section(1, "a", left, right,
+                        "Which counts and arithmetic differences are established or withheld? What cannot be inferred from this pair?")
+        + REVEAL_START
+        + f'''<details><summary>Reveal candidate claims and authored explanation</summary>
+<p>Source: fabricated {escape(first)}.json and {escape(second)}.json.</p>
+<p>Draft claim: {escape(state)}; differences {escape(differences)}; explanation {escape(explanation_state)}.</p>
+<p>Authored explanation excerpt (AGGREGATE_PAIR_REVIEW.md): {escape(explanation)}</p>
+<p>Claims agree with the canonical projection and applicable authored group expectations. Review the excerpt in context; this candidate has not been accepted or published.</p>
+<p><a href="#note-a">Return to your candidate notes</a></p></details>
+'''
+        + _footer("Candidate offline review / fabricated metadata only / not published")
+    ).encode("utf-8")
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)

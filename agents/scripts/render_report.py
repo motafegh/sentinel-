@@ -211,7 +211,7 @@ def _render(report: dict[str, Any], *, previous_report: dict[str, Any] | None = 
 
 def _write_staged(path: Path, data: bytes) -> None:
     """Complete the private file before any final-name operation."""
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
     try:
         remaining = memoryview(data)
         while remaining:
@@ -238,6 +238,11 @@ def _write_new(path: Path, data: bytes) -> None:
     """Publish completed bytes by an exclusive hard link; no clobber fallback."""
     if os.name != "posix" or not hasattr(os, "link"):
         raise RenderError("complete output publication requires POSIX hard-link support")
+    _publish_staged(path, data, lambda source, destination: os.link(source, destination, follow_symlinks=False))
+
+
+def _publish_staged(path: Path, data: bytes, publish) -> None:
+    """Shared complete-file staging; caller selects a verified no-replace primitive."""
     try:
         parent = path.parent.resolve(strict=True)
         destination = parent / path.name
@@ -251,9 +256,9 @@ def _write_new(path: Path, data: bytes) -> None:
         except OSError as exc:
             raise RenderError("output write failed before publication; no destination created by this command") from exc
         try:
-            # POSIX link creates the final name atomically if absent; an existing
-            # file, directory, hardlink or dangling symlink is never replaced.
-            os.link(payload, destination, follow_symlinks=False)
+            # The selected primitive must create the final name only if absent;
+            # an existing file, directory, hardlink or dangling symlink is not replaced.
+            publish(payload, destination)
         except FileExistsError as exc:
             raise RenderError("output already exists; choose a new output path") from exc
         except (OSError, NotImplementedError) as exc:
