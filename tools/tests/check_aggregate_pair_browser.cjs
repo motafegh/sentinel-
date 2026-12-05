@@ -72,10 +72,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const url = pathToFileURL(resolve(file)).href;
     await send("Page.navigate", { url });
     for (let i = 0; i < 60; i++) {
-      if (await evaluate("document.title") === title) break;
+      if (await evaluate("document.title") === title && await evaluate("document.readyState") === "complete") break;
       await sleep(100);
     }
     assert.equal(await evaluate("document.title"), title);
+    assert.equal(await evaluate("document.readyState"), "complete");
     if (exercise || candidate) {
       assert.equal(await evaluate("document.querySelectorAll('tbody tr').length"), candidate ? 5 : 15);
       if (candidate) {
