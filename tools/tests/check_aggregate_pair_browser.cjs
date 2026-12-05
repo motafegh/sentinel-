@@ -10,7 +10,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
   const [browser, file, mode, explanation, mismatch] = process.argv.slice(2);
-  assert(mode === undefined || mode === "--exercise" || mode === "--candidate" || mode === "--handoff");
+  assert(mode === undefined || mode === "--exercise" || mode === "--candidate" || mode === "--handoff" || mode === "--triage");
   const exercise = mode === "--exercise";
   const candidate = mode === "--candidate";
   const handoff = mode === "--handoff";
@@ -235,6 +235,31 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       assert.deepEqual(await evaluate("[...document.querySelectorAll('textarea')].map(e=>e.value)"), notes);
       assert(requests.every(request => request === url), "unexpected network or subresource request");
       console.log("PASS: three notes before reveal, keyboard selection, retained notes, 320/375/768 px reflow, no page network/subresource requests.");
+      await send("Browser.close", {}, null).catch(() => {});
+      return;
+    }
+    if (mode === "--triage") {
+      for (const width of [320, 375, 768]) {
+        await send("Emulation.setDeviceMetricsOverride", { width, height: 720, deviceScaleFactor: 1, mobile: false });
+        assert(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth && [...document.querySelectorAll('table')].every(e=>e.scrollWidth<=e.clientWidth)"));
+      }
+      await key("Tab", "Tab", 9);
+      assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#counts");
+      await key("Enter", "Enter", 13);
+      for (const [index, category, count] of [[1, "changed", 5], [2, "missing", 2], [3, "not-comparable", 1]]) {
+        assert.equal(await evaluate("document.activeElement.id"), "counts");
+        for (let i = 0; i < index; i++) await key("Tab", "Tab", 9);
+        assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#triage-" + category);
+        assert(await evaluate("document.activeElement.matches(':focus-visible')"));
+        await key("Enter", "Enter", 13);
+        assert.equal(await evaluate("document.activeElement.id"), "triage-" + category);
+        assert.equal(await evaluate("document.activeElement.parentElement.querySelectorAll('tbody tr').length"), count);
+        await key("Tab", "Tab", 9);
+        assert.equal(await evaluate("document.activeElement.getAttribute('href')"), "#counts");
+        await key("Enter", "Enter", 13);
+      }
+      assert(requests.every(request => request === url), "unexpected network or subresource request");
+      console.log("PASS: all three triage links and returns, 320/375/768 px reflow, no page network/subresource requests.");
       await send("Browser.close", {}, null).catch(() => {});
       return;
     }

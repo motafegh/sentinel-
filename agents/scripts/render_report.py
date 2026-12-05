@@ -281,6 +281,7 @@ def _receive_aggregate(argv: list[str]) -> int:
     parser.add_argument("--compare-with", type=Path, action="append", help="explicit second restricted aggregate JSON (requires --terminal or --output)")
     parser.add_argument("--rows", action="append", choices=("changed", "missing", "not-comparable"),
                         help="select count groups in a two-aggregate terminal view (repeat for union)")
+    parser.add_argument("--triage", action="store_true", help="include static count-group navigation in a two-aggregate HTML output")
     destination = parser.add_mutually_exclusive_group()
     destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (POSIX only)")
     destination.add_argument("--terminal", action="store_true", help="display restricted counts without creating a file")
@@ -298,6 +299,9 @@ def _receive_aggregate(argv: list[str]) -> int:
     if args.rows is not None and (not args.terminal or args.compare_with is None
                                   or len(set(args.rows)) != len(args.rows)):
         print("ERROR: select distinct row categories only with --compare-with and --terminal", file=sys.stderr)
+        return 2
+    if args.triage and (output is None or args.compare_with is None):
+        print("ERROR: select --triage only with --compare-with and a new HTML output", file=sys.stderr)
         return 2
     try:
         if output is not None:
@@ -328,7 +332,7 @@ def _receive_aggregate(argv: list[str]) -> int:
                         else coverage_summary_text(aggregate))
                 print(text, end="")
                 return 0
-            data = (coverage_summary_pair_html(aggregate, second) if second is not None
+            data = (coverage_summary_pair_html(aggregate, second, triage=args.triage) if second is not None
                     else coverage_summary_html(aggregate)).encode("utf-8")
         except ImportError as exc:
             raise RenderError("aggregate presenter unavailable; use an intact checkout") from exc

@@ -379,12 +379,40 @@ def coverage_summary_pair_text(first: dict[str, Any], second: dict[str, Any], *,
                       _AGGREGATE_SCOPE, _SUMMARY_DISCLAIMER)) + "\n"
 
 
-def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any]) -> str:
+def _pair_table(rows: tuple[_AggregatePairRow, ...]) -> str:
+    cells = "".join(f'<tr><th scope="row">{label}</th><td>{before}</td>'
+                    f'<td>{after}</td><td>{difference}</td></tr>'
+                    for label, before, after, difference in (row.values() for row in rows))
+    return (
+        '<table><caption>Recorded-state comparison counts in each selected summary</caption><thead><tr>'
+        '<th scope="col">Group</th><th scope="col">First</th><th scope="col">Second</th>'
+        '<th scope="col">Count difference (second − first)</th></tr></thead><tbody>'
+        + cells + '</tbody></table>'
+    )
+
+
+def _pair_triage(rows: tuple[_AggregatePairRow, ...], states: tuple[str, str]) -> tuple[str, str]:
+    navigation = ('<nav aria-label="Count group triage"><p>Jump to count groups:</p><ul>'
+                  + "".join(f'<li><a href="#triage-{key}">{key}</a></li>' for key in _PAIR_ROW_SELECTIONS)
+                  + '</ul></nav><p>0 is an established count or arithmetic difference, not missing evidence. '
+                  'Not established means a count is unavailable or a difference is withheld; it is not zero. '
+                  'Groups may appear in multiple selections. Hidden groups are not asserted to be zero or unchanged.</p>')
+    sections = []
+    for key, description in _PAIR_ROW_SELECTIONS.items():
+        selected = tuple(row for row in rows if row.matches(key, states))
+        sections.append(
+            f'<section><h2 id="triage-{key}" tabindex="-1">{key}</h2><p>{description}</p>'
+            f'<p>Showing {len(selected)} of {len(rows)} count groups.</p>'
+            + (_pair_table(selected) if selected else '<p>No count groups match the selection.</p>')
+            + '<p><a href="#counts">Return to count comparison</a></p></section>'
+        )
+    return navigation, "".join(sections)
+
+
+def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any], *, triage: bool = False) -> str:
     """Compare two restricted v1 count displays, never their underlying rows."""
-    left_state, right_state, note, values = _summary_pair_values(first, second)
-    rows = "".join(f'<tr><th scope="row">{label}</th><td>{before}</td>'
-                   f'<td>{after}</td><td>{difference}</td></tr>'
-                   for label, before, after, difference in values)
+    left_state, right_state, note, rows = _summary_pair_rows(first, second)
+    navigation, sections = _pair_triage(rows, (left_state, right_state)) if triage else ("", "")
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -404,10 +432,7 @@ def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any]) ->
         f'<h2>Second comparison state: {right_state}</h2><p>{_SUMMARY_STATES[right_state]}</p>'
         '<h2 id="counts" tabindex="-1">Side-by-side counts</h2>'
         f'<p>{note}</p>'
-        '<table><caption>Recorded-state comparison counts in each selected summary</caption><thead><tr>'
-        '<th scope="col">Group</th><th scope="col">First</th><th scope="col">Second</th>'
-        '<th scope="col">Count difference (second − first)</th></tr></thead><tbody>'
-        + rows + '</tbody></table>'
+        + navigation + _pair_table(rows) + sections +
         '<details><summary>What these differences do not establish</summary>'
         f'<p>{_PAIR_LIMITATION}</p>'
         f'<p>{_SUMMARY_PRESENCE_NOTE}</p></details>'

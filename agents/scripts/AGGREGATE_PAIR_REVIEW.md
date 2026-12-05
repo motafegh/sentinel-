@@ -102,6 +102,31 @@ difference), not the unchanged or zero-presence groups. No shipped
 sample is edited. Invalid selectors, duplicates, missing files and
 inconsistent aggregate schemas refuse without partial output.
 
+### Browser-only count-group triage
+
+A sender can explicitly generate one self-contained page from the shipped
+mixed fabricated pair using the existing POSIX publication boundary:
+
+```sh
+scratch="$(mktemp -d)"
+samples=agents/examples/reporting-starter
+python -I -S -B agents/scripts/render_report.py \
+  --receive-aggregate "$samples/before.json" \
+  --compare-with "$samples/aggregate.json" --triage --output "$scratch/triage.html"
+```
+
+Give the recipient only the generated HTML. Open it offline in a browser;
+no terminal, Python or JavaScript is required for receipt. Tab to the skip
+link and press Enter, then Tab to a category link and press Enter. Read its
+count table and use its return link to choose another category. The three
+sections use the same selectors as the terminal: changed (5 groups),
+missing (2), and not-comparable (1) for this fabricated pair. Overlapping
+groups can appear in multiple sections. The full comparison and limitations
+remain available. Zero is numeric; unavailable counts and withheld
+differences are explicitly Not established. Empty sections say no groups
+match rather than asserting zero. `--triage` is only for explicit paired
+HTML output; it neither replaces the default page nor changes `--rows`.
+
 ### Optional POSIX HTML receipt
 
 From the checkout root on POSIX, select a fresh disposable output directory:

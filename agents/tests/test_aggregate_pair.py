@@ -170,6 +170,38 @@ class Pair(unittest.TestCase):
         self.assertEqual(set(p.name for p in self.folder.iterdir()),
                          set(original) | {"aggregate.json.html", "unavailable.json.html", "not-comparable.json.html", "audited.html"})
 
+    def test_static_triage_matches_terminal(self):
+        original = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+        for second in ("aggregate.json", "unavailable.json", "not-comparable.json"):
+            output = second + ".html"
+            args = ("before.json", "--compare-with", second)
+            result = self.cli(*args, "--triage", "--output", output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            html = (self.folder / output).read_text()
+            view = View(html)
+            self.assertEqual(set(view.links), {"counts", "top", "triage-changed",
+                                              "triage-missing", "triage-not-comparable"})
+            self.assertTrue(set(view.links) <= view.ids)
+            self.assertIn("0 is an established count", html)
+            self.assertIn("it is not zero", html)
+            self.assertNotIn("url(", html)
+            self.assertNotIn("@import", html)
+            self.assertNotIn(second, html)
+            for selection in ("changed", "missing", "not-comparable"):
+                section = html.split(f'id="triage-{selection}"', 1)[1].split("</section>", 1)[0]
+                focused = self.cli(*args, "--terminal", "--rows", selection)
+                self.assertEqual(focused.returncode, 0, focused.stderr)
+                rows = [line.split(": ", 1)[1].split(" | ")
+                        for line in focused.stdout.decode("ascii").splitlines()
+                        if " | " in line and not line.startswith("Group:")]
+                self.assertEqual(View(section).cells, [cell for row in rows for cell in row])
+                self.assertIn(f"Showing {len(rows)} of 5 count groups.", section)
+                self.assertEqual("No count groups match the selection." in section, not rows)
+            self.assertEqual(self.cli(*args, "--triage", "--output", output).returncode, 2)
+            self.assertEqual((self.folder / output).read_text(), html)
+        self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()
+                          if p.suffix == ".json"}, original)
+
     def test_equal_counts_and_second_minus_first(self):
         data = (self.folder / "aggregate.json").read_bytes()
         (self.folder / "same-counts.json").write_bytes(data)
@@ -193,6 +225,10 @@ class Pair(unittest.TestCase):
         (self.folder / "existing.html").write_bytes(b"KEEP")
         before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
         for args in (
+            ("before.json", "--triage", "--output", "new.html"),
+            ("before.json", "--compare-with", "aggregate.json", "--terminal", "--triage"),
+            ("before.json", "--compare-with", "bad.json", "--triage", "--output", "new.html"),
+            ("before.json", "--compare-with", "extra.json", "--triage", "--output", "new.html"),
             ("before.json", "--compare-with", "absent.json", "--output", "new.html"),
             ("absent.json", "--compare-with", "aggregate.json", "--output", "new.html"),
             ("before.json", "--compare-with", "bad-version.json", "--output", "new.html"),

@@ -94,6 +94,7 @@ jobs:
             /agents/scripts/AGGREGATE_PAIR_REVIEW.md
             /agents/scripts/render_report.py
             /agents/scripts/review_fixture_expectations.py
+            /agents/src/orchestration/__init__.py
             /agents/src/orchestration/coverage_comparison.py
       - uses: actions/setup-python@v5
         with:
@@ -114,8 +115,10 @@ jobs:
         run: |
           node tools/tests/check_aggregate_pair_browser.cjs "$(command -v google-chrome)" docs/reviewer-independent-exercise.html --exercise
           scratch="$(mktemp -d)"
-          trap 'rm -f -- "$scratch/candidate.html" "$scratch/review.html" "$scratch/explanation.html" "$scratch/mismatch.html"; rmdir -- "$scratch"' EXIT
+          trap 'rm -f -- "$scratch/candidate.html" "$scratch/review.html" "$scratch/explanation.html" "$scratch/mismatch.html" "$scratch/triage.html"; rmdir -- "$scratch"' EXIT
           python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --candidate-html "$scratch/candidate.html"
+          python -I -S -B agents/scripts/render_report.py --receive-aggregate agents/examples/reporting-starter/before.json --compare-with agents/examples/reporting-starter/aggregate.json --triage --output "$scratch/triage.html"
+          node tools/tests/check_aggregate_pair_browser.cjs "$(command -v google-chrome)" "$scratch/triage.html" --triage
           node tools/tests/check_aggregate_pair_browser.cjs "$(command -v google-chrome)" "$scratch/candidate.html" --candidate
           python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --review-html "$scratch/review.html"
           python -I -S -B tools/preview_reviewer_case.py --first aggregate --second not-comparable --expected-state NOT_COMPARABLE --expected-differences withheld --explanation-state NOT_COMPARABLE --explanation-html "$scratch/explanation.html"
