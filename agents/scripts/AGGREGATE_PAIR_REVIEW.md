@@ -60,6 +60,48 @@ echoing raw contents, and two references to the same file are refused.
 Use only explicitly selected local files. Do not request both `--terminal`
 and `--output`.
 
+### Focus the terminal view on selected count groups
+
+Add `--rows changed`, `--rows missing`, or `--rows not-comparable` only
+to an explicit two-aggregate `--terminal` command. Repeat distinct
+selectors for their union; the original order is retained and overlapping
+groups appear once. Without any selector the original five-group view is
+unchanged. HTML and single-aggregate receipt do not accept this option.
+
+| Selector | Count groups included |
+| --- | --- |
+| `changed` | A nonzero, established arithmetic difference (positive or negative). |
+| `missing` | Old-only/new-only groups with a positive presence count on either side, or every count group when either summary is UNAVAILABLE. |
+| `not-comparable` | The withheld group when either side has a positive withheld count, or every group when either summary is NOT_COMPARABLE (all arithmetic is withheld). |
+
+These are presentation selections, not original item filters. A recorded
+absence count is not an unavailable count; an established zero is not a
+missing or withheld value. A positive withheld count can have a zero
+arithmetic difference. When a summary is UNAVAILABLE its counts remain
+Not established; when NOT_COMPARABLE the changed/unchanged counts remain
+Not established and available presence/withheld counts stay numeric.
+No arithmetic is manufactured from an absent count. The two summary
+states, scope limitations, and displayed-group total remain visible; a
+zero-match view is not evidence that all underlying counts are zero.
+
+For a mixed fabricated example using only the shipped summaries:
+
+```sh
+samples=agents/examples/reporting-starter
+python -I -S -B agents/scripts/render_report.py --receive-aggregate "$samples/before.json" --compare-with "$samples/aggregate.json" --terminal --rows missing --rows not-comparable
+python -I -S -B agents/scripts/render_report.py --receive-aggregate "$samples/before.json" --compare-with "$samples/not-comparable.json" --terminal --rows changed
+```
+
+The first displays old-only, new-only and withheld counts while omitting
+the two other groups; the second reports no matching groups, not zero
+changed items. The native focused tests also construct a disposable
+fabricated mixed pair with changed 0 to 2, old-only 0 to 1, unchanged
+5 to 5, new-only 0 to 0 and withheld 6 to 6. Its three selectors together
+show changed, old-only and withheld (including its established zero
+difference), not the unchanged or zero-presence groups. No shipped
+sample is edited. Invalid selectors, duplicates, missing files and
+inconsistent aggregate schemas refuse without partial output.
+
 ### Optional POSIX HTML receipt
 
 From the checkout root on POSIX, select a fresh disposable output directory:

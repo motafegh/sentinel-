@@ -212,8 +212,8 @@ _SUMMARY_DISCLAIMER = ("This is not a findings report, assurance assessment or s
                        "Counts may themselves be sensitive. No execution is authenticated here.")
 
 
-def _summary_values(aggregate: dict[str, Any]) -> tuple[str, tuple[tuple[str, str], ...]]:
-    """One closed-schema validation and fixed display projection for both views."""
+def _summary_counts(aggregate: dict[str, Any]) -> tuple[str, dict[str, int | None]]:
+    """One closed-schema validation; preserve integer zero and null counts."""
     if (type(aggregate) is not dict
             or set(aggregate) != {"schema_version", "comparison_state", "scope_limitation", "counts"}
             or aggregate["schema_version"] != "1"
@@ -236,8 +236,16 @@ def _summary_values(aggregate: dict[str, Any]) -> tuple[str, tuple[tuple[str, st
                       and counts["changed"] + counts["unchanged"] > 0)
     if not consistent:
         raise ValueError("inconsistent coverage aggregate")
-    return state, tuple((label, str(counts[key]) if counts[key] is not None else "Not established")
-                        for key, label in _SUMMARY_LABELS)
+    return state, counts
+
+
+def _count_text(value: int | None) -> str:
+    return "Not established" if value is None else str(value)
+
+
+def _summary_values(aggregate: dict[str, Any]) -> tuple[str, tuple[tuple[str, str], ...]]:
+    state, counts = _summary_counts(aggregate)
+    return state, tuple((label, _count_text(counts[key])) for key, label in _SUMMARY_LABELS)
 
 
 def coverage_summary_text(aggregate: dict[str, Any]) -> str:
@@ -281,37 +289,92 @@ _PAIR_LIMITATION = ("Aggregate summaries contain no row identities or population
 _PAIR_POPULATION = "Population equivalence and per-item transitions cannot be established from these counts."
 
 
-def _summary_pair_values(first: dict[str, Any], second: dict[str, Any]) -> tuple[
-    str, str, str, tuple[tuple[str, str, str, str], ...]
+_PAIR_ROW_SELECTIONS = {
+    "changed": "Established nonzero arithmetic difference.",
+    "missing": "Nonzero old-only/new-only presence count, or counts unavailable in a selected summary.",
+    "not-comparable": "Nonzero withheld count, or arithmetic withheld by a NOT_COMPARABLE summary.",
+}
+
+
+@dataclass(frozen=True)
+class _AggregatePairRow:
+    key: str
+    label: str
+    before: int | None
+    after: int | None
+    delta: int | None
+
+    def values(self) -> tuple[str, str, str, str]:
+        return (self.label, _count_text(self.before), _count_text(self.after),
+                f"{self.delta:+d}" if self.delta else _count_text(self.delta))
+
+    def matches(self, selection: str, states: tuple[str, str]) -> bool:
+        if selection == "changed":
+            return self.delta is not None and self.delta != 0
+        if selection == "missing":
+            return ("UNAVAILABLE" in states or
+                    (self.key in {"old_only", "new_only"} and any(
+                        value is not None and value > 0 for value in (self.before, self.after))))
+        if selection == "not-comparable":
+            return ("NOT_COMPARABLE" in states or
+                    (self.key == "withheld" and any(
+                        value is not None and value > 0 for value in (self.before, self.after))))
+        raise ValueError("unsupported row selection")
+
+
+def _summary_pair_rows(first: dict[str, Any], second: dict[str, Any]) -> tuple[
+    str, str, str, tuple[_AggregatePairRow, ...]
 ]:
-    """One validated comparison projection for both recipient presentations."""
-    left_state, left = _summary_values(first)
-    right_state, right = _summary_values(second)
+    """One validated, typed count comparison for all recipient presentations."""
+    left_state, left = _summary_counts(first)
+    right_state, right = _summary_counts(second)
     differences = left_state == right_state == "COMPARABLE"
-    rows = []
-    for (label, before), (_, after) in zip(left, right):
-        if differences:
-            delta = int(after) - int(before)
-            difference = f"{delta:+d}" if delta else "0"
-        else:
-            difference = "Not established"
-        rows.append((label, before, after, difference))
+    rows = tuple(_AggregatePairRow(key, label, left[key], right[key],
+                                   right[key] - left[key] if differences else None)
+                 for key, label in _SUMMARY_LABELS)
     note = (
         "Both summaries are COMPARABLE internally. Differences are arithmetic only (second minus first)."
         if differences else
         "Count differences are withheld because at least one summary is UNAVAILABLE or NOT_COMPARABLE."
     )
-    return left_state, right_state, note, tuple(rows)
+    return left_state, right_state, note, rows
 
 
-def coverage_summary_pair_text(first: dict[str, Any], second: dict[str, Any]) -> str:
-    """Copyable ASCII-only summary of the same restricted count comparison."""
-    left_state, right_state, note, rows = _summary_pair_values(first, second)
+def _summary_pair_values(first: dict[str, Any], second: dict[str, Any]) -> tuple[
+    str, str, str, tuple[tuple[str, str, str, str], ...]
+]:
+    """Keep the existing fixed display projection for HTML and teaching views."""
+    left_state, right_state, note, rows = _summary_pair_rows(first, second)
+    return left_state, right_state, note, tuple(row.values() for row in rows)
+
+
+def coverage_summary_pair_text(first: dict[str, Any], second: dict[str, Any], *,
+                               selections: tuple[str, ...] = ()) -> str:
+    """Copyable ASCII-only summary; optional triage of count groups, not items."""
+    left_state, right_state, note, rows = _summary_pair_rows(first, second)
+    selection_note = ()
+    if selections:
+        if (len(set(selections)) != len(selections)
+                or any(selection not in _PAIR_ROW_SELECTIONS for selection in selections)):
+            raise ValueError("unsupported or repeated row selection")
+        # Stable order, OR semantics, and no duplicate rows for overlapping facts.
+        chosen = tuple(selection for selection in _PAIR_ROW_SELECTIONS if selection in selections)
+        total = len(rows)
+        selected = tuple(row for row in rows if any(
+            row.matches(selection, (left_state, right_state)) for selection in chosen))
+        selection_note = (
+            f"Selected count groups: {', '.join(chosen)} (showing {len(selected)} of {total}; any selection may match).",
+            *(_PAIR_ROW_SELECTIONS[selection] for selection in chosen),
+            "Hidden groups are not asserted to be zero or unchanged.",
+        )
+        rows = selected
     return "\n".join((_PAIR_TITLE, _PAIR_SELECTION,
                       f"First comparison state: {left_state}", _SUMMARY_STATES[left_state],
                       f"Second comparison state: {right_state}", _SUMMARY_STATES[right_state],
-                      "", note, "Group: First | Second | Difference (second minus first)",
-                      *(f"{label}: {before} | {after} | {delta}" for label, before, after, delta in rows),
+                      "", note, *selection_note, "Group: First | Second | Difference (second minus first)",
+                      *(f"{label}: {before} | {after} | {delta}" for label, before, after, delta in
+                        (row.values() for row in rows)),
+                      *(("No count groups match the selection.",) if selections and not rows else ()),
                       "", _PAIR_LIMITATION, _SUMMARY_PRESENCE_NOTE, _PAIR_POPULATION,
                       _AGGREGATE_SCOPE, _SUMMARY_DISCLAIMER)) + "\n"
 

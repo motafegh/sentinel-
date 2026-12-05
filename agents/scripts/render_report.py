@@ -279,6 +279,8 @@ def _receive_aggregate(argv: list[str]) -> int:
                                      description="Inspect restricted aggregates without report dependencies.")
     parser.add_argument("aggregate", type=Path, help="explicit aggregate JSON file (max 4 KiB)")
     parser.add_argument("--compare-with", type=Path, action="append", help="explicit second restricted aggregate JSON (requires --terminal or --output)")
+    parser.add_argument("--rows", action="append", choices=("changed", "missing", "not-comparable"),
+                        help="select count groups in a two-aggregate terminal view (repeat for union)")
     destination = parser.add_mutually_exclusive_group()
     destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (POSIX only)")
     destination.add_argument("--terminal", action="store_true", help="display restricted counts without creating a file")
@@ -292,6 +294,10 @@ def _receive_aggregate(argv: list[str]) -> int:
     output = args.output[0] if args.output else None
     if args.compare_with is not None and (len(args.compare_with) != 1 or (output is None and not args.terminal)):
         print("ERROR: select exactly one second aggregate and --terminal or a new HTML output", file=sys.stderr)
+        return 2
+    if args.rows is not None and (not args.terminal or args.compare_with is None
+                                  or len(set(args.rows)) != len(args.rows)):
+        print("ERROR: select distinct row categories only with --compare-with and --terminal", file=sys.stderr)
         return 2
     try:
         if output is not None:
@@ -318,7 +324,7 @@ def _receive_aggregate(argv: list[str]) -> int:
             from src.orchestration.coverage_comparison import (coverage_summary_html, coverage_summary_text,
                                                                coverage_summary_pair_html, coverage_summary_pair_text)
             if args.terminal:
-                text = (coverage_summary_pair_text(aggregate, second) if second is not None
+                text = (coverage_summary_pair_text(aggregate, second, selections=tuple(args.rows or ())) if second is not None
                         else coverage_summary_text(aggregate))
                 print(text, end="")
                 return 0

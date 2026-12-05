@@ -162,6 +162,85 @@ class StarterSamples(unittest.TestCase):
         self.assertEqual(equal.returncode, 0, equal.stderr)
         self.assertIn(b"Changed recorded state: 2 | 2 | 0", equal.stdout)
 
+    def test_pair_row_selection_mixed_fabricated_counts(self):
+        samples = self.pair_inputs()
+        first = samples["before"]
+        second = "mixed fabricated counts.json"
+        value = json.loads((self.folder / first).read_bytes())
+        value["counts"].update(changed=2, old_only=1)
+        (self.folder / second).write_text(json.dumps(value), encoding="ascii")
+        base = [first, "--compare-with", second, "--terminal"]
+
+        def selected(*categories):
+            arguments = [flag for category in categories for flag in ("--rows", category)]
+            result = self.pair_run(base + arguments, [first, second])
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr, b"")
+            text = result.stdout.decode("ascii")
+            self.assertIn("First comparison state: COMPARABLE", text)
+            self.assertIn("Second comparison state: COMPARABLE", text)
+            self.assertIn("Hidden groups are not asserted to be zero or unchanged.", text)
+            rows = [line for line in text.splitlines() if " | " in line and not line.startswith("Group:")]
+            return rows, text
+
+        changed = ["Changed recorded state: 0 | 2 | +2", "Old only: 0 | 1 | +1"]
+        missing = ["Old only: 0 | 1 | +1"]
+        withheld = ["Comparison withheld: 6 | 6 | 0"]
+        for category, expected in (("changed", changed), ("missing", missing), ("not-comparable", withheld)):
+            rows, text = selected(category)
+            self.assertEqual(rows, expected)
+            self.assertIn(f"showing {len(expected)} of 5", text)
+        union, text = selected("not-comparable", "missing", "changed")
+        self.assertEqual(union, changed + withheld)
+        self.assertIn("showing 3 of 5", text)
+        self.assertEqual(selected("changed", "missing", "not-comparable"), (union, text))
+        # Reversed arithmetic is signed; nonzero absence and withheld counts
+        # are still selected even when the difference is zero.
+        reverse = self.pair_run([second, "--compare-with", first, "--terminal", "--rows", "changed"], [second, first])
+        self.assertEqual(reverse.returncode, 0, reverse.stderr)
+        self.assertIn(b"Changed recorded state: 2 | 0 | -2", reverse.stdout)
+        equal = self.pair_run([first, "--compare-with", samples["aggregate"], "--terminal", "--rows", "missing"],
+                              [first, samples["aggregate"]])
+        self.assertEqual(equal.returncode, 0, equal.stderr)
+        self.assertIn(b"Old only: 0 | 1 | +1", equal.stdout)
+        self.assertIn(b"New only: 0 | 1 | +1", equal.stdout)
+
+    def test_pair_row_selection_unavailable_and_not_comparable(self):
+        samples = self.pair_inputs()
+        first = samples["before"]
+        for state in ("unavailable", "not-comparable"):
+            second = samples[state]
+            base = [first, "--compare-with", second, "--terminal", "--rows"]
+            result = self.pair_run(base + ["changed"], [first, second])
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(b"showing 0 of 5", result.stdout)
+            self.assertIn(b"No count groups match the selection.", result.stdout)
+            self.assertNotIn(b"Changed recorded state:", result.stdout)
+            selection = "missing" if state == "unavailable" else "not-comparable"
+            result = self.pair_run(base + [selection], [first, second])
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(b"showing 5 of 5", result.stdout)
+            self.assertIn(b"Changed recorded state: 0 | Not established | Not established", result.stdout)
+            self.assertIn(b"Old only: 0 | " + (b"Not established" if state == "unavailable" else b"0")
+                          + b" | Not established", result.stdout)
+            if state == "not-comparable":
+                # Zero presence is established and must not be selected as missing.
+                other = self.pair_run(base + ["missing"], [first, second])
+                self.assertEqual(other.returncode, 0, other.stderr)
+                self.assertIn(b"showing 0 of 5", other.stdout)
+        unavailable, withheld = samples["unavailable"], samples["not-comparable"]
+        result = self.pair_run([unavailable, "--compare-with", withheld, "--terminal",
+                                "--rows", "missing", "--rows", "not-comparable"], [unavailable, withheld])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(b"showing 5 of 5", result.stdout)
+        self.assertIn(b"Old only: Not established | 0 | Not established", result.stdout)
+        self.assertEqual(result.stdout.count(b"Old only:"), 1)
+        # Equal established counts have no changed difference, even if positive.
+        equal = self.pair_run([samples["aggregate"], "--compare-with", self.source.name, "--terminal",
+                               "--rows", "changed"], [samples["aggregate"], self.source.name])
+        self.assertEqual(equal.returncode, 0, equal.stderr)
+        self.assertIn(b"showing 0 of 5", equal.stdout)
+
     def test_pair_terminal_refusals_no_side_effects(self):
         samples = self.pair_inputs()
         first, second = samples["before"], samples["aggregate"]
@@ -193,8 +272,18 @@ class StarterSamples(unittest.TestCase):
                 self.assertNotIn(b"Traceback", result.stderr)
         for args in ([first, "--compare-with", second],
                      [first, "--compare-with", second, "--terminal", "--output", "new.html"],
-                     [first, "--compare-with", second, "--compare-with", samples["unavailable"], "--terminal"]):
+                     [first, "--compare-with", second, "--compare-with", samples["unavailable"], "--terminal"],
+                     [first, "--terminal", "--rows", "changed"],
+                     [first, "--compare-with", second, "--output", "new.html", "--rows", "missing"],
+                     [first, "--compare-with", second, "--terminal", "--rows", "changed", "--rows", "changed"],
+                     [first, "--compare-with", second, "--terminal", "--rows", "FABRICATED_UNSUPPORTED"]):
             result = self.pair_run(args, [])
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b"")
+            self.assertNotIn(b"FABRICATED_", result.stderr)
+        for other in ("missing sample.json", malformed, unsupported):
+            result = self.pair_run([first, "--compare-with", other, "--terminal", "--rows", "changed"],
+                                   [first] if other.startswith("missing") else [first, other])
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, b"")
 
