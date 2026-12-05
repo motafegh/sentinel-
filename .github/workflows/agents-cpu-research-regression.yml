@@ -83,6 +83,9 @@ jobs:
           sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
             HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
             "$interpreter" -I -B "$GITHUB_WORKSPACE/agents/tests/test_reporting_starter.py" -v
+          sudo unshare --net --fork -- runuser -u "$(id -un)" -- env -i \
+            HOME="$scratch/home" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+            "$interpreter" -I -B "$GITHUB_WORKSPACE/agents/tests/test_coverage_aggregate_schema.py" -v
 
       - name: Verify installed population and run isolated regressions
         shell: bash

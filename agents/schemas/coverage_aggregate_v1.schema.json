@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sentinel restricted coverage aggregate v1 (structural contract)",
+  "description": "Recorded dependency input scope only. Structural acceptance does not establish semantic validity, findings, assurance, authenticity or permission to share.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "comparison_state", "scope_limitation", "counts"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "comparison_state": {"enum": ["COMPARABLE", "NOT_COMPARABLE", "UNAVAILABLE"]},
+    "scope_limitation": {"const": "Recorded dependency input scope only; counts are not findings, assurance or permission to share."},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changed", "unchanged", "old_only", "new_only", "withheld"],
+      "properties": {
+        "changed": {"$ref": "#/$defs/nullable_count"},
+        "unchanged": {"$ref": "#/$defs/nullable_count"},
+        "old_only": {"$ref": "#/$defs/nullable_count"},
+        "new_only": {"$ref": "#/$defs/nullable_count"},
+        "withheld": {"$ref": "#/$defs/nullable_count"}
+      }
+    }
+  },
+  "$defs": {
+    "nullable_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 1024}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"comparison_state": {"const": "COMPARABLE"}}},
+      "then": {"properties": {"counts": {"properties": {
+        "changed": {"type": "integer"},
+        "unchanged": {"type": "integer"},
+        "old_only": {"type": "integer"},
+        "new_only": {"type": "integer"},
+        "withheld": {"type": "integer"}
+      }}}}
+    },
+    {
+      "if": {"properties": {"comparison_state": {"const": "NOT_COMPARABLE"}}},
+      "then": {"properties": {"counts": {"properties": {
+        "changed": {"type": "null"},
+        "unchanged": {"type": "null"},
+        "old_only": {"type": "integer"},
+        "new_only": {"type": "integer"},
+        "withheld": {"type": "integer"}
+      }}}}
+    },
+    {
+      "if": {"properties": {"comparison_state": {"const": "UNAVAILABLE"}}},
+      "then": {"properties": {"counts": {"properties": {
+        "changed": {"type": "null"},
+        "unchanged": {"type": "null"},
+        "old_only": {"type": "null"},
+        "new_only": {"type": "null"},
+        "withheld": {"type": "null"}
+      }}}}
+    }
+  ]
+}

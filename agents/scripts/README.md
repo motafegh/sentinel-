@@ -45,6 +45,10 @@ Focused regression in a disposable Linux environment (after setup):
 `python -I -B agents/tests/test_reporting_starter.py -v`.
 The hosted AGENTS CPU job runs this in its existing network-isolated test step.
 
+External developers integrating the versioned aggregate without Sentinel
+runtime can use the [offline v1 structural contract and independent example](../schemas/README.md).
+It does not replace canonical semantic validation.
+
 ## Files
 
 | File | Purpose |
