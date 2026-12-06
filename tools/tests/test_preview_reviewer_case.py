@@ -226,6 +226,41 @@ class DraftTests(unittest.TestCase):
                                str(self.cwd), json.dumps([str(self.mini / SAMPLES / f"{n}.json") for n in reads])],
                               cwd=self.cwd, capture_output=True, timeout=20)
 
+    def test_standalone_comparison_text(self):
+        before = self.snapshot()
+        codes = set()
+        for second, expected in (
+            ("aggregate", "Changed recorded state: 0 | 2 | +2"),
+            ("unavailable", "Changed recorded state: 0 | Not established | Not established"),
+            ("not-comparable", "Old only: 0 | 0 | Not established"),
+        ):
+            dest = self.cwd / f"{second}.txt"
+            args = ["--comparison-text", "--first", "before", "--second", second, "--output", str(dest)]
+            def run(arguments):
+                return subprocess.run([sys.executable, "-I", "-S", "-B", str(self.script), *arguments],
+                                      cwd=self.cwd, capture_output=True, timeout=20)
+            result = run(args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = dest.read_bytes()
+            text = data.decode("ascii")
+            self.assertIn(expected, text)
+            self.assertIn("Not established is not zero", text)
+            code = text.splitlines()[2].removeprefix("Pair code: ")
+            codes.add(code)
+            packet = self.cwd / f"{second}.zip"
+            self.assertEqual(run(["--practice-packet", *args[1:-1], str(packet)]).returncode, 0)
+            with zipfile.ZipFile(packet) as archive:
+                self.assertIn(f"Handoff code: {code}", archive.read("judgment.txt").decode())
+            self.assertEqual(run(args).returncode, 2)
+            self.assertEqual(dest.read_bytes(), data)
+            replay = self.cwd / f"{second} replay.txt"
+            self.assertEqual(run([*args[:-1], str(replay)]).returncode, 0)
+            self.assertEqual(replay.read_bytes(), data)
+            self.assertNotIn("<html", text)
+            self.assertNotIn("example_", text)
+        self.assertEqual(len(codes), 3)
+        self.assertEqual({key: self.snapshot()[key] for key in before}, before)
+
     def test_practice_packet_preflight(self):
         destination = self.cwd / "practice.zip"
         generate = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output", str(destination)]

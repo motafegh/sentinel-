@@ -174,6 +174,19 @@ envelopes. Use an unedited generated packet, before a reviewer fills the note.
 Success establishes consistency with local canonical generation only, not
 authenticity, safety or approval to share.
 
+### Standalone text comparison (Windows or POSIX)
+
+```sh
+python -I -S -B tools/preview_reviewer_case.py --comparison-text --first before --second unavailable --output "$scratch/comparison.txt"
+```
+
+Open the generated UTF-8 plain text in any text editor. The recipient needs
+neither Python nor a browser. The ordered pair code matches the corresponding
+practice packet; it is not authentication. Numeric zero, unavailable counts
+and withheld differences retain the canonical terminal distinctions. No
+answer or raw detail is included. Select a previously absent text destination
+in trusted scratch outside the checkout.
+
 ### Optional POSIX HTML receipt
 
 From the checkout root on POSIX, select a fresh disposable output directory:

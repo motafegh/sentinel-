@@ -198,11 +198,15 @@ class Parser(argparse.ArgumentParser):
         self.exit(2, "ERROR: select exactly one value for each built-in draft field; no input paths are supported.\n")
 
 
-def _practice_packet(first: str, second: str, comparison: bytes) -> bytes:
+def _practice_code(first: str, second: str, comparison: bytes) -> str:
     # Pair code binds the ordered selection and exact comparison, not an answer.
     digest = hashlib.sha256(b"sentinel-practice-v1\0" + first.encode("ascii") +
                             b"\0" + second.encode("ascii") + b"\0" + comparison).hexdigest().upper()[:32]
-    code = "-".join(digest[i:i+8] for i in range(0, 32, 8))
+    return "-".join(digest[i:i+8] for i in range(0, 32, 8))
+
+
+def _practice_packet(first: str, second: str, comparison: bytes) -> bytes:
+    code = _practice_code(first, second, comparison)
     entry = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -282,7 +286,7 @@ def _packet_preflight_main(arguments: list[str]) -> int:
     return 0
 
 
-def _triage_main(arguments: list[str], *, packet: bool = False) -> int:
+def _triage_main(arguments: list[str], *, packet: bool = False, plain: bool = False) -> int:
     """Explicitly selected built-in comparison; reuse candidate publication."""
     parser = Parser(description="Publish a fabricated-only triage page.", allow_abbrev=False)
     parser.add_argument("--first", choices=BASELINES, required=True, action="append")
@@ -296,13 +300,23 @@ def _triage_main(arguments: list[str], *, packet: bool = False) -> int:
             raise ValueError("select distinct built-in operands")
         left, right = _sample(args.first[0]), _sample(args.second[0])
         data = coverage_summary_pair_html(left, right, triage=True).encode("utf-8")
-        if packet:
+        if plain:
+            code = _practice_code(args.first[0], args.second[0], data)
+            text = (f"Fabricated comparison practice\nSelected pair: {args.first[0]} to {args.second[0]}\n"
+                    f"Pair code: {code}\n"
+                    "Pair code associates the note with the comparison; authenticity and independence not established.\n\n"
+                    + coverage_summary_pair_text(left, right))
+            _write_candidate(args.output[0], text.encode("utf-8"), suffix=".txt")
+        elif packet:
             _write_candidate(args.output[0], _practice_packet(args.first[0], args.second[0], data), suffix=".zip")
         else:
             _write_candidate(args.output[0], data)
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, ImportError, RecursionError):
         print("ERROR: fabricated triage refused; select distinct built-in operands and an absent destination in trusted local scratch.", file=sys.stderr)
         return 2
+    if plain:
+        print("Created requested fabricated text comparison; no authenticity or acceptance established.")
+        return 0
     print("Created requested fabricated practice packet; no authenticity or acceptance established." if packet else
           "Created requested fabricated triage page; no authenticity or acceptance established.")
     return 0
@@ -312,8 +326,9 @@ def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     if arguments and arguments[0] == "--check-practice-packet":
         return _packet_preflight_main(arguments[1:])
-    if arguments and arguments[0] in {"--triage-html", "--practice-packet"}:
-        return _triage_main(arguments[1:], packet=arguments[0] == "--practice-packet")
+    if arguments and arguments[0] in {"--triage-html", "--practice-packet", "--comparison-text"}:
+        return _triage_main(arguments[1:], packet=arguments[0] == "--practice-packet",
+                            plain=arguments[0] == "--comparison-text")
     if arguments and arguments[0] == "--match-handoff":
         # Compare transcribed codes only. No file paths or content are read.
         if len(arguments) != 3 or any(not HANDOFF_CODE.fullmatch(key)
