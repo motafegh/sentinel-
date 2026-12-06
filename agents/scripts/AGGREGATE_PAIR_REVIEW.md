@@ -80,9 +80,14 @@ infer per-item transitions or treat a withheld count as zero.
 
 Every input is bounded to 4 KiB and validated before either comparison is
 printed. Duplicate files, invalid schemas, missing files or excess selections
-refuse with empty stdout. This route is terminal-only, with neither HTML
-output, triage nor row filters; the original one- and two-file modes are
-unchanged. No files are created.
+refuse with empty stdout. For a standalone offline browser review on native
+Windows or POSIX, use the same command with `--output "$scratch/three.html"` instead of
+`--terminal`, selecting a new destination in an existing trusted scratch
+directory outside the checkout. Both adjacent tables appear in one static
+document with keyboard links to each section. Both are validated before
+publication; an existing destination is refused. No triage or row filters
+are supported for three inputs. The original one- and two-file modes are
+unchanged; terminal review creates no files.
 
 ### Focus the terminal view on selected count groups
 

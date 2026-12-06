@@ -409,6 +409,17 @@ def _pair_triage(rows: tuple[_AggregatePairRow, ...], states: tuple[str, str]) -
     return navigation, "".join(sections)
 
 
+_PAIR_STYLE = (
+    '<style>body{font:1rem/1.6 system-ui,sans-serif;color:#202124;background:#fff;margin:0;padding:1rem}'
+    'main{max-width:52rem;margin:auto}h1{font-size:1.7rem;line-height:1.3}h2{font-size:1.25rem}'
+    'a{color:#164d83}a:focus-visible,summary:focus-visible,[tabindex]:focus{outline:3px solid #164d83;outline-offset:3px}'
+    'table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;'
+    'border-bottom:1px solid #b6b6b6;overflow-wrap:anywhere;vertical-align:top}thead th{background:#eee}'
+    'td{font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:bold;margin-bottom:.5rem}'
+    '@media(max-width:480px){body{padding:.65rem}th,td{padding:.3rem;font-size:.9rem}}'
+)
+
+
 def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any], *, triage: bool = False) -> str:
     """Compare two restricted v1 count displays, never their underlying rows."""
     left_state, right_state, note, rows = _summary_pair_rows(first, second)
@@ -418,13 +429,7 @@ def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any], *,
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">"""
         f'<title>{_PAIR_TITLE}</title>'
-        '<style>body{font:1rem/1.6 system-ui,sans-serif;color:#202124;background:#fff;margin:0;padding:1rem}'
-        'main{max-width:52rem;margin:auto}h1{font-size:1.7rem;line-height:1.3}h2{font-size:1.25rem}'
-        'a{color:#164d83}a:focus-visible,summary:focus-visible,[tabindex]:focus{outline:3px solid #164d83;outline-offset:3px}'
-        'table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;padding:.5rem;'
-        'border-bottom:1px solid #b6b6b6;overflow-wrap:anywhere;vertical-align:top}thead th{background:#eee}'
-        'td{font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:bold;margin-bottom:.5rem}'
-        '@media(max-width:480px){body{padding:.65rem}th,td{padding:.3rem;font-size:.9rem}}'
+        + _PAIR_STYLE +
         '</style></head><body><main><a href="#counts">Skip to count comparison</a>'
         f'<h1 id="top" tabindex="-1">{_PAIR_TITLE}</h1>'
         f'<p>{_PAIR_SELECTION}</p>'
@@ -438,6 +443,38 @@ def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any], *,
         f'<p>{_SUMMARY_PRESENCE_NOTE}</p></details>'
         f'<p>{_PAIR_POPULATION}</p>'
         f'<p>{_AGGREGATE_SCOPE}</p><p>{_SUMMARY_DISCLAIMER}</p>'
+        '<p><a href="#top">Return to beginning</a></p></main></body></html>\n'
+    )
+
+
+def coverage_summary_three_html(first: dict[str, Any], second: dict[str, Any], third: dict[str, Any]) -> str:
+    """One static review of two independently validated adjacent count pairs."""
+    pairs = (_summary_pair_rows(first, second), _summary_pair_rows(second, third))
+    sections = []
+    for index, (left, right, note, rows) in enumerate(pairs, 1):
+        sections.append(
+            f'<section aria-labelledby="pair-{index}"><h2 id="pair-{index}" tabindex="-1">'
+            f'Snapshot {index} to snapshot {index + 1}</h2>'
+            f'<h3>First comparison state: {left}</h3><p>{_SUMMARY_STATES[left]}</p>'
+            f'<h3>Second comparison state: {right}</h3><p>{_SUMMARY_STATES[right]}</p>'
+            f'<p>{note}</p>' + _pair_table(rows) +
+            '<p><a href="#top">Return to beginning</a></p></section>'
+        )
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">"""
+        '<title>Ordered aggregate review</title>' + _PAIR_STYLE +
+        '</style></head><body><main><a href="#pair-1">Skip to first comparison</a>'
+        '<h1 id="top" tabindex="-1">Ordered aggregate review: adjacent comparisons only</h1>'
+        '<p>Selection order is not authenticated chronology. Do not combine differences.</p>'
+        f'<p>{_PAIR_SELECTION}</p>'
+        '<nav aria-label="Adjacent comparisons"><ul><li><a href="#pair-1">Snapshot 1 to snapshot 2</a></li>'
+        '<li><a href="#pair-2">Snapshot 2 to snapshot 3</a></li></ul></nav>'
+        + "".join(sections) +
+        '<details><summary>What these differences do not establish</summary>'
+        f'<p>{_PAIR_LIMITATION}</p><p>{_SUMMARY_PRESENCE_NOTE}</p></details>'
+        f'<p>{_PAIR_POPULATION}</p><p>{_AGGREGATE_SCOPE}</p><p>{_SUMMARY_DISCLAIMER}</p>'
         '<p><a href="#top">Return to beginning</a></p></main></body></html>\n'
     )
 

@@ -166,13 +166,55 @@ class StarterSamples(unittest.TestCase):
             self.assertNotIn(b"FABRICATED_PRIVATE", result.stderr)
         for args in ([first, "--then", third, "--terminal"],
                      [*prefix, "--then", third],
-                     [*prefix, "--then", third, "--output", "refused.html"],
                      [*prefix, "--then", third, "--terminal", "--rows", "changed"],
                      [*prefix, "--then", third, "--terminal", "--triage"],
                      [*prefix, "--then", third, "--then", first, "--terminal"]):
             result = self.pair_run(args, [])
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertEqual(result.stdout, b"")
+
+    def test_ordered_three_aggregate_html(self):
+        samples = self.pair_inputs()
+        first, second = samples["before"], samples["aggregate"]
+        for final, digest in (
+            ("unavailable", "ab21359bced85b1c5e69892c3b2a20dd9488c8e123bba40b432cc33211004e3d"),
+            ("not-comparable", "048a0bb9d0e0526c0e14f56af1990dcefbae96c4c213d3cf351e30ecef76ddf0"),
+        ):
+            third = samples[final]
+            destination = self.folder / f"three {final}.html"
+            prefix = [first, "--compare-with", second, "--then", third]
+            before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+            result = self.run_python(RENDERER, "--receive-aggregate", *prefix, "--output", destination)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = destination.read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
+            html = data.decode("utf-8")
+            self.assertEqual(html.count("<table>"), 2)
+            self.assertEqual(html.count("<html "), 1)
+            self.assertIn('href="#pair-1"', html)
+            self.assertIn('href="#pair-2"', html)
+            self.assertIn("Do not combine differences.", html)
+            left, right = html.split('<section aria-labelledby="pair-2">')
+            self.assertIn("<td>0</td><td>2</td><td>+2</td>", left)
+            self.assertIn("<td>2</td><td>Not established</td><td>Not established</td>", right)
+            self.assertIn("Count differences are withheld", right)
+            self.assertNotIn("<script", html)
+            self.assertNotIn("received ", html)
+            self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir() if p != destination}, before)
+            self.assertEqual(self.pair_run([*prefix, "--output", str(destination)], []).returncode, 2)
+            self.assertEqual(destination.read_bytes(), data)
+            replay = self.folder / f"replay {final}.html"
+            self.assertEqual(self.run_python(RENDERER, "--receive-aggregate", *prefix, "--output", replay).returncode, 0)
+            self.assertEqual(replay.read_bytes(), data)
+        invalid = self.folder / "invalid third.json"
+        invalid.write_bytes(b'{"FABRICATED_PRIVATE": 1}')
+        for third in (invalid.name, "absent.json", first, second):
+            reads = [first, second] + ([] if third == "absent.json" else [third])
+            result = self.pair_run([first, "--compare-with", second, "--then", third,
+                                    "--output", "refused.html"], reads)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+            self.assertNotIn(b"FABRICATED_PRIVATE", result.stderr)
 
     def test_native_pair_terminal_exact_content(self):
         samples = self.pair_inputs()

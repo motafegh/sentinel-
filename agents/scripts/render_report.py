@@ -329,7 +329,7 @@ def _receive_aggregate(argv: list[str]) -> int:
                                      description="Inspect restricted aggregates without report dependencies.")
     parser.add_argument("aggregate", type=Path, help="explicit aggregate JSON file (max 4 KiB)")
     parser.add_argument("--compare-with", type=Path, action="append", help="explicit second restricted aggregate JSON (requires --terminal or --output)")
-    parser.add_argument("--then", type=Path, action="append", help="explicit third aggregate JSON (requires --compare-with and --terminal)")
+    parser.add_argument("--then", type=Path, action="append", help="explicit third aggregate JSON (requires --compare-with and --terminal or --output)")
     parser.add_argument("--rows", action="append", choices=("changed", "missing", "not-comparable"),
                         help="select count groups in a two-aggregate terminal view (repeat for union)")
     parser.add_argument("--triage", action="store_true", help="include static count-group navigation in a two-aggregate HTML output")
@@ -348,8 +348,8 @@ def _receive_aggregate(argv: list[str]) -> int:
         print("ERROR: select exactly one second aggregate and --terminal or a new HTML output", file=sys.stderr)
         return 2
     if args.then is not None and (len(args.then) != 1 or args.compare_with is None
-                                  or not args.terminal or args.rows is not None or args.triage):
-        print("ERROR: select exactly one third aggregate with --compare-with and --terminal only", file=sys.stderr)
+                                  or (not args.terminal and output is None) or args.rows is not None or args.triage):
+        print("ERROR: select exactly one third aggregate with --compare-with and --terminal or --output; no row filters or triage", file=sys.stderr)
         return 2
     if args.rows is not None and (not args.terminal or args.compare_with is None
                                   or len(set(args.rows)) != len(args.rows)):
@@ -394,8 +394,9 @@ def _receive_aggregate(argv: list[str]) -> int:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         try:
             from src.orchestration.coverage_comparison import (coverage_summary_html, coverage_summary_text,
-                                                               coverage_summary_pair_html, coverage_summary_pair_text)
-            if third is not None:
+                                                               coverage_summary_pair_html, coverage_summary_pair_text,
+                                                               coverage_summary_three_html)
+            if third is not None and args.terminal:
                 # Build both validated projections before printing any results.
                 first_pair = coverage_summary_pair_text(aggregate, second)
                 second_pair = coverage_summary_pair_text(second, third)
@@ -412,7 +413,8 @@ def _receive_aggregate(argv: list[str]) -> int:
                         else coverage_summary_text(aggregate))
                 print(text, end="")
                 return 0
-            data = (coverage_summary_pair_html(aggregate, second, triage=args.triage) if second is not None
+            data = (coverage_summary_three_html(aggregate, second, third) if third is not None else
+                    coverage_summary_pair_html(aggregate, second, triage=args.triage) if second is not None
                     else coverage_summary_html(aggregate)).encode("utf-8")
         except ImportError as exc:
             raise RenderError("aggregate presenter unavailable; use an intact checkout") from exc
