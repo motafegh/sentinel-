@@ -232,7 +232,7 @@ or independence. Use only trusted local fabricated practice notes.
 
 ### Three-snapshot fabricated practice packet
 
-The fixed built-in lesson selects `before`, `aggregate`, then
+The default built-in lesson selects `before`, `aggregate`, then
 `unavailable`. Generate the reviewer ZIP and the separate facilitator
 answer key with two explicit no-replace commands:
 
@@ -250,8 +250,23 @@ when printing. The facilitator can later compare the practice code in
 the entry page with the separate key and discuss each canonical pair
 individually. The code associates materials, not authenticity or
 independence; no judgment is scored or collected. Neither command
-accepts input paths or selects any other scenario. The pair packet
+accepts input paths. The pair packet
 commands and bytes are unchanged.
+
+For the second lesson, explicitly select the same case for both files:
+
+```sh
+python -I -S -B tools/preview_reviewer_case.py --three-practice-packet --case not-comparable --output "$scratch/counts.zip"
+python -I -S -B tools/preview_reviewer_case.py --three-practice-key --case not-comparable --output "$scratch/counts-key.txt"
+```
+
+This selects the committed `before`, `aggregate`, and `not-comparable`
+summaries. Some counts in the final snapshot are visible, but the evidence
+does not support arithmetic differences. The practice code differs from
+the default case; check it before consulting the key. Explicit
+`--case unavailable` is identical to omitting the option. Repeated case
+options and unknown names are refused. Both cases use the same canonical
+renderer and no-replace writer.
 
 ### Standalone text comparison (Windows or POSIX)
 

@@ -189,19 +189,23 @@ def _practice_zip(members: tuple[tuple[str, bytes], ...]) -> bytes:
 
 
 def _three_practice_main(arguments: list[str], *, key: bool) -> int:
-    """Fixed fabricated lesson; separate publication of reviewer and facilitator files."""
+    """Selected fabricated lesson; separate reviewer and facilitator files."""
     parser = Parser(description="Publish the built-in three-snapshot practice lesson.", allow_abbrev=False)
+    parser.add_argument("--case", choices=("unavailable", "not-comparable"), action="append")
     parser.add_argument("--output", type=Path, required=True, action="append")
     args = parser.parse_args(arguments)
     try:
         if len(args.output) != 1:
             raise ValueError("select one destination")
-        names = ("before", "aggregate", "unavailable")
+        if args.case is not None and len(args.case) != 1:
+            raise ValueError("select one case")
+        names = ("before", "aggregate", args.case[0] if args.case else "unavailable")
         first, second, third = (_sample(name) for name in names)
         review = coverage_summary_three_html(first, second, third).encode("utf-8")
         for name, summary in zip(names, (first, second, third)):
             _check_authored_case(name, summary, EXPECTED)
-        digest = hashlib.sha256(b"sentinel-three-practice-v1\0before\0aggregate\0unavailable\0" + review).hexdigest().upper()[:32]
+        selection = b"\0".join(name.encode("ascii") for name in names)
+        digest = hashlib.sha256(b"sentinel-three-practice-v1\0" + selection + b"\0" + review).hexdigest().upper()[:32]
         code = "-".join(digest[i:i+8] for i in range(0, 32, 8))
         if key:
             text = ("Fabricated facilitator answer key (keep separate from reviewer packet)\n"
@@ -221,6 +225,8 @@ def _three_practice_main(arguments: list[str], *, key: bool) -> int:
                 '<p>Selection order is not authenticated chronology. Do not combine differences.</p>'
                 '<ol><li><a href="review.html">Open the three-snapshot review</a> offline.</li>'
                 '<li>Read both adjacent comparisons. For each, record what is established, withheld and not inferable.</li>'
+                + ('<li>Check the difference column before subtracting visible counts; a numeric zero in a snapshot is not a zero difference.</li>'
+                   if names[-1] == "not-comparable" else '') +
                 '<li>Print the review with browser headers and footers disabled, or write your two judgments on paper.</li>'
                 '<li>Finish both judgments before consulting the facilitator. No key, score, response collection or network is needed.</li></ol>'
                 '<p>The code associates materials only; it does not authenticate them or establish independence.</p>'

@@ -344,6 +344,48 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(run("--three-practice-key", replay_key).returncode, 0)
         self.assertEqual(replay.read_bytes(), data)
         self.assertEqual(replay_key.read_bytes(), answer)
+        # Pin the complete original default packet and key, not only review.html.
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "84df17adf753ba39edde389cc3fd564c0043a3b2b5e734130ef96221b7c44e03")
+        self.assertEqual(hashlib.sha256(answer).hexdigest(),
+                         "4dbe97c2134df806b33f26ff7890eaa2f6f657628ae885bc904fa1135b3c60f0")
+        for mode, suffix, expected in (("packet", ".zip", data), ("key", ".txt", answer)):
+            explicit = self.cwd / ("explicit" + suffix)
+            self.assertEqual(run("--three-practice-" + mode, explicit, "--case", "unavailable").returncode, 0)
+            self.assertEqual(explicit.read_bytes(), expected)
+        second_packet = self.cwd / "second practice.zip"
+        second_key = self.cwd / "second key.txt"
+        args = ("--case", "not-comparable")
+        self.assertEqual(run("--three-practice-packet", second_packet, *args).returncode, 0)
+        with zipfile.ZipFile(second_packet) as archive:
+            self.assertEqual(archive.namelist(), ["START-HERE.html", "review.html"])
+            second_entry = archive.read("START-HERE.html")
+            second_review = archive.read("review.html")
+            second_code = re.search(rb"Practice code: ([0-9A-F-]+)", second_entry).group(1)
+            self.assertNotEqual(code, second_code)
+            self.assertIn(b"numeric zero in a snapshot is not a zero difference", second_entry)
+            self.assertIn(b"Second comparison state: NOT_COMPARABLE", second_review)
+            self.assertEqual(hashlib.sha256(second_review).hexdigest(),
+                             "0a095170cb00f58a1f2f2b37a891f031688a8618598a32f3eee00295551d8f33")
+        self.assertFalse(second_key.exists())
+        self.assertEqual(run("--three-practice-key", second_key, *args).returncode, 0)
+        second_answer = second_key.read_bytes()
+        self.assertIn(b"Practice code: " + second_code, second_answer)
+        self.assertNotIn(code, second_answer)
+        self.assertIn(b"Changed recorded state: 0 | 2 | +2", second_answer)
+        self.assertIn(b"Old only: 1 | 0 | Not established", second_answer)
+        self.assertIn(b"Comparison withheld: 7 | 1 | Not established", second_answer)
+        for mode, dest in (("packet", second_packet), ("key", second_key)):
+            original = dest.read_bytes()
+            self.assertEqual(run("--three-practice-" + mode, dest, *args).returncode, 2)
+            self.assertEqual(dest.read_bytes(), original)
+            repeat = self.cwd / ("second repeat" + dest.suffix)
+            self.assertEqual(run("--three-practice-" + mode, repeat, *args).returncode, 0)
+            self.assertEqual(repeat.read_bytes(), original)
+            invalid = self.cwd / ("invalid" + dest.suffix)
+            for selection in (("--case", "unknown"), (*args, "--case", "unavailable")):
+                self.assertEqual(run("--three-practice-" + mode, invalid, *selection).returncode, 2)
+                self.assertFalse(invalid.exists())
         refused = self.cwd / "refused.zip"
         self.assertEqual(run("--three-practice-packet", refused, "--first", "before").returncode, 2)
         self.assertFalse(refused.exists())
