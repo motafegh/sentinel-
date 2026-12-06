@@ -7,6 +7,7 @@ import argparse
 import json
 import math
 import os
+import re
 import stat
 import sys
 import tempfile
@@ -267,6 +268,55 @@ def _publish_staged(path: Path, data: bytes, publish) -> None:
         _cleanup_stage(directory, payload)
 
 
+def _trusted_output_destination(path: Path, *, root: Path, suffix: str = ".html") -> Path:
+    """Only explicit absent HTML in an existing trusted local scratch parent."""
+    if path.suffix.lower() != suffix or ".." in path.parts or not path.name:
+        raise ValueError("select a new HTML destination")
+    if os.name == "nt":
+        if path.anchor and not path.is_absolute():
+            raise ValueError("select an ordinary local path")
+        def reserved(part):
+            check = getattr(os.path, "isreserved", None)
+            return check(part) if check else Path(part).is_reserved()
+        if any(reserved(part) or any(c in '<>:"|?*' or ord(c) < 32 for c in part)
+               or part.endswith((" ", ".")) for part in path.parts[1 if path.anchor else 0:]):
+            raise ValueError("select an ordinary local path")
+    path = path.absolute()
+    if os.name == "nt":
+        if not re.fullmatch(r"[A-Za-z]:", path.drive) or path.anchor != path.drive + "\\":
+            raise ValueError("select a local fixed drive")
+        # GetDriveTypeW: DRIVE_FIXED, not mapped network/remote/removable media.
+        import ctypes
+        if ctypes.windll.kernel32.GetDriveTypeW(ctypes.c_wchar_p(path.anchor)) != 3:
+            raise ValueError("select a local fixed drive")
+    for component in (*reversed(path.parent.parents), path.parent):
+        info = component.lstat()
+        if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
+                or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+            raise ValueError("select an existing unlinked scratch parent")
+    parent = path.parent.resolve(strict=True)
+    destination = parent / path.name
+    if destination.is_relative_to(root) or os.path.lexists(destination):
+        raise ValueError("select an absent destination outside the checkout")
+    if os.name == "posix":
+        info = parent.stat()
+        if info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            raise ValueError("select a trusted scratch parent")
+    return destination
+
+
+def _write_trusted_output(path: Path, data: bytes, *, root: Path, suffix: str = ".html") -> None:
+    destination = _trusted_output_destination(path, root=root, suffix=suffix)
+    if os.name == "posix":
+        _write_new(destination, data)
+    elif os.name == "nt":
+        # Windows rename fails if the destination exists. Staging is inside
+        # the selected parent, on the same fixed volume; never use replace.
+        _publish_staged(destination, data, os.rename)
+    else:
+        raise ValueError("candidate publication unsupported")
+
+
 class _RecipientParser(argparse.ArgumentParser):
     def error(self, message: str) -> None:
         # Do not echo arbitrary arguments or paths, even for syntax errors.
@@ -283,7 +333,7 @@ def _receive_aggregate(argv: list[str]) -> int:
                         help="select count groups in a two-aggregate terminal view (repeat for union)")
     parser.add_argument("--triage", action="store_true", help="include static count-group navigation in a two-aggregate HTML output")
     destination = parser.add_mutually_exclusive_group()
-    destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (POSIX only)")
+    destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (Windows for pairs only; POSIX for all)")
     destination.add_argument("--terminal", action="store_true", help="display restricted counts without creating a file")
     args = parser.parse_args(argv)
     if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
@@ -305,6 +355,11 @@ def _receive_aggregate(argv: list[str]) -> int:
         return 2
     try:
         if output is not None:
+            if os.name == "nt" and args.compare_with:
+                try:
+                    output = _trusted_output_destination(output, root=Path(__file__).resolve().parents[2])
+                except (OSError, ValueError) as exc:
+                    raise RenderError("select an absent .html destination in trusted local scratch outside the checkout") from exc
             if os.path.lexists(output):
                 raise RenderError("output already exists; choose a new output path")
             if output.suffix.lower() != ".html":
@@ -341,7 +396,13 @@ def _receive_aggregate(argv: list[str]) -> int:
         if len(data) > MAX_OUTPUT_BYTES:
             raise RenderError("rendered summary exceeds output limit")
         if output is not None:
-            _write_new(output, data)
+            if os.name == "nt" and second is not None:
+                try:
+                    _write_trusted_output(output, data, root=Path(__file__).resolve().parents[2])
+                except ValueError as exc:
+                    raise RenderError("complete local pair publication refused; choose a new trusted scratch destination") from exc
+            else:
+                _write_new(output, data)
     except KeyboardInterrupt:
         print("ERROR: interrupted; destination may be absent or fully published; inspect before retrying", file=sys.stderr)
         return 130

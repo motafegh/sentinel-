@@ -5,11 +5,11 @@ comparison of original recorded rows. The terminal view works with native
 Windows or POSIX Python 3.11–3.14 and only the standard library. It prints to
 stdout; it creates no files. Neither view needs report dependencies, network
 or an account. The optional standalone HTML is local and script-free.
-Generate it using POSIX Python 3.11–3.14 with only the standard library;
-the existing complete-file, no-replace publication boundary stays POSIX-only.
+Generate the two-aggregate HTML using native Windows or POSIX Python 3.11–3.14
+with only the standard library; publication stages complete bytes without replacement.
 A recipient with a generated HTML file can open it on any ordinary browser,
 including Windows, without Python. The single-aggregate terminal route remains
-unchanged; two-aggregate terminal receipt does not add a Windows writer.
+unchanged; single-aggregate HTML publication remains POSIX-only.
 
 ## Fabricated reviewer journey
 
@@ -127,7 +127,7 @@ differences are explicitly Not established. Empty sections say no groups
 match rather than asserting zero. `--triage` is only for explicit paired
 HTML output; it neither replaces the default page nor changes `--rows`.
 
-#### Native Windows: built-in fabricated triage only
+#### Native Windows: named fabricated triage shortcut
 
 From an intact checkout, use installed native Python and a new trusted local
 fixed-drive scratch directory outside the checkout:
@@ -143,7 +143,7 @@ The named operands are built-in fabricated samples only; no input paths
 are accepted. This uses the existing candidate staged no-replace writer
 and produces identical bytes to the POSIX triage command above. Repeating
 the command at the same destination refuses without replacing it. The
-general aggregate recipient HTML writer remains POSIX-only.
+single-aggregate recipient HTML writer remains POSIX-only.
 
 ### Offline fabricated practice packet (Windows or POSIX)
 
@@ -206,9 +206,20 @@ and withheld differences retain the canonical terminal distinctions. No
 answer or raw detail is included. Select a previously absent text destination
 in trusted scratch outside the checkout.
 
-### Optional POSIX HTML receipt
+### Optional native Windows or POSIX HTML receipt
 
-From the checkout root on POSIX, select a fresh disposable output directory:
+On Windows, from a plain checkout with native Python, select a fresh trusted
+local fixed-drive scratch directory outside the checkout (no linked path components):
+
+```powershell
+$scratch = Join-Path $env:TEMP ('Sentinel pair ' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $scratch | Out-Null
+$samples = 'agents/examples/reporting-starter'
+py -3 -I -S -B agents/scripts/render_report.py --receive-aggregate "$samples/before.json" --compare-with "$samples/aggregate.json" --output "$scratch/pair.html"
+```
+
+Repeating the command refuses the existing output without replacing it.
+On POSIX, select a fresh disposable output directory:
 
 ```sh
 scratch="$(mktemp -d)"
@@ -266,7 +277,7 @@ An unsupported version or malformed artifact is also refused, without
 printing its contents. Both files must be distinct explicitly selected
 regular JSON files (at most 4 KiB each), valid under the same closed canonical
 v1 contract. Select either `--terminal` for stdout only or exactly one new
-HTML output (POSIX only). No file is created on validation refusal; the
+HTML output (Windows or POSIX for pairs). No file is created on validation refusal; the
 existing writer never replaces an existing name.
 Use only trusted local paths. Counts may themselves be sensitive.
 No authenticity, findings, assurance or sharing approval is established.
@@ -284,7 +295,8 @@ platforms (after native newline encoding), all three states, reversed and
 equal counts, missing/malformed/unsupported/oversized inputs, duplicate
 selection, and no side effects; subprocess audit hooks deny writes and
 socket operations. The same tests run in the existing Windows and Linux CI
-jobs. Windows HTML creation remains refused.
+jobs. Two-summary HTML checks use exact POSIX byte digests and existing-output
+refusal; single-summary Windows HTML creation remains refused.
 
 
 With the provisioned reporting interpreter (Pydantic v2) on POSIX, the

@@ -287,14 +287,70 @@ class StarterSamples(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, b"")
 
-    @unittest.skipUnless(os.name == "nt", "native Windows pair publication refusal")
-    def test_windows_pair_html_creation_stays_refused(self):
+    def test_native_pair_html_publication(self):
         samples = self.pair_inputs()
-        first, second = samples["before"], samples["aggregate"]
-        result = self.pair_run([first, "--compare-with", second, "--output", "new.html"], [first, second])
+        first = samples["before"]
+        for second, digest in (
+            ("aggregate", "8f164a55e29b8b6f8374157d1858b9b1969ff238050535471c9690d44c0bc78a"),
+            ("unavailable", "39ff73b5db92b2f8ecb78071eb250423da0c4c7a345a7f74941929d073283a84"),
+            ("not-comparable", "aebfdfdc69857046ddbe08cd03b8b543e5618522591f1ad4ec021513bdcb1038"),
+        ):
+            output = self.folder / f"pair {second}.html"
+            arguments = [first, "--compare-with", samples[second], "--output", str(output)]
+            before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+            result = self.run_python(RENDERER, "--receive-aggregate", *arguments)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(hashlib.sha256(output.read_bytes()).hexdigest(), digest)
+            self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir() if p != output}, before)
+            refused = self.pair_run(arguments, [])
+            self.assertEqual(refused.returncode, 2)
+            self.assertEqual(refused.stdout, b"")
+        triage = self.folder / "triage page.html"
+        result = self.run_python(RENDERER, "--receive-aggregate", first, "--compare-with",
+                                 samples["aggregate"], "--triage", "--output", triage)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(hashlib.sha256(triage.read_bytes()).hexdigest(),
+                         "a778a36c842020f70c42fa46d6be7568cd71b21a6593042643fdd90fdec84049")
+        self.assertFalse(any(p.name.startswith(".sentinel-render-") for p in self.folder.iterdir()))
+        malformed = self.folder / "malformed.json"
+        malformed.write_bytes(b"{FABRICATED_PRIVATE_VALUE")
+        result = self.pair_run([first, "--compare-with", malformed.name, "--output", "refused.html"],
+                               [first, malformed.name])
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, b"")
-        self.assertIn(b"POSIX", result.stderr)
+        self.assertNotIn(b"FABRICATED_PRIVATE_VALUE", result.stderr)
+
+    def test_pair_html_publication_boundary(self):
+        samples = self.pair_inputs()
+        script = """
+import sys
+from pathlib import Path
+renderer, first, second, output, fault = sys.argv[1:]
+sys.path.insert(0, str(Path(renderer).parent))
+import render_report as r
+original = r._write_staged
+def staged(path, data):
+    if fault == "interrupted":
+        original(path, data[:20])
+        raise OSError("fabricated interruption")
+    original(path, data)
+    assert path.read_bytes() == data
+    with Path(output).open("xb") as f:
+        f.write(b"FABRICATED_CONFLICT")
+r._write_staged = staged
+raise SystemExit(r.main(["--receive-aggregate", first, "--compare-with", second, "--output", output]))
+"""
+        for fault in ("interrupted", "conflict"):
+            output = self.folder / f"{fault}.html"
+            before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+            result = self.run_python("-c", script, RENDERER, samples["before"], samples["aggregate"], output, fault)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+            if fault == "conflict":
+                self.assertEqual(output.read_bytes(), b"FABRICATED_CONFLICT")
+            else:
+                self.assertFalse(output.exists())
+            self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir() if p != output}, before)
 
     @unittest.skipUnless(os.name == "nt", "native Windows creation refusal")
     def test_windows_creation_stays_refused(self):

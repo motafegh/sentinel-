@@ -12,7 +12,6 @@ import hashlib
 import io
 import zipfile
 import os
-import re
 from collections import Counter
 from pathlib import Path
 import stat
@@ -26,7 +25,7 @@ sys.path.insert(0, str(ROOT / "agents/scripts"))
 sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
 from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragraph, candidate_html, handoff_html
 from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text, coverage_summary_pair_html
-from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
+from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _write_trusted_output
 from review_fixture_expectations import EXPECTED
 from reviewer_note import HANDOFF_CODE, note_template, note_code, _read_note
 
@@ -136,53 +135,8 @@ def preview(first: str, second: str, expected_state: str, expected_differences: 
     )
 
 
-def _candidate_destination(path: Path, *, suffix: str = ".html") -> Path:
-    """Only explicit absent HTML in an existing trusted local scratch parent."""
-    if path.suffix.lower() != suffix or ".." in path.parts or not path.name:
-        raise ValueError("select a new HTML destination")
-    if os.name == "nt":
-        if path.anchor and not path.is_absolute():
-            raise ValueError("select an ordinary local path")
-        def reserved(part):
-            check = getattr(os.path, "isreserved", None)
-            return check(part) if check else Path(part).is_reserved()
-        if any(reserved(part) or any(c in '<>:"|?*' or ord(c) < 32 for c in part)
-               or part.endswith((" ", ".")) for part in path.parts[1 if path.anchor else 0:]):
-            raise ValueError("select an ordinary local path")
-    path = path.absolute()
-    if os.name == "nt":
-        if not re.fullmatch(r"[A-Za-z]:", path.drive) or path.anchor != path.drive + "\\":
-            raise ValueError("select a local fixed drive")
-        # GetDriveTypeW: DRIVE_FIXED, not mapped network/remote/removable media.
-        import ctypes
-        if ctypes.windll.kernel32.GetDriveTypeW(ctypes.c_wchar_p(path.anchor)) != 3:
-            raise ValueError("select a local fixed drive")
-    for component in (*reversed(path.parent.parents), path.parent):
-        info = component.lstat()
-        if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
-                or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
-            raise ValueError("select an existing unlinked scratch parent")
-    parent = path.parent.resolve(strict=True)
-    destination = parent / path.name
-    if destination.is_relative_to(ROOT) or os.path.lexists(destination):
-        raise ValueError("select an absent destination outside the checkout")
-    if os.name == "posix":
-        info = parent.stat()
-        if info.st_uid != os.geteuid() or info.st_mode & 0o022:
-            raise ValueError("select a trusted scratch parent")
-    return destination
-
-
 def _write_candidate(path: Path, data: bytes, *, suffix: str = ".html") -> None:
-    destination = _candidate_destination(path, suffix=suffix)
-    if os.name == "posix":
-        _write_new(destination, data)
-    elif os.name == "nt":
-        # Windows rename fails if the destination exists. Staging is inside
-        # the selected parent, on the same fixed volume; never use replace.
-        _publish_staged(destination, data, os.rename)
-    else:
-        raise ValueError("candidate publication unsupported")
+    _write_trusted_output(path, data, root=ROOT, suffix=suffix)
 
 
 def create_candidate(path: Path, first: str, second: str, expected_state: str,
