@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "agents/scripts"))
 sys.path.insert(0, str(ROOT / "agents/src/orchestration"))
 from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragraph, candidate_html, handoff_html
-from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text, coverage_summary_pair_html
+from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text, coverage_summary_pair_html, coverage_summary_three_html
 from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _write_trusted_output
 from review_fixture_expectations import EXPECTED
 from reviewer_note import HANDOFF_CODE, note_template, note_code, _read_note
@@ -173,15 +173,65 @@ def _practice_packet(first: str, second: str, comparison: bytes) -> bytes:
         '<p>The code associates the note with this pair; it does not authenticate it or establish independence.</p>'
         '</main></body></html>\n'
     ).encode("utf-8")
+    return _practice_zip((("START-HERE.html", entry), ("comparison.html", comparison),
+                          ("judgment.txt", note_template(code).encode("utf-8"))))
+
+
+def _practice_zip(members: tuple[tuple[str, bytes], ...]) -> bytes:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:
-        for name, data in (("START-HERE.html", entry), ("comparison.html", comparison),
-                           ("judgment.txt", note_template(code).encode("utf-8"))):
+        for name, data in members:
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
     return buffer.getvalue()
+
+
+def _three_practice_main(arguments: list[str], *, key: bool) -> int:
+    """Fixed fabricated lesson; separate publication of reviewer and facilitator files."""
+    parser = Parser(description="Publish the built-in three-snapshot practice lesson.", allow_abbrev=False)
+    parser.add_argument("--output", type=Path, required=True, action="append")
+    args = parser.parse_args(arguments)
+    try:
+        if len(args.output) != 1:
+            raise ValueError("select one destination")
+        names = ("before", "aggregate", "unavailable")
+        first, second, third = (_sample(name) for name in names)
+        review = coverage_summary_three_html(first, second, third).encode("utf-8")
+        for name, summary in zip(names, (first, second, third)):
+            _check_authored_case(name, summary, EXPECTED)
+        digest = hashlib.sha256(b"sentinel-three-practice-v1\0before\0aggregate\0unavailable\0" + review).hexdigest().upper()[:32]
+        code = "-".join(digest[i:i+8] for i in range(0, 32, 8))
+        if key:
+            text = ("Fabricated facilitator answer key (keep separate from reviewer packet)\n"
+                    f"Practice code: {code}\n"
+                    "Code associates materials only; not authenticity, correctness of a reviewer judgment or independence.\n"
+                    "Selection order is not authenticated chronology. Do not combine differences.\n\n"
+                    "Snapshot 1 to snapshot 2\n" + coverage_summary_pair_text(first, second) +
+                    "\nSnapshot 2 to snapshot 3\n" + coverage_summary_pair_text(second, third))
+            _write_candidate(args.output[0], text.encode("utf-8"), suffix=".txt")
+        else:
+            entry = (
+                '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                '<title>Fabricated three-snapshot practice</title></head><body><main>'
+                '<h1>Fabricated three-snapshot practice</h1>'
+                f'<p>Practice code: {code}.</p>'
+                '<p>Selection order is not authenticated chronology. Do not combine differences.</p>'
+                '<ol><li><a href="review.html">Open the three-snapshot review</a> offline.</li>'
+                '<li>Read both adjacent comparisons. For each, record what is established, withheld and not inferable.</li>'
+                '<li>Print the review with browser headers and footers disabled, or write your two judgments on paper.</li>'
+                '<li>Finish both judgments before consulting the facilitator. No key, score, response collection or network is needed.</li></ol>'
+                '<p>The code associates materials only; it does not authenticate them or establish independence.</p>'
+                '</main></body></html>\n'
+            ).encode("utf-8")
+            _write_candidate(args.output[0], _practice_zip((("START-HERE.html", entry), ("review.html", review))), suffix=".zip")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        print("ERROR: fabricated three-snapshot practice refused; select one absent destination in trusted local scratch.", file=sys.stderr)
+        return 2
+    print("Created separate fabricated facilitator key." if key else "Created fabricated reviewer packet without answer key.")
+    return 0
 
 
 MAX_PACKET_BYTES = 65536
@@ -310,6 +360,8 @@ def _triage_main(arguments: list[str], *, packet: bool = False, plain: bool = Fa
 
 def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
+    if arguments and arguments[0] in {"--three-practice-packet", "--three-practice-key"}:
+        return _three_practice_main(arguments[1:], key=arguments[0] == "--three-practice-key")
     if arguments and arguments[0] == "--check-practice-note":
         return _practice_note_main(arguments[1:])
     if arguments and arguments[0] == "--check-practice-packet":

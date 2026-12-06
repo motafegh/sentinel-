@@ -292,6 +292,60 @@ class DraftTests(unittest.TestCase):
             self.assertNotIn(note.name.encode(), result.stdout + result.stderr)
             self.assertEqual(self.snapshot(), before)
 
+    def test_three_snapshot_practice_handoff(self):
+        before = self.snapshot()
+        packet = self.cwd / "three practice.zip"
+        key = self.cwd / "facilitator key.txt"
+        def run(mode, destination, *extra):
+            return subprocess.run([sys.executable, "-I", "-S", "-B", str(self.script),
+                                   mode, "--output", str(destination), *extra],
+                                  cwd=self.cwd, capture_output=True, timeout=20)
+        self.assertEqual(run("--three-practice-packet", packet).returncode, 0)
+        data = packet.read_bytes()
+        with zipfile.ZipFile(packet) as archive:
+            self.assertEqual(archive.namelist(), ["START-HERE.html", "review.html"])
+            self.assertIsNone(archive.testzip())
+            entry = archive.read("START-HERE.html")
+            review = archive.read("review.html")
+            code = re.search(rb"Practice code: ([0-9A-F-]+)", entry).group(1)
+            self.assertIn(b'href="review.html"', entry)
+            self.assertIn(b"Finish both judgments", entry)
+            self.assertEqual(review.count(b'class="judgment-lines"'), 6)
+            self.assertIn(b"Second comparison state: UNAVAILABLE", review)
+            self.assertIn(b"Count differences are withheld", review)
+            self.assertEqual(hashlib.sha256(review).hexdigest(),
+                             "4014191c790b2f3af3c9eb5e085114a92c48b7f84ffbeba28c6b53b07ccc339e")
+            for payload in (entry, review):
+                self.assertNotIn(b"<script", payload)
+                self.assertNotIn(b"https:", payload)
+                self.assertNotIn(b"file:", payload)
+                self.assertNotIn(b"facilitator answer key", payload)
+            recipient = self.cwd / "recipient only"
+            recipient.mkdir()
+            archive.extractall(recipient)
+        self.assertEqual(set(p.name for p in recipient.iterdir()), {"START-HERE.html", "review.html"})
+        self.assertFalse(key.exists())
+        # A separate facilitator action happens only after the reviewer packet exists.
+        self.assertEqual(run("--three-practice-key", key).returncode, 0)
+        answer = key.read_bytes()
+        self.assertIn(b"Practice code: " + code, answer)
+        self.assertIn(b"Changed recorded state: 0 | 2 | +2", answer)
+        self.assertIn(b"Changed recorded state: 2 | Not established | Not established", answer)
+        self.assertEqual(run("--three-practice-packet", packet).returncode, 2)
+        self.assertEqual(run("--three-practice-key", key).returncode, 2)
+        self.assertEqual(packet.read_bytes(), data)
+        self.assertEqual(key.read_bytes(), answer)
+        replay = self.cwd / "three replay.zip"
+        replay_key = self.cwd / "key replay.txt"
+        self.assertEqual(run("--three-practice-packet", replay).returncode, 0)
+        self.assertEqual(run("--three-practice-key", replay_key).returncode, 0)
+        self.assertEqual(replay.read_bytes(), data)
+        self.assertEqual(replay_key.read_bytes(), answer)
+        refused = self.cwd / "refused.zip"
+        self.assertEqual(run("--three-practice-packet", refused, "--first", "before").returncode, 2)
+        self.assertFalse(refused.exists())
+        self.assertEqual({k: self.snapshot()[k] for k in before}, before)
+
     def test_practice_packet_preflight(self):
         destination = self.cwd / "practice.zip"
         generate = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output", str(destination)]

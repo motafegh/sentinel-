@@ -230,6 +230,29 @@ opens the explanation nor prints the judgment, code or path. No output files
 are created. Pairing does not establish correctness, authenticity, timing
 or independence. Use only trusted local fabricated practice notes.
 
+### Three-snapshot fabricated practice packet
+
+The fixed built-in lesson selects `before`, `aggregate`, then
+`unavailable`. Generate the reviewer ZIP and the separate facilitator
+answer key with two explicit no-replace commands:
+
+```sh
+python -I -S -B tools/preview_reviewer_case.py --three-practice-packet --output "$scratch/three.zip"
+python -I -S -B tools/preview_reviewer_case.py --three-practice-key --output "$scratch/facilitator-key.txt"
+```
+
+On Windows use `py -3 -I -S -B`. Keep the key outside the recipient
+folder. Give the reviewer only the ZIP; extract it into an empty local
+folder, open START-HERE.html, follow the review link and record two
+separate judgments on the printed sheet or paper. No Python, network
+or key is necessary for receipt. Disable browser headers and footers
+when printing. The facilitator can later compare the practice code in
+the entry page with the separate key and discuss each canonical pair
+individually. The code associates materials, not authenticity or
+independence; no judgment is scored or collected. Neither command
+accepts input paths or selects any other scenario. The pair packet
+commands and bytes are unchanged.
+
 ### Standalone text comparison (Windows or POSIX)
 
 ```sh
