@@ -177,8 +177,8 @@ class StarterSamples(unittest.TestCase):
         samples = self.pair_inputs()
         first, second = samples["before"], samples["aggregate"]
         for final, digest in (
-            ("unavailable", "ab21359bced85b1c5e69892c3b2a20dd9488c8e123bba40b432cc33211004e3d"),
-            ("not-comparable", "048a0bb9d0e0526c0e14f56af1990dcefbae96c4c213d3cf351e30ecef76ddf0"),
+            ("unavailable", "4014191c790b2f3af3c9eb5e085114a92c48b7f84ffbeba28c6b53b07ccc339e"),
+            ("not-comparable", "eb63f05b504b12e726c6a6d9d6eabf3f779022677d053501606dd03562015cc5"),
         ):
             third = samples[final]
             destination = self.folder / f"three {final}.html"
@@ -190,6 +190,14 @@ class StarterSamples(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
             html = data.decode("utf-8")
             self.assertEqual(html.count("<table>"), 2)
+            self.assertIn("@media print", html)
+            self.assertIn("break-before:page", html)
+            self.assertEqual(html.count('class="judgment"'), 2)
+            self.assertEqual(html.count('class="judgment-lines"'), 6)
+            self.assertEqual(html.count('class="print-limitations"'), 2)
+            self.assertEqual(html.count("Interpretation limits"), 2)
+            self.assertNotIn("file:", html)
+            self.assertNotIn("https:", html)
             self.assertEqual(html.count("<html "), 1)
             self.assertIn('href="#pair-1"', html)
             self.assertIn('href="#pair-2"', html)

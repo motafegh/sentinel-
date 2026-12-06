@@ -84,7 +84,16 @@ refuse with empty stdout. For a standalone offline browser review on native
 Windows or POSIX, use the same command with `--output "$scratch/three.html"` instead of
 `--terminal`, selecting a new destination in an existing trusted scratch
 directory outside the checkout. Both adjacent tables appear in one static
-document with keyboard links to each section. Both are validated before
+document with keyboard links to each section. To use it as a paper review
+sheet, open the local HTML and choose the browser's Print preview (Ctrl+P).
+Select A4 or Letter, normal scale, and **disable browser headers and
+footers** so the browser does not add a local file URL or date. The print
+layout starts each adjacent pair on a separate page, with three blank
+judgment lines and the interpretation limits visible even if the screen
+disclosure is closed. Do not combine the differences or infer chronology
+or individual transitions. No response is collected.
+
+Both are validated before
 publication; an existing destination is refused. No triage or row filters
 are supported for three inputs. The original one- and two-file modes are
 unchanged; terminal review creates no files.

@@ -447,6 +447,21 @@ def coverage_summary_pair_html(first: dict[str, Any], second: dict[str, Any], *,
     )
 
 
+_THREE_PRINT_STYLE = (
+    '.print-limitations{display:none}.judgment-lines{border-bottom:1px solid #555;height:1.6rem;margin:0}'
+    '@page{margin:14mm}'
+    '@media print{body{font:10pt/1.35 system-ui,sans-serif;color:#000;background:#fff;padding:0;margin:0}'
+    'main{max-width:none}h1{font-size:16pt}h2{font-size:13pt}h3{font-size:11pt}'
+    'p{margin:.4em 0}h2,h3{margin:.65em 0 .25em}nav,main>a,section>a,section p:has(>a),main>p:has(>a),'
+    'main>details,.screen-limitations{display:none}'
+    'thead{display:table-header-group}tr{break-inside:avoid}th,td{padding:.25rem;border-bottom:1px solid #777}'
+    'thead th{background:#fff}caption{margin-bottom:.2rem}'
+    'section[aria-labelledby="pair-2"]{break-before:page}'
+    '.judgment{break-inside:avoid}.judgment-lines{height:8mm}'
+    '.print-limitations{display:block;font-size:9pt;break-inside:avoid}}'
+)
+
+
 def coverage_summary_three_html(first: dict[str, Any], second: dict[str, Any], third: dict[str, Any]) -> str:
     """One static review of two independently validated adjacent count pairs."""
     pairs = (_summary_pair_rows(first, second), _summary_pair_rows(second, third))
@@ -458,13 +473,20 @@ def coverage_summary_three_html(first: dict[str, Any], second: dict[str, Any], t
             f'<h3>First comparison state: {left}</h3><p>{_SUMMARY_STATES[left]}</p>'
             f'<h3>Second comparison state: {right}</h3><p>{_SUMMARY_STATES[right]}</p>'
             f'<p>{note}</p>' + _pair_table(rows) +
+            '<div class="judgment"><h3>Your judgment (write on the printed sheet)</h3>'
+            '<p>What is established, what is withheld, and what cannot be inferred?</p>'
+            + '<p class="judgment-lines" aria-hidden="true"></p>' * 3 +
+            '</div><div class="print-limitations"><h3>Interpretation limits</h3>'
+            f'<p>{_PAIR_LIMITATION}</p><p>{_SUMMARY_PRESENCE_NOTE}</p>'
+            f'<p>{_PAIR_POPULATION}</p><p>{_AGGREGATE_SCOPE}</p><p>{_SUMMARY_DISCLAIMER}</p>'
+            '<p>Selection order is not authenticated chronology. Do not combine differences.</p></div>'
             '<p><a href="#top">Return to beginning</a></p></section>'
         )
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">"""
-        '<title>Ordered aggregate review</title>' + _PAIR_STYLE +
+        '<title>Ordered aggregate review</title>' + _PAIR_STYLE + _THREE_PRINT_STYLE +
         '</style></head><body><main><a href="#pair-1">Skip to first comparison</a>'
         '<h1 id="top" tabindex="-1">Ordered aggregate review: adjacent comparisons only</h1>'
         '<p>Selection order is not authenticated chronology. Do not combine differences.</p>'
@@ -474,7 +496,7 @@ def coverage_summary_three_html(first: dict[str, Any], second: dict[str, Any], t
         + "".join(sections) +
         '<details><summary>What these differences do not establish</summary>'
         f'<p>{_PAIR_LIMITATION}</p><p>{_SUMMARY_PRESENCE_NOTE}</p></details>'
-        f'<p>{_PAIR_POPULATION}</p><p>{_AGGREGATE_SCOPE}</p><p>{_SUMMARY_DISCLAIMER}</p>'
+        f'<div class="screen-limitations"><p>{_PAIR_POPULATION}</p><p>{_AGGREGATE_SCOPE}</p><p>{_SUMMARY_DISCLAIMER}</p></div>'
         '<p><a href="#top">Return to beginning</a></p></main></body></html>\n'
     )
 
