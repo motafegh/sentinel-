@@ -391,6 +391,76 @@ class DraftTests(unittest.TestCase):
         self.assertFalse(refused.exists())
         self.assertEqual({k: self.snapshot()[k] for k in before}, before)
 
+    def test_three_practice_preflight(self):
+        def run(*args, audited=None):
+            command = [sys.executable, "-I", "-S", "-B"]
+            if audited is None:
+                command += [str(self.script), *map(str, args)]
+            else:
+                reads = [str(self.mini / SAMPLES / f"{name}.json")
+                         for name in (("before", "aggregate", audited) if audited else ())]
+                command += ["-c", AUDIT, str(self.script), json.dumps(list(map(str, args))), json.dumps(reads)]
+            return subprocess.run(command, cwd=self.cwd, capture_output=True, timeout=20)
+
+        materials = {}
+        for case in ("unavailable", "not-comparable"):
+            packet = self.cwd / f"{case} packet.zip"
+            key = self.cwd / f"{case} key.txt"
+            for mode, dest in (("packet", packet), ("key", key)):
+                result = run("--three-practice-" + mode, "--case", case, "--output", dest)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            materials[case] = packet, key
+
+        case = "not-comparable"
+        packet, key = materials[case]
+        other_packet, other_key = materials["unavailable"]
+        with zipfile.ZipFile(packet) as archive:
+            members = [(name, archive.read(name)) for name in archive.namelist()]
+        altered = self.cwd / "altered packet.zip"
+        extra = self.cwd / "extra member.zip"
+        for path, entries in (
+            (altered, [members[0], ("review.html", members[1][1].replace(b"Takeaway", b"FABRICATED_MARKER", 1))]),
+            (extra, [*members, ("FABRICATED_MARKER.txt", key.read_bytes())]),
+        ):
+            with zipfile.ZipFile(path, "w") as archive:
+                for name, content in entries:
+                    archive.writestr(name, content)
+        changed_key = self.cwd / "changed key.txt"
+        changed_key.write_bytes(key.read_bytes() + b"FABRICATED_MARKER")
+        large_key = self.cwd / "oversized key.txt"
+        large_key.write_bytes(b"x" * 65537)
+        before = self.snapshot()
+
+        def check(selected, zip_path, key_path):
+            return run("--check-three-practice-packet", "--case", selected, "--packet", zip_path,
+                       "--key", key_path, audited=selected)
+
+        for selected, (zip_path, key_path) in materials.items():
+            result = check(selected, zip_path, key_path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(b"authenticity not established", result.stdout)
+
+        for zip_path, key_path, reason in (
+            (packet, other_key, b"key differs"),
+            (other_packet, key, b"member payload differs"),
+            (packet, changed_key, b"key differs"),
+            (packet, large_key, b"key exceeds 64 KiB"),
+            (altered, key, b"member payload differs"),
+            (extra, key, b"expected only START-HERE.html and review.html"),
+        ):
+            result = check(case, zip_path, key_path)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+            self.assertIn(reason, result.stderr)
+            self.assertNotIn(b"FABRICATED_MARKER", result.stderr)
+            self.assertNotIn(b"Practice code:", result.stderr)
+            self.assertNotIn(str(self.cwd).encode(), result.stderr)
+        for args in ((), ("--case", "unknown"), ("--case", case, "--case", case)):
+            result = run("--check-three-practice-packet", "--packet", packet, "--key", key, *args, audited=[])
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+        self.assertEqual(self.snapshot(), before)
+
     def test_practice_packet_preflight(self):
         destination = self.cwd / "practice.zip"
         generate = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output", str(destination)]

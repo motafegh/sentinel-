@@ -188,10 +188,55 @@ def _practice_zip(members: tuple[tuple[str, bytes], ...]) -> bytes:
     return buffer.getvalue()
 
 
+THREE_PRACTICE_CASES = ("unavailable", "not-comparable")
+
+
+def _three_practice_material(case: str) -> tuple[bytes, str, tuple[dict, dict, dict]]:
+    names = ("before", "aggregate", case)
+    first, second, third = (_sample(name) for name in names)
+    review = coverage_summary_three_html(first, second, third).encode("utf-8")
+    for name, summary in zip(names, (first, second, third)):
+        _check_authored_case(name, summary, EXPECTED)
+    selection = b"\0".join(name.encode("ascii") for name in names)
+    digest = hashlib.sha256(b"sentinel-three-practice-v1\0" + selection + b"\0" + review).hexdigest().upper()[:32]
+    code = "-".join(digest[i:i+8] for i in range(0, 32, 8))
+    return review, code, (first, second, third)
+
+
+def _three_practice_key(code: str, first: dict, second: dict, third: dict) -> bytes:
+    text = ("Fabricated facilitator answer key (keep separate from reviewer packet)\n"
+            f"Practice code: {code}\n"
+            "Code associates materials only; not authenticity, correctness of a reviewer judgment or independence.\n"
+            "Selection order is not authenticated chronology. Do not combine differences.\n\n"
+            "Snapshot 1 to snapshot 2\n" + coverage_summary_pair_text(first, second) +
+            "\nSnapshot 2 to snapshot 3\n" + coverage_summary_pair_text(second, third))
+    return text.encode("utf-8")
+
+
+def _three_practice_packet(case: str, review: bytes, code: str) -> bytes:
+    entry = (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>Fabricated three-snapshot practice</title></head><body><main>'
+        '<h1>Fabricated three-snapshot practice</h1>'
+        f'<p>Practice code: {code}.</p>'
+        '<p>Selection order is not authenticated chronology. Do not combine differences.</p>'
+        '<ol><li><a href="review.html">Open the three-snapshot review</a> offline.</li>'
+        '<li>Read both adjacent comparisons. For each, record what is established, withheld and not inferable.</li>'
+        + ('<li>Check the difference column before subtracting visible counts; a numeric zero in a snapshot is not a zero difference.</li>'
+           if case == "not-comparable" else '') +
+        '<li>Print the review with browser headers and footers disabled, or write your two judgments on paper.</li>'
+        '<li>Finish both judgments before consulting the facilitator. No key, score, response collection or network is needed.</li></ol>'
+        '<p>The code associates materials only; it does not authenticate them or establish independence.</p>'
+        '</main></body></html>\n'
+    ).encode("utf-8")
+    return _practice_zip((("START-HERE.html", entry), ("review.html", review)))
+
+
 def _three_practice_main(arguments: list[str], *, key: bool) -> int:
     """Selected fabricated lesson; separate reviewer and facilitator files."""
     parser = Parser(description="Publish the built-in three-snapshot practice lesson.", allow_abbrev=False)
-    parser.add_argument("--case", choices=("unavailable", "not-comparable"), action="append")
+    parser.add_argument("--case", choices=THREE_PRACTICE_CASES, action="append")
     parser.add_argument("--output", type=Path, required=True, action="append")
     args = parser.parse_args(arguments)
     try:
@@ -199,40 +244,10 @@ def _three_practice_main(arguments: list[str], *, key: bool) -> int:
             raise ValueError("select one destination")
         if args.case is not None and len(args.case) != 1:
             raise ValueError("select one case")
-        names = ("before", "aggregate", args.case[0] if args.case else "unavailable")
-        first, second, third = (_sample(name) for name in names)
-        review = coverage_summary_three_html(first, second, third).encode("utf-8")
-        for name, summary in zip(names, (first, second, third)):
-            _check_authored_case(name, summary, EXPECTED)
-        selection = b"\0".join(name.encode("ascii") for name in names)
-        digest = hashlib.sha256(b"sentinel-three-practice-v1\0" + selection + b"\0" + review).hexdigest().upper()[:32]
-        code = "-".join(digest[i:i+8] for i in range(0, 32, 8))
-        if key:
-            text = ("Fabricated facilitator answer key (keep separate from reviewer packet)\n"
-                    f"Practice code: {code}\n"
-                    "Code associates materials only; not authenticity, correctness of a reviewer judgment or independence.\n"
-                    "Selection order is not authenticated chronology. Do not combine differences.\n\n"
-                    "Snapshot 1 to snapshot 2\n" + coverage_summary_pair_text(first, second) +
-                    "\nSnapshot 2 to snapshot 3\n" + coverage_summary_pair_text(second, third))
-            _write_candidate(args.output[0], text.encode("utf-8"), suffix=".txt")
-        else:
-            entry = (
-                '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-                '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>Fabricated three-snapshot practice</title></head><body><main>'
-                '<h1>Fabricated three-snapshot practice</h1>'
-                f'<p>Practice code: {code}.</p>'
-                '<p>Selection order is not authenticated chronology. Do not combine differences.</p>'
-                '<ol><li><a href="review.html">Open the three-snapshot review</a> offline.</li>'
-                '<li>Read both adjacent comparisons. For each, record what is established, withheld and not inferable.</li>'
-                + ('<li>Check the difference column before subtracting visible counts; a numeric zero in a snapshot is not a zero difference.</li>'
-                   if names[-1] == "not-comparable" else '') +
-                '<li>Print the review with browser headers and footers disabled, or write your two judgments on paper.</li>'
-                '<li>Finish both judgments before consulting the facilitator. No key, score, response collection or network is needed.</li></ol>'
-                '<p>The code associates materials only; it does not authenticate them or establish independence.</p>'
-                '</main></body></html>\n'
-            ).encode("utf-8")
-            _write_candidate(args.output[0], _practice_zip((("START-HERE.html", entry), ("review.html", review))), suffix=".zip")
+        case = args.case[0] if args.case else "unavailable"
+        review, code, summaries = _three_practice_material(case)
+        data = _three_practice_key(code, *summaries) if key else _three_practice_packet(case, review, code)
+        _write_candidate(args.output[0], data, suffix=".txt" if key else ".zip")
     except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
         print("ERROR: fabricated three-snapshot practice refused; select one absent destination in trusted local scratch.", file=sys.stderr)
         return 2
@@ -243,7 +258,7 @@ def _three_practice_main(arguments: list[str], *, key: bool) -> int:
 MAX_PACKET_BYTES = 65536
 
 
-def _check_packet(path: Path, expected: bytes) -> str | None:
+def _check_packet(path: Path, expected: bytes, *, three: bool = False) -> str | None:
     """Only inspect bounded bytes; never extract or interpret HTML."""
     try:
         raw = _read_note(path, suffix=".zip", max_bytes=MAX_PACKET_BYTES)
@@ -253,7 +268,8 @@ def _check_packet(path: Path, expected: bytes) -> str | None:
         with zipfile.ZipFile(io.BytesIO(raw)) as actual, zipfile.ZipFile(io.BytesIO(expected)) as reference:
             infos = actual.infolist()
             if sorted(info.filename for info in infos) != sorted(reference.namelist()):
-                return "expected exactly the three practice members, once each"
+                return ("expected only START-HERE.html and review.html, once each" if three
+                        else "expected exactly the three practice members, once each")
             for info in infos:
                 canonical = reference.getinfo(info.filename)
                 if info.file_size > MAX_PACKET_BYTES:
@@ -262,7 +278,8 @@ def _check_packet(path: Path, expected: bytes) -> str | None:
                         or info.compress_size != info.file_size):
                     return "unsupported member encoding"
                 if info.file_size != canonical.file_size or actual.read(info) != reference.read(canonical):
-                    return "member payload differs from selected ordered pair"
+                    return ("member payload differs from selected case" if three
+                            else "member payload differs from selected ordered pair")
     except (OSError, ValueError, EOFError, RuntimeError, NotImplementedError, zipfile.BadZipFile):
         return "invalid or incomplete ZIP"
     if raw != expected:
@@ -293,6 +310,44 @@ def _packet_preflight_main(arguments: list[str]) -> int:
         print(f"REFUSED: {reason}.", file=sys.stderr)
         return 2
     print("Consistent with canonical fabricated packet for selected ordered pair; authenticity not established.")
+    return 0
+
+
+def _three_practice_preflight_main(arguments: list[str]) -> int:
+    class PreflightParser(argparse.ArgumentParser):
+        def error(self, message):
+            self.exit(2, "ERROR: select one built-in case, one ZIP and one separate TXT key.\n")
+
+    parser = PreflightParser(description="Read-only three-snapshot practice consistency check.", allow_abbrev=False)
+    parser.add_argument("--case", choices=THREE_PRACTICE_CASES, required=True, action="append")
+    parser.add_argument("--packet", type=Path, required=True, action="append")
+    parser.add_argument("--key", type=Path, required=True, action="append")
+    args = parser.parse_args(arguments)
+    if any(len(values) != 1 for values in vars(args).values()):
+        parser.error("repeated selection")
+
+    case = args.case[0]
+    try:
+        review, code, summaries = _three_practice_material(case)
+        packet = _three_practice_packet(case, review, code)
+        key = _three_practice_key(code, *summaries)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        print("REFUSED: canonical fabricated inputs unavailable or invalid.", file=sys.stderr)
+        return 2
+
+    reason = _check_packet(args.packet[0], packet, three=True)
+    if reason is None:
+        try:
+            actual_key = _read_note(args.key[0], max_bytes=MAX_PACKET_BYTES)
+        except (OSError, ValueError):
+            reason = "unreadable, unsupported path/type, or key exceeds 64 KiB"
+        else:
+            if actual_key != key:
+                reason = "key differs from canonical generation for selected case"
+    if reason:
+        print(f"REFUSED: {reason}.", file=sys.stderr)
+        return 2
+    print("Packet and separate key match canonical generation for selected fabricated case; authenticity not established.")
     return 0
 
 
@@ -368,6 +423,8 @@ def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     if arguments and arguments[0] in {"--three-practice-packet", "--three-practice-key"}:
         return _three_practice_main(arguments[1:], key=arguments[0] == "--three-practice-key")
+    if arguments and arguments[0] == "--check-three-practice-packet":
+        return _three_practice_preflight_main(arguments[1:])
     if arguments and arguments[0] == "--check-practice-note":
         return _practice_note_main(arguments[1:])
     if arguments and arguments[0] == "--check-practice-packet":

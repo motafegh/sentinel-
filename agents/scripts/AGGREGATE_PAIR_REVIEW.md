@@ -268,6 +268,22 @@ the default case; check it before consulting the key. Explicit
 options and unknown names are refused. Both cases use the same canonical
 renderer and no-replace writer.
 
+#### Three-snapshot facilitator preflight
+
+Select the case and both files before handing out the reviewer ZIP.
+
+```sh
+python -I -S -B tools/preview_reviewer_case.py --check-three-practice-packet --case not-comparable --packet "$scratch/counts.zip" --key "$scratch/counts-key.txt"
+```
+
+For the original packet, select `--case unavailable` and use the original
+ZIP and key. Each selected file is bounded to 64 KiB. Exit 0 means the ZIP
+and separate key match canonical generation byte for byte. Exit 2 reports
+a short refusal reason, including a wrong key, changed content, unexpected
+ZIP members, or unreadable files. The check is read-only and runs offline.
+It does not extract the ZIP, open a page in a browser, print key contents,
+or establish authenticity.
+
 ### Standalone text comparison (Windows or POSIX)
 
 ```sh
