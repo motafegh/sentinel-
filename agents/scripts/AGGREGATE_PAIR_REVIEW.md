@@ -161,6 +161,19 @@ No authored answer, raw report, executable script or installation is included.
 The ZIP is deterministic, and an existing destination is refused. The pair code
 associates the note with the ordered comparison bytes, not authenticity or independence.
 
+#### Facilitator preflight (before sharing)
+
+```sh
+python -I -S -B tools/preview_reviewer_case.py --check-practice-packet --first before --second aggregate --packet "$scratch/practice.zip"
+```
+
+Select exactly one existing local ZIP and the intended ordered built-in pair.
+The check is read-only, without extraction or HTML execution. It refuses
+packets above 64 KiB, missing or extra members, noncanonical payloads or ZIP
+envelopes. Use an unedited generated packet, before a reviewer fills the note.
+Success establishes consistency with local canonical generation only, not
+authenticity, safety or approval to share.
+
 ### Optional POSIX HTML receipt
 
 From the checkout root on POSIX, select a fresh disposable output directory:

@@ -25,10 +25,10 @@ def note_template(code: str) -> str:
     return f"{NOTE_TITLE}\nHandoff code: {code}\n{NOTE_HEADING}\n"
 
 
-def _read_note(path: Path) -> bytes:
+def _read_note(path: Path, *, suffix: str = ".txt", max_bytes: int = MAX_NOTE_BYTES) -> bytes:
     # A single explicitly selected local text file in trusted scratch. Never
     # resolve a path from the note itself or follow links/reparse points.
-    if path.suffix.lower() != ".txt" or ".." in path.parts:
+    if path.suffix.lower() != suffix or ".." in path.parts:
         raise ValueError("select a text file")
     if os.name == "nt":
         if path.anchor and not path.is_absolute():
@@ -53,10 +53,10 @@ def _read_note(path: Path) -> bytes:
     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
     with os.fdopen(os.open(path, flags), "rb") as source:
         info = os.fstat(source.fileno())
-        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_NOTE_BYTES:
+        if not stat.S_ISREG(info.st_mode) or info.st_size > max_bytes:
             raise ValueError("invalid note size or type")
-        raw = source.read(MAX_NOTE_BYTES + 1)
-    if len(raw) > MAX_NOTE_BYTES:
+        raw = source.read(max_bytes + 1)
+    if len(raw) > max_bytes:
         raise ValueError("invalid note size")
     return raw
 

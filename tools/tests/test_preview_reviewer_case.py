@@ -226,6 +226,49 @@ class DraftTests(unittest.TestCase):
                                str(self.cwd), json.dumps([str(self.mini / SAMPLES / f"{n}.json") for n in reads])],
                               cwd=self.cwd, capture_output=True, timeout=20)
 
+    def test_practice_packet_preflight(self):
+        destination = self.cwd / "practice.zip"
+        generate = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output", str(destination)]
+        result = subprocess.run([sys.executable, "-I", "-S", "-B", str(self.script), *generate],
+                                cwd=self.cwd, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with zipfile.ZipFile(destination) as archive:
+            members = [(name, archive.read(name)) for name in archive.namelist()]
+        def variant(name, entries):
+            path = self.cwd / name
+            with zipfile.ZipFile(path, "w") as archive:
+                for member, data in entries:
+                    archive.writestr(member, data)
+            return path
+        incomplete = variant("incomplete.zip", members[:-1])
+        changed = variant("changed.zip", members[:-1] + [("judgment.txt", b"FABRICATED")])
+        extra = variant("extra.zip", members + [("extra.txt", b"FABRICATED")])
+        oversized = self.cwd / "oversized.zip"
+        oversized.write_bytes(b" " * 65537)
+        envelope = self.cwd / "envelope.zip"
+        envelope.write_bytes(destination.read_bytes() + b"FABRICATED")
+        malformed = self.cwd / "malformed.zip"
+        malformed.write_bytes(b"FABRICATED")
+        for path, second, code, reason in (
+            (destination, "aggregate", 0, b"authenticity not established"),
+            (destination, "unavailable", 2, b"member payload differs"),
+            (incomplete, "aggregate", 2, b"exactly the three"),
+            (changed, "aggregate", 2, b"member payload differs"),
+            (extra, "aggregate", 2, b"exactly the three"),
+            (oversized, "aggregate", 2, b"64 KiB"),
+            (envelope, "aggregate", 2, b"envelope differs"),
+            (malformed, "aggregate", 2, b"invalid or incomplete ZIP"),
+        ):
+            before = self.snapshot()
+            args = ["--check-practice-packet", "--first", "before", "--second", second, "--packet", str(path)]
+            reads = [str(self.mini / SAMPLES / f"{name}.json") for name in ("before", second)]
+            result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", AUDIT, str(self.script),
+                                     json.dumps(args), json.dumps(reads)], cwd=self.cwd, capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, code, result.stderr)
+            self.assertIn(reason, result.stdout if code == 0 else result.stderr)
+            self.assertNotIn(b"FABRICATED", result.stderr)
+            self.assertEqual(self.snapshot(), before)
+
     def test_practice_packet(self):
         destination = self.cwd / "practice packet.zip"
         args = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output"]

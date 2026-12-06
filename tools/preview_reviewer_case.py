@@ -28,7 +28,7 @@ from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragrap
 from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text, coverage_summary_pair_html
 from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
 from review_fixture_expectations import EXPECTED
-from reviewer_note import HANDOFF_CODE, note_template
+from reviewer_note import HANDOFF_CODE, note_template, _read_note
 
 # Explicitly reuse the exercise's selected teaching operands, plus its baseline.
 SAMPLE_NAMES = ("before", *(sample for _, sample, _ in CASES))
@@ -226,6 +226,62 @@ def _practice_packet(first: str, second: str, comparison: bytes) -> bytes:
     return buffer.getvalue()
 
 
+MAX_PACKET_BYTES = 65536
+
+
+def _check_packet(path: Path, expected: bytes) -> str | None:
+    """Only inspect bounded bytes; never extract or interpret HTML."""
+    try:
+        raw = _read_note(path, suffix=".zip", max_bytes=MAX_PACKET_BYTES)
+    except (OSError, ValueError):
+        return "unreadable, unsupported path/type, or packet exceeds 64 KiB"
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as actual, zipfile.ZipFile(io.BytesIO(expected)) as reference:
+            infos = actual.infolist()
+            if sorted(info.filename for info in infos) != sorted(reference.namelist()):
+                return "expected exactly the three practice members, once each"
+            for info in infos:
+                canonical = reference.getinfo(info.filename)
+                if info.file_size > MAX_PACKET_BYTES:
+                    return "member exceeds 64 KiB"
+                if (info.compress_type != zipfile.ZIP_STORED or info.flag_bits & 1
+                        or info.compress_size != info.file_size):
+                    return "unsupported member encoding"
+                if info.file_size != canonical.file_size or actual.read(info) != reference.read(canonical):
+                    return "member payload differs from selected ordered pair"
+    except (OSError, ValueError, EOFError, RuntimeError, NotImplementedError, zipfile.BadZipFile):
+        return "invalid or incomplete ZIP"
+    if raw != expected:
+        return "ZIP envelope differs from canonical generation"
+    return None
+
+
+def _packet_preflight_main(arguments: list[str]) -> int:
+    class PreflightParser(argparse.ArgumentParser):
+        def error(self, message):
+            self.exit(2, "ERROR: select one distinct built-in ordered pair and one ZIP.\n")
+
+    parser = PreflightParser(description="Read-only fabricated packet consistency check.", allow_abbrev=False)
+    parser.add_argument("--first", choices=BASELINES, required=True, action="append")
+    parser.add_argument("--second", choices=SAMPLE_NAMES, required=True, action="append")
+    parser.add_argument("--packet", type=Path, required=True, action="append")
+    args = parser.parse_args(arguments)
+    if any(len(values) != 1 for values in vars(args).values()) or args.first == args.second:
+        print("ERROR: select one distinct built-in ordered pair and one ZIP.", file=sys.stderr)
+        return 2
+    try:
+        first, second = args.first[0], args.second[0]
+        comparison = coverage_summary_pair_html(_sample(first), _sample(second), triage=True).encode("utf-8")
+        reason = _check_packet(args.packet[0], _practice_packet(first, second, comparison))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        reason = "canonical fabricated inputs unavailable or invalid"
+    if reason:
+        print(f"REFUSED: {reason}.", file=sys.stderr)
+        return 2
+    print("Consistent with canonical fabricated packet for selected ordered pair; authenticity not established.")
+    return 0
+
+
 def _triage_main(arguments: list[str], *, packet: bool = False) -> int:
     """Explicitly selected built-in comparison; reuse candidate publication."""
     parser = Parser(description="Publish a fabricated-only triage page.", allow_abbrev=False)
@@ -254,6 +310,8 @@ def _triage_main(arguments: list[str], *, packet: bool = False) -> int:
 
 def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
+    if arguments and arguments[0] == "--check-practice-packet":
+        return _packet_preflight_main(arguments[1:])
     if arguments and arguments[0] in {"--triage-html", "--practice-packet"}:
         return _triage_main(arguments[1:], packet=arguments[0] == "--practice-packet")
     if arguments and arguments[0] == "--match-handoff":
