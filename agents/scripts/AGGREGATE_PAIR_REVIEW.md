@@ -145,6 +145,22 @@ and produces identical bytes to the POSIX triage command above. Repeating
 the command at the same destination refuses without replacing it. The
 general aggregate recipient HTML writer remains POSIX-only.
 
+### Offline fabricated practice packet (Windows or POSIX)
+
+Select a new ZIP destination in an existing trusted scratch directory outside
+the checkout, using native Python with the same isolation flags:
+
+```sh
+python -I -S -B tools/preview_reviewer_case.py --practice-packet --first before --second aggregate --output "$scratch/practice.zip"
+```
+
+Extract all three files into a fresh empty local folder and open
+`START-HERE.html`. Follow its local comparison link, then edit
+`judgment.txt` in a local text editor. Keep the pair code and header.
+No authored answer, raw report, executable script or installation is included.
+The ZIP is deterministic, and an existing destination is refused. The pair code
+associates the note with the ordered comparison bytes, not authenticity or independence.
+
 ### Optional POSIX HTML receipt
 
 From the checkout root on POSIX, select a fresh disposable output directory:

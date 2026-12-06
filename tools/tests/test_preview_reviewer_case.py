@@ -1,5 +1,6 @@
 """Author-only preview checks in a disposable, aggregate-only checkout."""
 import hashlib
+import zipfile
 import json
 import os
 import re
@@ -224,6 +225,46 @@ class DraftTests(unittest.TestCase):
                                str(self.script), json.dumps([*args, "--candidate-html", str(dest)]),
                                str(self.cwd), json.dumps([str(self.mini / SAMPLES / f"{n}.json") for n in reads])],
                               cwd=self.cwd, capture_output=True, timeout=20)
+
+    def test_practice_packet(self):
+        destination = self.cwd / "practice packet.zip"
+        args = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output"]
+        def run(path, options=args):
+            return subprocess.run([sys.executable, "-I", "-S", "-B", str(self.script), *options, str(path)],
+                                  cwd=self.cwd, capture_output=True, timeout=20)
+        before = self.snapshot()
+        result = run(destination)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = destination.read_bytes()
+        with zipfile.ZipFile(destination) as archive:
+            self.assertEqual(archive.namelist(), ["START-HERE.html", "comparison.html", "judgment.txt"])
+            self.assertIsNone(archive.testzip())
+            self.assertEqual(hashlib.sha256(archive.read("comparison.html")).hexdigest(),
+                             "a778a36c842020f70c42fa46d6be7568cd71b21a6593042643fdd90fdec84049")
+            note = archive.read("judgment.txt").decode()
+            code = note.splitlines()[1].removeprefix("Handoff code: ")
+            self.assertRegex(code, r"^[0-9A-F]{8}(?:-[0-9A-F]{8}){3}$")
+            self.assertEqual(note, f"Sentinel fabricated reviewer note v1\nHandoff code: {code}\nPre-reveal judgment:\n")
+            entry = archive.read("START-HERE.html").decode()
+            self.assertIn(code, entry)
+            self.assertIn('href="comparison.html"', entry)
+            for name in ("START-HERE.html", "comparison.html"):
+                page = archive.read(name).lower()
+                self.assertNotIn(b"<script", page)
+                self.assertNotIn(b"https:", page)
+            extracted = self.cwd / "recipient only"
+            extracted.mkdir()
+            archive.extractall(extracted)
+            self.assertEqual(set(p.name for p in extracted.iterdir()), set(archive.namelist()))
+        self.assertEqual(run(destination).returncode, 2)
+        self.assertEqual(destination.read_bytes(), data)
+        replay = self.cwd / "replay.zip"
+        self.assertEqual(run(replay).returncode, 0)
+        self.assertEqual(replay.read_bytes(), data)
+        self.assertEqual(run(self.cwd / "invalid.zip", ["--practice-packet", "--first", "before",
+                                                       "--second", "decoy.json", "--output"]).returncode, 2)
+        self.assertFalse((self.cwd / "invalid.zip").exists())
+        self.assertEqual({key: self.snapshot()[key] for key in before}, before)
 
     def test_fabricated_triage_publication(self):
         dest = self.cwd / "triage page.html"

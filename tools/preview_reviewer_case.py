@@ -8,6 +8,9 @@ if __name__ == "__main__" and not (sys.flags.isolated and sys.flags.no_site and 
     raise SystemExit(2)
 
 import argparse
+import hashlib
+import io
+import zipfile
 import os
 import re
 from collections import Counter
@@ -25,7 +28,7 @@ from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragrap
 from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text, coverage_summary_pair_html
 from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
 from review_fixture_expectations import EXPECTED
-from reviewer_note import HANDOFF_CODE
+from reviewer_note import HANDOFF_CODE, note_template
 
 # Explicitly reuse the exercise's selected teaching operands, plus its baseline.
 SAMPLE_NAMES = ("before", *(sample for _, sample, _ in CASES))
@@ -133,9 +136,9 @@ def preview(first: str, second: str, expected_state: str, expected_differences: 
     )
 
 
-def _candidate_destination(path: Path) -> Path:
+def _candidate_destination(path: Path, *, suffix: str = ".html") -> Path:
     """Only explicit absent HTML in an existing trusted local scratch parent."""
-    if path.suffix.lower() != ".html" or ".." in path.parts or not path.name:
+    if path.suffix.lower() != suffix or ".." in path.parts or not path.name:
         raise ValueError("select a new HTML destination")
     if os.name == "nt":
         if path.anchor and not path.is_absolute():
@@ -170,8 +173,8 @@ def _candidate_destination(path: Path) -> Path:
     return destination
 
 
-def _write_candidate(path: Path, data: bytes) -> None:
-    destination = _candidate_destination(path)
+def _write_candidate(path: Path, data: bytes, *, suffix: str = ".html") -> None:
+    destination = _candidate_destination(path, suffix=suffix)
     if os.name == "posix":
         _write_new(destination, data)
     elif os.name == "nt":
@@ -195,7 +198,35 @@ class Parser(argparse.ArgumentParser):
         self.exit(2, "ERROR: select exactly one value for each built-in draft field; no input paths are supported.\n")
 
 
-def _triage_main(arguments: list[str]) -> int:
+def _practice_packet(first: str, second: str, comparison: bytes) -> bytes:
+    # Pair code binds the ordered selection and exact comparison, not an answer.
+    digest = hashlib.sha256(b"sentinel-practice-v1\0" + first.encode("ascii") +
+                            b"\0" + second.encode("ascii") + b"\0" + comparison).hexdigest().upper()[:32]
+    code = "-".join(digest[i:i+8] for i in range(0, 32, 8))
+    entry = (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>Fabricated comparison practice</title></head><body><main>'
+        '<h1>Fabricated comparison practice</h1>'
+        f'<p>Selected pair: {first} to {second}. Pair code: {code}.</p>'
+        '<ol><li><a href="comparison.html">Inspect comparison</a> offline.</li>'
+        '<li>Open judgment.txt in a local text editor, keep its header and write your own judgment.</li>'
+        '<li>Save your note locally. No answer or scoring is included.</li></ol>'
+        '<p>The code associates the note with this pair; it does not authenticate it or establish independence.</p>'
+        '</main></body></html>\n'
+    ).encode("utf-8")
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_STORED) as archive:
+        for name, data in (("START-HERE.html", entry), ("comparison.html", comparison),
+                           ("judgment.txt", note_template(code).encode("utf-8"))):
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data)
+    return buffer.getvalue()
+
+
+def _triage_main(arguments: list[str], *, packet: bool = False) -> int:
     """Explicitly selected built-in comparison; reuse candidate publication."""
     parser = Parser(description="Publish a fabricated-only triage page.", allow_abbrev=False)
     parser.add_argument("--first", choices=BASELINES, required=True, action="append")
@@ -209,18 +240,22 @@ def _triage_main(arguments: list[str]) -> int:
             raise ValueError("select distinct built-in operands")
         left, right = _sample(args.first[0]), _sample(args.second[0])
         data = coverage_summary_pair_html(left, right, triage=True).encode("utf-8")
-        _write_candidate(args.output[0], data)
+        if packet:
+            _write_candidate(args.output[0], _practice_packet(args.first[0], args.second[0], data), suffix=".zip")
+        else:
+            _write_candidate(args.output[0], data)
     except (OSError, ValueError, TypeError, KeyError, IndexError, AttributeError, ImportError, RecursionError):
-        print("ERROR: fabricated triage refused; select distinct built-in operands and an absent HTML in trusted local scratch.", file=sys.stderr)
+        print("ERROR: fabricated triage refused; select distinct built-in operands and an absent destination in trusted local scratch.", file=sys.stderr)
         return 2
-    print("Created requested fabricated triage page; no authenticity or acceptance established.")
+    print("Created requested fabricated practice packet; no authenticity or acceptance established." if packet else
+          "Created requested fabricated triage page; no authenticity or acceptance established.")
     return 0
 
 
 def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
-    if arguments and arguments[0] == "--triage-html":
-        return _triage_main(arguments[1:])
+    if arguments and arguments[0] in {"--triage-html", "--practice-packet"}:
+        return _triage_main(arguments[1:], packet=arguments[0] == "--practice-packet")
     if arguments and arguments[0] == "--match-handoff":
         # Compare transcribed codes only. No file paths or content are read.
         if len(arguments) != 3 or any(not HANDOFF_CODE.fullmatch(key)
