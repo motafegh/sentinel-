@@ -174,6 +174,25 @@ envelopes. Use an unedited generated packet, before a reviewer fills the note.
 Success establishes consistency with local canonical generation only, not
 authenticity, safety or approval to share.
 
+### Check a completed practice note (facilitator)
+
+After the recipient saves their own fabricated judgment locally, select the
+same ordered built-in pair and the saved note explicitly:
+
+```sh
+python -I -S -B tools/preview_reviewer_case.py --check-practice-note --first before --second aggregate --note "$scratch/judgment.txt"
+```
+
+On Windows use `py -3 -I -S -B` and the selected local note path.
+Exit 0 means the nonempty note has the canonical pair code; exit 1 means
+a different pair; exit 2 means a refused selection or invalid/blank note.
+Select `--second unavailable` instead to see the mismatch with the same
+completed note. The check reads only the selected built-in aggregates and
+bounded UTF-8 note, computes the existing pair code in memory, and neither
+opens the explanation nor prints the judgment, code or path. No output files
+are created. Pairing does not establish correctness, authenticity, timing
+or independence. Use only trusted local fabricated practice notes.
+
 ### Standalone text comparison (Windows or POSIX)
 
 ```sh

@@ -28,7 +28,7 @@ from build_reviewer_independent_exercise import CASES, GUIDE, SAMPLES, _paragrap
 from coverage_comparison import _SUMMARY_STATES, _summary_pair_values, coverage_summary_pair_text, coverage_summary_pair_html
 from render_report import MAX_AGGREGATE_INPUT_BYTES, _load_report, _publish_staged, _write_new
 from review_fixture_expectations import EXPECTED
-from reviewer_note import HANDOFF_CODE, note_template, _read_note
+from reviewer_note import HANDOFF_CODE, note_template, note_code, _read_note
 
 # Explicitly reuse the exercise's selected teaching operands, plus its baseline.
 SAMPLE_NAMES = ("before", *(sample for _, sample, _ in CASES))
@@ -286,6 +286,38 @@ def _packet_preflight_main(arguments: list[str]) -> int:
     return 0
 
 
+def _practice_note_main(arguments: list[str]) -> int:
+    class NoteParser(argparse.ArgumentParser):
+        def error(self, message):
+            self.exit(2, "ERROR: select one distinct built-in ordered pair and one note.\n")
+
+    parser = NoteParser(description="Read-only fabricated practice note pairing.", allow_abbrev=False)
+    parser.add_argument("--first", choices=BASELINES, required=True, action="append")
+    parser.add_argument("--second", choices=SAMPLE_NAMES, required=True, action="append")
+    parser.add_argument("--note", type=Path, required=True, action="append")
+    args = parser.parse_args(arguments)
+    if any(len(values) != 1 for values in vars(args).values()) or args.first == args.second:
+        print("ERROR: select one distinct built-in ordered pair and one note.", file=sys.stderr)
+        return 2
+    try:
+        first, second = args.first[0], args.second[0]
+        comparison = coverage_summary_pair_html(_sample(first), _sample(second), triage=True).encode("utf-8")
+        expected = _practice_code(first, second, comparison)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        print("REFUSED: canonical fabricated inputs unavailable or invalid.", file=sys.stderr)
+        return 2
+    try:
+        selected = note_code(_read_note(args.note[0]))
+    except (OSError, ValueError):
+        print("REFUSED: require a bounded UTF-8 note with original header and nonempty judgment.", file=sys.stderr)
+        return 2
+    if selected != expected:
+        print("REVIEW REQUIRED: note does not pair with selected ordered pair.", file=sys.stderr)
+        return 1
+    print("Note pairs with selected fabricated ordered pair; correctness, authenticity, timing and independence not verified.")
+    return 0
+
+
 def _triage_main(arguments: list[str], *, packet: bool = False, plain: bool = False) -> int:
     """Explicitly selected built-in comparison; reuse candidate publication."""
     parser = Parser(description="Publish a fabricated-only triage page.", allow_abbrev=False)
@@ -324,6 +356,8 @@ def _triage_main(arguments: list[str], *, packet: bool = False, plain: bool = Fa
 
 def main(argv=None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
+    if arguments and arguments[0] == "--check-practice-note":
+        return _practice_note_main(arguments[1:])
     if arguments and arguments[0] == "--check-practice-packet":
         return _packet_preflight_main(arguments[1:])
     if arguments and arguments[0] in {"--triage-html", "--practice-packet", "--comparison-text"}:

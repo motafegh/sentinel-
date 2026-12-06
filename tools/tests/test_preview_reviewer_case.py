@@ -261,6 +261,37 @@ class DraftTests(unittest.TestCase):
         self.assertEqual(len(codes), 3)
         self.assertEqual({key: self.snapshot()[key] for key in before}, before)
 
+    def test_practice_note_pairing(self):
+        packet = self.cwd / "practice.zip"
+        generate = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output", str(packet)]
+        result = subprocess.run([sys.executable, "-I", "-S", "-B", str(self.script), *generate],
+                                cwd=self.cwd, capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with zipfile.ZipFile(packet) as archive:
+            blank = archive.read("judgment.txt")
+        note = self.cwd / "judgment private.txt"
+        for payload, second, code, reason in (
+            (blank + b"FABRICATED_PRIVATE_NOTE: arithmetic change.\n", "aggregate", 0, b"correctness, authenticity"),
+            (blank + b"FABRICATED_PRIVATE_NOTE\n", "unavailable", 1, b"does not pair"),
+            (blank, "aggregate", 2, b"nonempty judgment"),
+            (blank + b" \t\n", "aggregate", 2, b"nonempty judgment"),
+            (b"\xffFABRICATED_PRIVATE_NOTE", "aggregate", 2, b"bounded UTF-8"),
+            (blank + b"x" * 8192, "aggregate", 2, b"bounded UTF-8"),
+            (b"\xef\xbb\xbf" + (blank + b"FABRICATED_PRIVATE_NOTE\n").replace(b"\n", b"\r\n"),
+             "aggregate", 0, b"correctness, authenticity"),
+        ):
+            note.write_bytes(payload)
+            before = self.snapshot()
+            args = ["--check-practice-note", "--first", "before", "--second", second, "--note", str(note)]
+            reads = [str(self.mini / SAMPLES / f"{name}.json") for name in ("before", second)]
+            result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", AUDIT, str(self.script),
+                                     json.dumps(args), json.dumps(reads)], cwd=self.cwd, capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, code, result.stderr)
+            self.assertIn(reason, result.stdout if code == 0 else result.stderr)
+            self.assertNotIn(b"FABRICATED_PRIVATE_NOTE", result.stdout + result.stderr)
+            self.assertNotIn(note.name.encode(), result.stdout + result.stderr)
+            self.assertEqual(self.snapshot(), before)
+
     def test_practice_packet_preflight(self):
         destination = self.cwd / "practice.zip"
         generate = ["--practice-packet", "--first", "before", "--second", "aggregate", "--output", str(destination)]
