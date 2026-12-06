@@ -60,6 +60,30 @@ echoing raw contents, and two references to the same file are refused.
 Use only explicitly selected local files. Do not request both `--terminal`
 and `--output`.
 
+### Review three ordered aggregate snapshots offline
+
+Explicitly select three distinct local restricted v1 summaries, in the
+order to review them. For example, using the committed fabricated samples:
+
+```powershell
+$samples = 'agents/examples/reporting-starter'
+py -3 -I -S -B agents/scripts/render_report.py --receive-aggregate "$samples/before.json" --compare-with "$samples/aggregate.json" --then "$samples/unavailable.json" --terminal
+```
+
+On POSIX use `python -I -S -B`. Two separate adjacent comparisons appear:
+snapshot 1 to 2, then snapshot 2 to 3. The first has changed count 0 to 2
+(+2); the second has 2 to Not established, with all differences withheld.
+Replace the third selection with `not-comparable.json` to see established
+zero presence counts alongside withheld differences. The order is chosen
+by the reader, not authenticated chronology. Do not combine differences,
+infer per-item transitions or treat a withheld count as zero.
+
+Every input is bounded to 4 KiB and validated before either comparison is
+printed. Duplicate files, invalid schemas, missing files or excess selections
+refuse with empty stdout. This route is terminal-only, with neither HTML
+output, triage nor row filters; the original one- and two-file modes are
+unchanged. No files are created.
+
 ### Focus the terminal view on selected count groups
 
 Add `--rows changed`, `--rows missing`, or `--rows not-comparable` only

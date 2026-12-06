@@ -324,11 +324,12 @@ class _RecipientParser(argparse.ArgumentParser):
 
 
 def _receive_aggregate(argv: list[str]) -> int:
-    """Validate one received aggregate, or explicitly display a two-aggregate view."""
+    """Validate one received aggregate, or display explicit adjacent aggregate comparisons."""
     parser = _RecipientParser(prog="render_report.py --receive-aggregate", allow_abbrev=False,
                                      description="Inspect restricted aggregates without report dependencies.")
     parser.add_argument("aggregate", type=Path, help="explicit aggregate JSON file (max 4 KiB)")
     parser.add_argument("--compare-with", type=Path, action="append", help="explicit second restricted aggregate JSON (requires --terminal or --output)")
+    parser.add_argument("--then", type=Path, action="append", help="explicit third aggregate JSON (requires --compare-with and --terminal)")
     parser.add_argument("--rows", action="append", choices=("changed", "missing", "not-comparable"),
                         help="select count groups in a two-aggregate terminal view (repeat for union)")
     parser.add_argument("--triage", action="store_true", help="include static count-group navigation in a two-aggregate HTML output")
@@ -345,6 +346,10 @@ def _receive_aggregate(argv: list[str]) -> int:
     output = args.output[0] if args.output else None
     if args.compare_with is not None and (len(args.compare_with) != 1 or (output is None and not args.terminal)):
         print("ERROR: select exactly one second aggregate and --terminal or a new HTML output", file=sys.stderr)
+        return 2
+    if args.then is not None and (len(args.then) != 1 or args.compare_with is None
+                                  or not args.terminal or args.rows is not None or args.triage):
+        print("ERROR: select exactly one third aggregate with --compare-with and --terminal only", file=sys.stderr)
         return 2
     if args.rows is not None and (not args.terminal or args.compare_with is None
                                   or len(set(args.rows)) != len(args.rows)):
@@ -378,10 +383,30 @@ def _receive_aggregate(argv: list[str]) -> int:
                     raise RenderError("select distinct aggregate files")
             except (ValueError, OSError, RecursionError) as exc:
                 raise RenderError("invalid or unreadable second aggregate JSON (distinct regular file, at most 4 KiB)") from exc
+        third = None
+        if args.then:
+            try:
+                third = _load_report(args.then[0], max_bytes=MAX_AGGREGATE_INPUT_BYTES)
+                if any(path.samefile(args.then[0]) for path in (args.aggregate, args.compare_with[0])):
+                    raise RenderError("select distinct aggregate files")
+            except (ValueError, OSError, RecursionError) as exc:
+                raise RenderError("invalid or unreadable third aggregate JSON (distinct regular file, at most 4 KiB)") from exc
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         try:
             from src.orchestration.coverage_comparison import (coverage_summary_html, coverage_summary_text,
                                                                coverage_summary_pair_html, coverage_summary_pair_text)
+            if third is not None:
+                # Build both validated projections before printing any results.
+                first_pair = coverage_summary_pair_text(aggregate, second)
+                second_pair = coverage_summary_pair_text(second, third)
+                text = ("Ordered aggregate review: adjacent comparisons only.\n"
+                        "Selection order is not authenticated chronology. Do not combine differences.\n\n"
+                        "Snapshot 1 to snapshot 2\n" + first_pair + "\n"
+                        "Snapshot 2 to snapshot 3\n" + second_pair)
+                if len(text.encode("utf-8")) > MAX_OUTPUT_BYTES:
+                    raise RenderError("rendered summary exceeds output limit")
+                print(text, end="")
+                return 0
             if args.terminal:
                 text = (coverage_summary_pair_text(aggregate, second, selections=tuple(args.rows or ())) if second is not None
                         else coverage_summary_text(aggregate))

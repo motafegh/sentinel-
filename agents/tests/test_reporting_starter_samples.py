@@ -125,6 +125,55 @@ class StarterSamples(unittest.TestCase):
         self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir()}, before)
         return direct
 
+    def test_ordered_three_aggregate_terminal(self):
+        samples = self.pair_inputs()
+        for names in (("before", "aggregate", "unavailable"),
+                      ("aggregate", "before", "not-comparable"),
+                      ("unavailable", "aggregate", "before")):
+            first, second, third = [samples[name] for name in names]
+            result = self.pair_run([first, "--compare-with", second, "--then", third, "--terminal"],
+                                   [first, second, third])
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stderr, b"")
+            left = self.pair_run([first, "--compare-with", second, "--terminal"], [first, second])
+            right = self.pair_run([second, "--compare-with", third, "--terminal"], [second, third])
+            self.assertEqual(left.returncode, 0)
+            self.assertEqual(right.returncode, 0)
+            nl = os.linesep.encode()
+            self.assertEqual(result.stdout, b"Ordered aggregate review: adjacent comparisons only." + nl
+                             + b"Selection order is not authenticated chronology. Do not combine differences." + nl * 2
+                             + b"Snapshot 1 to snapshot 2" + nl + left.stdout + nl
+                             + b"Snapshot 2 to snapshot 3" + nl + right.stdout)
+            self.assertNotIn(b"received ", result.stdout)
+
+    def test_ordered_three_aggregate_refusals(self):
+        samples = self.pair_inputs()
+        first, second, third = (samples[n] for n in ("before", "aggregate", "unavailable"))
+        invalid = self.folder / "invalid.json"
+        invalid.write_bytes(b"{FABRICATED_PRIVATE")
+        oversized = self.folder / "oversized.json"
+        oversized.write_bytes(b" " * 4097)
+        wrong = self.folder / "wrong schema.json"
+        wrong.write_bytes(b'{"FABRICATED_PRIVATE": 1}')
+        prefix = [first, "--compare-with", second]
+        for other, reads in ((first, [first, second, first]), (second, [first, second, second]),
+                             ("absent.json", [first, second]), (invalid.name, [first, second, invalid.name]),
+                             (oversized.name, [first, second, oversized.name]),
+                             (wrong.name, [first, second, wrong.name])):
+            result = self.pair_run([*prefix, "--then", other, "--terminal"], reads)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+            self.assertNotIn(b"FABRICATED_PRIVATE", result.stderr)
+        for args in ([first, "--then", third, "--terminal"],
+                     [*prefix, "--then", third],
+                     [*prefix, "--then", third, "--output", "refused.html"],
+                     [*prefix, "--then", third, "--terminal", "--rows", "changed"],
+                     [*prefix, "--then", third, "--terminal", "--triage"],
+                     [*prefix, "--then", third, "--then", first, "--terminal"]):
+            result = self.pair_run(args, [])
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertEqual(result.stdout, b"")
+
     def test_native_pair_terminal_exact_content(self):
         samples = self.pair_inputs()
         # Golden ASCII LF digests fix the complete output across OSes;
