@@ -467,9 +467,22 @@ def coverage_summary_three_html(first: dict[str, Any], second: dict[str, Any], t
     pairs = (_summary_pair_rows(first, second), _summary_pair_rows(second, third))
     sections = []
     for index, (left, right, note, rows) in enumerate(pairs, 1):
+        # Describe the existing typed result, not a new comparison decision.
+        if all(row.delta is not None for row in rows):
+            takeaway = ("Arithmetic differences are available because both summaries contain internally comparable counts. "
+                        "They describe counts only, not changes to individual items.")
+        else:
+            reasons = []
+            if "UNAVAILABLE" in (left, right):
+                reasons.append("at least one summary lacks established counts")
+            if "NOT_COMPARABLE" in (left, right):
+                reasons.append("at least one summary has no internally comparable recorded-state pairs")
+            takeaway = ("Differences are withheld because " + " and ".join(reasons) +
+                        ". A withheld difference is not zero and does not establish individual changes.")
         sections.append(
             f'<section aria-labelledby="pair-{index}"><h2 id="pair-{index}" tabindex="-1">'
             f'Snapshot {index} to snapshot {index + 1}</h2>'
+            f'<p><strong>Takeaway:</strong> {takeaway}</p>'
             f'<h3>First comparison state: {left}</h3><p>{_SUMMARY_STATES[left]}</p>'
             f'<h3>Second comparison state: {right}</h3><p>{_SUMMARY_STATES[right]}</p>'
             f'<p>{note}</p>' + _pair_table(rows) +

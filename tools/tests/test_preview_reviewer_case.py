@@ -313,8 +313,11 @@ class DraftTests(unittest.TestCase):
             self.assertEqual(review.count(b'class="judgment-lines"'), 6)
             self.assertIn(b"Second comparison state: UNAVAILABLE", review)
             self.assertIn(b"Count differences are withheld", review)
+            self.assertEqual(review.count(b"<strong>Takeaway:</strong>"), 2)
+            self.assertIn(b"Arithmetic differences are available because both summaries contain internally comparable counts.", review)
+            self.assertIn(b"Differences are withheld because at least one summary lacks established counts.", review)
             self.assertEqual(hashlib.sha256(review).hexdigest(),
-                             "4014191c790b2f3af3c9eb5e085114a92c48b7f84ffbeba28c6b53b07ccc339e")
+                             "3a0f0b64e1832980e7e43a6c9f0b309260f473ba8f759d71af18666d2025f09b")
             for payload in (entry, review):
                 self.assertNotIn(b"<script", payload)
                 self.assertNotIn(b"https:", payload)

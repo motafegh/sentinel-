@@ -177,8 +177,8 @@ class StarterSamples(unittest.TestCase):
         samples = self.pair_inputs()
         first, second = samples["before"], samples["aggregate"]
         for final, digest in (
-            ("unavailable", "4014191c790b2f3af3c9eb5e085114a92c48b7f84ffbeba28c6b53b07ccc339e"),
-            ("not-comparable", "eb63f05b504b12e726c6a6d9d6eabf3f779022677d053501606dd03562015cc5"),
+            ("unavailable", "3a0f0b64e1832980e7e43a6c9f0b309260f473ba8f759d71af18666d2025f09b"),
+            ("not-comparable", "0a095170cb00f58a1f2f2b37a891f031688a8618598a32f3eee00295551d8f33"),
         ):
             third = samples[final]
             destination = self.folder / f"three {final}.html"
@@ -206,6 +206,14 @@ class StarterSamples(unittest.TestCase):
             self.assertIn("<td>0</td><td>2</td><td>+2</td>", left)
             self.assertIn("<td>2</td><td>Not established</td><td>Not established</td>", right)
             self.assertIn("Count differences are withheld", right)
+            self.assertEqual(html.count("<strong>Takeaway:</strong>"), 2)
+            self.assertIn("Arithmetic differences are available because both summaries contain internally comparable counts.", left)
+            reason = ("at least one summary lacks established counts" if final == "unavailable" else
+                      "at least one summary has no internally comparable recorded-state pairs")
+            self.assertIn("Differences are withheld because " + reason, right)
+            for section in (left[left.index('<section aria-labelledby="pair-1">'):], right):
+                self.assertLess(section.index("<strong>Takeaway:</strong>"), section.index("First comparison state:"))
+                self.assertLess(section.index("First comparison state:"), section.index("<table>"))
             self.assertNotIn("<script", html)
             self.assertNotIn("received ", html)
             self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir() if p != destination}, before)
