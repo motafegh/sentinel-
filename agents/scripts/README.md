@@ -33,9 +33,20 @@ content rather than requiring native stdout to have LF bytes. No original
 reports are needed. Counts are deliberately fabricated, not findings,
 authentication, assurance or sharing approval.
 
-The starter directory generator and HTML publication remain POSIX-only.
-The native read-only regression (including malformed input and both creation
-refusals) can run with standard-library Python:
+The starter directory generator remains POSIX-only. Explicit aggregate HTML
+output works on native Windows using the same staged no-replace boundary as
+paired output. Choose a new local fixed-drive scratch destination outside
+the checkout, with an existing trusted, unlinked parent:
+
+```powershell
+$scratch = Join-Path $env:TEMP ('Sentinel single ' + [Guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $scratch | Out-Null
+py -3 -I -S -B agents/scripts/render_report.py --receive-aggregate agents/examples/reporting-starter/aggregate.json --output "$scratch/summary.html"
+```
+
+Repeating the command refuses the existing destination. Validation-only
+remains the default. The native regression checks malformed input, exact
+HTML bytes, no-replace and the unchanged starter directory refusal:
 
 ```powershell
 py -3 -I -S -B 'agents/tests/test_reporting_starter_samples.py' -v

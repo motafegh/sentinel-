@@ -320,7 +320,7 @@ class StarterSamples(unittest.TestCase):
         self.assertEqual(result.stdout, b"")
         self.assertNotIn(b"FABRICATED_PRIVATE_VALUE", result.stderr)
 
-    def test_pair_html_publication_boundary(self):
+    def test_aggregate_html_publication_boundary(self):
         samples = self.pair_inputs()
         script = """
 import sys
@@ -338,12 +338,13 @@ def staged(path, data):
     with Path(output).open("xb") as f:
         f.write(b"FABRICATED_CONFLICT")
 r._write_staged = staged
-raise SystemExit(r.main(["--receive-aggregate", first, "--compare-with", second, "--output", output]))
+raise SystemExit(r.main(["--receive-aggregate", first, *(["--compare-with", second] if second else []), "--output", output]))
 """
-        for fault in ("interrupted", "conflict"):
-            output = self.folder / f"{fault}.html"
+        for second, fault in ((second, fault) for second in ("", samples["aggregate"])
+                              for fault in ("interrupted", "conflict")):
+            output = self.folder / f"{bool(second)} {fault}.html"
             before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
-            result = self.run_python("-c", script, RENDERER, samples["before"], samples["aggregate"], output, fault)
+            result = self.run_python("-c", script, RENDERER, samples["before"], second, output, fault)
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertEqual(result.stdout, b"")
             if fault == "conflict":
@@ -352,13 +353,39 @@ raise SystemExit(r.main(["--receive-aggregate", first, "--compare-with", second,
                 self.assertFalse(output.exists())
             self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir() if p != output}, before)
 
-    @unittest.skipUnless(os.name == "nt", "native Windows creation refusal")
-    def test_windows_creation_stays_refused(self):
-        output = self.folder / "new.html"
-        result = self.run_python(RENDERER, "--receive-aggregate", self.source, "--output", output)
-        self.assertEqual(result.returncode, 2)
-        self.assertEqual(result.stdout, b"")
-        self.assertIn(b"POSIX", result.stderr)
+    def test_native_single_html_publication(self):
+        samples = self.pair_inputs()
+        for sample, digest in (
+            ("before", "ea0af0297e4b610c22db402cd77824fa2b48be250d0bc7852f1ff8b9b849a503"),
+            ("aggregate", "74337873dcdf2ebcda13dba94c09cebcbf7d5791c78fa6cb770daa9ca5814fa8"),
+            ("unavailable", "09d931605549a9fd380f9fd76257a3964a04000e7016b729f0ea1d1d964395b8"),
+            ("not-comparable", "66ba7469729eb21b4e035da34d863f245f8b1c0a461cfe7748efd0b3ee6ce612"),
+        ):
+            output = self.folder / f"single {sample}.html"
+            before = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+            args = [samples[sample], "--output", str(output)]
+            default = self.pair_run([samples[sample]], [samples[sample]])
+            self.assertEqual(default.returncode, 0, default.stderr)
+            self.assertIn(b"No output created.", default.stdout)
+            result = self.run_python(RENDERER, "--receive-aggregate", *args)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(hashlib.sha256(output.read_bytes()).hexdigest(), digest)
+            self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir() if p != output}, before)
+            refused = self.pair_run(args, [])
+            self.assertEqual(refused.returncode, 2)
+            self.assertEqual(refused.stdout, b"")
+        malformed = self.folder / "malformed.json"
+        malformed.write_bytes(b"{FABRICATED_PRIVATE_VALUE")
+        oversized = self.folder / "oversized.json"
+        oversized.write_bytes(b" " * 4097)
+        for source in (malformed, oversized):
+            result = self.pair_run([source.name, "--output", "refused.html"], [source.name])
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b"")
+            self.assertNotIn(b"FABRICATED_PRIVATE_VALUE", result.stderr)
+
+    @unittest.skipUnless(os.name == "nt", "native Windows starter directory refusal")
+    def test_windows_starter_creation_stays_refused(self):
         result = self.run_python(STARTER, "--scenario", "fabricated-coverage-comparison",
                                  "--output-dir", self.folder / "new starter")
         self.assertEqual(result.returncode, 2)

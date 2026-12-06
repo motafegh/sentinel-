@@ -5,11 +5,11 @@ comparison of original recorded rows. The terminal view works with native
 Windows or POSIX Python 3.11–3.14 and only the standard library. It prints to
 stdout; it creates no files. Neither view needs report dependencies, network
 or an account. The optional standalone HTML is local and script-free.
-Generate the two-aggregate HTML using native Windows or POSIX Python 3.11–3.14
+Generate aggregate HTML using native Windows or POSIX Python 3.11–3.14
 with only the standard library; publication stages complete bytes without replacement.
 A recipient with a generated HTML file can open it on any ordinary browser,
 including Windows, without Python. The single-aggregate terminal route remains
-unchanged; single-aggregate HTML publication remains POSIX-only.
+unchanged; both single and paired aggregate HTML support native Windows.
 
 ## Fabricated reviewer journey
 
@@ -142,8 +142,7 @@ py -3 -I -S -B tools/preview_reviewer_case.py --triage-html --first before --sec
 The named operands are built-in fabricated samples only; no input paths
 are accepted. This uses the existing candidate staged no-replace writer
 and produces identical bytes to the POSIX triage command above. Repeating
-the command at the same destination refuses without replacing it. The
-single-aggregate recipient HTML writer remains POSIX-only.
+the command at the same destination refuses without replacing it. The same trusted local staged boundary also supports explicit single-aggregate HTML.
 
 ### Offline fabricated practice packet (Windows or POSIX)
 
@@ -277,7 +276,7 @@ An unsupported version or malformed artifact is also refused, without
 printing its contents. Both files must be distinct explicitly selected
 regular JSON files (at most 4 KiB each), valid under the same closed canonical
 v1 contract. Select either `--terminal` for stdout only or exactly one new
-HTML output (Windows or POSIX for pairs). No file is created on validation refusal; the
+HTML output (Windows or POSIX). No file is created on validation refusal; the
 existing writer never replaces an existing name.
 Use only trusted local paths. Counts may themselves be sensitive.
 No authenticity, findings, assurance or sharing approval is established.
@@ -295,8 +294,8 @@ platforms (after native newline encoding), all three states, reversed and
 equal counts, missing/malformed/unsupported/oversized inputs, duplicate
 selection, and no side effects; subprocess audit hooks deny writes and
 socket operations. The same tests run in the existing Windows and Linux CI
-jobs. Two-summary HTML checks use exact POSIX byte digests and existing-output
-refusal; single-summary Windows HTML creation remains refused.
+jobs. Single and paired HTML checks use exact POSIX byte digests, existing-output
+refusal, and staged interruption/conflict checks.
 
 
 With the provisioned reporting interpreter (Pydantic v2) on POSIX, the

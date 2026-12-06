@@ -333,7 +333,7 @@ def _receive_aggregate(argv: list[str]) -> int:
                         help="select count groups in a two-aggregate terminal view (repeat for union)")
     parser.add_argument("--triage", action="store_true", help="include static count-group navigation in a two-aggregate HTML output")
     destination = parser.add_mutually_exclusive_group()
-    destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (Windows for pairs only; POSIX for all)")
+    destination.add_argument("--output", type=Path, action="append", help="optional new .html destination (Windows or POSIX)")
     destination.add_argument("--terminal", action="store_true", help="display restricted counts without creating a file")
     args = parser.parse_args(argv)
     if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
@@ -355,7 +355,7 @@ def _receive_aggregate(argv: list[str]) -> int:
         return 2
     try:
         if output is not None:
-            if os.name == "nt" and args.compare_with:
+            if os.name == "nt":
                 try:
                     output = _trusted_output_destination(output, root=Path(__file__).resolve().parents[2])
                 except (OSError, ValueError) as exc:
@@ -396,11 +396,11 @@ def _receive_aggregate(argv: list[str]) -> int:
         if len(data) > MAX_OUTPUT_BYTES:
             raise RenderError("rendered summary exceeds output limit")
         if output is not None:
-            if os.name == "nt" and second is not None:
+            if os.name == "nt":
                 try:
                     _write_trusted_output(output, data, root=Path(__file__).resolve().parents[2])
                 except ValueError as exc:
-                    raise RenderError("complete local pair publication refused; choose a new trusted scratch destination") from exc
+                    raise RenderError("complete local aggregate publication refused; choose a new trusted scratch destination") from exc
             else:
                 _write_new(output, data)
     except KeyboardInterrupt:
@@ -414,7 +414,7 @@ def _receive_aggregate(argv: list[str]) -> int:
         return 2
     print("Accepted aggregate schema only; no authenticity, findings, assurance or sharing approval established.")
     if output is None:
-        if os.name == "posix":
+        if os.name in {"posix", "nt"}:
             print("No output created. Select --terminal to inspect counts or --output with a new .html path.")
         else:
             print("No output created. Select --terminal to inspect counts; HTML publication is not supported on this platform.")
